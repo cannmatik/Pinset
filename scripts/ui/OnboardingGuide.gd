@@ -159,7 +159,7 @@ func _resolve_target(step: int) -> Control:
 
 func _process(delta: float) -> void:
 	var step: int = GameState.guide_step
-	var want_visible: bool = is_active() and not _is_map_view and not _hud.has_blocking_modal()
+	var want_visible: bool = is_active() and not _is_map_view and not _hud.has_active_modal()
 	if visible != want_visible:
 		visible = want_visible
 	if not want_visible:

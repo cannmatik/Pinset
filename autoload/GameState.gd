@@ -73,6 +73,7 @@ var intro_seen: bool = false
 # Raisa Hoca başlangıç rehberi: 0..5 aktif adım, 6 = tamamlandı
 var guide_step: int = 0
 var guide_dismissed: bool = false
+var cloud_nudge_shown: bool = false
 var simulation_active: bool = true
 var last_saved_at: int = 0
 
@@ -1612,6 +1613,7 @@ func export_save_dict() -> Dictionary:
 		"intro_seen": intro_seen,
 		"guide_step": guide_step,
 		"guide_dismissed": guide_dismissed,
+		"cloud_nudge_shown": cloud_nudge_shown,
 		"unlocked_districts": unlocked_districts,
 		"inventory_kg": inventory_kg,
 		"inventory_age_days": inventory_age_days,
@@ -1661,6 +1663,7 @@ func apply_save_dict(parsed: Dictionary, emit_refresh: bool = true) -> bool:
 	# Rehber alanı olmayan eski kayıtlar rehberi tamamlanmış sayılır (devam eden oyuncuyu rahatsız etme)
 	guide_step = clampi(int(parsed.get("guide_step", 6)), 0, 6)
 	guide_dismissed = bool(parsed.get("guide_dismissed", false))
+	cloud_nudge_shown = bool(parsed.get("cloud_nudge_shown", false))
 	baron_dominance_pct = float(parsed.get("baron_dominance_pct", baron_dominance_pct))
 	donated_mold_samples = int(parsed.get("donated_mold_samples", donated_mold_samples))
 	if typeof(parsed.get("owned_equipment")) == TYPE_DICTIONARY:
@@ -1762,6 +1765,7 @@ func reset_save_for_debug() -> void:
 	intro_seen = false
 	guide_step = 0
 	guide_dismissed = false
+	cloud_nudge_shown = false
 	last_saved_at = 0
 	unlocked_districts = ["ihlamurdere"]
 	inventory_kg = {"oyster": 2.5}

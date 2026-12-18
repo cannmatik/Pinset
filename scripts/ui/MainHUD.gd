@@ -480,8 +480,9 @@ func show_partner_bubble(char_id: String, quote_text: String, screen_pos: Vector
 
 	if _bubble_tween and _bubble_tween.is_valid():
 		_bubble_tween.kill()
+	var hold_sec: float = clampf(4.8 + float(txt.length()) * 0.045, 6.2, 9.0)
 	_bubble_tween = create_tween()
-	_bubble_tween.tween_interval(2.5)
+	_bubble_tween.tween_interval(hold_sec)
 	_bubble_tween.tween_property(partner_bubble, "modulate:a", 0.0, 0.35)
 	_bubble_tween.tween_callback(func(): partner_bubble.visible = false)
 
@@ -659,8 +660,9 @@ func _show_toast(msg: String, kind: String) -> void:
 	toast_banner.modulate = Color(1, 1, 1, 1)
 	if _toast_tween and _toast_tween.is_valid():
 		_toast_tween.kill()
+	var toast_sec: float = clampf(3.6 + float(msg.length()) * 0.03, 4.4, 6.5)
 	_toast_tween = create_tween()
-	_toast_tween.tween_interval(2.0)
+	_toast_tween.tween_interval(toast_sec)
 	_toast_tween.tween_property(toast_banner, "modulate:a", 0.0, 0.5)
 	_toast_tween.tween_callback(func(): toast_banner.visible = false)
 

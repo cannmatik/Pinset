@@ -193,9 +193,12 @@ text = "Her şey yolunda!"
 autowrap_mode = 3
 
 [node name="OnboardingGuide" parent="." instance=ExtResource("14_guide")]
+z_index = 2
 
 [node name="RadialRackMenu" parent="." instance=ExtResource("4_radial")]
 visible = false
+z_index = 20
 
 [node name="SeedWheelPopup" parent="." instance=ExtResource("5_seed")]
 visible = false
+z_index = 22

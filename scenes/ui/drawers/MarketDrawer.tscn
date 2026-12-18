@@ -83,7 +83,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"InkBoldLabel"
 text = "Kral Rıfkı Hakimiyeti"
-clip_text = true
+autowrap_mode = 3
 
 [node name="BaronPct" type="Label" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/TopRow"]
 layout_mode = 2

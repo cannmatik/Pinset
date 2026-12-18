@@ -137,6 +137,7 @@ const ROOM_VIEW_CONFIG := {
 @onready var room_stations_overlay: Control = $WorldUI/RoomStationsOverlay
 @onready var map_overlay: Control = $WorldUI/MapOverlay
 @onready var hud: CanvasLayer = $MainHUD
+@onready var cloud_nudge_modal: CanvasLayer = $CloudBackupNudgeModal
 
 var showing_besiktas_map: bool = false
 var _active_room: String = "fruiting_room"
@@ -152,6 +153,9 @@ var _tint_tween: Tween = null
 var _marker_tween: Tween = null
 var _last_actor_tap_msec: int = -1000
 var _last_floor_tap_msec: int = -1000
+var _scene_uptime: float = 0.0
+var _nudge_check_accum: float = 0.0
+var _is_verify_shots_run: bool = false
 
 var tex_home := preload("res://assets/nano_banana_3/ev_ve_balkon_cutout.png")
 var tex_complex := preload("res://assets/nano_banana_3/tesis_izometrik_cutout.png")
@@ -217,7 +221,49 @@ func _ready() -> void:
 	_apply_time_tint(GameState.get_time_period_id(), false)
 	_check_verify_screenshots()
 
+func _is_test_capture_mode() -> bool:
+	if _is_verify_shots_run or DisplayServer.get_name() == "headless":
+		return true
+	if OS.has_feature("web"):
+		var has_q: Variant = JavaScriptBridge.eval("window.location.search.indexOf('test=1') >= 0")
+		if has_q != null and bool(has_q):
+			return true
+	for arg in OS.get_cmdline_user_args():
+		if arg == "--test" or arg == "--test-explorer" or arg.begins_with("--verify-shots"):
+			return true
+	return false
+
+func _maybe_trigger_cloud_backup_nudge() -> void:
+	if GameState.cloud_nudge_shown or _is_test_capture_mode():
+		return
+	if _scene_uptime < 4.0:
+		return
+	if showing_besiktas_map or hud.has_active_modal() or not GameState.active_crisis.is_empty():
+		return
+	if is_instance_valid(cloud_nudge_modal) and cloud_nudge_modal.visible:
+		return
+	if hud.has_method("has_active_modal") and hud.has_active_modal():
+		return
+	if is_instance_valid(hud.get("onboarding_guide")) and hud.onboarding_guide.visible:
+		pass # OnboardingGuide layer=5, CloudBackupNudgeModal layer=12 üzerinde açılır; ok yine de gizlenir
+	if bool(CloudSaveService.get("is_google_signed_in")):
+		return
+	var progressed: bool = GameState.guide_step >= 5 or GameState.day >= 2 or GameState.cash >= 4200
+	if not progressed:
+		return
+	GameState.cloud_nudge_shown = true
+	GameState.save_game()
+	if EventBus.has_signal("cloud_backup_nudge_requested"):
+		EventBus.cloud_backup_nudge_requested.emit()
+	elif is_instance_valid(cloud_nudge_modal) and cloud_nudge_modal.has_method("open_nudge"):
+		cloud_nudge_modal.open_nudge()
+
 func _process(delta: float) -> void:
+	_scene_uptime += delta
+	_nudge_check_accum += delta
+	if _nudge_check_accum >= 0.8:
+		_nudge_check_accum = 0.0
+		_maybe_trigger_cloud_backup_nudge()
 	if showing_besiktas_map:
 		return
 	_worker_anim_t += delta
@@ -795,6 +841,7 @@ func _on_viewport_resized() -> void:
 func _check_verify_screenshots() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--verify-shots="):
+			_is_verify_shots_run = true
 			var out_dir: String = arg.substr("--verify-shots=".length())
 			_run_verify_shots(out_dir)
 			return

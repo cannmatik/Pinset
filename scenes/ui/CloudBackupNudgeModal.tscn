@@ -1,0 +1,115 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/CloudBackupNudgeModal.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/themes/pinset_pixel_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/nano_banana_3/raisa_hoca_portre.png" id="3_raisa"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="4_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_heart_raisa.png" id="5_heart"]
+
+[node name="CloudBackupNudgeModal" type="CanvasLayer"]
+layer = 12
+visible = false
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.03, 0.02, 0.58)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Root/Center"]
+texture_filter = 1
+custom_minimum_size = Vector2(310, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeartIco" type="TextureRect" parent="Root/Center/Card/VBox/Header"]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("5_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Root/Center/Card/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodTitleLabel"
+text = "Raisa Hoca Atölyeye Uğradı!"
+autowrap_mode = 3
+
+[node name="CloseBtn" type="Button" parent="Root/Center/Card/VBox/Header"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+icon = ExtResource("4_close")
+icon_alignment = 1
+
+[node name="BodyCard" type="PanelContainer" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="BodyRow" type="HBoxContainer" parent="Root/Center/Card/VBox/BodyCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Portrait" type="TextureRect" parent="Root/Center/Card/VBox/BodyCard/BodyRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_vertical = 0
+texture = ExtResource("3_raisa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MsgLabel" type="Label" parent="Root/Center/Card/VBox/BodyCard/BodyRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkLabel"
+text = "Maşallah, balkondaki işler harika gidiyor! Emeğin ve ilerlemen cihaz değiştirince kaybolmasın diye hesabını şimdi Google ile buluta bağlayabilirsin."
+autowrap_mode = 3
+
+[node name="ActionsRow" type="BoxContainer" parent="Root/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GoogleSignInBtn" type="Button" parent="Root/Center/Card/VBox/ActionsRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"GreenButton"
+text = "Google ile Giriş Yap"
+
+[node name="LaterBtn" type="Button" parent="Root/Center/Card/VBox/ActionsRow"]
+custom_minimum_size = Vector2(128, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Şimdi Değil"

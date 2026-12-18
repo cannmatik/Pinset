@@ -43,6 +43,8 @@ signal toast_requested(message: String, tone: String)
 signal guide_step_changed(step: int)
 signal cloud_auth_changed(user_info: Dictionary)
 signal cloud_save_loaded(source: String)
+signal cloud_backup_nudge_requested()
+signal cloud_backup_nudge_visibility_changed(is_open: bool)
 
 func _ready() -> void:
 	climate_popup_requested.connect(func(): climate_controls_requested.emit())

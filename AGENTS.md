@@ -39,3 +39,9 @@ Her kod, sahne ve arayüz değişikliğinde aşağıdaki **4 Temel Yasaya** isti
 ## YASA 4: CROSS-PLATFORM SÖZLEŞMESİ (MOBİL + WEB + STEAM)
 1. **Platform Soyutlaması (`PlatformService.gd`):** Tüm Steamworks, mobil titreşim, bulut kayıt ve çentik (`safe_area`) işlemleri `PlatformService` üzerinden geçer.
 2. **Üçlü Girdi Uyumu (`InputHelper.gd`):** Mobilde `48x48+` dokunmatik alanlar ve dikey/yatay esnek yerleşim; PC/Web'de piksel özel imleç + klavye kısayolları; Steam Deck/Gamepad'de piksel seçici çerçeveli tam `focus_neighbor` zinciri ve `LB/RB` sekme geçişi zorunludur.
+
+## YASA 5: SİSTEM VE TEMA REFERANSI (Güncel Standartlar)
+1. **Marka & Tema Kaynağı:** Oyun `PINSET — Mushroom Empire` (`Pinset by Can Matik v1.0.0`) kimliğini taşır. Tüm UI `ui/themes/pinset_pixel_theme.tres` (`Jersey15` / `Jersey20` + `FontVariation spacing_space`, `WoodButton`, `GreenButton`, `ParchmentCard`, `BrassPill`) üzerinden çalışır; `web/pinset_shell.html` görünür `"Godot"` metni içermez.
+2. **Mobil & Web UX Standartları:** `PlatformService.sync_responsive_viewport_scale` (`540x960` / `1280x720` / `1600x900`), tek satır `TopResourceBar`, 4 butonlu `BottomDock` + başparmak köşeleri (`Tesisler` / `Harita`), tüm kaydırılabilir listelerde `TouchScrollHelper.attach(sc)` ve modal açıkken `OnboardingGuide` gizleme kuralı zorunludur.
+3. **Bulut Kayıt & Ses:** Firebase projesi `pinset-mushroom-empire` (`data/firebase_config.json` + `window.pinsetAuth` + `CloudSaveService.gd` çift yönlü Firestore senkronizasyonu) kullanılır; API anahtarları HTML'e gömülmez. Sekme/pencere odak kaybında `AudioManager` ve Web `AudioContext` izleyicisi sesi duraklatır.
+4. **Detaylı Referans:** Tüm varlık yolları, autoload sözleşmeleri, test ve yayın komutları için [docs/PINSET_ARCHITECTURE_AND_DESIGN_SYSTEM.md](docs/PINSET_ARCHITECTURE_AND_DESIGN_SYSTEM.md) dosyasına uyulur.

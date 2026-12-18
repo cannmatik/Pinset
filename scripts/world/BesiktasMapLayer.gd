@@ -14,18 +14,60 @@ const TEX_BASKET := preload("res://assets/ui/icons/icon_dock_market.png")
 const TEX_CROWN := preload("res://assets/ui/icons/icon_crown_rifki.png")
 const PATH_RIFKI_TRUCK := "res://assets/ui/kral_rifki_truck_pixel.png"
 
-const FOG_LOCKED_DAY := Color(0.10, 0.08, 0.07, 0.76)
-const FOG_LOCKED_NIGHT := Color(0.08, 0.09, 0.14, 0.62)
-const FOG_UNLOCKED_GOLD := Color(1.0, 0.84, 0.34, 0.14)
-const FOG_UNLOCKED_NIGHT := Color(1.0, 0.88, 0.45, 0.18)
-const BORDER_LOCKED_COLOR := Color(0.58, 0.45, 0.30, 0.78)
-const BORDER_LOCKED_NIGHT := Color(0.74, 0.64, 0.46, 0.82)
-const BORDER_UNLOCKED_GOLD := Color(1.0, 0.84, 0.30, 0.88)
-const BORDER_UNLOCKED_NIGHT := Color(1.0, 0.90, 0.44, 0.96)
-const ROAD_UNLOCKED_DAY := Color(0.96, 0.86, 0.56, 0.78)
-const ROAD_UNLOCKED_NIGHT := Color(1.0, 0.92, 0.62, 0.92)
-const ROAD_LOCKED_COLOR := Color(0.45, 0.36, 0.28, 0.24)
-const ROAD_LOCKED_NIGHT := Color(0.58, 0.52, 0.44, 0.34)
+const FOG_LOCKED_DAY := Color(0.08, 0.06, 0.05, 0.68)
+const FOG_LOCKED_NIGHT := Color(0.06, 0.07, 0.11, 0.62)
+const FOG_SHADER_CODE := """
+shader_type canvas_item;
+uniform vec2 region_centers[6];
+uniform vec2 region_radii[6];
+uniform float region_unlock[6];
+uniform vec4 fog_color : source_color = vec4(0.08, 0.06, 0.05, 0.68);
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float noise2(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+void fragment() {
+	float clear = 0.0;
+	for (int i = 0; i < 6; i++) {
+		float u = clamp(region_unlock[i], 0.0, 1.0);
+		if (u <= 0.001) continue;
+		vec2 d = (UV - region_centers[i]) / max(region_radii[i], vec2(0.01));
+		float dist = length(d);
+		float edge = mix(0.05, 1.0, u);
+		float mask = 1.0 - smoothstep(edge * 0.62, edge * 1.18, dist);
+		clear = max(clear, mask * u);
+	}
+	float mist = noise2(UV * vec2(9.0, 6.0) + vec2(TIME * 0.025, -TIME * 0.015));
+	float mist2 = noise2(UV * vec2(18.0, 12.0) - vec2(TIME * 0.018, TIME * 0.012));
+	float tex = (mist * 0.65 + mist2 * 0.35);
+	float alpha = fog_color.a * (1.0 - clear) * mix(0.86, 1.08, tex);
+	vec3 col = fog_color.rgb + vec3(0.03, 0.025, 0.02) * (tex - 0.5);
+	COLOR = vec4(col, clamp(alpha, 0.0, 0.82));
+}
+"""
+const DISTRICT_FOG_ORDER: Array[String] = ["ihlamurdere", "koyici", "akaretler", "meydan_iskele", "fulya_hal", "ortakoy"]
+const DISTRICT_FOG_RADII := {
+	"ihlamurdere": Vector2(0.24, 0.24),
+	"koyici": Vector2(0.22, 0.23),
+	"akaretler": Vector2(0.21, 0.25),
+	"meydan_iskele": Vector2(0.22, 0.24),
+	"fulya_hal": Vector2(0.21, 0.22),
+	"ortakoy": Vector2(0.22, 0.34),
+}
 const ROUTE_ACTIVE_GOLD := Color(1.0, 0.86, 0.24, 0.98)
 const ROUTE_ACTIVE_NIGHT := Color(1.0, 0.94, 0.40, 1.0)
 const ROUTE_RETURN_GOLD := Color(0.98, 0.82, 0.38, 0.78)
@@ -83,8 +125,9 @@ var _node_buildings: Dictionary = {} # node_id: int -> String
 var _node_markers: Dictionary = {} # node_id: int -> Polygon2D
 var _edges_data: Array = []
 var _edge_lines: Array[Dictionary] = []
-var _district_fog: Dictionary = {} # dist_id -> Polygon2D
-var _district_borders: Dictionary = {} # dist_id -> Line2D
+var _fog_overlay: ColorRect = null
+var _fog_material: ShaderMaterial = null
+var _fog_unlock_values: Array[float] = [1.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 var _district_label_world: Dictionary = {} # dist_id -> Vector2
 var _district_label_pct: Dictionary = {} # dist_id -> Vector2
 var _district_pins: Dictionary = {} # dist_id -> Button
@@ -258,8 +301,8 @@ func _build_map() -> void:
 		c.queue_free()
 	_clear_overlay_ui()
 
-	_district_fog.clear()
-	_district_borders.clear()
+	_fog_overlay = null
+	_fog_material = null
 	_district_label_world.clear()
 	_district_label_pct.clear()
 	_node_positions.clear()
@@ -270,39 +313,18 @@ func _build_map() -> void:
 	astar.clear()
 	astar_full.clear()
 
-	# 1. 6 Beşiktaş Bölgesi Fog-of-War Poligonları & 48px Ekran-Uzayı Piksel Pinler
+	# 1. Tek Parça Çatlaksız Atmosferik Sis (ShaderMaterial) & 48px Ekran-Uzayı Piksel Pinler
 	var districts: Array = GameData.besiktas_db.get("besiktas_districts", [])
 	var pin_ids: Array[String] = []
+	var centers: Array[Vector2] = []
+	var radii: Array[Vector2] = []
+	_fog_unlock_values = []
+	var dist_by_id: Dictionary = {}
 	for d in districts:
 		var did: String = String(d.get("id", ""))
-		var poly_pts := PackedVector2Array()
-		for pt in d.get("polygon_pct", []):
-			if typeof(pt) == TYPE_ARRAY and pt.size() >= 2:
-				poly_pts.append(_pct_to_world(float(pt[0]), float(pt[1])))
-		if poly_pts.size() < 3:
+		if did == "":
 			continue
-
-		var unlocked: bool = GameState.is_district_unlocked(did)
-
-		var fog := Polygon2D.new()
-		fog.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		fog.antialiased = false
-		fog.polygon = poly_pts
-		fog.color = _get_fog_color(unlocked)
-		fog_root.add_child(fog)
-		_district_fog[did] = fog
-
-		var border := Line2D.new()
-		border.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		border.antialiased = false
-		border.closed = true
-		border.joint_mode = Line2D.LINE_JOINT_SHARP
-		border.points = poly_pts
-		border.width = 3.0 if unlocked else 2.0
-		border.default_color = _get_border_color(unlocked)
-		fog_root.add_child(border)
-		_district_borders[did] = border
-
+		dist_by_id[did] = d
 		var lbl_pct: Array = d.get("label_pct", [50, 50])
 		var pct_vec := Vector2(float(lbl_pct[0]), float(lbl_pct[1]))
 		var lpos: Vector2 = _pct_to_world(pct_vec.x, pct_vec.y)
@@ -320,9 +342,32 @@ func _build_map() -> void:
 			_district_pins[did] = pin
 			pin_ids.append(did)
 
+	for did in DISTRICT_FOG_ORDER:
+		var d_info: Dictionary = dist_by_id.get(did, {})
+		var lbl_pct: Array = d_info.get("label_pct", [50, 50])
+		centers.append(Vector2(float(lbl_pct[0]) / 100.0, float(lbl_pct[1]) / 100.0))
+		radii.append(DISTRICT_FOG_RADII.get(did, Vector2(0.22, 0.24)))
+		_fog_unlock_values.append(1.0 if GameState.is_district_unlocked(did) else 0.0)
+
+	var fog_shader := Shader.new()
+	fog_shader.code = FOG_SHADER_CODE
+	_fog_material = ShaderMaterial.new()
+	_fog_material.shader = fog_shader
+	_fog_material.set_shader_parameter("region_centers", centers)
+	_fog_material.set_shader_parameter("region_radii", radii)
+	_fog_material.set_shader_parameter("region_unlock", _fog_unlock_values)
+	_fog_material.set_shader_parameter("fog_color", FOG_LOCKED_NIGHT if _is_night_period() else FOG_LOCKED_DAY)
+
+	_fog_overlay = ColorRect.new()
+	_fog_overlay.position = -_map_size * 0.5
+	_fog_overlay.size = _map_size
+	_fog_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fog_overlay.material = _fog_material
+	fog_root.add_child(_fog_overlay)
+
 	_wire_pin_focus_neighbors(pin_ids)
 
-	# 2. 20 Sokak Kavşağı (0..19) & AStar2D Grafı
+	# 2. 20 Sokak Kavşağı (0..19) & AStar2D Grafı (görünmez yön bulma ağı — sıfır kılavuz çizgisi/noktası)
 	var net: Dictionary = GameData.besiktas_db.get("besiktas_street_network", {})
 	var nodes: Array = net.get("nodes", [])
 	for n in nodes:
@@ -336,20 +381,6 @@ func _build_map() -> void:
 		astar.add_point(nid, npos)
 		astar_full.add_point(nid, npos)
 
-		var is_home: bool = bool(n.get("is_home", false)) or nid == 0
-		var is_special: bool = is_home or String(n.get("building", "")) != ""
-		var marker := Polygon2D.new()
-		marker.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		marker.antialiased = false
-		var r: float = 9.0 if is_home else (7.5 if is_special else 4.5)
-		marker.polygon = PackedVector2Array([
-			Vector2(-r, -r * 0.5), Vector2(0, -r), Vector2(r, -r * 0.5),
-			Vector2(r, r * 0.5), Vector2(0, r), Vector2(-r, r * 0.5)
-		])
-		marker.position = npos
-		nodes_root.add_child(marker)
-		_node_markers[nid] = marker
-
 	_edges_data = net.get("edges", [])
 	for e in _edges_data:
 		if typeof(e) != TYPE_ARRAY or e.size() < 2:
@@ -359,15 +390,6 @@ func _build_map() -> void:
 		if astar.has_point(a) and astar.has_point(b):
 			astar.connect_points(a, b, true)
 			astar_full.connect_points(a, b, true)
-			var ln := Line2D.new()
-			ln.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			ln.antialiased = false
-			ln.points = PackedVector2Array([_node_positions[a], _node_positions[b]])
-			ln.width = 3.5
-			ln.begin_cap_mode = Line2D.LINE_CAP_BOX
-			ln.end_cap_mode = Line2D.LINE_CAP_BOX
-			roads_root.add_child(ln)
-			_edge_lines.append({"a": a, "b": b, "line": ln})
 
 	# 3. Kral Rıfkı Eski Hal Kamyonu (Node 16 Fulya Toptan Hal civarı)
 	_setup_rifki_truck_patrol()
@@ -451,16 +473,6 @@ func _sync_rifki_truck_mode() -> void:
 		# Sv.3+ Şirket Kurulunca: Aktif devriye & rekabet modu
 		_truck_wait = minf(_truck_wait, 1.2)
 
-func _get_fog_color(unlocked: bool) -> Color:
-	if unlocked:
-		return FOG_UNLOCKED_NIGHT if _is_night_period() else FOG_UNLOCKED_GOLD
-	return FOG_LOCKED_NIGHT if _is_night_period() else FOG_LOCKED_DAY
-
-func _get_border_color(unlocked: bool) -> Color:
-	if unlocked:
-		return BORDER_UNLOCKED_NIGHT if _is_night_period() else BORDER_UNLOCKED_GOLD
-	return BORDER_LOCKED_NIGHT if _is_night_period() else BORDER_LOCKED_COLOR
-
 func _wire_pin_focus_neighbors(pin_ids: Array[String]) -> void:
 	var count: int = pin_ids.size()
 	if count < 2:
@@ -503,43 +515,24 @@ func _find_directional_pin(from_id: String, all_ids: Array[String], dir: Vector2
 
 func refresh_districts_state() -> void:
 	var night: bool = _is_night_period()
-	# AStar2D kilitleri, sokak çizgileri, kavşak renkleri ve 48px pin plakaları
+	# AStar2D kilitleri & 48px pin plakaları
 	for nid in _node_positions.keys():
 		var dist_id: String = String(_node_districts.get(nid, "ihlamurdere"))
 		var unlocked: bool = GameState.is_district_unlocked(dist_id) or nid == 0
 		astar.set_point_disabled(nid, not unlocked)
-		if _node_markers.has(nid):
-			var m: Polygon2D = _node_markers[nid]
-			if nid == 0:
-				m.color = Color(0.36, 0.94, 0.34, 1.0) if night else Color(0.30, 0.86, 0.28, 1.0)
-			elif unlocked:
-				m.color = Color(1.0, 0.92, 0.46, 1.0) if night else Color(1.0, 0.86, 0.36, 0.96)
-			else:
-				m.color = Color(0.58, 0.52, 0.44, 0.52) if night else Color(0.45, 0.36, 0.28, 0.42)
 
-	for ed in _edge_lines:
-		var a: int = int(ed["a"])
-		var b: int = int(ed["b"])
-		var ln: Line2D = ed["line"]
-		var both_open: bool = (not astar.is_point_disabled(a)) and (not astar.is_point_disabled(b))
-		ln.width = 4.0 if (both_open and night) else (3.5 if both_open else 2.0)
-		if both_open:
-			ln.default_color = ROAD_UNLOCKED_NIGHT if night else ROAD_UNLOCKED_DAY
-		else:
-			ln.default_color = ROAD_LOCKED_NIGHT if night else ROAD_LOCKED_COLOR
+	if _fog_material != null and _fog_unlock_values.size() == DISTRICT_FOG_ORDER.size():
+		for i in range(DISTRICT_FOG_ORDER.size()):
+			var did_fog: String = DISTRICT_FOG_ORDER[i]
+			var has_active_tw: bool = _district_tweens.has(did_fog) and _district_tweens[did_fog] != null and _district_tweens[did_fog].is_valid() and _district_tweens[did_fog].is_running()
+			if not has_active_tw:
+				_fog_unlock_values[i] = 1.0 if GameState.is_district_unlocked(did_fog) else 0.0
+		_fog_material.set_shader_parameter("region_unlock", _fog_unlock_values)
+		_fog_material.set_shader_parameter("fog_color", FOG_LOCKED_NIGHT if night else FOG_LOCKED_DAY)
 
 	for d in GameData.besiktas_db.get("besiktas_districts", []):
 		var did: String = String(d.get("id", ""))
 		var unlocked: bool = GameState.is_district_unlocked(did)
-		if _district_fog.has(did):
-			var has_active_tw: bool = _district_tweens.has(did) and _district_tweens[did] != null and _district_tweens[did].is_valid() and _district_tweens[did].is_running()
-			if not has_active_tw:
-				var fog: Polygon2D = _district_fog[did]
-				fog.color = _get_fog_color(unlocked)
-		if _district_borders.has(did):
-			var bd: Line2D = _district_borders[did]
-			bd.width = 3.2 if (unlocked and night) else (3.0 if unlocked else 2.0)
-			bd.default_color = _get_border_color(unlocked)
 		if _district_pins.has(did):
 			var pin: Button = _district_pins[did]
 			var short_nm: String = _short_district_name(did, String(d.get("name", did)))
@@ -572,12 +565,16 @@ func refresh_districts_state() -> void:
 func _on_district_unlocked(dist_id: String) -> void:
 	if _district_tweens.has(dist_id) and _district_tweens[dist_id] != null and _district_tweens[dist_id].is_valid():
 		_district_tweens[dist_id].kill()
-	if _district_fog.has(dist_id):
-		var fog: Polygon2D = _district_fog[dist_id]
-		fog.color = _get_fog_color(false)
+	var idx: int = DISTRICT_FOG_ORDER.find(dist_id)
+	if idx >= 0 and _fog_material != null and idx < _fog_unlock_values.size():
+		var start_val: float = _fog_unlock_values[idx]
 		var tw := create_tween()
 		tw.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tw.tween_property(fog, "color", _get_fog_color(true), 0.65)
+		tw.tween_method(func(val: float):
+			_fog_unlock_values[idx] = val
+			if _fog_material != null:
+				_fog_material.set_shader_parameter("region_unlock", _fog_unlock_values)
+		, start_val, 1.0, 0.85)
 		_district_tweens[dist_id] = tw
 	refresh_districts_state()
 
@@ -632,13 +629,10 @@ func dispatch_courier_to_district(dist_id: String, label_tr: String = "", payout
 		_courier_tag_panel.visible = is_visible_in_tree()
 	return pts
 
-func _set_active_route(pts: PackedVector2Array, col: Color, show_route: bool) -> void:
-	active_route_line.points = pts
-	active_route_line.default_color = col
-	active_route_line.visible = show_route and pts.size() >= 2
+func _set_active_route(_pts: PackedVector2Array, _col: Color, _show_route: bool) -> void:
+	active_route_line.visible = false
 	if active_route_outline != null:
-		active_route_outline.points = pts
-		active_route_outline.visible = active_route_line.visible
+		active_route_outline.visible = false
 
 func _on_courier_dispatched(dist_id: String, target_node: int, label_tr: String, payout_tl: int) -> void:
 	dispatch_courier_to_district(dist_id, label_tr, payout_tl, target_node)
@@ -765,7 +759,7 @@ func _finish_courier_leg() -> void:
 			_courier_tag_panel.visible = false
 		_courier_idle_wait = 3.0
 	else:
-		_courier_idle_wait = 3.5
+		_courier_idle_wait = 6.5
 		var arrived_nid: int = _courier_tour_target_node if _courier_tour_target_node >= 0 else _find_nearest_unlocked_node(courier_root.position)
 		_courier_node_id = arrived_nid
 		_courier_tour_target_node = -1
@@ -833,7 +827,8 @@ func _show_sude_sales_bubble(dist_id: String) -> void:
 		return
 	if _sude_bubble_tween != null and _sude_bubble_tween.is_valid():
 		_sude_bubble_tween.kill()
-	_sude_bubble_label.text = _pick_sales_line(dist_id)
+	var quote: String = _pick_sales_line(dist_id)
+	_sude_bubble_label.text = quote
 	var vp_x: float = get_viewport_rect().size.x
 	var max_lbl_w: float = clampf(vp_x - 48.0, 180.0, 264.0)
 	_sude_bubble_label.custom_minimum_size = Vector2(max_lbl_w, 0.0)
@@ -841,7 +836,7 @@ func _show_sude_sales_bubble(dist_id: String) -> void:
 	_sude_bubble_panel.reset_size()
 	_sude_bubble_panel.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	_sude_bubble_panel.visible = true
-	_sude_bubble_timer = 3.4
+	_sude_bubble_timer = clampf(4.8 + float(quote.length()) * 0.045, 6.0, 8.2)
 	_sync_overlay_positions()
 
 func _hide_sude_sales_bubble(immediate: bool = false) -> void:

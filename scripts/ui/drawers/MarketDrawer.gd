@@ -5,13 +5,17 @@ signal close_requested
 const TEX_REP := preload("res://assets/ui/icons/icon_star_rep.png")
 const TEX_CROWN := preload("res://assets/ui/icons/icon_crown_rifki.png")
 const RIFKI_PORTRAIT_PATH := "res://assets/ui/kral_rifki_portre_pixel.png"
+const SUDE_PORTRAIT_PATH := "res://assets/nano_banana_3/sude_portre.png"
+const SUDE_FALLBACK_PORTRAIT_PATH := "res://assets/nano_banana_3/sude_buyuk_model_2k.png"
 
 @onready var title_label: Label = $VBox/Header/Title
 @onready var close_btn: Button = $VBox/Header/CloseBtn
 @onready var main_split: BoxContainer = $VBox/Scroll/MainSplit
 @onready var rifki_portrait: TextureRect = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/RifkiPortrait
+@onready var baron_title_label: Label = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/TopRow/BaronTitle
 @onready var baron_pct_label: Label = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/TopRow/BaronPct
 @onready var baron_bar: ProgressBar = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/BaronBar
+@onready var baron_hint_label: Label = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/HintLabel
 @onready var sell_all_btn: Button = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/SellAllBtn
 @onready var crates_title: Label = $VBox/Scroll/MainSplit/LeftCol/CratesTitle
 @onready var crates_grid: GridContainer = $VBox/Scroll/MainSplit/LeftCol/CratesGrid
@@ -26,18 +30,27 @@ func _ready() -> void:
 	TouchScrollHelper.attach($VBox/Scroll)
 	close_btn.pressed.connect(func(): close_requested.emit())
 	sell_all_btn.pressed.connect(func():
-		GameState.sell_all_direct_besiktas()
+		var was_company: bool = GameState.company_founded
+		var earned: int = GameState.sell_all_direct_besiktas()
+		if not was_company and earned > 0:
+			EventBus.toast_requested.emit("Sude sepeti kaptı, Beşiktaş esnafına taze taze sattı!", "success")
 		refresh()
 	)
 	EventBus.inventory_changed.connect(func(): if visible: refresh())
 	EventBus.market_updated.connect(func(): if visible: refresh())
 	EventBus.company_founded_changed.connect(func(_f): if visible: refresh())
 	EventBus.cash_changed.connect(func(_n, _d, _o): if visible: refresh())
-	_load_rifki_portrait()
 	refresh()
 
-func _load_rifki_portrait() -> void:
-	if ResourceLoader.exists(RIFKI_PORTRAIT_PATH):
+func _load_card_portrait(is_company: bool) -> void:
+	if not is_company:
+		if ResourceLoader.exists(SUDE_PORTRAIT_PATH):
+			rifki_portrait.texture = load(SUDE_PORTRAIT_PATH)
+		elif ResourceLoader.exists(SUDE_FALLBACK_PORTRAIT_PATH):
+			rifki_portrait.texture = load(SUDE_FALLBACK_PORTRAIT_PATH)
+		else:
+			rifki_portrait.texture = TEX_REP
+	elif ResourceLoader.exists(RIFKI_PORTRAIT_PATH):
 		rifki_portrait.texture = load(RIFKI_PORTRAIT_PATH)
 	else:
 		rifki_portrait.texture = TEX_CROWN
@@ -68,18 +81,31 @@ func apply_responsive(viewport_size: Vector2) -> void:
 		refresh()
 
 func refresh() -> void:
-	_load_rifki_portrait()
+	var is_company: bool = GameState.company_founded
+	_load_card_portrait(is_company)
 	var pct: float = clampf(GameState.baron_dominance_pct, 0.0, 100.0)
-	baron_pct_label.text = "%" + str(int(round(pct)))
-	baron_bar.value = pct
 	crates_title.text = "Ahşap Mantar Kasaları (+%18 Paketli)" if GameState.has_packaging_bonus() else "Ahşap Mantar Kasaları"
-	company_lock_banner.visible = not GameState.company_founded
+	company_lock_banner.visible = not is_company
 
 	var total_kg: float = 0.0
 	for v in GameState.inventory_kg.values():
 		total_kg += float(v)
 	sell_all_btn.disabled = total_kg <= 0.05
-	sell_all_btn.text = "Sepeti Hızlı Sat (" + str(snappedf(total_kg, 0.1)) + " kg)" if total_kg > 0.05 else "Sepette Stok Yok"
+
+	if not is_company:
+		baron_title_label.text = "Sude • Mahalle Satışı (%0)"
+		baron_pct_label.visible = false
+		baron_bar.visible = false
+		baron_hint_label.text = "Sude taze mantarları sepetle Ihlamurdere ve mahalle esnafına komisyonsuz götürür."
+		sell_all_btn.text = "Sude'yi Pazara Gönder (" + str(snappedf(total_kg, 0.1)) + " kg)" if total_kg > 0.05 else "Sepette Stok Yok"
+	else:
+		baron_title_label.text = "Kral Rıfkı Hakimiyeti"
+		baron_pct_label.visible = true
+		baron_pct_label.text = "%" + str(int(round(pct)))
+		baron_bar.visible = true
+		baron_bar.value = pct
+		baron_hint_label.text = "Eşofmanlı Kral Rıfkı eski mavi kamyonuyla Hal'i tutuyor; şeflere doğrudan sat!"
+		sell_all_btn.text = "Sude ile Mahallede Sat (" + str(snappedf(total_kg, 0.1)) + " kg • %0)" if total_kg > 0.05 else "Sepette Stok Yok"
 
 	_focusable_buttons.clear()
 	_focusable_buttons.append(close_btn)
@@ -144,23 +170,11 @@ func _rebuild_crates() -> void:
 		var hal_price: int = GameState.get_mushroom_unit_price(mid, "hal")
 		var b2b_price: int = GameState.get_mushroom_unit_price(mid, "b2b")
 
-		var hal_btn := Button.new()
-		hal_btn.custom_minimum_size = Vector2(0, btn_h)
-		hal_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hal_btn.text = "Hal (-%12.6): " + str(hal_price) + " TL"
-		hal_btn.disabled = stock_kg <= 0.05
-		hal_btn.pressed.connect(func():
-			GameState.sell_mushroom(mid, "hal")
-			refresh()
-		)
-		btn_row.add_child(hal_btn)
-		_focusable_buttons.append(hal_btn)
-
 		var direct_btn := Button.new()
 		direct_btn.custom_minimum_size = Vector2(0, btn_h)
 		direct_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		direct_btn.theme_type_variation = &"GreenButton"
-		direct_btn.text = "Şef (%0): " + str(b2b_price) + " TL"
+		direct_btn.text = "Sude ile Sat (%0): " + str(b2b_price) + " TL"
 		direct_btn.disabled = stock_kg <= 0.05
 		direct_btn.pressed.connect(func():
 			GameState.sell_mushroom(mid, "b2b")
@@ -168,6 +182,19 @@ func _rebuild_crates() -> void:
 		)
 		btn_row.add_child(direct_btn)
 		_focusable_buttons.append(direct_btn)
+
+		if GameState.company_founded:
+			var hal_btn := Button.new()
+			hal_btn.custom_minimum_size = Vector2(0, btn_h)
+			hal_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			hal_btn.text = "Hal (-%12.6): " + str(hal_price) + " TL"
+			hal_btn.disabled = stock_kg <= 0.05
+			hal_btn.pressed.connect(func():
+				GameState.sell_mushroom(mid, "hal")
+				refresh()
+			)
+			btn_row.add_child(hal_btn)
+			_focusable_buttons.append(hal_btn)
 
 		crates_grid.add_child(card)
 
