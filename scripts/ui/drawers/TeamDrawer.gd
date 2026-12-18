@@ -57,6 +57,7 @@ var _char_buttons: Dictionary = {}
 var _compact: bool = false
 
 func _ready() -> void:
+	TouchScrollHelper.attach($VBox/Scroll)
 	close_btn.pressed.connect(func(): close_requested.emit())
 	team_sec_btn.pressed.connect(func(): set_section("team"))
 	workers_sec_btn.pressed.connect(func(): set_section("workers"))

@@ -6,6 +6,7 @@ const MIN_ZOOM := 1.0
 const MAX_ZOOM := 2.0
 
 var _bg_sprite: Sprite2D = null
+var _cover_sprite: Sprite2D = null # Beşiktaş avlu manzarası (oda kesitinden büyük); görünürken min zoom bundan hesaplanır
 var _modal_blocker: Callable = Callable()
 
 var _touch_points: Dictionary = {}
@@ -20,6 +21,9 @@ func setup(bg: Sprite2D, modal_blocker_cb: Callable) -> void:
 	_bg_sprite = bg
 	_modal_blocker = modal_blocker_cb
 	reset_to_cover()
+
+func set_cover_sprite(sp: Sprite2D) -> void:
+	_cover_sprite = sp
 
 func is_dragging_or_recent() -> bool:
 	if _is_panning or _touch_points.size() >= 2:
@@ -114,10 +118,14 @@ func _apply_zoom(new_z: float) -> void:
 	_clamp_to_bounds()
 
 func _compute_min_cover_zoom() -> float:
-	if _bg_sprite == null or _bg_sprite.texture == null:
+	# Atölye görünümünde zemin boşluğunu avlu manzarası kapatır; kamera odaya gereksiz yaklaşmaz (1.0x).
+	var cover: Sprite2D = _bg_sprite
+	if _cover_sprite != null and is_instance_valid(_cover_sprite) and _cover_sprite.is_visible_in_tree():
+		cover = _cover_sprite
+	if cover == null or cover.texture == null:
 		return MIN_ZOOM
 	var vp: Vector2 = get_viewport_rect().size
-	var tex_sz: Vector2 = _bg_sprite.texture.get_size() * _bg_sprite.scale
+	var tex_sz: Vector2 = cover.texture.get_size() * cover.scale
 	if tex_sz.x <= 1.0 or tex_sz.y <= 1.0:
 		return MIN_ZOOM
 	# Kesinlikle 1.0 altina inme (kesirli kucultme piksel yazi ve sprite'lari bozar)

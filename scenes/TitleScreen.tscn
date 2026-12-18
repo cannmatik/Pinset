@@ -85,7 +85,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_type_variation = &"WoodTitleLabel"
 theme_override_font_sizes/font_size = 24
-text = "Beşiktaş'tan Doğan Mantar Atölyesi"
+text = "Mushroom Empire"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -216,7 +216,7 @@ text = "Yeni Oyun"
 layout_mode = 2
 theme_type_variation = &"WoodSuccessLabel"
 theme_override_colors/font_color = Color(0.95, 0.89, 0.76, 0.9)
-text = "Fare / Dokunmatik / Gamepad Uyumlu • v1.0"
+text = "Pinset by Can Matik v1.0.0"
 horizontal_alignment = 1
 autowrap_mode = 3
 

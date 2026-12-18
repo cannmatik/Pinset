@@ -23,6 +23,7 @@ var _compact: bool = false
 var _wide: bool = false
 
 func _ready() -> void:
+	TouchScrollHelper.attach($VBox/Scroll)
 	close_btn.pressed.connect(func(): close_requested.emit())
 	sell_all_btn.pressed.connect(func():
 		GameState.sell_all_direct_besiktas()

@@ -23,6 +23,7 @@ var _temp_norm: float = 0.5
 var _hum_norm: float = 0.5
 
 func _ready() -> void:
+	TouchScrollHelper.attach($VBox/Scroll)
 	close_btn.pressed.connect(func(): close_requested.emit())
 	cool_btn.pressed.connect(func(): GameState.adjust_room_temp(-1); refresh())
 	heat_btn.pressed.connect(func(): GameState.adjust_room_temp(1); refresh())

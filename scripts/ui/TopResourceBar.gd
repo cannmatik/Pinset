@@ -32,7 +32,7 @@ const PERIOD_TEX := {
 const TEX_MAP := preload("res://assets/ui/icons/icon_map_besiktas.png")
 const TEX_HOME := preload("res://assets/ui/icons/icon_workshop_home.png")
 
-@onready var left_pills: HFlowContainer = $LeftPills
+@onready var left_pills: HBoxContainer = $LeftPills
 @onready var cash_pill: PanelContainer = $LeftPills/CashPill
 @onready var cash_val: Label = $LeftPills/CashPill/HBox/Val
 @onready var day_pill: PanelContainer = $LeftPills/DayPill
@@ -51,6 +51,8 @@ const TEX_HOME := preload("res://assets/ui/icons/icon_workshop_home.png")
 
 var _is_map_view: bool = false
 var _compact_mode: bool = false
+# 0 = dar/mobil (<820px), 1 = orta (820..1179px), 2 = geniş (>=1180px). Üst şerit HER ZAMAN tek satır.
+var _tier: int = 2
 
 func _ready() -> void:
 	scene_switch_btn.pressed.connect(_on_scene_switch_pressed)
@@ -74,29 +76,52 @@ func _ready() -> void:
 	refresh()
 
 func _setup_focus_chain() -> void:
-	var items: Array[Control] = [comfort_pill, scene_switch_btn, speed_btn, settings_btn]
+	var items: Array[Control] = []
+	for c in [comfort_pill, scene_switch_btn, speed_btn, settings_btn]:
+		if c.visible:
+			items.append(c)
 	for i in range(items.size()):
 		items[i].focus_neighbor_left = items[(i - 1 + items.size()) % items.size()].get_path()
 		items[i].focus_neighbor_right = items[(i + 1) % items.size()].get_path()
 
 func apply_responsive(viewport_size: Vector2) -> void:
 	_compact_mode = PlatformService.is_compact_width(viewport_size)
-	vertical = _compact_mode
-	var pill_h: float = 42.0 if _compact_mode else 48.0
+	_tier = 0 if _compact_mode else (1 if viewport_size.x < 1180.0 else 2)
+	if not is_node_ready():
+		return
+	vertical = false
+	var sep: int = 4 if _tier == 0 else 6
+	add_theme_constant_override("separation", sep)
+	left_pills.add_theme_constant_override("separation", sep)
+	right_btns.add_theme_constant_override("separation", sep)
+	var pill_h: float = 44.0 if _tier == 0 else 48.0
 	for p in [cash_pill, day_pill, comfort_pill, rep_pill]:
 		p.custom_minimum_size = Vector2(0, pill_h)
-	if _compact_mode:
-		right_btns.alignment = BoxContainer.ALIGNMENT_END
+	right_btns.alignment = BoxContainer.ALIGNMENT_END
+
+	# Harita düğmesi mobilde başparmak bölgesine taşınır (alt dock yanı); düğüm node olarak kalır.
+	scene_switch_btn.visible = _tier != 0
+	time_ico.visible = _tier == 2
+	comfort_val.visible = _tier == 2
+	if _tier == 0:
+		comfort_pill.custom_minimum_size = Vector2(44, pill_h)
+		scene_switch_btn.custom_minimum_size = Vector2(124, 44)
+		speed_btn.custom_minimum_size = Vector2(58, 44)
+		settings_btn.custom_minimum_size = Vector2(44, 44)
+	elif _tier == 1:
 		scene_switch_btn.custom_minimum_size = Vector2(124, 48)
-		speed_btn.custom_minimum_size = Vector2(78, 48)
+		speed_btn.custom_minimum_size = Vector2(82, 48)
+		settings_btn.custom_minimum_size = Vector2(48, 48)
 	else:
-		right_btns.alignment = BoxContainer.ALIGNMENT_BEGIN
 		scene_switch_btn.custom_minimum_size = Vector2(184, 48)
 		speed_btn.custom_minimum_size = Vector2(82, 48)
+		settings_btn.custom_minimum_size = Vector2(48, 48)
 	_refresh_scene_switch_label()
+	_setup_focus_chain()
+	refresh()
 
 func refresh() -> void:
-	cash_val.text = _format_tl(GameState.cash)
+	cash_val.text = _format_tl(GameState.cash, _tier == 0)
 	rep_val.text = str(GameState.reputation)
 	refresh_day_and_comfort()
 	refresh_speed()
@@ -108,8 +133,13 @@ func refresh_day_and_comfort() -> void:
 	day_ico.texture = SEASON_TEX.get(sid, SEASON_TEX["spring"])
 	time_ico.texture = PERIOD_TEX.get(pid, PERIOD_TEX["day"])
 	var clock_str: String = _get_calm_clock_text()
-	var day_prefix := "G" if _compact_mode else "Gün "
-	day_val.text = day_prefix + str(GameState.day) + " • " + clock_str + " • " + GameState.get_season_name_tr()
+	if _tier == 2:
+		day_val.text = "Gün " + str(GameState.day) + " • " + clock_str + " • " + GameState.get_season_name_tr()
+	elif _tier == 1:
+		day_val.text = "Gün " + str(GameState.day) + " • " + clock_str
+	else:
+		day_val.text = "G" + str(GameState.day) + " " + clock_str
+	day_pill.tooltip_text = GameState.get_season_name_tr() + " • " + GameState.get_time_period_name_tr()
 	var clim: Dictionary = GameState.get_current_room_climate()
 	var mood: Dictionary = SimTranslator.evaluate_room_comfort(
 		float(clim.get("temp_c", 18.5)),
@@ -177,7 +207,7 @@ func _on_speed_pressed() -> void:
 		next_spd = 0.0
 	GameState.set_game_speed(next_spd)
 
-func _format_tl(val: int) -> String:
+func _format_tl(val: int, short_form: bool = false) -> String:
 	var s := str(abs(val))
 	var out := ""
 	var cnt := 0
@@ -186,4 +216,4 @@ func _format_tl(val: int) -> String:
 		cnt += 1
 		if cnt % 3 == 0 and i > 0:
 			out = "." + out
-	return ("-" if val < 0 else "") + out + " TL"
+	return ("-" if val < 0 else "") + out + ("" if short_form else " TL")

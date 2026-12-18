@@ -1,0 +1,83 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/OnboardingGuide.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/nano_banana_3/raisa_hoca_portre.png" id="2_raisa"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="3_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_guide_arrow.png" id="4_arrow"]
+
+[node name="OnboardingGuide" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="PointerLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PointerArrow" type="TextureRect" parent="PointerLayer"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("4_arrow")
+stretch_mode = 2
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_right = 316.0
+offset_bottom = 120.0
+
+[node name="HBox" type="HBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Portrait" type="TextureRect" parent="Card/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("2_raisa")
+stretch_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Card/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="StepBadge" type="Label" parent="Card/HBox/VBox"]
+layout_mode = 2
+theme_type_variation = &"WoodSuccessLabel"
+text = "Rehber 1/6"
+
+[node name="BodyCard" type="PanelContainer" parent="Card/HBox/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"ParchmentCard"
+
+[node name="BodyLabel" type="Label" parent="Card/HBox/VBox/BodyCard"]
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Raf #1'e tıkla!"
+autowrap_mode = 3
+
+[node name="SkipBtn" type="Button" parent="Card/HBox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 0
+tooltip_text = "Atla / Gizle"
+theme_type_variation = &"WoodButton"
+icon = ExtResource("3_close")
+icon_alignment = 1

@@ -140,7 +140,7 @@ theme_override_constants/separation = 10
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"InkMutedLabel"
-text = "İlerlemek için tıkla veya Boşluk'a bas"
+text = ""
 autowrap_mode = 3
 
 [node name="NextBtn" type="Button" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox/ActionRow"]

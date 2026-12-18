@@ -68,6 +68,9 @@ var ready_bag_mode: bool = true
 var hired_workers: Dictionary = {}
 var company_founded: bool = false
 var intro_seen: bool = false
+# Raisa Hoca başlangıç rehberi: 0..5 aktif adım, 6 = tamamlandı
+var guide_step: int = 0
+var guide_dismissed: bool = false
 var simulation_active: bool = true
 
 var unlocked_districts: Array[String] = ["ihlamurdere"]
@@ -120,7 +123,8 @@ func _notification(what: int) -> void:
 func _init_racks(total_slots: int) -> void:
 	racks.clear()
 	for i in range(total_slots):
-		var init_prog: float = 42.0 if i == 0 else 0.0
+		# Taze oyun: Raf #1 hazır aşılanmış poşet kuluçkasını bitirmiş (şoklamaya hazır, %55); Raf #2 boş
+		var init_prog: float = 55.0 if i == 0 else 0.0
 		var init_stage: String = String(SimTranslator.get_growth_stage(init_prog, false).get("id", "compost")) if i == 0 else "empty"
 		racks.append({
 			"id": i + 1,
@@ -1599,6 +1603,8 @@ func save_game() -> void:
 		"hired_workers": hired_workers,
 		"company_founded": company_founded,
 		"intro_seen": intro_seen,
+		"guide_step": guide_step,
+		"guide_dismissed": guide_dismissed,
 		"unlocked_districts": unlocked_districts,
 		"inventory_kg": inventory_kg,
 		"inventory_age_days": inventory_age_days,
@@ -1642,6 +1648,9 @@ func load_game() -> void:
 	ready_bag_mode = bool(parsed.get("ready_bag_mode", facility_level < 2))
 	company_founded = bool(parsed.get("company_founded", false))
 	intro_seen = bool(parsed.get("intro_seen", false))
+	# Rehber alanı olmayan eski kayıtlar rehberi tamamlanmış sayılır (devam eden oyuncuyu rahatsız etme)
+	guide_step = clampi(int(parsed.get("guide_step", 6)), 0, 6)
+	guide_dismissed = bool(parsed.get("guide_dismissed", false))
 	baron_dominance_pct = float(parsed.get("baron_dominance_pct", baron_dominance_pct))
 	donated_mold_samples = int(parsed.get("donated_mold_samples", donated_mold_samples))
 	if typeof(parsed.get("owned_equipment")) == TYPE_DICTIONARY:
@@ -1711,6 +1720,8 @@ func reset_save_for_debug() -> void:
 	hired_workers = {}
 	company_founded = false
 	intro_seen = false
+	guide_step = 0
+	guide_dismissed = false
 	unlocked_districts = ["ihlamurdere"]
 	inventory_kg = {"oyster": 2.5}
 	inventory_age_days = {"oyster": 0.0}
@@ -1742,6 +1753,22 @@ func reset_save_for_debug() -> void:
 	EventBus.market_updated.emit()
 	EventBus.rack_state_updated.emit(1)
 	EventBus.rack_state_updated.emit(2)
+	EventBus.guide_step_changed.emit(guide_step)
+
+func set_guide_step(step: int) -> void:
+	var nxt: int = clampi(step, 0, 6)
+	if nxt == guide_step:
+		return
+	guide_step = nxt
+	EventBus.guide_step_changed.emit(guide_step)
+	save_game()
+
+func show_guide_again() -> void:
+	guide_dismissed = false
+	if guide_step >= 6:
+		guide_step = 0
+	EventBus.guide_step_changed.emit(guide_step)
+	save_game()
 
 func apply_showcase_tier(target_lv: int) -> void:
 	## Senaryo & Evre Gezgini (F12 / ?test=1): İstenen tesis aşamasına anında geçer

@@ -18,9 +18,11 @@ const LOCKED_ROOM_DESCS := {
 	"incubation_room": {"lv": 3, "unlock": "Sv.3 Mantar Çadırımız", "desc": "Aşılanan torbaların şoklama öncesi ılık ve sakin iklimde bembeyaz misel sardığı kuluçka odası."}
 }
 
-# 1.0x kamera yakınlaştırmasında 1280x720, 1280x800 ve 540x960 boyutlarını boşluksuz kaplayan ölçekler
-const HOME_BG_SCALE := Vector2(0.98, 0.98)       # 1600x1000 -> 1568x980
+# Oda kesiti (cutout) 1.0x kamerada ferah oturur; çevresini Beşiktaş avlu manzarası (BackdropScenery) kaplar
+const HOME_BG_SCALE := Vector2(0.84, 0.84)       # 1600x1000 -> 1344x840
+const HOME_COORD_K := 0.84 / 0.98                # Balkon yerleşimleri 0.98 ölçeğinde ayarlandı; 0.84'e orantılanır
 const COMPLEX_BG_SCALE := Vector2(0.66, 0.66)    # 2720x1530 -> 1795x1010
+const BACKDROP_SCALE := Vector2(1.6, 1.6)        # 1344x756 -> 2150x1210: tüm kamera sınırlarını kenarsız kaplar
 const BESIKTAS_MAP_SCALE := Vector2(0.66, 0.66)  # 2720x1530 -> 1795x1010
 
 const HOME_WALK_BOUNDS := Rect2(Vector2(-360.0, 0.0), Vector2(680.0, 235.0))
@@ -123,6 +125,7 @@ const ROOM_VIEW_CONFIG := {
 
 @onready var world_tint: CanvasModulate = $WorldRoot/WorldTint
 @onready var world_bg: Sprite2D = $WorldRoot/IsometricBg
+@onready var backdrop: Sprite2D = $WorldRoot/BackdropScenery
 @onready var move_marker: Node2D = $WorldRoot/MoveTargetMarker
 @onready var racks_layer: Node2D = $WorldRoot/RacksLayer
 @onready var room_stations_layer: Node2D = $WorldRoot/RoomStationsLayer
@@ -150,8 +153,8 @@ var _marker_tween: Tween = null
 var _last_actor_tap_msec: int = -1000
 var _last_floor_tap_msec: int = -1000
 
-var tex_home := preload("res://assets/nano_banana_3/ev_ve_balkon_izometrik_hd.png")
-var tex_complex := preload("res://assets/nano_banana_3/tesis_izometrik_2k.jpg")
+var tex_home := preload("res://assets/nano_banana_3/ev_ve_balkon_cutout.png")
+var tex_complex := preload("res://assets/nano_banana_3/tesis_izometrik_cutout.png")
 var tex_besiktas := preload("res://assets/nano_banana_3/besiktas_harita_izometrik_2k.jpg")
 
 func _ready() -> void:
@@ -166,6 +169,9 @@ func _ready() -> void:
 	_spawn_partner_actors()
 	_rebuild_racks()
 	besiktas_map.setup(tex_besiktas.get_size() * BESIKTAS_MAP_SCALE, map_overlay, Callable(cam, "is_dragging_or_recent"))
+	backdrop.scale = BACKDROP_SCALE
+	backdrop.position = Vector2.ZERO
+	cam.set_cover_sprite(backdrop)
 	cam.setup(world_bg, Callable(hud, "has_active_modal"))
 
 	EventBus.rack_state_updated.connect(_on_rack_state_updated)
@@ -176,6 +182,7 @@ func _ready() -> void:
 	EventBus.time_period_changed.connect(func(pid: String, _lbl: String): _apply_time_tint(pid, true))
 	EventBus.facility_upgraded.connect(func(_lv):
 		_previewing_locked = false
+		_refresh_partner_patrols()
 		_active_room = String(GameState.get("active_room")) if typeof(GameState.get("active_room")) == TYPE_STRING else "fruiting_room"
 		_refresh_world_visuals()
 		_rebuild_racks()
@@ -190,6 +197,15 @@ func _ready() -> void:
 		EventBus.connect("worker_hired", func(_w): _rebuild_room_stations_and_workers())
 	EventBus.world_view_toggled.connect(func(is_map: bool):
 		showing_besiktas_map = is_map
+		if not is_map and _previewing_locked:
+			# Haritadan Atölyeye dönünce kilitli oda önizlemesinde kalma; ana üretim odasına dön
+			_previewing_locked = false
+			_active_room = "fruiting_room"
+			if GameState.has_method("set_active_room"):
+				GameState.call("set_active_room", "fruiting_room")
+			if hud.has_method("set_active_room_visual"):
+				hud.call("set_active_room_visual", "fruiting_room")
+			_rebuild_room_stations_and_workers()
 		_deselect_partner()
 		hud.hide_partner_bubble()
 		_refresh_world_visuals()
@@ -257,7 +273,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_show_move_marker(clamped_pos)
 
 func _clamp_to_walkable_floor(world_pos: Vector2) -> Vector2:
-	var bounds: Rect2 = HOME_WALK_BOUNDS if GameState.facility_level <= 1 else COMPLEX_WALK_BOUNDS
+	var bounds: Rect2 = COMPLEX_WALK_BOUNDS
+	if GameState.facility_level <= 1:
+		bounds = Rect2(HOME_WALK_BOUNDS.position * HOME_COORD_K, HOME_WALK_BOUNDS.size * HOME_COORD_K)
 	return Vector2(
 		clampf(world_pos.x, bounds.position.x, bounds.end.x),
 		clampf(world_pos.y, bounds.position.y, bounds.end.y)
@@ -344,9 +362,10 @@ func _refresh_partner_patrols() -> void:
 
 func _get_patrol_for_room(room_id: String) -> Array[Vector2]:
 	var raw: Array = ROOM_PATROLS.get(room_id, ROOM_PATROLS["ev_odasi"])
+	var k: float = HOME_COORD_K if GameState.facility_level <= 1 else 1.0
 	var out: Array[Vector2] = []
 	for p in raw:
-		out.append(p)
+		out.append(Vector2(p) * k)
 	return out
 
 func _rebuild_racks() -> void:
@@ -360,11 +379,14 @@ func _rebuild_racks() -> void:
 	for i in range(active_count):
 		var rid: int = i + 1
 		var rv := RACK_VISUAL_SCENE.instantiate() as RackVisual
-		rv.position = slots[i]
+		rv.position = Vector2(slots[i]) * (HOME_COORD_K if GameState.facility_level <= 1 else 1.0)
 		racks_layer.add_child(rv)
 		rv.setup(rid, Callable(cam, "is_dragging_or_recent"), workshop_overlay)
 		_rack_visuals[rid] = rv
-		btns.append(rv.get_focus_button())
+		var focus_btn: Button = rv.get_focus_button()
+		if focus_btn != null:
+			focus_btn.add_to_group("rack_label_" + str(rid))
+		btns.append(focus_btn)
 
 	for i in range(btns.size()):
 		btns[i].focus_neighbor_left = btns[(i - 1 + btns.size()) % btns.size()].get_path()
@@ -728,6 +750,7 @@ func _apply_time_tint(period_id: String, animate: bool) -> void:
 
 func _refresh_world_visuals() -> void:
 	var focus_pt := Vector2.ZERO
+	backdrop.visible = not showing_besiktas_map
 	if showing_besiktas_map:
 		world_bg.texture = tex_besiktas
 		world_bg.scale = BESIKTAS_MAP_SCALE

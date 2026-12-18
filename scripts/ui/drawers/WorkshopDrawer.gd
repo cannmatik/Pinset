@@ -30,6 +30,7 @@ var _compact: bool = false
 var _wide: bool = false
 
 func _ready() -> void:
+	TouchScrollHelper.attach($VBox/Scroll)
 	close_btn.pressed.connect(func(): close_requested.emit())
 	company_btn.pressed.connect(_on_found_company)
 	upgrade_btn.pressed.connect(_on_upgrade_facility)

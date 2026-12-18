@@ -32,6 +32,7 @@ var _contract_buttons: Array[Button] = []
 var _rifki_tex: Texture2D = null
 
 func _ready() -> void:
+	TouchScrollHelper.attach($VBox/Scroll)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	close_btn.pressed.connect(func(): close_requested.emit())
 	unlock_btn.pressed.connect(_on_unlock_pressed)

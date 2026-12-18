@@ -1,12 +1,15 @@
 extends CanvasLayer
 
 const TEX_LOCK := preload("res://assets/ui/icons/icon_lock_pixel.png")
+const TEX_HOME := preload("res://assets/ui/icons/icon_workshop_home.png")
+const TEX_MAP := preload("res://assets/ui/icons/icon_map_besiktas.png")
+const TEX_CLOSE := preload("res://assets/ui/icons/icon_close_x.png")
 const ROOM_STRIP_DEFS := [
-	{"id": "fruiting_room", "label": "Üretim", "short": "Üretim", "unlock_lv": 1, "unlock_name": "Sv.1 Kendi Evimiz"},
-	{"id": "compost_room", "label": "Kompost", "short": "Kompost", "unlock_lv": 2, "unlock_name": "Sv.2 Külüstür Konteyner"},
-	{"id": "packing_cold_room", "label": "Paketleme", "short": "Paket", "unlock_lv": 2, "unlock_name": "Sv.2 Külüstür Konteyner"},
-	{"id": "spawn_lab_room", "label": "Misel Lab", "short": "Lab", "unlock_lv": 3, "unlock_name": "Sv.3 Mantar Çadırımız"},
-	{"id": "incubation_room", "label": "Kuluçka", "short": "Kuluçka", "unlock_lv": 3, "unlock_name": "Sv.3 Mantar Çadırımız"}
+	{"id": "fruiting_room", "label": "Üretim", "full": "Üretim Odası", "short": "Üretim", "unlock_lv": 1, "unlock_name": "Sv.1 Kendi Evimiz"},
+	{"id": "compost_room", "label": "Kompost", "full": "Kompost & Poşetleme", "short": "Kompost", "unlock_lv": 2, "unlock_name": "Sv.2 Külüstür Konteyner"},
+	{"id": "packing_cold_room", "label": "Paketleme", "full": "Soğuk Depo & Paketleme", "short": "Paket", "unlock_lv": 2, "unlock_name": "Sv.2 Külüstür Konteyner"},
+	{"id": "spawn_lab_room", "label": "Misel Lab", "full": "Misel & Steril Lab", "short": "Lab", "unlock_lv": 3, "unlock_name": "Sv.3 Mantar Çadırımız"},
+	{"id": "incubation_room", "label": "Kuluçka", "full": "Kuluçka Odası", "short": "Kuluçka", "unlock_lv": 3, "unlock_name": "Sv.3 Mantar Çadırımız"}
 ]
 
 @onready var backdrop_dim: ColorRect = $BackdropDim
@@ -26,6 +29,9 @@ const ROOM_STRIP_DEFS := [
 @onready var district_modal: PanelContainer = $SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot/DistrictModal
 @onready var toast_banner: PanelContainer = $SafeAreaRoot/LayoutVBox/CenterStage/ToastCenter/ToastBanner
 @onready var toast_label: Label = $SafeAreaRoot/LayoutVBox/CenterStage/ToastCenter/ToastBanner/ToastLabel
+@onready var thumb_zone_bar: HBoxContainer = $SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar
+@onready var rooms_float_btn: Button = $SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/RoomsFloatBtn
+@onready var map_float_btn: Button = $SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/MapFloatBtn
 @onready var bottom_dock: CenterContainer = $SafeAreaRoot/LayoutVBox/BottomDock
 @onready var partner_bubble: PanelContainer = $PartnerBubble
 @onready var partner_speaker_label: Label = $PartnerBubble/VBox/SpeakerLabel
@@ -43,6 +49,10 @@ var _toast_tween: Tween = null
 var _bubble_tween: Tween = null
 var _bubble_avoid_provider: Callable = Callable()
 var _debug_panel: PanelContainer = null
+var _rooms_modal: PanelContainer = null
+var _rooms_list_box: VBoxContainer = null
+var _rooms_header_info: Label = null
+var _rooms_return_btn: Button = null
 var _speed_before_crisis: float = 1.0
 
 func _ready() -> void:
@@ -98,6 +108,9 @@ func _ready() -> void:
 	)
 
 	_build_room_bar()
+	_build_rooms_modal()
+	rooms_float_btn.pressed.connect(_on_rooms_float_pressed)
+	map_float_btn.pressed.connect(_on_map_float_pressed)
 	get_viewport().size_changed.connect(_on_viewport_size_changed)
 	center_stage.resized.connect(_layout_modals)
 	_on_viewport_size_changed()
@@ -152,44 +165,193 @@ func _is_room_unlocked_safe(room_id: String) -> bool:
 
 func set_active_room_visual(room_id: String) -> void:
 	_active_room_id = room_id
-	for rd in ROOM_STRIP_DEFS:
-		var rid: String = String(rd["id"])
-		if not _room_buttons.has(rid):
-			continue
-		var b: Button = _room_buttons[rid]
-		var unlocked: bool = _is_room_unlocked_safe(rid)
-		b.icon = null if unlocked else TEX_LOCK
-		b.theme_type_variation = &"ActiveTabButton" if (rid == _active_room_id and unlocked) else &"WoodButton"
-		b.modulate = Color(1.0, 1.0, 1.0, 1.0) if unlocked else Color(0.82, 0.78, 0.72, 0.92)
+	_refresh_thumb_buttons()
 
 func refresh_room_bar() -> void:
-	if not is_instance_valid(room_bar_center):
-		return
-	room_bar_center.visible = not _is_map_view
-	var cur_room: String = _active_room_id
-	if cur_room == "":
+	if is_instance_valid(room_bar_center):
+		room_bar_center.visible = false
+	if _active_room_id == "":
 		var gs_room: Variant = GameState.get("active_room")
-		cur_room = String(gs_room) if typeof(gs_room) == TYPE_STRING and String(gs_room) != "" else "fruiting_room"
-		_active_room_id = cur_room
+		_active_room_id = String(gs_room) if typeof(gs_room) == TYPE_STRING and String(gs_room) != "" else "fruiting_room"
+	_refresh_thumb_buttons()
+
+func _refresh_thumb_buttons() -> void:
+	if not is_instance_valid(thumb_zone_bar):
+		return
+	var blocked: bool = has_active_modal()
+	thumb_zone_bar.visible = not blocked
+	if blocked:
+		return
+	rooms_float_btn.visible = not _is_map_view
+	if _active_room_id != "fruiting_room":
+		rooms_float_btn.text = "<- Üretime Dön"
+		rooms_float_btn.theme_type_variation = &"GreenButton"
+		rooms_float_btn.icon = TEX_HOME
+	else:
+		rooms_float_btn.text = "Tesisler"
+		rooms_float_btn.theme_type_variation = &"WoodButton"
+		rooms_float_btn.icon = TEX_HOME
+	map_float_btn.visible = _compact_room_bar
+	if _is_map_view:
+		map_float_btn.text = "<- Atölye"
+		map_float_btn.icon = TEX_HOME
+		map_float_btn.theme_type_variation = &"GreenButton"
+	else:
+		map_float_btn.text = "Harita"
+		map_float_btn.icon = TEX_MAP
+		map_float_btn.theme_type_variation = &"WoodButton"
+
+func _on_rooms_float_pressed() -> void:
+	if crisis_modal.visible:
+		return
+	if _active_room_id != "fruiting_room":
+		_switch_to_fruiting_room()
+		return
+	open_rooms_modal()
+
+func _on_map_float_pressed() -> void:
+	if crisis_modal.visible:
+		return
+	EventBus.world_view_toggled.emit(not _is_map_view)
+
+func _switch_to_fruiting_room() -> void:
+	_active_room_id = "fruiting_room"
+	if GameState.has_method("set_active_room"):
+		GameState.call("set_active_room", "fruiting_room")
+	if EventBus.has_signal("room_changed"):
+		EventBus.emit_signal("room_changed", "fruiting_room")
+	_refresh_thumb_buttons()
+
+func _build_rooms_modal() -> void:
+	_rooms_modal = PanelContainer.new()
+	_rooms_modal.name = "RoomsModal"
+	_rooms_modal.visible = false
+	_rooms_modal.clip_contents = true
+	_rooms_modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	drawer_slot.add_child(_rooms_modal)
+
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 8)
+	_rooms_modal.add_child(vb)
+
+	var hdr := HBoxContainer.new()
+	hdr.add_theme_constant_override("separation", 8)
+	vb.add_child(hdr)
+
+	var title := Label.new()
+	title.theme_type_variation = &"WoodTitleLabel"
+	title.text = "Tesisler & Odalar"
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hdr.add_child(title)
+
+	var close_b := Button.new()
+	close_b.custom_minimum_size = Vector2(48, 48)
+	close_b.theme_type_variation = &"WoodButton"
+	close_b.icon = TEX_CLOSE
+	close_b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	close_b.pressed.connect(close_all_modals)
+	hdr.add_child(close_b)
+
+	_rooms_header_info = Label.new()
+	_rooms_header_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vb.add_child(_rooms_header_info)
+
+	_rooms_return_btn = Button.new()
+	_rooms_return_btn.custom_minimum_size = Vector2(0, 48)
+	_rooms_return_btn.theme_type_variation = &"GreenButton"
+	_rooms_return_btn.text = "<- Üretim Odama Dön"
+	_rooms_return_btn.visible = false
+	_rooms_return_btn.pressed.connect(func():
+		_switch_to_fruiting_room()
+		close_all_modals()
+	)
+	vb.add_child(_rooms_return_btn)
+
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.scroll_deadzone = 12
+	vb.add_child(sc)
+	TouchScrollHelper.attach(sc)
+
+	_rooms_list_box = VBoxContainer.new()
+	_rooms_list_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_rooms_list_box.add_theme_constant_override("separation", 6)
+	sc.add_child(_rooms_list_box)
+
+func open_rooms_modal() -> void:
+	if crisis_modal.visible:
+		return
+	if _rooms_modal != null and _rooms_modal.visible:
+		close_all_modals()
+		return
+	close_all_modals()
+	_refresh_rooms_modal()
+	_rooms_modal.visible = true
+	_layout_modals()
+	call_deferred("_layout_modals")
+	_sync_backdrop_state()
+
+func _refresh_rooms_modal() -> void:
+	if _rooms_modal == null:
+		return
+	var tier: Dictionary = GameState.get_current_facility_tier()
+	_rooms_header_info.text = "Mevcut Tesis: Sv." + str(GameState.facility_level) + " " + String(tier.get("name", "Kendi Evimiz"))
+	_rooms_return_btn.visible = (_active_room_id != "fruiting_room")
+	for c in _rooms_list_box.get_children():
+		c.queue_free()
 	for rd in ROOM_STRIP_DEFS:
 		var rid: String = String(rd["id"])
-		if not _room_buttons.has(rid):
-			continue
-		var b: Button = _room_buttons[rid]
 		var unlocked: bool = _is_room_unlocked_safe(rid)
-		var lbl: String = String(rd["short"] if _compact_room_bar else rd["label"])
-		b.text = lbl
-		b.icon = null if unlocked else TEX_LOCK
-		b.custom_minimum_size = Vector2(82.0 if _compact_room_bar else 112.0, 38.0 if _compact_room_bar else 36.0)
-		if rid == cur_room:
-			b.theme_type_variation = &"ActiveTabButton"
+		var is_cur: bool = (rid == _active_room_id)
+		var card := PanelContainer.new()
+		card.theme_type_variation = &"ParchmentCard"
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		card.add_child(row)
+
+		var info := VBoxContainer.new()
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var nm := Label.new()
+		nm.theme_type_variation = &"InkBoldLabel"
+		nm.text = String(rd["full"])
+		info.add_child(nm)
+
+		var st := Label.new()
+		st.theme_type_variation = &"SuccessLabel" if unlocked else &"InkMutedLabel"
+		st.text = ("Şu an buradasın" if is_cur else "Açık • Kullanıma hazır") if unlocked else ("Kilitli • " + String(rd["unlock_name"]))
+		info.add_child(st)
+		row.add_child(info)
+
+		var btn := Button.new()
+		btn.custom_minimum_size = Vector2(118, 48)
+		if is_cur:
+			btn.text = "Aktif"
+			btn.disabled = true
+			btn.theme_type_variation = &"ActiveTabButton"
+		elif unlocked:
+			btn.text = "Odaya Geç"
+			btn.theme_type_variation = &"GreenButton"
 		else:
-			b.theme_type_variation = &"WoodButton"
-		b.modulate = Color(1.0, 1.0, 1.0, 1.0) if (unlocked or rid == cur_room) else Color(0.82, 0.78, 0.72, 0.92)
-		b.tooltip_text = (lbl + " Odası") if unlocked else (lbl + " • " + String(rd["unlock_name"]) + " ile açılır (Önizlemek için tıkla)")
+			btn.text = "Önizle"
+			btn.icon = TEX_LOCK
+			btn.theme_type_variation = &"WoodButton"
+		btn.pressed.connect(func():
+			_active_room_id = rid
+			if unlocked and GameState.has_method("set_active_room"):
+				GameState.call("set_active_room", rid)
+			if EventBus.has_signal("room_changed"):
+				EventBus.emit_signal("room_changed", rid)
+			close_all_modals()
+		)
+		row.add_child(btn)
+		_rooms_list_box.add_child(card)
 
 func has_active_modal() -> bool:
-	return _active_drawer != "" or settings_modal.visible or crisis_modal.visible or climate_modal.visible or district_modal.visible or radial_menu.visible or seed_wheel.visible
+	return _active_drawer != "" or settings_modal.visible or crisis_modal.visible or climate_modal.visible or district_modal.visible or (_rooms_modal != null and _rooms_modal.visible) or radial_menu.visible or seed_wheel.visible
+
+func has_blocking_modal() -> bool:
+	## Raf yanı menüleri hariç, ekranı kaplayan çekmece & modal'lar
+	return _active_drawer != "" or settings_modal.visible or crisis_modal.visible or climate_modal.visible or district_modal.visible or (_rooms_modal != null and _rooms_modal.visible)
 
 func _on_backdrop_input(event: InputEvent) -> void:
 	if crisis_modal.visible:
@@ -220,6 +382,11 @@ func _on_crisis_resolved() -> void:
 func open_drawer(tab_id: String) -> void:
 	if crisis_modal.visible:
 		return
+	if tab_id == "rooms":
+		open_rooms_modal()
+		return
+	if tab_id == "workshop" and _active_room_id != "fruiting_room" and not _is_room_unlocked_safe(_active_room_id):
+		_switch_to_fruiting_room()
 	if _active_drawer == tab_id and _drawers.has(tab_id) and _drawers[tab_id].visible:
 		close_all_modals()
 		return
@@ -395,6 +562,8 @@ func close_all_modals() -> void:
 	settings_modal.visible = false
 	climate_modal.visible = false
 	district_modal.visible = false
+	if _rooms_modal != null:
+		_rooms_modal.visible = false
 	radial_menu.close_menu()
 	seed_wheel.close_popup()
 	bottom_dock.set_active_tab("")
@@ -410,9 +579,10 @@ func _on_seed_wheel_requested(rack_id: int, screen_pos: Vector2) -> void:
 	_sync_backdrop_state()
 
 func _sync_backdrop_state() -> void:
-	var any_modal: bool = _active_drawer != "" or settings_modal.visible or crisis_modal.visible or climate_modal.visible or district_modal.visible or seed_wheel.visible
+	var any_modal: bool = _active_drawer != "" or settings_modal.visible or crisis_modal.visible or climate_modal.visible or district_modal.visible or (_rooms_modal != null and _rooms_modal.visible) or seed_wheel.visible
 	backdrop_dim.visible = any_modal
 	backdrop_dim.color = Color(0.07, 0.03, 0.015, 0.28 if seed_wheel.visible else 0.48)
+	_refresh_thumb_buttons()
 
 func _on_viewport_size_changed() -> void:
 	PlatformService.sync_responsive_viewport_scale(get_window())
@@ -452,7 +622,7 @@ func _layout_modals() -> void:
 	settings_modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	var sw: float = roundf(minf(stage_size.x - 16.0, 480.0))
 	settings_modal.size.x = sw
-	var sh: float = roundf(minf(stage_size.y - 16.0, 390.0))
+	var sh: float = roundf(minf(stage_size.y - 12.0, 470.0))
 	settings_modal.position = Vector2(roundf(maxf(0.0, (stage_size.x - sw) * 0.5)), roundf(maxf(0.0, (stage_size.y - sh) * 0.5)))
 	settings_modal.size = Vector2(sw, sh)
 
@@ -476,6 +646,14 @@ func _layout_modals() -> void:
 	var dh: float = roundf(minf(stage_size.y - 12.0, 520.0) if not portrait else minf(stage_size.y - 12.0, 620.0))
 	district_modal.position = Vector2(roundf(maxf(0.0, (stage_size.x - dw) * 0.5)), roundf(maxf(0.0, (stage_size.y - dh) * 0.5)))
 	district_modal.size = Vector2(dw, dh)
+
+	if _rooms_modal != null:
+		_rooms_modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		var rw: float = roundf(minf(stage_size.x - 16.0, 560.0))
+		_rooms_modal.size.x = rw
+		var rh: float = roundf(minf(stage_size.y - 16.0, 480.0) if not portrait else minf(stage_size.y - 16.0, 560.0))
+		_rooms_modal.position = Vector2(roundf(maxf(0.0, (stage_size.x - rw) * 0.5)), roundf(maxf(0.0, (stage_size.y - rh) * 0.5)))
+		_rooms_modal.size = Vector2(rw, rh)
 
 func _show_toast(msg: String, kind: String) -> void:
 	toast_label.text = msg
@@ -597,7 +775,9 @@ func _toggle_debug_overlay() -> void:
 
 		var sc := ScrollContainer.new()
 		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		sc.scroll_deadzone = 12
 		outer.add_child(sc)
+		TouchScrollHelper.attach(sc)
 
 		var vb := VBoxContainer.new()
 		vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL

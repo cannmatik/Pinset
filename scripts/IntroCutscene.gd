@@ -155,7 +155,7 @@ func _apply_responsive_layout() -> void:
 	var portrait: bool = PlatformService.is_portrait(vp)
 	var card_w: float = roundf(minf(vp.x - 24.0, vp.x - 24.0 if portrait else 940.0))
 	dialogue_card.custom_minimum_size = Vector2(card_w, 0.0)
-	hint_label.text = "İlerlemek için dokun" if portrait else "İlerlemek için tıkla veya Boşluk'a bas"
+	hint_label.text = ""
 
 func _show_scene(idx: int, instant_text: bool) -> void:
 	_scene_idx = clampi(idx, 0, SCENES.size() - 1)

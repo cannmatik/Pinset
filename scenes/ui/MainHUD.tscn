@@ -13,6 +13,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/CrisisCardModal.tscn" id="11_crisis"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ClimateBalancePopup.tscn" id="12_climate"]
 [ext_resource type="PackedScene" path="res://scenes/ui/DistrictModal.tscn" id="13_district"]
+[ext_resource type="PackedScene" path="res://scenes/ui/OnboardingGuide.tscn" id="14_guide"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_workshop_home.png" id="15_home_ico"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_map_besiktas.png" id="16_map_ico"]
 
 [node name="MainHUD" type="CanvasLayer"]
 layer = 10
@@ -48,6 +51,7 @@ theme_override_constants/separation = 8
 layout_mode = 2
 
 [node name="RoomBarCenter" type="CenterContainer" parent="SafeAreaRoot/LayoutVBox"]
+visible = false
 layout_mode = 2
 mouse_filter = 2
 
@@ -128,6 +132,40 @@ layout_mode = 2
 theme_type_variation = &"InkBoldLabel"
 text = "Bildirim"
 
+[node name="ThumbZoneBar" type="HBoxContainer" parent="SafeAreaRoot/LayoutVBox/CenterStage"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -54.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="RoomsFloatBtn" type="Button" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar"]
+custom_minimum_size = Vector2(132, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Tesisler"
+icon = ExtResource("15_home_ico")
+
+[node name="Spacer" type="Control" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="MapFloatBtn" type="Button" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar"]
+visible = false
+custom_minimum_size = Vector2(124, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Harita"
+icon = ExtResource("16_map_ico")
+
 [node name="BottomDock" parent="SafeAreaRoot/LayoutVBox" instance=ExtResource("3_dock")]
 layout_mode = 2
 
@@ -153,6 +191,8 @@ layout_mode = 2
 theme_type_variation = &"InkLabel"
 text = "Her şey yolunda!"
 autowrap_mode = 3
+
+[node name="OnboardingGuide" parent="." instance=ExtResource("14_guide")]
 
 [node name="RadialRackMenu" parent="." instance=ExtResource("4_radial")]
 visible = false

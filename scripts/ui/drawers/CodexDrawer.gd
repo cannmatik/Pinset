@@ -28,6 +28,7 @@ var _compact: bool = false
 var _wide: bool = false
 
 func _ready() -> void:
+	TouchScrollHelper.attach($VBox/Scroll)
 	close_btn.pressed.connect(func(): close_requested.emit())
 	EventBus.rd_points_changed.connect(func(_v): if visible: refresh())
 	EventBus.raisa_score_changed.connect(func(_v): if visible: refresh())

@@ -28,6 +28,7 @@ var _float_y_off: float = -58.0
 
 func _ready() -> void:
 	hit_button.pressed.connect(_on_hit_pressed)
+	hit_button.add_to_group("rack_label_" + str(rack_id))
 	if _ui_parent != null:
 		_attach_ui_to_overlay()
 	refresh_from_state()
@@ -41,6 +42,12 @@ func _exit_tree() -> void:
 
 func setup(rid: int, drag_guard_cb: Callable = Callable(), ui_parent: Control = null) -> void:
 	rack_id = rid
+	if is_node_ready():
+		# Rehber oku ve diğer sistemler için raf etiketi grubu
+		for g in hit_button.get_groups():
+			if String(g).begins_with("rack_label_"):
+				hit_button.remove_from_group(g)
+		hit_button.add_to_group("rack_label_" + str(rid))
 	_drag_guard = drag_guard_cb
 	_ui_parent = ui_parent
 	if is_node_ready():

@@ -14,6 +14,10 @@ config/name="PINSET"
 config/description="Beşiktaş'ta bir balkondan doğan 2.5D piksel sanatlı mantar atölyesi ve mahalle ticareti oyunu."
 run/main_scene="res://scenes/TitleScreen.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(0.141176, 0.090196, 0.054902, 1)
+boot_splash/stretch_mode=0
+boot_splash/use_filter=false
+boot_splash/image="res://assets/ui/pinset_boot_splash.png"
 config/icon="res://icon.png"
 
 [autoload]
@@ -258,5 +262,6 @@ textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.141176, 0.090196, 0.054902, 1)
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true

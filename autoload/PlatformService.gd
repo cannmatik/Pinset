@@ -77,6 +77,12 @@ func sync_responsive_viewport_scale(win: Window) -> void:
 	var win_sz: Vector2i = DisplayServer.window_get_size()
 	if win_sz.x <= 0 or win_sz.y <= 0:
 		return
-	var target: Vector2i = Vector2i(540, 960) if win_sz.y > win_sz.x else Vector2i(1280, 720)
+	# Mobil dikey: 540x960 (dokunmatik 48px+ konforu). Yatay: küçük/orta ekran 1280x720; geniş Web/Masaüstü (>=1440) 1600x900
+	# böylece 1920x1080 tarayıcıda arayüz ve oda %25 daha ferah ve orantılı görünür.
+	var target: Vector2i = Vector2i(1280, 720)
+	if win_sz.y > win_sz.x:
+		target = Vector2i(540, 960)
+	elif win_sz.x >= 1440:
+		target = Vector2i(1600, 900)
 	if win.content_scale_size != target:
 		win.content_scale_size = target

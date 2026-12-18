@@ -65,6 +65,7 @@ theme_override_constants/v_separation = 4
 
 [node name="Scroll" type="ScrollContainer" parent="VBox"]
 layout_mode = 2
+scroll_deadzone = 12
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
