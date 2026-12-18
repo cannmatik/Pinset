@@ -19,9 +19,13 @@ var _move_speed: float = 42.0
 var _command_speed: float = 108.0
 var _has_command: bool = false
 var _command_target: Vector2 = Vector2.ZERO
+var _path := PackedVector2Array()
+const FloorPlan := preload("res://scripts/world/WorkshopFloor.gd")
 var _hold_timer: float = 0.0
 var _drag_guard: Callable = Callable()
 var _quote_idx: int = 0
+var tool := Sprite2D.new()
+var _work_time := 0.0
 var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
@@ -33,6 +37,12 @@ func _ready() -> void:
 func setup(cid: String, tex: Texture2D, patrol_points: Array[Vector2], drag_guard_cb: Callable = Callable(), start_idx: int = 0, _unused_ui_parent: Control = null) -> void:
 	char_id = cid
 	_drag_guard = drag_guard_cb
+	var icons := {"can":"act_spray","doga":"act_harvest","dogac":"rd_flask","sude":"dock_market"}
+	tool.texture = load("res://assets/ui/icons/icon_"+icons[cid]+".png")
+	tool.scale = Vector2.ONE*18.0/tool.texture.get_width()
+	tool.texture_filter = TEXTURE_FILTER_NEAREST
+	tool.hide()
+	add_child(tool)
 	set_waypoints(patrol_points)
 	if is_node_ready():
 		sprite.texture = tex
@@ -43,11 +53,20 @@ func setup(cid: String, tex: Texture2D, patrol_points: Array[Vector2], drag_guar
 		_wp_idx = (_wp_idx + 1) % _waypoints.size()
 	_pause_timer = _rng.randf_range(1.2, 3.4)
 
-func set_waypoints(points: Array[Vector2]) -> void:
+func set_waypoints(points: Array[Vector2], replan := false) -> void:
+	if points == _waypoints and not replan: return
+	_path.clear()
+	_has_command = false
+	_hold_timer = 0.0
+	if replan:
+		position = FloorPlan.nearest(position,GameState.partner_room(char_id))
+	elif not points.is_empty():
+		position = points[0]
 	_waypoints.clear()
 	for p in points:
 		_waypoints.append(p)
-	_wp_idx = 0
+	_wp_idx = 1 if points.size()>1 else 0
+	_pause_timer = _rng.randf_range(1.0,3.5)
 
 func set_selected(selected: bool) -> void:
 	is_selected = selected
@@ -55,11 +74,17 @@ func set_selected(selected: bool) -> void:
 		selection_ring.visible = is_selected
 		selection_ring.modulate = Color(1.0, 1.0, 1.0, 1.0)
 
-func command_move_to(world_pos: Vector2) -> void:
-	_command_target = Vector2(roundf(world_pos.x), roundf(world_pos.y))
+func command_move_to(world_pos: Vector2) -> bool:
+	var room := GameState.partner_room(char_id)
+	_path = FloorPlan.route(position,FloorPlan.nearest(world_pos,room),room)
+	if _path.is_empty():
+		_has_command = false
+		return false
+	_command_target = _path[0]
 	_has_command = true
 	_hold_timer = 0.0
 	_pause_timer = 0.0
+	return true
 
 func get_bubble_screen_anchor() -> Vector2:
 	return get_viewport().get_canvas_transform() * (global_position + Vector2(0.0, -76.0))
@@ -72,6 +97,8 @@ func _on_team_updated() -> void:
 		_move_speed = 40.0
 
 func _process(delta: float) -> void:
+	if GameState.lesson_paused: return
+	tool.hide()
 	if is_selected and selection_ring.visible:
 		_ring_t += delta
 		selection_ring.modulate.a = 0.82 + 0.18 * sin(_ring_t * 5.0)
@@ -83,6 +110,10 @@ func _process(delta: float) -> void:
 		var cdist: float = cdiff.length()
 		if cdist <= 4.0:
 			position = _command_target
+			_path.remove_at(0)
+			if not _path.is_empty():
+				_command_target = _path[0]
+				return
 			sprite.position = Vector2(0.0, -34.0)
 			_has_command = false
 			_hold_timer = 8.0
@@ -111,21 +142,35 @@ func _process(delta: float) -> void:
 		return
 
 	if _pause_timer > 0.0:
-		_pause_timer -= dt
-		sprite.position = Vector2(0.0, -34.0)
+		_pause_timer -= minf(dt,delta*1.25)
+		_work_time += delta
+		var beat := sin(_work_time*{"can":5.2,"doga":2.6,"dogac":7.1,"sude":3.3}[char_id])
+		var side := -1.0 if sprite.flip_h else 1.0
+		tool.position = Vector2(side*(19+roundf(beat*2)), -27+roundf(beat*4))
+		tool.rotation = side*beat*0.22
+		tool.visible = not is_selected
+		sprite.position = Vector2(0.0, -34.0+roundf(1.5*beat))
 		return
 
-	var target: Vector2 = _waypoints[_wp_idx]
+	if _path.is_empty():
+		_path = FloorPlan.route(position,_waypoints[_wp_idx],GameState.partner_room(char_id))
+		if _path.is_empty():
+			_wp_idx = (_wp_idx+1) % _waypoints.size()
+			_pause_timer = 3.0
+			return
+	var target: Vector2 = _path[0]
 	var diff: Vector2 = target - position
 	var dist: float = diff.length()
 	if dist <= 4.0:
 		position = target
+		_path.remove_at(0)
+		if not _path.is_empty(): return
 		sprite.position = Vector2(0.0, -34.0)
 		_wp_idx = (_wp_idx + 1) % _waypoints.size()
-		_pause_timer = _rng.randf_range(2.2, 4.8)
+		_pause_timer = _rng.randf_range(3.5, 6.8)
 		return
 
-	var step: float = minf(dist, _move_speed * dt)
+	var step: float = minf(dist, _move_speed * minf(dt,delta*1.25))
 	var dir: Vector2 = diff / dist
 	position += dir * step
 	if absf(dir.x) > 0.08:

@@ -49,7 +49,7 @@ func _ready() -> void:
 		if arg.begins_with("--verify-intro-shots="):
 			_check_verify_intro_shots()
 			return
-	if not GameState.intro_seen:
+	if GameState.needs_intro():
 		call_deferred("_start_mandatory_intro")
 
 func _start_mandatory_intro() -> void:
@@ -79,11 +79,13 @@ func _refresh_buttons() -> void:
 		visible_btns[i].focus_neighbor_bottom = next_b.get_path()
 
 func _get_cloud_service() -> Node:
-	if get_tree() != null and get_tree().root != null:
+	if is_inside_tree():
 		return get_tree().root.get_node_or_null("CloudSaveService")
 	return null
 
 func _refresh_account_box() -> void:
+	if not is_inside_tree():
+		return
 	var cs: Node = _get_cloud_service()
 	var info: Dictionary = {}
 	if cs != null and cs.has_method("get_user_info"):
@@ -191,7 +193,7 @@ func _start_animations() -> void:
 		idx += 1
 
 func _on_primary_pressed() -> void:
-	if GameState.intro_seen:
+	if not GameState.needs_intro():
 		_change_scene(MAIN_SCENE)
 	else:
 		_change_scene(INTRO_SCENE)
@@ -199,7 +201,24 @@ func _on_primary_pressed() -> void:
 func _on_intro_pressed() -> void:
 	_change_scene(INTRO_SCENE)
 
+var _reset_armed := false
+
 func _on_new_game_pressed() -> void:
+	if _transitioning:
+		return
+	if not _reset_armed:
+		_reset_armed = true
+		var original := new_game_btn.text
+		new_game_btn.text = "Kaydı silip başlat?"
+		new_game_btn.disabled = true
+		await get_tree().create_timer(0.55).timeout
+		new_game_btn.disabled = false
+		await get_tree().create_timer(4.0).timeout
+		_reset_armed = false
+		new_game_btn.text = original
+		return
+	if new_game_btn.disabled:
+		return
 	GameState.reset_save_for_debug()
 	_change_scene(INTRO_SCENE)
 

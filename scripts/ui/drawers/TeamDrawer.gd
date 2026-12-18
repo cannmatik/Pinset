@@ -53,11 +53,25 @@ var _active_section: String = "team" # "team" (4) | "workers" (5) | "npcs" (2)
 var _selected_char: String = "can"
 var _angle_idx: int = 0
 var _quote_idx: int = 0
+var _spoken_quote := ""
 var _char_buttons: Dictionary = {}
 var _compact: bool = false
 var _tour_tick_acc: float = 0.0
 
 func _ready() -> void:
+	var board := Button.new()
+	board.text = "Raisa’nın Panosu"
+	board.custom_minimum_size.y = 48
+	board.theme_type_variation = &"GreenButton"
+	board.pressed.connect(EventBus.raisa_board_requested.emit)
+	raisa_section.add_child(board)
+	raisa_section.move_child(board,0)
+	var contact := Button.new()
+	contact.text = "Rıfkı’yı ara"
+	contact.custom_minimum_size.y = 48
+	contact.theme_type_variation = &"WoodButton"
+	contact.pressed.connect(func(): EventBus.cashbook_requested.emit(true))
+	rifki_section.add_child(contact)
 	TouchScrollHelper.attach($VBox/Scroll)
 	close_btn.pressed.connect(func(): close_requested.emit())
 	team_sec_btn.pressed.connect(func(): set_section("team"))
@@ -66,6 +80,15 @@ func _ready() -> void:
 	rot_left_btn.pressed.connect(func(): _rotate_angle(-1))
 	rot_right_btn.pressed.connect(func(): _rotate_angle(1))
 	quote_btn.pressed.connect(_next_quote)
+	model_preview.gui_input.connect(func(event: InputEvent):
+		if _selected_char in ["kral_rifki", "raisa_hoca"] and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			_next_quote()
+			model_preview.accept_event()
+	)
+	visibility_changed.connect(func():
+		if not visible:
+			_stop_quote()
+	)
 	upgrade_partner_btn.pressed.connect(_on_upgrade_partner)
 
 	team_sec_btn.focus_neighbor_right = workers_sec_btn.get_path()
@@ -77,6 +100,10 @@ func _ready() -> void:
 	rot_left_btn.focus_neighbor_right = rot_right_btn.get_path()
 	rot_right_btn.focus_neighbor_left = rot_left_btn.get_path()
 
+	EventBus.partner_place_changed.connect(func(cid, _place):
+		if visible and _selected_char == cid:
+			refresh()
+	)
 	EventBus.team_updated.connect(func(): if visible: refresh())
 	EventBus.worker_hired.connect(func(_w): if visible: refresh())
 	EventBus.facility_upgraded.connect(func(_lv): if visible: refresh())
@@ -100,7 +127,7 @@ func apply_responsive(viewport_size: Vector2) -> void:
 	body_split.vertical = _compact
 	tiers_list.columns = 1
 	workers_grid.columns = 1 if _compact else 2
-	title_label.text = "Ekip" if _compact else "Ekip, İşçiler & Karakterler"
+	title_label.text = "Karakterler"
 
 	if _compact:
 		main_vbox.add_theme_constant_override("separation", 8)
@@ -108,9 +135,9 @@ func apply_responsive(viewport_size: Vector2) -> void:
 		team_sec_btn.custom_minimum_size = Vector2(72, 48)
 		workers_sec_btn.custom_minimum_size = Vector2(86, 48)
 		npc_sec_btn.custom_minimum_size = Vector2(98, 48)
-		team_sec_btn.text = "Ekip"
+		team_sec_btn.text = "Ortaklar"
 		workers_sec_btn.text = "İşçiler"
-		npc_sec_btn.text = "Kişiler"
+		npc_sec_btn.text = "Raisa"
 		showcase_card.custom_minimum_size = Vector2(220, 0)
 		model_preview.custom_minimum_size = Vector2(180, 180)
 		rot_left_btn.custom_minimum_size = Vector2(48, 48)
@@ -122,27 +149,34 @@ func apply_responsive(viewport_size: Vector2) -> void:
 	else:
 		main_vbox.add_theme_constant_override("separation", 5)
 		detail_vbox.add_theme_constant_override("separation", 4)
-		team_sec_btn.custom_minimum_size = Vector2(88, 42)
-		workers_sec_btn.custom_minimum_size = Vector2(104, 42)
-		npc_sec_btn.custom_minimum_size = Vector2(132, 42)
-		team_sec_btn.text = "Ekip (4)"
-		workers_sec_btn.text = "İşçiler (5)"
-		npc_sec_btn.text = "Karakterler (2)"
+		team_sec_btn.custom_minimum_size = Vector2(88, 48)
+		workers_sec_btn.custom_minimum_size = Vector2(104, 48)
+		npc_sec_btn.custom_minimum_size = Vector2(132, 48)
+		team_sec_btn.text = "Ortaklar"
+		workers_sec_btn.text = "İşçiler"
+		npc_sec_btn.text = "Raisa Hoca"
 		showcase_card.custom_minimum_size = Vector2(220, 0)
-		model_preview.custom_minimum_size = Vector2(180, 160)
-		rot_left_btn.custom_minimum_size = Vector2(40, 40)
-		rot_right_btn.custom_minimum_size = Vector2(40, 40)
-		quote_btn.custom_minimum_size = Vector2(0, 36)
-		upgrade_partner_btn.custom_minimum_size = Vector2(0, 40)
+		model_preview.custom_minimum_size = Vector2(180, 226)
+		rot_left_btn.custom_minimum_size = Vector2(48, 48)
+		rot_right_btn.custom_minimum_size = Vector2(48, 48)
+		quote_btn.custom_minimum_size = Vector2(0, 48)
+		upgrade_partner_btn.custom_minimum_size = Vector2(0, 48)
 		for b in _char_buttons.values():
-			b.custom_minimum_size = Vector2(0, 40)
+			b.custom_minimum_size = Vector2(0, 48)
 
 	if visible:
 		refresh()
 
+func lesson_topic() -> String:
+	return _active_section
+
 func set_section(sec_id: String) -> void:
+	if sec_id == "workers" and not GameState.progression.allows("workers"): return
+	if sec_id == "npcs" and not _met_rifki(): _selected_char = "raisa_hoca"
 	if sec_id != "team" and sec_id != "workers" and sec_id != "npcs":
 		return
+	_stop_quote()
+	$VBox/Scroll.scroll_vertical = 0
 	_active_section = sec_id
 	if _active_section != "workers":
 		var members: Array = _get_section_characters(_active_section)
@@ -157,15 +191,20 @@ func set_section(sec_id: String) -> void:
 		_quote_idx = 0
 		_build_char_tabs()
 	refresh()
+	if visible: EventBus.lesson_requested.emit(lesson_topic())
 
 func select_character(char_id: String) -> void:
 	if not GameData.character_by_id.has(char_id):
 		return
+	_stop_quote()
+	$VBox/Scroll.scroll_vertical = 0
 	var ch: Dictionary = GameData.character_by_id[char_id]
 	var grp: String = _char_group(ch)
 	if grp != _active_section:
 		_active_section = grp
 		_build_char_tabs()
+	if visible and grp == "team": EventBus.lesson_action.emit("team")
+	if visible and grp == "npcs": EventBus.lesson_action.emit("npcs")
 	_selected_char = char_id
 	_angle_idx = 0
 	_quote_idx = 0
@@ -178,9 +217,13 @@ func _char_group(ch: Dictionary) -> String:
 	var cid: String = String(ch.get("id", ""))
 	return "team" if cid in ["can", "doga", "dogac", "sude"] else "npcs"
 
+func _met_rifki() -> bool:
+	return GameState.ledger.met or GameState.company_founded
+
 func _get_section_characters(sec_id: String) -> Array:
 	var out: Array = []
 	for ch in GameData.besiktas_db.get("characters", []):
+		if ch.id == "kral_rifki" and not _met_rifki(): continue
 		if _char_group(ch) == sec_id:
 			out.append(ch)
 	return out
@@ -202,10 +245,9 @@ func _build_char_tabs() -> void:
 			b.icon = load(chibi_path)
 			b.expand_icon = true
 		b.pressed.connect(func():
-			_selected_char = cid
-			_angle_idx = 0
-			_quote_idx = 0
-			refresh()
+			select_character(cid)
+			if cid == "kral_rifki":
+				_next_quote()
 		)
 		char_tabs.add_child(b)
 		_char_buttons[cid] = b
@@ -221,12 +263,27 @@ func _rotate_angle(step: int) -> void:
 	_angle_idx = (_angle_idx + step + count) % count
 	_refresh_showcase()
 
+func _stop_quote() -> void:
+	if _spoken_quote != "" and AudioManager._current_voice == _spoken_quote:
+		AudioManager.stop_voice()
+	_spoken_quote = ""
+
 func _next_quote() -> void:
 	var ch: Dictionary = GameData.character_by_id.get(_selected_char, {})
 	var quotes: Array = ch.get("ui", {}).get("cozy_quotes", [])
 	if quotes.is_empty():
 		return
-	_quote_idx = (_quote_idx + 1) % quotes.size()
+	if _selected_char == "kral_rifki":
+		_quote_idx = AudioManager.play_rifki_quote()
+		_spoken_quote = AudioManager._current_voice
+	elif _selected_char == "raisa_hoca":
+		var voices: Array = ch.ui.quote_voices
+		if not _spoken_quote.is_empty():
+			_quote_idx = (_quote_idx + 1) % quotes.size()
+		_spoken_quote = voices[_quote_idx]
+		AudioManager.play_voice(_spoken_quote)
+	else:
+		_quote_idx = (_quote_idx + 1) % quotes.size()
 	quote_btn.text = "\"" + String(quotes[_quote_idx]) + "\""
 
 func _on_upgrade_partner() -> void:
@@ -234,6 +291,13 @@ func _on_upgrade_partner() -> void:
 		refresh()
 
 func refresh() -> void:
+	workers_sec_btn.visible = GameState.progression.allows("workers")
+	npc_sec_btn.visible = true
+	npc_sec_btn.text = ("Dostlar" if _compact else "Raisa & Rıfkı") if _met_rifki() else ("Raisa" if _compact else "Raisa Hoca")
+	team_sec_btn.focus_neighbor_right = workers_sec_btn.get_path() if workers_sec_btn.visible else npc_sec_btn.get_path()
+	npc_sec_btn.focus_neighbor_left = workers_sec_btn.get_path() if workers_sec_btn.visible else team_sec_btn.get_path()
+	$VBox/Header/SectionTabs.visible = workers_sec_btn.visible or npc_sec_btn.visible
+	workers_sec_btn.focus_neighbor_right = npc_sec_btn.get_path() if npc_sec_btn.visible else close_btn.get_path()
 	team_sec_btn.theme_type_variation = &"ActiveTabButton" if _active_section == "team" else &"WoodButton"
 	workers_sec_btn.theme_type_variation = &"ActiveTabButton" if _active_section == "workers" else &"WoodButton"
 	npc_sec_btn.theme_type_variation = &"ActiveTabButton" if _active_section == "npcs" else &"WoodButton"
@@ -243,6 +307,8 @@ func refresh() -> void:
 	body_split.visible = not is_workers
 	workers_grid.visible = is_workers
 
+	if _active_section == "npcs" and _met_rifki() != _char_buttons.has("kral_rifki"):
+		_build_char_tabs()
 	if is_workers:
 		_rebuild_workers_grid()
 		return
@@ -261,12 +327,24 @@ func refresh() -> void:
 	name_label.text = String(ch.get("name", _selected_char))
 	role_label.text = "• " + String(ch.get("role_badge", ""))
 	backstory_label.text = _sanitize_flavor(String(ch.get("backstory_flavor", "")))
+	backstory_label.visible = _active_section != "team"
+	if _active_section=="team": model_preview.tooltip_text=backstory_label.text
 	perk_label.text = ("Rol: " if _selected_char == "kral_rifki" else "Yetenek: ") + String(ui_d.get("perk_headline", ""))
 
 	var spec: String = String(ui_d.get("special_headline", ""))
-	if _selected_char == "sude" and GameState.get("sude_tour_active") == true:
+	if GameState.errands.has(_selected_char):
+		special_label.visible = true
+		var job: Dictionary = GameState.errands[_selected_char]
+		special_label.text = ("Dönüyor   •   " if job.returning else "Almaya gitti   •   ") + str(GameData.equipment_by_id[job.item].ui.name)
+		special_label.theme_type_variation = &"SuccessLabel"
+	elif _selected_char == "sude" and GameState.get("sude_tour_active") == true:
 		special_label.visible = true
 		special_label.text = _format_sude_tour_badge()
+		special_label.theme_type_variation = &"SuccessLabel"
+	elif _selected_char in ["can", "doga", "dogac", "sude"] and GameState.has_method("get_partner_room_bonus_text"):
+		var bonus_txt: String = String(GameState.call("get_partner_room_bonus_text", _selected_char))
+		special_label.visible = bonus_txt != ""
+		special_label.text = "Oda Bonusu: " + bonus_txt
 		special_label.theme_type_variation = &"SuccessLabel"
 	else:
 		special_label.visible = spec != ""
@@ -302,7 +380,7 @@ func refresh() -> void:
 		partner_section.visible = true
 		raisa_section.visible = false
 		rifki_section.visible = false
-		_refresh_room_buttons(String(st.get("room", "ev_odasi")))
+		_refresh_room_buttons(GameState.partner_room(_selected_char))
 		if lv >= 5:
 			upgrade_partner_btn.text = "Maksimum Seviye (Sv.5)"
 			upgrade_partner_btn.disabled = true
@@ -312,109 +390,45 @@ func refresh() -> void:
 			upgrade_partner_btn.disabled = GameState.cash < cost
 
 func _rebuild_workers_grid() -> void:
-	for c in workers_grid.get_children():
-		c.queue_free()
-
-	workers_grid.columns = 1 if _compact else 2
-	var btn_h: float = 48.0 if _compact else 38.0
-	var workers: Array = GameData.besiktas_db.get("hireable_workers", [])
-	for w in workers:
-		var wid: String = String(w.get("id", ""))
-		var w_name: String = String(w.get("name", wid))
-		var room_id: String = String(w.get("room_id", "fruiting_room"))
-		var room_nm: String = GameState.get_room_name_tr(room_id)
-		var req_lv: int = int(w.get("unlock_facility_lv", 2))
-		var hire_cost: int = int(w.get("hire_cost_tl", 3000))
-		var daily_wage: int = int(w.get("daily_wage_tl", 140))
-		var auto_desc: String = String(w.get("auto_desc", ""))
-
-		var hired: bool = GameState.is_worker_hired(wid)
-		var auto_on: bool = bool(GameState.hired_workers.get(wid, {}).get("auto", true))
-		var locked: bool = (GameState.facility_level < req_lv) and (not hired)
-
-		var card := PanelContainer.new()
-		card.theme_type_variation = &"ParchmentCard"
-		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-		var vb := VBoxContainer.new()
-		vb.add_theme_constant_override("separation", 3 if not _compact else 5)
-		card.add_child(vb)
-
-		var top_r := HBoxContainer.new()
-		top_r.add_theme_constant_override("separation", 6)
-		vb.add_child(top_r)
-
-		var nm_lbl := Label.new()
-		nm_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nm_lbl.theme_type_variation = &"InkBoldLabel"
-		nm_lbl.text = w_name
-		nm_lbl.clip_text = not _compact
-		top_r.add_child(nm_lbl)
-
-		var rm_lbl := Label.new()
-		rm_lbl.theme_type_variation = &"SuccessLabel" if hired else (&"DangerLabel" if locked else &"InkMutedLabel")
-		rm_lbl.text = room_nm
-		top_r.add_child(rm_lbl)
-
-		var desc_lbl := Label.new()
-		desc_lbl.theme_type_variation = &"InkLabel"
-		desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		desc_lbl.text = auto_desc
-		vb.add_child(desc_lbl)
-
-		var foot := HBoxContainer.new()
-		foot.add_theme_constant_override("separation", 6)
-		vb.add_child(foot)
-
-		var wage_lbl := Label.new()
-		wage_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		wage_lbl.theme_type_variation = &"InkMutedLabel"
-		wage_lbl.text = "Yevmiye: " + _format_tl(daily_wage) + "/gün"
-		foot.add_child(wage_lbl)
-
-		var act_btn := Button.new()
-		act_btn.custom_minimum_size = Vector2(168, btn_h)
-		if hired:
-			act_btn.theme_type_variation = &"GreenButton" if auto_on else &"WoodButton"
-			act_btn.text = "Otomasyon: Açık" if auto_on else "Otomasyon: Kapalı"
-			act_btn.pressed.connect(func():
-				GameState.toggle_worker_auto(wid)
-				refresh()
-			)
-		elif locked:
-			act_btn.text = "Mekan Sv." + str(req_lv) + " Gerekli"
-			act_btn.disabled = true
-		else:
-			act_btn.theme_type_variation = &"GreenButton"
-			act_btn.text = "İşe Al (" + _format_tl(hire_cost) + ")"
-			act_btn.disabled = GameState.cash < hire_cost
-			act_btn.pressed.connect(func():
-				if GameState.hire_worker(wid):
-					refresh()
-			)
-		foot.add_child(act_btn)
-
-		workers_grid.add_child(card)
+	workers_grid.columns = 1
+	if workers_grid.get_child_count()==0:
+		workers_grid.add_child(preload("res://scripts/ui/WorkerPanel.gd").new())
+	workers_grid.get_child(0).refresh()
 
 func _refresh_showcase() -> void:
 	var ch: Dictionary = GameData.character_by_id.get(_selected_char, {})
 	var assets_d: Dictionary = ch.get("assets", {})
 	var tex_path: String = ""
+	var voiced := _selected_char in ["kral_rifki", "raisa_hoca"]
+	model_preview.mouse_filter = Control.MOUSE_FILTER_STOP if voiced else Control.MOUSE_FILTER_IGNORE
+	model_preview.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if voiced else Control.CURSOR_ARROW
+	model_preview.tooltip_text = "Repliği dinle" if voiced else ""
+	quote_btn.tooltip_text = model_preview.tooltip_text
 
 	if _selected_char == "kral_rifki":
 		var info: Dictionary = RIFKI_ANGLES[_angle_idx % RIFKI_ANGLES.size()]
 		angle_label.text = String(info["label"])
 		tex_path = String(assets_d.get(String(info["key"]), ""))
+	elif _selected_char == "raisa_hoca" and _angle_idx == 0:
+		tex_path = String(assets_d.get("stardew_portrait", ""))
+		angle_label.text = "Portre"
 	else:
-		var angle_info: Dictionary = ANGLE_SUFFIXES[_angle_idx % ANGLE_SUFFIXES.size()]
+		var index := _angle_idx - 1 if _selected_char == "raisa_hoca" else _angle_idx
+		var angle_info: Dictionary = ANGLE_SUFFIXES[index % ANGLE_SUFFIXES.size()]
 		angle_label.text = String(angle_info["label"])
 		if String(angle_info["suffix"]) == "__PORTRAIT__":
 			tex_path = String(assets_d.get("portrait_2k", ""))
 		else:
 			tex_path = String(assets_d.get("turnaround_dir", "")) + String(angle_info["suffix"])
 
-	if tex_path != "" and ResourceLoader.exists(tex_path):
-		model_preview.texture = load(tex_path)
+	for path in [tex_path, assets_d.get("stardew_portrait",""), assets_d.get("portrait_2k",""), assets_d.get("chibi_sprite","")]:
+		if path != "" and ResourceLoader.exists(path):
+			var tex := load(path) as Texture2D
+			if tex:
+				model_preview.texture = tex
+				if path != tex_path: angle_label.text = "Portre"
+				return
+	model_preview.texture = null
 
 func _refresh_rifki_status() -> void:
 	var pct: float = clampf(GameState.baron_dominance_pct, 0.0, 100.0)
@@ -428,29 +442,76 @@ func _refresh_rifki_status() -> void:
 		dom_hint.text = "Tebrikler! Beşiktaş şefleri sizin yanınızda; Kral Rıfkı'nın Fulya Hal tekeli kırıldı!"
 	else:
 		dom_hint.theme_type_variation = &"InkMutedLabel"
-		dom_hint.text = "Beşiktaş şeflerine doğrudan satış yaptıkça Kral Rıfkı'nın tekeli kırılır (%20 altı zafer!)."
+		dom_hint.text = "Beşiktaş şeflerine doğrudan satış yaptıkça Kral Rıfkı'nın tekeli kırılır (%20 altı rekabet rozeti)."
+
+const FACILITY_ROOMS := [
+	{"id": "fruiting_room", "name": "Üretim"},
+	{"id": "compost_room", "name": "Kompost"},
+	{"id": "packing_cold_room", "name": "Paketleme"},
+	{"id": "spawn_lab_room", "name": "Misel Lab"},
+	{"id": "incubation_room", "name": "Kuluçka"},
+]
+
+func _normalize_room_id(rid: String) -> String:
+	match rid:
+		"ev_odasi":
+			return "fruiting_room"
+		"lab_odasi":
+			return "spawn_lab_room"
+		"pazar_satis", "soguk_depo":
+			return "packing_cold_room"
+	return rid
 
 func _refresh_room_buttons(active_room: String) -> void:
 	for c in room_grid.get_children():
+		room_grid.remove_child(c)
 		c.queue_free()
-	var btn_h: float = 48.0 if _compact else 38.0
-	for r in GameState.ROOMS:
+	var norm_active := _normalize_room_id(active_room)
+	const btn_h := 48.0
+	for r in FACILITY_ROOMS:
 		var rid: String = String(r["id"])
+		var rname: String = String(r["name"])
+		var unlocked: bool = GameState.is_room_unlocked(rid) if GameState.has_method("is_room_unlocked") else (rid == "fruiting_room")
+		if not unlocked or not GameState.progression.allows("rooms"): continue
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(0, btn_h)
-		b.text = String(r["name"])
-		b.theme_type_variation = &"ActiveTabButton" if rid == active_room else &""
+		b.text = rname
+		b.disabled = GameState.errands.has(_selected_char)
+		b.theme_type_variation = &"ActiveTabButton" if rid == norm_active else &"WoodButton"
 		b.pressed.connect(func():
 			GameState.assign_partner_room(_selected_char, rid)
-			refresh()
-		)
+			refresh())
 		room_grid.add_child(b)
+
+	var trip := Button.new()
+	trip.custom_minimum_size = Vector2(0, 48)
+	trip.theme_type_variation = &"GreenButton"
+	var place: String = GameState.partner_places.get(_selected_char, "workshop")
+	if _selected_char == "sude":
+		trip.text = "Pazara Git" if place == "workshop" else "Haritada İzle"
+		trip.pressed.connect(func():
+			if GameState.partner_is_inside("sude"):
+				EventBus.drawer_requested.emit("market")
+			else:
+				EventBus.follow_sude_requested.emit()
+		)
+	else:
+		trip.text = "Alım görevi" if place == "workshop" else "Görevi izle"
+		trip.disabled = not GameState.progression.allows("equipment")
+		trip.pressed.connect(func():
+			EventBus.station_requested.emit("list",_selected_char)
+		)
+	room_grid.add_child(trip)
+	trip.focus_neighbor_bottom = upgrade_partner_btn.get_path()
+	trip.focus_neighbor_top = quote_btn.get_path()
+	upgrade_partner_btn.focus_neighbor_top = trip.get_path()
 
 func _refresh_raisa_tiers() -> void:
 	var tier_d: Dictionary = GameState.get_raisa_tier()
 	heart_val.text = "Gönül Puanı: " + str(GameState.raisa_score) + " (" + String(tier_d.get("title", "")) + ")"
 	tiers_list.columns = 1
 	for c in tiers_list.get_children():
+		tiers_list.remove_child(c)
 		c.queue_free()
 	for t in GameData.besiktas_db.get("raisa_friendship_tiers", []):
 		var min_s: int = int(t.get("min_score", 0))
@@ -466,6 +527,7 @@ func _sanitize_flavor(txt: String) -> String:
 	return txt.replace("SAP danışmanı", "kurumsal yazılım danışmanı").replace("SAP", "kurumsal yazılım")
 
 func _format_sude_tour_badge() -> String:
+	if GameState.sude_research: return "Pazar araştırması   •   %d/3" % GameState.sude_tour_stops_done
 	var act_raw = GameState.get("sude_tour_activity")
 	var act: String = String(act_raw) if (act_raw != null and String(act_raw) != "") else ""
 	var rem_sec: int = int(GameState.call("get_sude_tour_remaining_sec")) if GameState.has_method("get_sude_tour_remaining_sec") else 15

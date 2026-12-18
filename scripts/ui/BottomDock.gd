@@ -24,12 +24,21 @@ func _ready() -> void:
 		var b: Button = _buttons[tab_id]
 		b.pressed.connect(func(): EventBus.drawer_requested.emit(tab_id))
 
-	var list: Array[Button] = [btn_workshop, btn_team, btn_market, btn_codex]
-	for i in range(list.size()):
-		list[i].focus_neighbor_left = list[(i - 1 + list.size()) % list.size()].get_path()
-		list[i].focus_neighbor_right = list[(i + 1) % list.size()].get_path()
-
+	EventBus.progression_changed.connect(refresh)
+	EventBus.facility_upgraded.connect(func(_level): refresh())
 	InputHelper.input_mode_changed.connect(_on_input_mode_changed)
+	refresh()
+
+func refresh() -> void:
+	var list: Array[Button] = []
+	for id in TAB_ORDER:
+		var b: Button = _buttons[id]
+		b.visible = GameState.progression.allows(id)
+		if b.visible: list.append(b)
+	visible = not list.is_empty()
+	for i in list.size():
+		list[i].focus_neighbor_left = list[i-1].get_path()
+		list[i].focus_neighbor_right = list[(i+1)%list.size()].get_path()
 	_on_input_mode_changed(InputHelper.current_mode)
 
 func _on_input_mode_changed(_mode: int) -> void:

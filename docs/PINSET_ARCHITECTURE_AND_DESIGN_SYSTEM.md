@@ -1,6 +1,8 @@
 # PİNSET: Mushroom Empire — Mimari, Piksel Tema & Tasarım Sistemi Kılavuzu
 
-> **"Tekerleği baştan keşfetmeyelim"** — Bu doküman, PİNSET projesinin tüm görsel kimliğini, piksel UI tema sistemini, responsive mobil/web ölçekleme sözleşmesini, Godot 4.8 autoload mimarisini, mikoloji/Beşiktaş simülasyonunu ve yayın hattını tek bir kalıcı kaynakta toplar.
+[Devir dizini](README.md) · [Oyun rehberi](PINSET_V1_5.md) · [Test ve yayın](TEST_VE_YAYIN.md)
+
+Bu kılavuz v1.5 çalışma kopyasında doğrulanan davranışlarla tasarım hedeflerini ayırır. Eski kural metinlerindeki “Ekip” oyuncuya “Karakterler” olarak görünür. Kodda kimliği `team` olarak kalır. Raflara ana erişim sahnedeki tek Raflar düğmesidir. Yeni bir bileşen yazmadan önce tema ve mevcut çekmeceleri kontrol et.
 
 ---
 
@@ -9,7 +11,7 @@
 | Öğe | Gerçek Yol / Değer | Açıklama |
 | :--- | :--- | :--- |
 | **Oyun Adı & Alt Başlık** | `PINSET — Mushroom Empire` | Başlık ekranı (`scenes/TitleScreen.tscn`) ve Web `<title>` |
-| **İmza / Sürüm** | `Pinset by Can Matik v1.2.0` | `TitleScreen`, `SettingsModal` ve `web/pinset_shell.html` alt bilgisi |
+| **İmza / Sürüm** | `Pinset by Can Matik v1.5.0` | `TitleScreen`, `SettingsModal` ve `web/pinset_shell.html` alt bilgisi |
 | **Uygulama İkonu** | `icon.png` (512×512 RGBA) | Saf mantar temalı şeffaf köşeli piksel ikon (`project.godot` -> `config/icon`) |
 | **Açılış Splash Görseli** | `assets/ui/pinset_boot_splash.png` (800×600) | `#24170E` zeminli (`Color(0.141176, 0.090196, 0.054902, 1)`) piksel açılış ekranı |
 | **Sosyal Medya / OG Kapak** | `assets/ui/pinset_thumbnail_og.png` (1200×630) | Web export sırasında `og-image.png` olarak kopyalanır |
@@ -18,7 +20,8 @@
 | **İzometrik Kesimler** | `assets/nano_banana_3/ev_ve_balkon_cutout.png`, `tesis_izometrik_cutout.png` | Şeffaf arka planlı balkon ve tesis binaları |
 | **Karakter & Portreler** | `assets/nano_banana_3/*_chibi_sprite_hd.png`, `*_portre.png`, `3d-profiller/` | Can, Doğa, Doğaç, Sude, Raisa Hoca + `assets/ui/kral_rifki_truck_pixel.png` |
 | **Piksel İkonlar** | `assets/ui/icons/*.png` (41 adet) | Sistem emojisi yerine `TEXTURE_FILTER_NEAREST` piksel ikonlar |
-| **Müzikler (BGM)** | `assets/audio/bgm/` (`bgm_title_theme.mp3`, `bgm_workshop_cozy.mp3`, `bgm_lab_chill.mp3`, `bgm_besiktas_map.mp3`, `bgm_rifki_rival.mp3`) | `AudioManager` çapraz geçişli (`crossfade`) müzik parçaları |
+| **Müzikler (BGM) & Seslendirme** | `assets/audio/bgm/*.mp3`, `assets/audio/voice/*.mp3` | `AudioManager` çapraz geçişli (`crossfade`) müzik ve Türkçe karakter seslendirmeleri (`play_voice`) |
+| **v1.5.0 sistemleri** | [Kurallar ve kontroller](PINSET_V1_5.md) | Raflar ve Depo, oda yerleşimi, mahalle hikâyeleri ve sesli açılış |
 
 ---
 
@@ -50,10 +53,10 @@
    - Çentik/güvenli alanlar `PlatformService.apply_safe_area_margins()` üzerinden okunur.
 2. **Ekran Yerleşimi (`MainHUD.tscn` / `TopResourceBar.tscn` / `BottomDock.tscn`):**
    - **Tek Satır `TopResourceBar`:** `<820px` dar mobilde bile tek satır (`vertical = false`, `44px` yükseklik) kalır (`SceneSwitchBtn` gizlenir, `ComfortPill` ikon moduna geçer, `DayPill` kısa `G3 09:00` olur).
-   - **4 Butonlu `BottomDock`:** `Atölye | Ekip | Pazar | Defter`.
-   - **Başparmak Köşeleri (`ThumbZoneBar`):** Sol altta `Tesisler` (`RoomsModal` veya `<- Üretime Dön`), sağ altta (dar mobilde) `Harita` (`<- Atölye`). Üstteki eski `RoomBarCenter` kalıcı olarak gizlidir.
+   - **Kademeli açılan `BottomDock`:** `Atölye → Karakterler → Pazar → Defter`.
+   - **Sahne erişimi.** Raflar düğmesi toplam stoku gösterir. Tesisler ve Harita ilerlemeye göre açılır. Haritanın kısayolu dar ekranda başparmak alanına taşınır.
 3. **Parmakla Kaydırma (`scripts/ui/components/TouchScrollHelper.gd`):**
-   - Tüm uzun çekmece ve modal `ScrollContainer` düğümlerine `TouchScrollHelper.attach(sc)` bağlanır (`8px` sürükleme eşiği ile kaydırma ve buton tıklaması birbirini ezmez).
+   - Uzun listelerde `TouchScrollHelper.attach(sc)` kullanılır. `DRAG_THRESHOLD` değeri 10 mantıksal birimdir. Düğme alanını ekran ölçeğiyle birlikte [ölç](QA_DEVIR.md).
 4. **UI Katman & Çakışma Disiplini:**
    - **Tek Pencere Kuralı:** `ActiveDrawerSlot` içinde aynı anda en fazla 1 çekmece/modal açık olabilir.
    - Modal/çekmece, `RadialRackMenu` veya `SeedWheelPopup` açıkken `OnboardingGuide` (kart + ok) ve `PartnerBubble` otomatik gizlenir; `RadialRackMenu` açılışta `MainVBox` yüksekliğine göre üst/alt güvenli marjlara (`top_margin`, `bottom_margin`) sıkıştırılır.
@@ -62,52 +65,97 @@
 
 ## 4. Oyun Sistemleri & Autoload Mimarisi
 
-`project.godot` yükleme sırasına göre 8 çekirdek autoload:
+`project.godot` ilk sekiz uygulama servisini aşağıdaki sırayla yükler. ControllerIcons, Pandora, PhantomCameraManager ve Godot AI yardımcı düğümü ayrıca kayıtlıdır.
 
 1. **`autoload/EventBus.gd`:** Tüm sahne, UI, iklim, kurye, rehber (`guide_step_changed`), bulut auth (`cloud_auth_changed`, `cloud_save_loaded`, `cloud_backup_nudge_requested`) ve dünya geçiş (`world_view_toggled`) sinyallerinin merkezi veri yolu.
 2. **`autoload/GameData.gd`:** `data/` altındaki JSON veritabanlarını yükler:
    - `mushrooms_and_substrates.json` (10 mantar türü, 7 substrat/harç formülü)
    - `equipment_catalog.json` (5 oda / 32 ekipman & makine)
-   - `crises_pests_and_economy.json` (14 küf/zararlı/yanlış alarm/makro olay)
-   - `besiktas_characters_and_quests.json` (6 Beşiktaş bölgesi, 20 sokak kavşağı & 28 bağlantı, 5 karakter, kontratlar)
+   - `crises_pests_and_economy.json` (12 olay kaydı ve ayrı makroekonomi alanları)
+   - `besiktas_characters_and_quests.json` (6 Beşiktaş bölgesi, 70 yol noktası, 35 esnaf, kontratlar)
 3. **`autoload/SimTranslator.gd`:** Teknik sıcaklık/nem/hava değerlerini 3 bölgeli Goldilocks (`Az / İdeal / Fazla`) durumlarına ve oyuncu dostu Türkçe ipuçlarına çevirir.
 4. **`autoload/PlatformService.gd`:** Steamworks, mobil titreşim (`trigger_light_haptic`), güvenli çentik marjları ve responsive `content_scale_size` yönetimi.
 5. **`autoload/InputHelper.gd`:** Masaüstü/Web klavye + özel imleç, Mobil dokunmatik ve Gamepad (`tab_prev`/`tab_next`, `focus_neighbor` zincirleri) soyutlaması.
 6. **`autoload/GameState.gd`:**
    - **Zaman & Üretim:** Sakin `SECONDS_PER_GAME_DAY = 120.0` gün saati; `empty -> compost -> incubation -> ready_to_fruit -> fruiting -> harvest_ready` mikoloji yaşam döngüsü.
-   - **FTUE & Mikoloji Hızı:** `guide_step < 4` ve `facility_level == 1` iken ilk şoklanan rafta `3.0x` rehber desteği (1x hızda ~8–10 sn ilk hasat); ardından gerçek `incubation_days` / `fruiting_days` oranları.
-   - **Tesis, Otomasyon & Şirket:** 5 oda, 32 makine yerleşimi, 5 kiralanabilir işçi, `get_facility_upgrade_requirements(target_lv)` ile net `[✓]`/`[ ]` geçiş koşulları (nakit, itibar, bölge, şirket), `Sv.3 + 25.000 TL` şirket kurulum kapısı (`company_founded`), B2B kontratlar ve Kral Rıfkı rekabeti.
-   - **8 Adımlı Rehber & Hedef Takipçisi (`OnboardingGuide`):** `guide_step` `0..7` (`8` tamamlandı) ödüllü başlangıç rehberi + rehber sonrası dinamik `Sıradaki Hedef` çubuğu.
-   - **Pazar & Sude 3 Dükkan Satış Turu (`MarketDrawer` + `BesiktasMapLayer.gd`):** `Hızlı Satış` (`sell_all_direct_besiktas`) ve ayrı `Sude'yi Tura Gönder (+%25)` (`start_sude_sales_tour` -> `complete_sude_tour_stop`) mekaniği; 6 bölge çatlaksız `ShaderMaterial` sis + 20 kavşaklı görünmez `AStar2D` sokak ağı üzerinde yüzü kapatmayan kompakt 1.0x piksel parşömen balon.
+   - **İlk hasat.** İlk tesisin ilk rafı açılmış ve `guide_step < 5` ise başlangıç desteği uygulanır. Kesin bekleme süresini oyun hızına ve duraklatılan derslere göre ölç.
+   - **Mantar Ustalığı (Sv.1–5), Riskli Otomasyon & İklim Zorluk Eğrisi:** `get_mushroom_mastery_info(mid)` ile tür bazlı ustalık XP/seviyeleri (`oyster` Kolay -> `truffle` Usta); işçi alındıktan sonra görünen `auto_settings` (`Oto Aşıla / Şokla / Hasat / İklim` — düşük ustalıkta hata/küf riski, güvenli ustalıkta %0 hata); `Sv.1–2` & İstiridye için geniş tolerans, `Sv.3+` & ileri türlerde dar hassas iklim bandı.
+   - **Tesis ve şirket** • Beş oda, 30 yerleştirilebilir ekipman, iki yer gerektirmeyen ürün. Şirket için üçüncü tesis ve 6.500 TL gerekir. Etkiler `GameState.is_equipment_active` ile hesaplanır.
+   - **8 Adımlı Rehber, Hedef Takipçisi & Ayarlar Anahtarı (`OnboardingGuide` + `SettingsModal`):** `guide_step` `0..7` (`8` tamamlandı) ödüllü başlangıç rehberi, rehber sonrası dinamik `Sıradaki Hedef` çubuğu ve Ayarlar'da `Rehber & Görevler: Açık / Kapalı` + `Sıfırla` kontrolü.
+   - **Pazar ve Sude** • `MarketDrawer` satış, günün siparişleri ve şirket kontratlarını ayırır. `BesiktasMapLayer` rotayı, `NeighborhoodView` mahalle görünümünü yönetir. Oyuncu sahaya göndermedikçe diğer ortaklar atölyede kalır.
    - **Taşınabilir Kayıt (`export_save_dict` / `apply_save_dict`):** `updated_at` (`last_saved_at`) zaman damgalı yerel JSON + bulut senkronizasyon sözleşmesi.
 7. **`autoload/CloudSaveService.gd` + `web/pinset_shell.html`:**
    - Firebase projesi: `pinset-mushroom-empire` (`data/firebase_config.json` — HTML içine gizli/hardcode anahtar gömülmez, `window.pinsetAuth.init(configJson)` ile verilir).
    - Web'de `window.pinsetAuth` üzerinden Google Popup/Redirect giriş + Anonim misafir hesabını `linkWithPopup` ile bağlama (`auth/credential-already-in-use` ve `auth/popup-blocked` fallback'leri dahil).
-   - Firestore (`users/{uid}/saves/main`) üzerinde çift yönlü akıllı birleştirme (`404` -> yereli yükle; `200` -> `force_apply` veya daha yeni/ileride olanı uygula; `401` -> token yenile).
+   - Firestore yolu `users/{uid}/saves/main`. Eşitleme kuralı aşağıda açıklanır.
    - `CloudBackupNudgeModal` (`scenes/ui/CloudBackupNudgeModal.tscn`): İlerleyen misafir oyuncuya 1 kez Raisa Hoca'nın bulut yedekleme önerisi.
-8. **`autoload/AudioManager.gd`:** BGM çapraz geçişi, UI/iklim/hasat SFX'leri ve `_notification(what)` ile sekme/pencere odak kaybında sessize alma (`AudioServer.set_bus_mute(0, true)` + `stream_paused = true`). Web'de `web/pinset_shell.html` içindeki `AudioContext` / `webkitAudioContext` izleyicisi `visibilitychange` ve `pagehide` olaylarında sesi otomatik duraklatır.
+8. **`autoload/AudioManager.gd`:** BGM çapraz geçişi, 8 prosedürel 16-bit PCM `AudioStreamWAV` SFX (`click`, `open`, `close`, `coin`, `harvest`, `action`, `upgrade`, `alert`) + global `BaseButton` bağlantısı, ve `_notification(what)` ile sekme/pencere odak kaybında sessize alma (`AudioServer.set_bus_mute(0, true)` + `stream_paused = true`). Web'de `web/pinset_shell.html` içindeki `AudioContext` / `webkitAudioContext` izleyicisi `visibilitychange` ve `pagehide` olaylarında sesi otomatik duraklatır.
 
 ---
 
-## 5. Geliştirme, Test & Yayın Hattı
+## 5. Başlangıç ve bağımlılıklar
 
-- **Godot 4.8 Başsız İçe Aktarım & Testler (Windows PowerShell 5.1 — `&&` kullanma):**
-  ```powershell
-  C:\Users\Matik\Desktop\Godot_v4.8-stable_win64.exe --headless --path c:\Users\Matik\Documents\GitHub\Pinset --import --quit
-  C:\Users\Matik\Desktop\Godot_v4.8-stable_win64.exe --headless --path c:\Users\Matik\Documents\GitHub\Pinset res://tests/TestRunner.tscn
-  ```
-  - Beklenen sonuç: `PASSED=213 FAILED=0` (`EXIT=0`).
-  - Geliştirici araçları: Debug modunda `F12` veya Web'de `?test=1` ile Evre & Senaryo Gezgini açılır.
-- **Godot-Free Web Export (`scripts/export_web.ps1`):**
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File c:\Users\Matik\Documents\GitHub\Pinset\scripts\export_web.ps1
-  ```
-  - `builds/web/` çıktısını üretir, `og-image.png`, `pinset-splash.png`, `favicon.png`, `apple-touch-icon.png` ve `pinset-font.ttf` dosyalarını kopyalar, görünür `"Godot"` metni ve hardcode anahtar olmadığını `GODOT_FREE_OK` ile doğrular.
-- **Canlı Netlify Yayını (`https://pinset.netlify.app/`):**
-  ```powershell
-  Set-Location 'c:\Users\Matik\Documents\GitHub\Pinset'; netlify deploy --prod --dir=builds/web
-  ```
-- **Firebase Firestore Kuralları:**
-  - `firestore.rules` ve `.firebaserc` üzerinden yalnızca kullanıcının kendi `users/{uid}/saves/main` belgesine erişebildiği kurallar yayınlanır (`firebase deploy --only firestore:rules`).
-- **Git Hijyen Kuralları:**
-  - `.godot/`, `.netlify/`, `.env` ve kişisel/gizli API anahtarları (`AQ.*`) asla commit edilmez.
+`TitleScreen` kayıt ve giriş durumunu değerlendirir. Gerekliyse `IntroCutscene` üzerinden `Main` sahnesine geçer. Tekrar izleme ve yeni oyun farklı işlemlerdir. `Main` atölyeyi, haritayı ve kamerayı bağlar. `MainHUD` pencereleri ve odak zincirlerini yönetir. UI değişikliğinin ekonomik sonucu `GameState` veya ilgili hizmette doğrulanır. Bildirimler `EventBus` üzerinden dağılır.
+
+| Bileşen | Girdi ve sorumluluk | Çıkış ve sınır |
+|---|---|---|
+| `ProgressionService` | İlk hasat, satış, esnaf, işçi, kurulum ve şirket | `allows` ile erişim. Ders atlamak kazanım yaratmaz. |
+| `TutorialDirector` | Görünen pencerenin konusu ve başarılı eylemler | İlk gösterimde zamanı durdurur. Pencere kapanınca dinleyicileri ve duraklamayı bırakır. |
+| `Storehouse` | Hasat günü, tür, kg ve yaş | Tür toplamı ile parti listesini eşit tutar. En eski partiyi önce tüketir. |
+| `WorkshopLedger` | Günlük gider, satış ve oyuncunun onayladığı teklif | Net tutar, gecikme, kapanma ve yeniden açılma |
+| `EquipmentLayout` ve `MachinePlacement` | Oda kilidi, uygun nokta, sahiplik | `machine_placements` ve kurulu makine etkisi |
+| `WorkshopFloor` ve `PartnerActor` | Oda zeminleri, devriye ve ayak temas noktaları | Hareketi zemine sınırlar. Ekran yakınlaşması dünya koordinatını değiştirmez. |
+| `BesiktasStory` ve `StoryBook` | Bölüm verisi, sipariş, teslimat ve dostluk | Koşul hesabı, ödül, rozet ve konuşma görünümü |
+| `BesiktasMapLayer` ve `NeighborhoodView` | Sokak ağı ile `data/neighborhoods.json` | Rota ve mahalle dokusu. Bir yerden geçmek oraya satış izni vermez. |
+
+### İlerleme ve öğretici
+
+Sekiz ana adımın yanında `TutorialDirector.HINTS` içinde 34 ayrı konu vardır. Eylem dersinin **Geç** düğmesi konuyu erteler. Bilgi dersinde **Anladım** konuyu tamamlar. Pencereyi kapatmak eylemi tamamlamaz. `seen` ikinci karşılaşmada duraklamayı önler. `lessons` tamamlananları, `deferred_lessons` ertelenenleri saklar. `lesson_version = 2` dışındaki eski ders işaretleri geri yüklenmez. Kazanımlar ve keşifler korunur.
+
+| Erişim | Koşul |
+|---|---|
+| Raflar, Kasa, Ayarlar | Başlangıç |
+| Depo ve Pazar | İlk hasat veya tesis 2+ |
+| Harita | Satış veya Sude’nin dışarıda olması. Gelişmiş tesislerde de açık. |
+| Atölye ve Defter | Satış veya tesis 2+ |
+| Karakterler ve siparişler | Esnaf kazanımı, kayıtlı esnaf satışı veya tesis 2+ |
+| Odalar, ekipman, toplu işlemler, işçiler | Tesis 2+ |
+| Makine yönetimi, otomasyon | Sırasıyla ilk kurulum ve en az bir işçi |
+| Kontrat ve tedarik | Şirketin kurulmuş olması |
+
+Ders türleri kaynak kodundaki adlarıyla aşağıdadır. `HINTS` ve `ACTIONS` değiştiğinde [kapsam tablosunu](DURUM.md) da güncelle.
+
+- Raf ve depo — `racks`, `seed`, `sow`, `harvest`, `batch`, `quarantine`, `depot`, `climate`.
+- Ticaret — `market`, `orders`, `trust`, `contracts`, `district`.
+- Kişiler ve hikâye — `team`, `npcs`, `workers`, `codex`, `chapter`, `raisa`, `supply`, `phone`.
+- Tesis — `facility`, `equipment`, `install`, `manage`, `move`, `automation`, `mushrooms`, `rooms`.
+- Bütçe ve olay — `expenses`, `arrears`, `bankruptcy`, `credit`, `crisis`.
+
+### Mekân, rakam ve görsel ilişki
+
+Beş iş alanı üretim, kompost, kuluçka, paketleme ve laboratuvardır. `EquipmentLayout.POINTS` bu sırayla 7, 10, 4, 6 ve 9 nokta tanımlar. `hand_sprayer` ile `agricultural_tariff_permit` yer istemez. Taşınırken mevcut makine kendi noktasını kilitlemez. Sökülen makine satın alınmış kalır. Oda etkisini sahiplikten türetme.
+
+Raf ömrü temel tür süresidir. Etkin soğuk oda varsa 3,5 katının tabanı kullanılır, paketleme bonusu varsa iki gün eklenir. `Storehouse.protection` doluyken günlük yaşlandırma atlanır. Doğa 3+ veya etkin sıcak hava kurutucusu ya da liyofilizatör bu korumayı sağlayabilir. Bu davranış ayrı bir kuru ürün envanteri oluşturmaz.
+
+## 6. Kayıt ve uyumluluk
+
+Yerel dosya `user://pinset_save.json`. `GameState.export_save_dict` ile `apply_save_dict` simetrik tutulur. Kaydı elle değiştirerek kampanya doğrulaması yapma.
+
+| Kayıt alanı | Yükleme ve geçiş kuralı |
+|---|---|
+| `progression`, `guide_step`, `first_harvest_done` | Önceki ilerlemenin açtığı özellikleri koru. Eski dersleri tekrar kazanım sayma. |
+| `inventory_lots`, `inventory_kg`, `inventory_age_days` | Eski kayıtta veya tutarsız toplamda tür miktarı ve yaşıyla bir parti oluştur. Yeni hasat eski partinin yaşını sıfırlamaz. |
+| `machine_placements` | Alan yoksa eski sahiplikten uygun yerlere geçiş yapılır. Boş sözlük bilinçli olarak depoya kaldırılmış makineleri gösterir. |
+| `ledger` | Gecikme, gün sayısı, kredi ve ilk görüşme. Negatif değerler temizlenir. |
+| `besiktas_v1` | Hikâye, ziyaretler, fişler, günlük sipariş, rekabet ve kapanış. Adım sayıları 0–5 aralığına çekilir. |
+| `sude_tour`, `tour_cargo`, `dispatch_period` | Durak, ödeme, tamamlanan durak, yük ve ışık dönemi. Yükleme sonrasında aynı teslimat yeniden ödenmemeli. |
+
+### Bulut kararı
+
+`window.pinsetAuth` web kimliğini sağlar. `CloudSaveService` sunucudan gelen kaydı bir bütün olarak seçer. `force_apply`, daha yeni zaman damgası veya ilk gün ve ilk tesisteki yerel kayda kıyasla daha ileri gün ya da tesis bulut kaydını öne alır. Aksi durumda yerel veri korunup yüklenmek üzere hazırlanır. İki envanter toplanmaz. 404 durumunda yerel kayıt gönderilir, 401 kimlik yenileme akışına girer. Hesap değiştirme testinde kişisel kayıt kullanma. Firebase erişim kuralları için `firestore.rules` dosyasını ayrı değerlendir. Web paketi yayımlamak bu kuralları değiştirmez.
+
+## 7. İşletim
+
+[Test ve yayın adımları](TEST_VE_YAYIN.md) · [Medya](MEDYA.md) · [Bilinen açıklar](DURUM.md)
+
+Web sürümü doğrulandı. Windows, macOS, Linux/SteamOS, Android ve iOS için dışa aktarma önayarları var. Her biri ayrı çalıştırma, giriş, kayıt ve cihaz testi ister. Steam başarım çağrısı için çalışma anında Steam desteği gerekir. Geliştirici araçları yalnızca hata ayıklama sürümünde F12 ile erişilebilir olmalı.

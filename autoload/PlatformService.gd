@@ -7,6 +7,30 @@ enum TargetPlatform { STEAM_DESKTOP, MOBILE_IOS_ANDROID, WEB_WASM }
 var current_platform: TargetPlatform = TargetPlatform.STEAM_DESKTOP
 var steam_ready: bool = false
 var steam_app_id: int = 480 # Yayın öncesi gerçek PİNSET Steam AppID ile değiştirilecek
+var _foreground := true
+var _resume_count := 0
+
+func _notification(what: int) -> void:
+	if OS.has_feature("web"):
+		return
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_foreground = false
+		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
+			if not _foreground:
+				_resume_count += 1
+			_foreground = true
+
+func presence_origin() -> String:
+	if current_platform == TargetPlatform.WEB_WASM:
+		return str(JavaScriptBridge.eval("window.location.origin"))
+	return "https://pinset.netlify.app"
+
+func presence_epoch() -> int:
+	# Web visibility is sampled by the auth bridge, including quick tab changes.
+	if current_platform == TargetPlatform.STEAM_DESKTOP and _foreground:
+		return _resume_count
+	return -1
 
 func _ready() -> void:
 	_detect_platform()

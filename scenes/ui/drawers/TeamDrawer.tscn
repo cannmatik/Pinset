@@ -26,7 +26,7 @@ theme_override_constants/separation = 6
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"WoodTitleLabel"
-text = "Ekip, İşçiler & Karakterler"
+text = "Karakterler"
 clip_text = true
 
 [node name="SectionTabs" type="HBoxContainer" parent="VBox/Header"]
@@ -37,7 +37,7 @@ theme_override_constants/separation = 4
 custom_minimum_size = Vector2(88, 42)
 layout_mode = 2
 theme_type_variation = &"ActiveTabButton"
-text = "Ekip (4)"
+text = "Ortaklar"
 
 [node name="WorkersSecBtn" type="Button" parent="VBox/Header/SectionTabs"]
 custom_minimum_size = Vector2(104, 42)
@@ -85,6 +85,7 @@ theme_override_constants/separation = 8
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 0
 size_flags_stretch_ratio = 0.7
 theme_type_variation = &"ParchmentCard"
 

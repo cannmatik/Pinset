@@ -1,0 +1,17 @@
+{
+  "name": "pinset-cloud-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node presence.mjs && node emulators.mjs",
+    "firebase:test": "node emulators.mjs",
+    "presence": "node presence.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.5.1",
+    "firebase-tools": "16.0.1",
+    "playwright-core": "1.66.1"
+  }
+}

@@ -3,8 +3,11 @@ extends Control
 
 const MAIN_SCENE := "res://scenes/Main.tscn"
 
-const TEX_BESIKTAS := preload("res://assets/nano_banana_3/besiktas_harita_izometrik_2k.jpg")
-const TEX_HOME := preload("res://assets/nano_banana_3/ev_ve_balkon_izometrik_hd.png")
+const BACKDROPS := ["meydan_iskele.webp","ihlamurdere.webp","koyici.png","fulya_hal.webp","atolye_yokusu.webp"]
+var voice_id := ""
+var replay := Button.new()
+var _last_press := -1000
+var _opening: Tween
 const TEX_RAISA := preload("res://assets/nano_banana_3/raisa_hoca_stardew_portre_2k.jpg")
 const TEX_RIFKI := preload("res://assets/ui/kral_rifki_portre_pixel.png")
 const TEX_TRUCK := preload("res://assets/ui/kral_rifki_truck_pixel.png")
@@ -20,46 +23,41 @@ const SCENES := [
 	{
 		"id": "besiktas_dawn",
 		"step_title": "Beşiktaş • Bir Bahar Sabahı",
-		"speaker": "Hikaye • Başlangıç",
-		"text": "Beşiktaş'ın arka sokakları... Kurumsal plazalardan ve bitmeyen toplantılardan bunalan dört eski dostun bambaşka bir hayali vardı: Kendi elleriyle tertemiz, yaşayan bir iş kurmak.",
-		"bg": "besiktas",
-		"tint": Color(0.08, 0.05, 0.03, 0.34),
+		"speaker": "Anlatıcı  •  Beşiktaş",
+		"text": "Beşiktaş’ta sabah ilk vapurun düdüğüyle başlar. O sabah dört arkadaşın aklında aynı kaygı vardı. Artık kendi işimizi kuralım mı? Mantar işine mi girsek? Peki… nasıl yaparız?",
+		"tint": Color(0.08, 0.05, 0.03, 0.14),
 		"bgm": "bgm_title_theme"
 	},
 	{
 		"id": "raisa_course",
-		"step_title": "Raisa Hoca • Abbasağa Serası",
-		"speaker": "Raisa Hoca • Mikoloji Mentoru",
-		"text": "Her şey Yüksek Ziraat Mühendisi Raisa Hoca'nın mikoloji kursunda başladı: 'Çocuklar, gerçek mantar sabır, taze hava ve sevgi ister; acele eden sadece küf toplar!'",
-		"bg": "home",
-		"tint": Color(0.06, 0.04, 0.02, 0.56),
+		"step_title": "Raisa Hoca • Abbasağa Kursu",
+		"speaker": "Anlatıcı  •  İlk ders",
+		"text": "Cevabı Raisa Hoca’nın dersinde buldular. Hoca eline küçük bir mantar aldı. “Çocuklar, bu iş sabır ister. Acele eden, ancak küf toplar!”",
+		"tint": Color(0.10, 0.06, 0.02, 0.22),
 		"bgm": "bgm_title_theme"
 	},
 	{
 		"id": "four_partners",
 		"step_title": "Dört Ortak Bir Arada",
-		"speaker": "Kurucu Ekip",
-		"text": "Can iklimi dengeleyecek, Doğa verimi katlayacak, Doğaç steril miseli koruyacak, Sude ise taze mantarları Beşiktaş şeflerine taşıyacaktı!",
-		"bg": "home",
-		"tint": Color(0.06, 0.04, 0.02, 0.58),
+		"speaker": "Anlatıcı  •  Dört ortak",
+		"text": "Can atölyeyi kurdu, Doğa hasadı planladı, Doğaç miseli hazırladı. Sude ilk siparişi bile almıştı. Ama her şey güllük gülistanlık değildi. Haber Fulya Hali’ne çoktan ulaşmıştı.",
+		"tint": Color(0.10, 0.06, 0.02, 0.24),
 		"bgm": "bgm_title_theme"
 	},
 	{
 		"id": "fulya_rifki",
 		"step_title": "Fulya Hal • Kral Rıfkı",
-		"speaker": "Fulya Hal • Eski Mavi Kamyon",
-		"text": "Ama piyasa boş değildi! Eski mavi kamyonuyla Fulya Hal'i elinde tutan Kral Rıfkı şimdilik balkondaki iki rafı ciddiye almıyor... Ta ki çadırları kurup şirketimizi açana kadar!",
-		"bg": "besiktas",
-		"tint": Color(0.10, 0.05, 0.03, 0.44),
+		"speaker": "Kral Rıfkı • Fulya Hal Patronu",
+		"text": "“İki raf kurdunuz diye bana rakip mi oldunuz siz? Ben Mantar Kralı Rıfkı! Beşiktaş’ta mantar kaç para, biliyor musun? Daha ben söylemedim ki nereden bileceksin!”",
+		"tint": Color(0.10, 0.05, 0.03, 0.22),
 		"bgm": "bgm_rifki_rival"
 	},
 	{
 		"id": "balcony_start",
-		"step_title": "Kendi Evimiz • Balkon (Sv.1)",
-		"speaker": "Can, Doğa, Doğaç & Sude",
-		"text": "Henüz şirketimiz yok, dev tesisimiz yok... Sadece kendi evimiz, balkonda 2 raf ve ilk hazır kompost poşetlerimiz. Haydi, ilk poşeti rafa dizip Beşiktaş'a açılalım!",
-		"bg": "home",
-		"tint": Color(0.06, 0.04, 0.02, 0.24),
+		"step_title": "Doğaç & Sude’nin Evi",
+		"speaker": "Anlatıcı  •  Balkon",
+		"text": "Doğaç’la Sude’nin balkonunda iki raf ve tek bir poşet vardı. Şimdi sıra sende. Raflar’a dokun, ilk poşeti birlikte açalım.",
+		"tint": Color(0.10, 0.06, 0.02, 0.16),
 		"bgm": "bgm_workshop_cozy"
 	}
 ]
@@ -84,18 +82,27 @@ var _transitioning: bool = false
 var _type_tween: Tween = null
 var _bg_tween: Tween = null
 var _stage_tweens: Array[Tween] = []
-var _truck_sprite: TextureRect = null
-var _truck_lane: Control = null
+var _truck_sprite: Sprite2D
 
 func _ready() -> void:
 	GameState.simulation_active = false
 	_mandatory_first_run = not GameState.intro_seen
 	skip_btn.visible = not _mandatory_first_run
-	skip_btn.pressed.connect(_finish_intro)
+	skip_btn.pressed.connect(func():
+		if not _mandatory_first_run: _finish_intro())
 	next_btn.pressed.connect(_on_advance_pressed)
 
-	next_btn.focus_neighbor_top = skip_btn.get_path()
-	next_btn.focus_neighbor_left = skip_btn.get_path()
+	replay.text = "Tekrar dinle"
+	replay.theme_type_variation = &"WoodButton"
+	replay.custom_minimum_size = Vector2(144,48)
+	next_btn.get_parent().add_child(replay)
+	next_btn.get_parent().move_child(replay,0)
+	AudioManager.voice_finished.connect(_on_voice_finished)
+	replay.pressed.connect(_replay_scene)
+	replay.focus_neighbor_right = next_btn.get_path()
+	replay.focus_neighbor_top = skip_btn.get_path() if skip_btn.visible else next_btn.get_path()
+	next_btn.focus_neighbor_top = skip_btn.get_path() if skip_btn.visible else replay.get_path()
+	next_btn.focus_neighbor_left = replay.get_path()
 	skip_btn.focus_neighbor_bottom = next_btn.get_path()
 	skip_btn.focus_neighbor_right = next_btn.get_path()
 
@@ -105,13 +112,34 @@ func _ready() -> void:
 
 	fade_rect.visible = true
 	fade_rect.modulate = Color(1, 1, 1, 1)
-	var ft := create_tween()
-	ft.tween_property(fade_rect, "modulate:a", 0.0, 0.35)
-	ft.tween_callback(func(): fade_rect.visible = false)
+	_opening = create_tween()
+	_opening.tween_property(fade_rect, "modulate:a", 0.0, 0.35)
+	_opening.tween_callback(func(): fade_rect.visible = false)
 
-	_show_scene(0, false)
+	_show_scene(GameState.intro_checkpoint if _mandatory_first_run else 0, false)
 	call_deferred("_focus_next")
 	_check_verify_intro_shots()
+
+func _caption() -> String:
+	var text := String(SCENES[_scene_idx].text)
+	if voice_id == "narrator_1" and AudioManager._voice_player and AudioManager._voice_player.playing:
+		return text.get_slice("“",0).strip_edges()
+	return text
+
+func _replay_scene() -> void:
+	if _transitioning: return
+	if _type_tween and _type_tween.is_valid(): _type_tween.kill()
+	speaker_label.text = SCENES[_scene_idx].speaker
+	AudioManager.play_voice(voice_id)
+	dialogue_text.text = _caption()
+	dialogue_text.visible_ratio = 1.0
+
+func _on_voice_finished(id: String) -> void:
+	if _transitioning or not is_inside_tree() or id != "narrator_1" or voice_id != id: return
+	speaker_label.text = "Raisa Hoca"
+	dialogue_text.text = "“" + String(SCENES[_scene_idx].text).get_slice("“",1)
+	dialogue_text.visible_ratio = 1.0
+	AudioManager.play_voice("raisa_intro")
 
 func _focus_next() -> void:
 	if is_instance_valid(next_btn):
@@ -143,6 +171,7 @@ func _update_dots() -> void:
 
 func _on_resized() -> void:
 	_apply_responsive_layout()
+	_start_bg_motion(_scene_idx)
 	_rebuild_showcase(false)
 
 func _apply_responsive_layout() -> void:
@@ -153,7 +182,9 @@ func _apply_responsive_layout() -> void:
 	PlatformService.apply_safe_area_margins(safe_margin, 14)
 
 	var portrait: bool = PlatformService.is_portrait(vp)
-	var card_w: float = roundf(minf(vp.x - 24.0, vp.x - 24.0 if portrait else 940.0))
+	var card_w := minf(vp.x - 48.0,940.0)
+	step_label.clip_text = true
+	step_label.custom_minimum_size.x = minf(400.0,vp.x-200.0)
 	dialogue_card.custom_minimum_size = Vector2(card_w, 0.0)
 	hint_label.text = ""
 
@@ -167,19 +198,26 @@ func _show_scene(idx: int, instant_text: bool) -> void:
 	next_btn.text = "Atölyeye Gir!" if _scene_idx == SCENES.size() - 1 else "Devam Et >"
 	_update_dots()
 
-	var bg_kind: String = String(sc.get("bg", "besiktas"))
-	bg_image.texture = TEX_BESIKTAS if bg_kind == "besiktas" else TEX_HOME
+	bg_image.texture = load("res://assets/map/" + BACKDROPS[_scene_idx])
+	if _mandatory_first_run and not instant_text and GameState.intro_checkpoint != _scene_idx:
+		GameState.intro_checkpoint = _scene_idx
+		GameState.intro_version = GameState.INTRO_VERSION
+		GameState.save_game(true)
 	_start_bg_motion(_scene_idx)
 
 	if get_tree().root.has_node("AudioManager"):
+		var am = get_tree().root.get_node("AudioManager")
 		var bgm_id: String = String(sc.get("bgm", "bgm_title_theme"))
-		get_tree().root.get_node("AudioManager").play_bgm(bgm_id, 0.7)
+		am.play_bgm(bgm_id, 0.7)
+		voice_id = "rifki_intro" if sc.id == "fulya_rifki" else "narrator_%d" % _scene_idx
+		am.stop_voice()
+		am.play_voice(voice_id)
 
 	_rebuild_showcase(not instant_text)
 
 	if _type_tween and _type_tween.is_valid():
 		_type_tween.kill()
-	dialogue_text.text = String(sc["text"])
+	dialogue_text.text = _caption()
 	if instant_text:
 		dialogue_text.visible_ratio = 1.0
 	else:
@@ -193,6 +231,8 @@ func _start_bg_motion(idx: int) -> void:
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	if vp.x < 100.0:
 		vp = Vector2(1280, 720)
+	if SCENES[idx]["id"] == "fulya_rifki":
+		return
 	bg_image.size = vp + Vector2(96.0, 64.0)
 	var start_pos := Vector2(-8.0, -16.0) if (idx % 2 == 0) else Vector2(-78.0, -32.0)
 	var end_pos := Vector2(-78.0, -32.0) if (idx % 2 == 0) else Vector2(-8.0, -16.0)
@@ -208,9 +248,11 @@ func _kill_stage_tweens() -> void:
 
 func _rebuild_showcase(animate: bool) -> void:
 	_kill_stage_tweens()
-	_truck_sprite = null
-	_truck_lane = null
+	if is_instance_valid(_truck_sprite):
+		_truck_sprite.queue_free()
+		_truck_sprite = null
 	for c in stage_showcase.get_children():
+		stage_showcase.remove_child(c)
 		c.queue_free()
 
 	var vp: Vector2 = get_viewport().get_visible_rect().size
@@ -227,13 +269,13 @@ func _rebuild_showcase(animate: bool) -> void:
 			card.add_child(vb)
 			var t := Label.new()
 			t.theme_type_variation = &"BigStatLabel"
-			t.add_theme_font_size_override("font_size", 30 if portrait else 40)
+			t.add_theme_font_size_override("font_size", 27 if portrait else 36)
 			t.text = "Beşiktaş'ta Yeni Bir Başlangıç"
 			t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			vb.add_child(t)
 			var sub := Label.new()
 			sub.theme_type_variation = &"WoodTitleLabel"
-			sub.add_theme_font_size_override("font_size", 20)
+			sub.add_theme_font_size_override("font_size", 18)
 			sub.text = "4 Ortak • 1 Mikoloji Hocası • 2 Balkon Rafı"
 			sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			vb.add_child(sub)
@@ -275,44 +317,16 @@ func _rebuild_showcase(animate: bool) -> void:
 			stage_showcase.add_child(grid)
 
 		"fulya_rifki":
-			var vb := VBoxContainer.new()
-			vb.add_theme_constant_override("separation", 10)
-			vb.alignment = BoxContainer.ALIGNMENT_CENTER
-			var p_sz := Vector2(124, 124) if portrait else Vector2(168, 168)
-			var r_card := _make_portrait_card(TEX_RIFKI, "Kral Rıfkı", "Fulya Hal Patronu", p_sz)
-			var center_card := CenterContainer.new()
-			center_card.add_child(r_card)
-			vb.add_child(center_card)
-
-			var lane_w: float = minf(vp.x - 48.0, 440.0 if portrait else 740.0)
-			var lane_h: float = 98.0 if portrait else 128.0
-			var lane := Control.new()
-			lane.custom_minimum_size = Vector2(lane_w, lane_h)
-			lane.clip_contents = true
-			lane.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_truck_lane = lane
-
-			var truck := TextureRect.new()
-			truck.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			truck.texture = TEX_TRUCK
-			truck.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			truck.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			var t_sz := Vector2(138, 108) if portrait else Vector2(176, 138)
-			truck.size = t_sz
-			truck.position = Vector2(20.0, maxf(0.0, (lane_h - t_sz.y) * 0.5))
-			truck.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			lane.add_child(truck)
-			_truck_sprite = truck
-			vb.add_child(lane)
-			stage_showcase.add_child(vb)
-
-			if animate:
-				truck.position.x = -t_sz.x
-				var tw := create_tween()
-				tw.tween_property(truck, "position:x", lane_w - t_sz.x - 16.0, 3.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-				_stage_tweens.append(tw)
-			else:
-				truck.position.x = roundf((lane_w - t_sz.x) * 0.5)
+			# Portre solda (telefonda üstte), kamyon harita dokusuyla aynı uzayda.
+			var card := _make_portrait_card(TEX_RIFKI, "Kral Rıfkı", "Fulya Hal Patronu", Vector2(124, 124) if portrait else Vector2(168, 168))
+			var holder := Control.new()
+			holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			holder.add_child(card)
+			card.size = card.get_combined_minimum_size()
+			var offset := Vector2(0, -vp.y * 0.13) if portrait else Vector2(-vp.x * 0.28, 0)
+			card.position = (offset - card.size * 0.5).round()
+			stage_showcase.add_child(holder)
+			_show_hal_truck(vp, portrait, animate)
 
 		"balcony_start":
 			var frame := PanelContainer.new()
@@ -323,8 +337,8 @@ func _rebuild_showcase(animate: bool) -> void:
 
 			var blbl := Label.new()
 			blbl.theme_type_variation = &"WoodTitleLabel"
-			blbl.add_theme_font_size_override("font_size", 20)
-			blbl.text = "Kendi Evimiz • Balkonda 2 Raf + İlk Hazır Kompost"
+			blbl.add_theme_font_size_override("font_size", 18)
+			blbl.text = "İki raf, bir poşet, dört ortak"
 			blbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			blbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			wrap.add_child(blbl)
@@ -360,6 +374,28 @@ func _rebuild_showcase(animate: bool) -> void:
 					_stage_tweens.append(tw)
 			card.add_child(row)
 			stage_showcase.add_child(frame)
+
+func _show_hal_truck(vp: Vector2, portrait: bool, animate: bool) -> void:
+
+	var size_px := bg_image.texture.get_size()
+	var zoom := maxf(vp.x / size_px.x, vp.y / size_px.y) * (1.04 if portrait else 1.16)
+	bg_image.size = (size_px * zoom).ceil()
+	var focus := Vector2(0.45, 0.55) if portrait else Vector2(0.46, 0.58)
+	bg_image.position = (vp * Vector2(0.5, 0.52) - bg_image.size * focus).clamp(vp - bg_image.size, Vector2.ZERO).round()
+	_truck_sprite = Sprite2D.new()
+	_truck_sprite.texture = TEX_TRUCK
+	_truck_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_truck_sprite.scale = Vector2.ONE * (size_px.x * zoom * 0.105 / TEX_TRUCK.get_width())
+	bg_image.add_child(_truck_sprite)
+	var wheel_offset := Vector2(0, TEX_TRUCK.get_height() * _truck_sprite.scale.y * 0.34)
+	var start := Vector2(0.379, 0.665) * bg_image.size - wheel_offset
+	var stop := (Vector2(0.473, 0.583) if portrait else Vector2(0.611, 0.456)) * bg_image.size - wheel_offset
+	_truck_sprite.flip_h = true
+	_truck_sprite.position = start if animate else stop
+	if animate:
+		var tw := create_tween()
+		tw.tween_property(_truck_sprite, "position", stop, 4.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		_stage_tweens.append(tw)
 
 func _make_portrait_card(tex: Texture2D, title_txt: String, sub_txt: String, img_size: Vector2) -> PanelContainer:
 	var card := PanelContainer.new()
@@ -421,6 +457,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_advance_pressed() -> void:
 	if _transitioning:
 		return
+	var now := Time.get_ticks_msec()
+	if now - _last_press < 220:
+		return
+	_last_press = now
 	if dialogue_text.visible_ratio < 0.99:
 		if _type_tween and _type_tween.is_valid():
 			_type_tween.kill()
@@ -435,12 +475,19 @@ func _finish_intro() -> void:
 	if _transitioning:
 		return
 	_transitioning = true
-	GameState.mark_intro_seen()
+	_opening.kill()
+	next_btn.disabled = true
+	skip_btn.disabled = true
+	if get_tree().root.has_node("AudioManager"):
+		var am = get_tree().root.get_node("AudioManager")
+		if am.has_method("stop_voice"):
+			am.stop_voice()
 	fade_rect.visible = true
 	fade_rect.modulate = Color(1, 1, 1, 0)
 	var tw := create_tween()
 	tw.tween_property(fade_rect, "modulate:a", 1.0, 0.35)
 	tw.tween_callback(func():
+		GameState.mark_intro_seen()
 		get_tree().change_scene_to_file(MAIN_SCENE)
 	)
 

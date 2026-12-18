@@ -5,7 +5,7 @@
 
 [node name="SeedWheelPopup" type="PanelContainer"]
 visible = false
-custom_minimum_size = Vector2(460, 340)
+texture_filter = 1
 offset_right = 460.0
 offset_bottom = 340.0
 script = ExtResource("1_script")
@@ -53,21 +53,29 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"InkBoldLabel"
-text = "Altın Buğday Samanı (58 TL)"
-clip_text = true
+autowrap_mode = 3
+horizontal_alignment = 1
 
 [node name="NextSubBtn" type="Button" parent="VBox/SubBar/HBox"]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 text = ">"
 
-[node name="Scroll" type="ScrollContainer" parent="VBox"]
+[node name="Species" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
-size_flags_vertical = 3
 
-[node name="WheelGrid" type="GridContainer" parent="VBox/Scroll"]
+[node name="Previous" type="Button" parent="VBox/Species"]
+custom_minimum_size = Vector2(48,48)
+layout_mode = 2
+size_flags_vertical = 4
+text = "<"
+
+[node name="WheelGrid" type="GridContainer" parent="VBox/Species"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
-columns = 2
+
+[node name="Next" type="Button" parent="VBox/Species"]
+custom_minimum_size = Vector2(48,48)
+layout_mode = 2
+size_flags_vertical = 4
+text = ">"

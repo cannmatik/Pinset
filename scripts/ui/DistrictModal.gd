@@ -27,12 +27,24 @@ const PATH_RIFKI_PORTRAIT := "res://assets/ui/kral_rifki_portre_pixel.png"
 @onready var open_market_btn: Button = $VBox/Scroll/Body/CompareCard/VBox/ActionRow/OpenMarketBtn
 @onready var contracts_box: VBoxContainer = $VBox/Scroll/Body/ContractsBox
 
+var _shop_node := -1
+var _neighborhood := TextureRect.new()
 var _district_id: String = "ihlamurdere"
 var _contract_buttons: Array[Button] = []
 var _rifki_tex: Texture2D = null
 
 func _ready() -> void:
 	TouchScrollHelper.attach($VBox/Scroll)
+	_neighborhood.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_neighborhood.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_neighborhood.custom_minimum_size.y = 188
+	_neighborhood.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$VBox/Scroll/Body.add_child(_neighborhood)
+	$VBox/Scroll/Body.move_child(_neighborhood, 0)
+	EventBus.partner_place_changed.connect(func(cid, _place):
+		if visible and cid == "sude":
+			refresh()
+	)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	close_btn.pressed.connect(func(): close_requested.emit())
 	unlock_btn.pressed.connect(_on_unlock_pressed)
@@ -77,7 +89,14 @@ func _sync_responsive_layout() -> void:
 	if rifki_portrait != null:
 		rifki_portrait.custom_minimum_size = Vector2(96, 96) if compact else Vector2(128, 128)
 
-func open_for_district(dist_id: String) -> void:
+func open_for_district(dist_id: String, target: int = -1) -> void:
+	_shop_node = target
+	_neighborhood.visible = dist_id in ["koyici", "ortakoy"]
+	if _neighborhood.visible:
+		_neighborhood.texture = load("res://assets/map/" + dist_id + ".png")
+	$VBox/Scroll.scroll_vertical = 0
+	$VBox/Scroll/Body.move_child(contracts_box, 2 if target != -1 else -1)
+	compare_card.visible = target == -1
 	_district_id = dist_id
 	_sync_responsive_layout()
 	refresh()
@@ -196,13 +215,13 @@ func _rebuild_district_contracts(unlocked: bool, founded: bool) -> void:
 
 	var matching: Array = []
 	for ct in GameData.besiktas_db.get("b2b_contracts", []):
-		if String(ct.get("district", "")) == _district_id:
+		if String(ct.get("district", "")) == _district_id and (_shop_node == -1 or int(ct.get("target_node", -1)) == _shop_node):
 			matching.append(ct)
 	if matching.is_empty():
 		return
 
 	var hdr := Label.new()
-	hdr.text = "Bu Bölgedeki Şef & İhracat Siparişleri"
+	hdr.text = "Bölge siparişleri" if _shop_node == -1 else "Esnafın siparişi"
 	hdr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	contracts_box.add_child(hdr)
 
@@ -216,7 +235,7 @@ func _rebuild_district_contracts(unlocked: bool, founded: bool) -> void:
 		var ct_id: String = String(ct.get("id", ""))
 		var mid: String = String(ct.get("mushroom", "oyster"))
 		var req_kg: float = float(ct.get("kg", 0))
-		var have_kg: float = snappedf(float(GameState.inventory_kg.get(mid, 0.0)), 0.1)
+		var have_kg := float(GameState.inventory_kg.get(mid, 0.0))
 		var m_name: String = String(GameData.mushroom_by_id.get(mid, {}).get("ui", {}).get("name", mid))
 
 		var card := PanelContainer.new()
@@ -235,13 +254,14 @@ func _rebuild_district_contracts(unlocked: bool, founded: bool) -> void:
 
 		var sub := Label.new()
 		sub.theme_type_variation = &"InkMutedLabel"
-		sub.text = m_name + ": " + str(int(req_kg)) + " kg • " + str(float(ct.get("price_mult", 1.5))) + "x Prim"
+		sub.text = "%d kg %s • %d TL" % [req_kg,m_name,GameState.contract_payout(ct)]
 		sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		info.add_child(sub)
 		row.add_child(info)
 
 		var btn := Button.new()
 		btn.custom_minimum_size = Vector2(126, 48)
+		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		btn.focus_mode = Control.FOCUS_ALL
 		if not unlocked:
 			btn.icon = TEX_LOCK
@@ -251,16 +271,23 @@ func _rebuild_district_contracts(unlocked: bool, founded: bool) -> void:
 			btn.icon = TEX_LOCK
 			btn.text = "Şirket (Sv.3)"
 			btn.disabled = true
+		elif ct_id == "c_saray" and GameState.story.visits(18) < 3:
+			btn.text = "Şef Selin • Güven 2"
+			btn.disabled = true
+		elif not GameState.partner_is_inside("sude") or GameState.sude_tour_active:
+			btn.text = "Sude yolda"
+			btn.disabled = true
 		elif have_kg >= req_kg:
 			btn.theme_type_variation = &"GreenButton"
 			btn.text = "Teslim Et"
 			btn.pressed.connect(func():
 				if GameState.deliver_contract(ct_id):
 					close_requested.emit()
+					EventBus.follow_sude_requested.emit()
 			)
 			_contract_buttons.append(btn)
 		else:
-			btn.text = str(have_kg) + "/" + str(int(req_kg)) + " kg"
+			btn.text = GameState.missing_kg(req_kg-have_kg)
 			btn.disabled = true
 		row.add_child(btn)
 		contracts_box.add_child(card)
@@ -311,6 +338,7 @@ func _on_dispatch_pressed() -> void:
 		EventBus.courier_dispatched.emit(_district_id, GameState.get_district_center_node(_district_id), "Sude Tadım Turu: " + d_name, 0)
 		EventBus.toast_requested.emit("Sude " + d_name + " sokaklarına tadım turuna çıktı!", "info")
 	close_requested.emit()
+	EventBus.follow_sude_requested.emit()
 
 func _on_open_market_pressed() -> void:
 	EventBus.drawer_requested.emit("market")

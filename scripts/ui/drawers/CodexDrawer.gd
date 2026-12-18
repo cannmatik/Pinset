@@ -9,12 +9,9 @@ const TEX_HEART := preload("res://assets/ui/icons/icon_heart_raisa.png")
 const TEX_RD := preload("res://assets/ui/icons/icon_rd_flask.png")
 const TEX_RAISA_STARDEW := preload("res://assets/nano_banana_3/raisa_hoca_stardew_portre_2k.jpg")
 
-const SUBTABS := [
-	{"id": "raisa", "label": "Raisa'nın Panosu"},
-	{"id": "mushrooms", "label": "Mantarlar (10)"},
-	{"id": "substrates", "label": "Harçlar (7)"},
-	{"id": "crises", "label": "Küfler & Tuzaklar (10)"}
-]
+var expanded_group := ""
+var entry_key_filter := ""
+var page_area := ""
 
 @onready var rd_val: Label = $VBox/Header/RdPill/HBox/Val
 @onready var heart_val: Label = $VBox/Header/HeartPill/HBox/Val
@@ -22,8 +19,10 @@ const SUBTABS := [
 @onready var sub_tabs: HFlowContainer = $VBox/SubTabs
 @onready var content: VBoxContainer = $VBox/Scroll/Content
 
-var _active_subtab: String = "raisa"
-var _tab_buttons: Dictionary = {}
+var _active_subtab: String = "story"
+var _story_id := -1
+var voice_index := 2
+var history_page := -1
 var _compact: bool = false
 var _wide: bool = false
 
@@ -35,60 +34,120 @@ func _ready() -> void:
 	EventBus.quest_completed.connect(func(_q): if visible: refresh())
 	EventBus.codex_entry_read.connect(func(_e, _r): if visible: refresh())
 	EventBus.inventory_changed.connect(func(): if visible: refresh())
-	_build_subtabs()
+	EventBus.partner_place_changed.connect(func(cid, _place):
+		if visible and cid == "sude" and _active_subtab == "story":
+			call_deferred("refresh")
+	)
+	var sections := {-1:"Görevler",-6:"Hikâyeler",-2:"Tedarik",-7:"Arşiv"}
+	for page in sections:
+		var tab := Button.new()
+		tab.text = sections[page]
+		tab.custom_minimum_size = Vector2(108,48)
+		tab.set_meta("page",page)
+		tab.pressed.connect(func():
+			EventBus.lesson_action.emit("codex")
+			expanded_group = ""
+			open_story(page))
+		sub_tabs.add_child(tab)
+	visibility_changed.connect(func():
+		if not visible:
+			_active_subtab = "story"
+			_story_id = -1
+			expanded_group = ""
+			entry_key_filter = ""
+			page_area = ""
+			$VBox/Scroll.scroll_vertical = 0)
 	refresh()
+
+func open_story(id: int = -1) -> void:
+	if _story_id != id:
+		expanded_group = ""
+		history_page = -1
+	_story_id = id
+	$VBox/Scroll.scroll_vertical = 0
+	set_subtab("story")
+
+func lesson_topic() -> String:
+	if _active_subtab != "story": return _active_subtab if _active_subtab == "raisa" else ""
+	if _story_id >= 0: return "trust"
+	return {-1:"codex",-2:"supply",-3:"trust",-4:"chapter",-5:"phone"}.get(_story_id,"")
 
 func set_subtab(tab_id: String) -> void:
 	_active_subtab = tab_id
+	$VBox/Scroll.scroll_vertical = 0
 	refresh()
+	if visible: EventBus.lesson_requested.emit(lesson_topic())
 
 func apply_responsive(viewport_size: Vector2) -> void:
 	_compact = PlatformService.is_compact_width(viewport_size)
 	_wide = (not _compact) and viewport_size.x >= 960.0
 	if not is_node_ready():
 		return
-	var tab_h: float = 40.0 if _wide else 48.0
-	for b in _tab_buttons.values():
-		b.custom_minimum_size = Vector2(0, tab_h)
 	content.add_theme_constant_override("separation", 6 if _wide else 10)
 	if visible:
 		refresh()
 
-func _build_subtabs() -> void:
-	for c in sub_tabs.get_children():
-		c.queue_free()
-	_tab_buttons.clear()
+func open_entry(section: String,key: String) -> void:
+	entry_key_filter = key
+	set_subtab(section)
 
-	var btns: Array[Button] = []
-	for t in SUBTABS:
-		var tid: String = String(t["id"])
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(0, 48)
-		b.text = String(t["label"])
-		b.pressed.connect(func():
-			_active_subtab = tid
-			refresh()
-		)
-		sub_tabs.add_child(b)
-		_tab_buttons[tid] = b
-		btns.append(b)
+func history_turn(index: int) -> void:
+	history_page = index
+	$VBox/Scroll.scroll_vertical = 0
+	refresh()
 
-	for i in range(btns.size()):
-		btns[i].focus_neighbor_left = btns[(i - 1 + btns.size()) % btns.size()].get_path()
-		btns[i].focus_neighbor_right = btns[(i + 1) % btns.size()].get_path()
+func expand(group: String) -> void:
+	history_page = -1
+	if group.begins_with("story_"): $VBox/Scroll.scroll_vertical = 0
+	expanded_group = "" if expanded_group == group else group
+	if expanded_group != "": EventBus.lesson_action.emit("codex")
+	refresh()
+
+func open_area(area: String) -> void:
+	page_area = area
+	open_story(-4)
+
+func _tabs() -> void:
+	var current := -1
+	if _active_subtab in ["mushrooms","substrates","crises"] or _story_id == -7: current = -7
+	elif _story_id in [-5,-6,-8]: current = -6
+	elif _story_id == -2: current = -2
+	var shown: Array[Button] = []
+	for tab: Button in sub_tabs.get_children():
+		var id := int(tab.get_meta("page"))
+		tab.visible = id != -2 or GameState.progression.allows("supply")
+		tab.theme_type_variation = &"ActiveTabButton" if current == id else &"WoodButton"
+		if tab.visible: shown.append(tab)
+	for i in shown.size():
+		shown[i].focus_neighbor_left = shown[i-1].get_path()
+		shown[i].focus_neighbor_right = shown[(i+1)%shown.size()].get_path()
+		shown[i].focus_neighbor_top = close_btn.get_path()
+		if shown[i].theme_type_variation == &"ActiveTabButton": close_btn.focus_neighbor_bottom = shown[i].get_path()
+	$VBox/Header/Title.text = "Beşiktaş  %%%d" % GameState.story.progress() if _active_subtab == "story" else "Defter"
 
 func refresh() -> void:
+	_tabs()
 	rd_val.text = str(GameState.rd_points) + " Ar-Ge"
 	heart_val.text = str(GameState.raisa_score)
 
-	for tid in _tab_buttons.keys():
-		var b: Button = _tab_buttons[tid]
-		b.theme_type_variation = &"ActiveTabButton" if tid == _active_subtab else &"WoodButton"
-
 	for c in content.get_children():
+		content.remove_child(c)
 		c.queue_free()
 
+	$VBox/Header/RdPill.visible = _active_subtab != "story"
+	$VBox/Header/HeartPill.visible = _active_subtab == "raisa"
+	if _active_subtab != "story":
+		var back := Button.new()
+		back.theme_type_variation = &"WoodButton"
+		back.text = "<  Deftere dön"
+		back.custom_minimum_size.y = 48
+		back.pressed.connect(open_story.bind(-1))
+		content.add_child(back)
 	match _active_subtab:
+		"story":
+			var page = preload("res://scripts/ui/drawers/StoryBook.gd").new()
+			content.add_child(page)
+			page.build(self, _story_id)
 		"raisa":
 			_build_raisa_board()
 		"mushrooms":
@@ -99,9 +158,7 @@ func refresh() -> void:
 			_build_crises_codex()
 
 func _build_raisa_board() -> void:
-	var raisa_def: Dictionary = GameData.character_by_id.get("raisa_hoca", {})
 	var tier_d: Dictionary = GameState.get_raisa_tier()
-	var quotes: Array = raisa_def.get("ui", {}).get("cozy_quotes", [])
 
 	var intro_card := PanelContainer.new()
 	intro_card.theme_type_variation = &"ParchmentCard"
@@ -137,12 +194,6 @@ func _build_raisa_board() -> void:
 	tier_perk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_child(tier_perk)
 
-	if not quotes.is_empty():
-		var q_lbl := Label.new()
-		q_lbl.theme_type_variation = &"InkMutedLabel"
-		q_lbl.text = "\"" + String(quotes[0]) + "\""
-		q_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		info.add_child(q_lbl)
 
 	var q_header := Label.new()
 	q_header.text = "Abbasağa Serası Görev Panosu (4 Görev)"
@@ -156,7 +207,7 @@ func _build_raisa_board() -> void:
 	content.add_child(grid)
 
 	var quest_btns: Array[Button] = []
-	var btn_h: float = 38.0 if _wide else 48.0
+	const btn_h := 48.0
 	for q in GameData.besiktas_db.get("raisa_quests", []):
 		var qid: String = String(q.get("id", ""))
 		var done: bool = GameState.completed_quests.get(qid, false)
@@ -230,6 +281,7 @@ func _build_mushrooms_codex() -> void:
 		var stars: Dictionary = ui_d.get("stars", {})
 		var unlocked: bool = GameState.is_mushroom_unlocked(mid)
 		var entry_key := "m_" + mid
+		if entry_key_filter != entry_key: continue
 		var is_read: bool = GameState.read_codex_entries.get(entry_key, false)
 
 		var card := PanelContainer.new()
@@ -245,7 +297,7 @@ func _build_mushrooms_codex() -> void:
 		vbox.add_child(top_row)
 
 		var ico := TextureRect.new()
-		var ico_path := "res://assets/ui/mushrooms/" + mid + ".png"
+		var ico_path := GameData.mushroom_icon_path(mid)
 		if ResourceLoader.exists(ico_path):
 			ico.texture = load(ico_path)
 		ico.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -296,7 +348,7 @@ func _build_mushrooms_codex() -> void:
 			vbox.add_child(ok_lbl)
 		else:
 			var read_btn := Button.new()
-			read_btn.custom_minimum_size = Vector2(0, 38 if _wide else 48)
+			read_btn.custom_minimum_size = Vector2(0, 48)
 			read_btn.theme_type_variation = &"GreenButton"
 			read_btn.text = "Bilim Notunu Oku (+5 Ar-Ge)"
 			read_btn.pressed.connect(func():
@@ -320,6 +372,7 @@ func _build_substrates_codex() -> void:
 		var stars: Dictionary = ui_d.get("stars", {})
 		var is_active: bool = GameState.active_substrate == sid
 		var entry_key := "s_" + sid
+		if entry_key_filter != entry_key: continue
 		var is_read: bool = GameState.read_codex_entries.get(entry_key, false)
 
 		var card := PanelContainer.new()
@@ -371,14 +424,16 @@ func _build_substrates_codex() -> void:
 		_add_star_row(vbox, "Temizlik:", int(stars.get("cleanliness", 3)))
 
 		var use_btn := Button.new()
-		use_btn.custom_minimum_size = Vector2(0, 38 if _wide else 48)
+		use_btn.custom_minimum_size = Vector2(0, 48)
 		if is_active:
 			use_btn.theme_type_variation = &"ActiveTabButton"
 			use_btn.icon = TEX_CHECK
 			use_btn.text = "Aktif Harç"
 			use_btn.disabled = true
 		else:
-			use_btn.text = "Aktif Harç Olarak Seç"
+			use_btn.text = "Uygun türlerde kullan"
+			use_btn.disabled = int(GameData.substrate_by_id[sid].min_compost_lv)>GameState.facility_level
+			if use_btn.disabled: use_btn.text = "Tesis %d gerekli" % GameData.substrate_by_id[sid].min_compost_lv
 			use_btn.pressed.connect(func():
 				GameState.set_active_substrate(sid)
 				refresh()
@@ -394,7 +449,7 @@ func _build_substrates_codex() -> void:
 			vbox.add_child(note_lbl)
 		else:
 			var read_btn := Button.new()
-			read_btn.custom_minimum_size = Vector2(0, 38 if _wide else 48)
+			read_btn.custom_minimum_size = Vector2(0, 48)
 			read_btn.theme_type_variation = &"GreenButton"
 			read_btn.text = "Bilim Notunu Oku (+5 Ar-Ge)"
 			read_btn.pressed.connect(func():
@@ -416,6 +471,7 @@ func _build_crises_codex() -> void:
 		var cr_id: String = String(cr.get("id", ""))
 		var is_false: bool = bool(cr.get("is_false_alarm", false))
 		var entry_key := "c_" + cr_id
+		if entry_key_filter != entry_key: continue
 		var is_read: bool = GameState.read_codex_entries.get(entry_key, false)
 
 		var card := PanelContainer.new()
@@ -461,7 +517,7 @@ func _build_crises_codex() -> void:
 			vbox.add_child(ok_lbl)
 		else:
 			var read_btn := Button.new()
-			read_btn.custom_minimum_size = Vector2(0, 38 if _wide else 48)
+			read_btn.custom_minimum_size = Vector2(0, 48)
 			read_btn.theme_type_variation = &"GreenButton"
 			read_btn.text = "Teşhis Notunu Oku (+5 Ar-Ge)"
 			read_btn.pressed.connect(func():
@@ -477,7 +533,7 @@ func _build_crises_codex() -> void:
 
 func _create_codex_grid() -> GridContainer:
 	var grid := GridContainer.new()
-	grid.columns = 1 if _compact else (3 if _wide else 2)
+	grid.columns = 1
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 6 if _wide else 8)
 	grid.add_theme_constant_override("v_separation", 6 if _wide else 8)

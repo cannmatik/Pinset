@@ -1,0 +1,235 @@
+{
+  "ihlamurdere": [
+    [
+      "İki raf bir balkon",
+      "Raisa Hoca",
+      "İlk sepeti beraber dolduralım.",
+      "harvest",
+      1
+    ],
+    [
+      "Komşu siftahı",
+      "Sude",
+      "İlk dükkândan para geldiğinde çayı ben ısmarlıyorum.",
+      "sales",
+      1
+    ],
+    [
+      "Sahanın müdavimleri",
+      "Tarık",
+      "Antrenmandan sonra herkes bizim büfeye uğruyor.",
+      "trust",
+      3,
+      2
+    ],
+    [
+      "Seranın kapısı",
+      "Raisa Hoca",
+      "Ders için ilk numuneleri panoma bırakır mısın?",
+      "friend",
+      20
+    ],
+    [
+      "Balkona sığmıyoruz",
+      "Doğaç",
+      "Dört rafı nereye kuracağız, salona mı?",
+      "level",
+      2
+    ]
+  ],
+  "koyici": [
+    [
+      "Çarşı bizi duysun",
+      "Melek",
+      "Kartal’ın orada iki lokantaya uğra, adın duyulsun.",
+      "district",
+      4
+    ],
+    [
+      "Çadırın anahtarı",
+      "Can",
+      "Çadırı kurunca ilk tabelayı ben asacağım.",
+      "level",
+      3
+    ],
+    [
+      "Fatura kesebiliyor musun?",
+      "Volkan",
+      "Balıkçıların düzenli çalışabilmesi için şirket lazım.",
+      "company",
+      1
+    ],
+    [
+      "Balığın yanına",
+      "Volkan",
+      "İlk altı kiloyu tezgâhtaki komşularla paylaşacağım.",
+      "contract",
+      1,
+      "c_balikcilar"
+    ],
+    [
+      "Uzun masa",
+      "Meltem",
+      "Kartal’ın oradaki meyhanelere üç akşamlık sipariş lazım.",
+      "contract",
+      3,
+      "c_meyhaneler"
+    ]
+  ],
+  "akaretler": [
+    [
+      "Sıraevlerde prova",
+      "Suna",
+      "Açılış gecesinde menüyü sana emanet edelim.",
+      "district",
+      6
+    ],
+    [
+      "Şefin notu",
+      "Defne",
+      "Müdavimler artık mantarın nereden geldiğini soruyor.",
+      "trust",
+      5,
+      11
+    ],
+    [
+      "Sıcak servis",
+      "Bora",
+      "İki servislik şitake siparişimi bekliyorum.",
+      "contract",
+      2,
+      "c_umami_ramen"
+    ],
+    [
+      "Bir kat daha",
+      "Doğa",
+      "Ranzalı seraya taşınırsak şefleri bekletmeyiz.",
+      "level",
+      4
+    ],
+    [
+      "Sokağın imzası",
+      "Deniz",
+      "Bu sokaktaki her masada senden bir şey olsun.",
+      "district",
+      18
+    ]
+  ],
+  "meydan_iskele": [
+    [
+      "İlk vapur",
+      "Gül",
+      "Sabah vapurunu kaçırmadan uğra.",
+      "district",
+      3
+    ],
+    [
+      "Kaptanın sofrası",
+      "Naci",
+      "Vapur mutfağında seni bekliyorum.",
+      "trust",
+      4,
+      55
+    ],
+    [
+      "Maç çıkışı",
+      "Aziz",
+      "İskeledeki kalabalığı birlikte doyururuz.",
+      "district",
+      10
+    ],
+    [
+      "Karşı yaka",
+      "Sude",
+      "Kasaları vapura yükledik. Düzenli sevkiyat istiyorlar.",
+      "trust",
+      8,
+      55
+    ],
+    [
+      "Son sefer",
+      "Naci",
+      "İskelenin müdavimleri bizi bekliyor.",
+      "district",
+      22
+    ]
+  ],
+  "fulya_hal": [
+    [
+      "Halden bir teklif",
+      "Rıfkı",
+      "Şirketini kurmuşsun. Bakalım senden kaç kasa çıkar?",
+      "company",
+      1
+    ],
+    [
+      "Bereket Tedarik",
+      "Doğaç",
+      "Üç iyi teslimatın ardından bir sorun çıktı. Şu fişleri biriktirelim.",
+      "evidence",
+      1
+    ],
+    [
+      "Faturadaki mühür",
+      "Raisa Hoca",
+      "Can, şu faturayı bir daha getir bakayım. Ben bu mühürü bir yerden tanıyorum.",
+      "friend",
+      40
+    ],
+    [
+      "Yanlışlıkla açık kalan hat",
+      "Rıfkı",
+      "Efendim patron? Yok, faturayı görmediler. Ne? Raisa Hoca mı?",
+      "investigate",
+      1
+    ],
+    [
+      "Kendi ayaklarımızın üstünde",
+      "Raisa Hoca",
+      "Muhittin... Demek hâlâ aynı numaralar. Üç partiyi kendiniz hazırlayın.",
+      "independent",
+      3
+    ]
+  ],
+  "ortakoy": [
+    [
+      "Yokuşun sonunda",
+      "Jale",
+      "Atölyeden inerken pastaneye de uğra.",
+      "trust",
+      3,
+      28
+    ],
+    [
+      "Sarayın arka kapısı",
+      "Şef Selin",
+      "Önce küçük siparişlerle birbirimizi tanıyalım.",
+      "trust",
+      5,
+      18
+    ],
+    [
+      "Boğaz’da davet",
+      "Şef Selin",
+      "Bu akşam davette bizim menü var. Saray siparişlerini unutma.",
+      "contract",
+      3,
+      "c_saray"
+    ],
+    [
+      "Terasın yıldızları",
+      "Sarp",
+      "İskele Terası’nda akşam servisini sana emanet ediyorum.",
+      "contract",
+      4,
+      "c_teras"
+    ],
+    [
+      "Beşiktaş sofrası",
+      "Sude",
+      "Tüm semti aynı sofraya oturtalım. Bu kez mutfak biziz.",
+      "district",
+      35
+    ]
+  ]
+}

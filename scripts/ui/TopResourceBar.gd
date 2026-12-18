@@ -55,9 +55,22 @@ var _compact_mode: bool = false
 var _tier: int = 2
 
 func _ready() -> void:
+	EventBus.progression_changed.connect(_refresh_scene_switch_label)
+	EventBus.partner_place_changed.connect(func(id,_place):
+		if id == "sude": _refresh_scene_switch_label())
+	EventBus.facility_upgraded.connect(func(_lv): _refresh_scene_switch_label())
 	scene_switch_btn.pressed.connect(_on_scene_switch_pressed)
 	speed_btn.pressed.connect(_on_speed_pressed)
 	settings_btn.pressed.connect(func(): EventBus.settings_requested.emit())
+	cash_pill.mouse_filter = Control.MOUSE_FILTER_STOP
+	cash_pill.focus_mode = Control.FOCUS_ALL
+	cash_pill.tooltip_text = "Kasa • Günlük giderler ve Rıfkı"
+	cash_pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	cash_pill.gui_input.connect(func(event):
+		if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed) or event.is_action_pressed("ui_accept"):
+			cash_pill.accept_event()
+			EventBus.cashbook_requested.emit(false)
+	)
 	comfort_pill.mouse_filter = Control.MOUSE_FILTER_STOP
 	comfort_pill.focus_mode = Control.FOCUS_ALL
 	comfort_pill.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -77,7 +90,7 @@ func _ready() -> void:
 
 func _setup_focus_chain() -> void:
 	var items: Array[Control] = []
-	for c in [comfort_pill, scene_switch_btn, speed_btn, settings_btn]:
+	for c in [cash_pill, comfort_pill, scene_switch_btn, speed_btn, settings_btn]:
 		if c.visible:
 			items.append(c)
 	for i in range(items.size()):
@@ -100,7 +113,7 @@ func apply_responsive(viewport_size: Vector2) -> void:
 	right_btns.alignment = BoxContainer.ALIGNMENT_END
 
 	# Harita düğmesi mobilde başparmak bölgesine taşınır (alt dock yanı); düğüm node olarak kalır.
-	scene_switch_btn.visible = _tier != 0
+
 	time_ico.visible = _tier == 2
 	comfort_val.visible = _tier == 2
 	if _tier == 0:
@@ -185,17 +198,19 @@ func refresh_speed() -> void:
 		speed_btn.text = "3x"
 
 func _refresh_scene_switch_label() -> void:
+	scene_switch_btn.visible = _tier != 0 and (_is_map_view or GameState.progression.allows("map"))
 	if _is_map_view:
 		scene_switch_btn.icon = TEX_HOME
 		scene_switch_btn.text = "Atölye" if _compact_mode else "Atölyeye Dön"
 	else:
 		scene_switch_btn.icon = TEX_MAP
-		scene_switch_btn.text = "Harita" if _compact_mode else "Beşiktaş Haritası"
+		scene_switch_btn.text = ("Harita" if _compact_mode else "Beşiktaş Haritası") if GameState.partner_is_inside("sude") else "Sude’yi izle"
 
 func _on_scene_switch_pressed() -> void:
 	EventBus.world_view_toggled.emit(not _is_map_view)
 
 func _on_speed_pressed() -> void:
+	if not GameState.active_crisis.is_empty(): return
 	var next_spd: float = 1.0
 	if GameState.game_speed <= 0.0:
 		next_spd = 1.0

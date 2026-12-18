@@ -10,6 +10,7 @@
 		<meta name="apple-mobile-web-app-capable" content="yes">
 		<meta name="mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-title" content="PİNSET">
+		<link rel="manifest" href="/manifest.webmanifest">
 		<link rel="canonical" href="https://pinset.netlify.app/">
 
 		<meta property="og:type" content="website">
@@ -82,6 +83,32 @@ body {
 	pointer-events: none;
 }
 
+#status button, #chrome-open {
+	font: 27px PinsetPixel, monospace;
+	color: #24170e;
+	background: transparent;
+	border: 10px solid transparent;
+	border-image: url('pinset-button.png') 8 fill / 12px stretch;
+	min-height: 56px;
+	padding: 2px 18px;
+	image-rendering: pixelated;
+	cursor: pointer;
+}
+#browser-guide:not([hidden]) { display:grid;justify-items:center;gap:8px;max-width:min(420px,94vw);text-align:center }
+#browser-guide strong {color:#ffc344;font-size:27px}
+#browser-guide #copy-link,#browser-guide #stay {font-size:20px;min-height:48px}
+#browser-guide #stay {border:0;background:none;color:#f6e7c1;text-decoration:underline}
+#chrome-open {box-sizing:border-box;text-decoration:none}
+#link-value {font:20px PinsetPixel,monospace;max-width:88vw}
+#status p {max-width:min(390px,94vw)}
+#status button:focus-visible {outline: 3px solid #ffdf86}
+#status button:active {transform:translateY(2px)}
+#status p, #previous { margin: 0; max-width: 94vw; font-size: 20px; text-align:center; color:#f6e7c1 }
+#status #install { font-size:20px; min-height:48px }
+#status {gap: 12px; padding: env(safe-area-inset-top) 0 calc(36px + env(safe-area-inset-bottom)); overflow:auto;}
+#status-splash { min-height: 0; flex-shrink: 1; }
+@media (max-height:480px){#status{gap:5px} #status-footer{display:none}}
+
 #status-splash {
 	display: block;
 	width: min(460px, 82vw);
@@ -143,7 +170,7 @@ body {
 	right: 0;
 	bottom: calc(14px + env(safe-area-inset-bottom, 0px));
 	text-align: center;
-	font-size: 15px;
+	font-size: 20px;
 	letter-spacing: 1px;
 	color: #a98757;
 }
@@ -167,12 +194,24 @@ body {
 				<div id="status-bar"><div id="status-bar-fill"></div></div>
 				<div id="status-label">PİNSET hazırlanıyor... %0</div>
 			</div>
-			<div id="status-notice"></div>
-			<div id="status-footer">Pinset by Can Matik v1.2.0</div>
+			<div id="status-notice" role="alert"></div>
+			<section id="browser-guide" hidden>
+				<strong id="browser-title"></strong>
+				<p id="browser-tip"></p>
+				<a id="chrome-open" hidden>Chrome’da aç</a>
+				<button type="button" id="copy-link">Bağlantıyı kopyala</button>
+				<input id="link-value" aria-label="Oyun bağlantısı" readonly hidden>
+				<button type="button" id="stay">Burada devam et</button>
+			</section>
+			<button type="button" id="install" hidden>Ana ekrana ekle</button>
+			<p id="ios" hidden>Paylaş → Ana Ekrana Ekle. Ardından PİNSET simgesinden indir.</p>
+			<button type="button" id="download" hidden>Oyunu indir ve oyna</button>
+			<p id="download-info" hidden></p>
+			<a id="previous" href="/?offline=1" hidden>Önceki sürümü aç</a>
+			<button type="button" id="sound-start" hidden>Oyuna başla</button>
+			<div id="status-footer">Pinset by Can Matik v1.5.1</div>
 		</div>
 
-		<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-		<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 		<script>
 (function () {
 	const state = {
@@ -192,7 +231,28 @@ body {
 
 	let auth = null;
 	let initialized = false;
-	let retriedInit = false;
+	let config, loading;
+	let visibleEpoch = 0;
+	document.addEventListener('visibilitychange', () => {
+		if (!document.hidden) visibleEpoch++;
+	});
+	window.addEventListener('pageshow', () => { visibleEpoch++; });
+	function loadSdk(name) {
+		return new Promise((resolve,reject) => {
+			const tag = document.createElement('script');
+			tag.src = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-' + name + '-compat.js';
+			tag.onload = resolve;
+			tag.onerror = reject;
+			document.head.appendChild(tag);
+		});
+	}
+	window.addEventListener('offline', bump);
+	window.addEventListener('online', () => {
+		bump();
+		if (config && !initialized) init(config);
+		else if (auth?.currentUser) syncUser(auth.currentUser, true);
+		else if (auth) auth.signInAnonymously().catch(bump);
+	});
 
 	function bump() {
 		state.stateVersion += 1;
@@ -237,17 +297,15 @@ body {
 		if (initialized) {
 			return;
 		}
-		if (typeof firebase === 'undefined' || !firebase.auth) {
-			if (!retriedInit) {
-				retriedInit = true;
-				setTimeout(function () {
-					init(configJson);
-				}, 150);
-			} else {
-				state.ready = true;
-				state.error = 'Firebase SDK yuklenemedi.';
-				bump();
-			}
+		config = configJson;
+		if (!navigator.onLine) { bump(); return; }
+		if (!window.firebase?.auth) {
+			if (!loading) loading = (window.firebase ? Promise.resolve() : loadSdk('app'))
+				.then(() => loadSdk('auth')).then(() => init(config)).catch(() => {
+					loading = null;
+					state.error = 'Çevrimdışı';
+					bump();
+				});
 			return;
 		}
 		try {
@@ -410,6 +468,8 @@ body {
 		bump();
 		try {
 			await auth.signOut();
+			Object.assign(state,{uid:'', idToken:'', signedIn:false, isGoogle:false, isAnonymous:true, displayName:'', email:'', busy:false});
+			bump();
 		} catch (err) {
 			state.busy = false;
 			state.error = err && err.message ? err.message : String(err);
@@ -436,7 +496,7 @@ body {
 	}
 
 	function getStateJson() {
-		return JSON.stringify(state);
+		return JSON.stringify({...state,online:navigator.onLine,visibleEpoch:document.hidden ? -1 : visibleEpoch});
 	}
 
 	window.pinsetAuth = {
@@ -449,201 +509,24 @@ body {
 	};
 }());
 
-(function () {
-	const contexts = [];
-	let pausedByBg = false;
-
-	function wrapAudioContext(name) {
-		const NativeCtx = window[name];
-		if (typeof NativeCtx !== 'function' || NativeCtx.__pinsetWrapped) {
-			return;
-		}
-		function TrackedAudioContext() {
-			const ctx = Reflect.construct(NativeCtx, arguments, NativeCtx);
-			contexts.push(ctx);
-			return ctx;
-		}
-		TrackedAudioContext.prototype = NativeCtx.prototype;
-		Object.setPrototypeOf(TrackedAudioContext, NativeCtx);
-		TrackedAudioContext.__pinsetWrapped = true;
-		window[name] = TrackedAudioContext;
-	}
-
-	wrapAudioContext('AudioContext');
-	wrapAudioContext('webkitAudioContext');
-
-	function suspendAll() {
-		pausedByBg = true;
-		for (let i = contexts.length - 1; i >= 0; i -= 1) {
-			const ctx = contexts[i];
-			if (!ctx || ctx.state === 'closed') {
-				contexts.splice(i, 1);
-				continue;
-			}
-			if (ctx.state === 'running' && typeof ctx.suspend === 'function') {
-				ctx.suspend().catch(function () {});
-			}
-		}
-	}
-
-	function resumeAll() {
-		if (document.hidden) {
-			return;
-		}
-		pausedByBg = false;
-		for (let i = contexts.length - 1; i >= 0; i -= 1) {
-			const ctx = contexts[i];
-			if (!ctx || ctx.state === 'closed') {
-				contexts.splice(i, 1);
-				continue;
-			}
-			if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
-				ctx.resume().catch(function () {});
-			}
-		}
-	}
-
-	document.addEventListener('visibilitychange', function () {
-		if (document.hidden) {
-			suspendAll();
-		} else {
-			resumeAll();
-		}
-	});
-	window.addEventListener('pagehide', suspendAll);
-	window.addEventListener('pageshow', resumeAll);
-	window.addEventListener('blur', function () {
-		if (document.hidden) {
-			suspendAll();
-		}
-	});
-	window.addEventListener('focus', resumeAll);
-	function resumeOnGesture() {
-		if (pausedByBg && !document.hidden) {
-			resumeAll();
-		}
-	}
-	window.addEventListener('pointerdown', resumeOnGesture, { passive: true });
-	window.addEventListener('touchstart', resumeOnGesture, { passive: true });
-	window.addEventListener('keydown', resumeOnGesture, { passive: true });
-}());
 		</script>
-		<script src="$GODOT_URL"></script>
 		<script>
 const PINSET_CONFIG = $GODOT_CONFIG;
-const PINSET_THREADS = $GODOT_THREADS_ENABLED;
-const engine = new Engine(PINSET_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusBarWrap = document.getElementById('status-bar-wrap');
-	const statusBarFill = document.getElementById('status-bar-fill');
-	const statusLabel = document.getElementById('status-label');
-	const statusNotice = document.getElementById('status-notice');
-
-	const MSG_UNSUPPORTED = 'Tarayıcı bu oyunu çalıştırmak için gereken özellikleri desteklemiyor.\nLütfen güncel bir Chrome, Edge, Firefox veya Safari kullan.';
-	const MSG_FAILURE = 'Oyun yüklenirken bir sorun oluştu.\nSayfayı yenilemeyi dene.';
-
-	let initializing = true;
-	let statusMode = '';
-	let shownPct = 0;
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			initializing = false;
-			statusOverlay.classList.add('fade-out');
-			setTimeout(function () {
-				statusOverlay.remove();
-			}, 700);
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusBarWrap.style.display = mode === 'progress' ? 'flex' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
+// IndexedDB may finish after the tab closes. Keep one synchronous local checkpoint.
+window.pinsetCheckpoint = {
+	read() {
+		try { return localStorage.getItem('pinset.checkpoint.v1') || ''; }
+		catch { return ''; }
+	},
+	write(json) {
+		try {
+			if (json) localStorage.setItem('pinset.checkpoint.v1', json);
+			else localStorage.removeItem('pinset.checkpoint.v1');
+			return true;
+		} catch { return false; }
 	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		text.split('\n').forEach(function (line) {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function setProgress(pct) {
-		pct = Math.max(shownPct, Math.min(100, Math.round(pct)));
-		shownPct = pct;
-		statusBarFill.style.width = pct + '%';
-		statusLabel.textContent = 'PİNSET hazırlanıyor... %' + pct;
-	}
-
-	function displayFailureNotice(err, friendlyText) {
-		console.error(err);
-		setStatusNotice(friendlyText || MSG_FAILURE);
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: PINSET_THREADS,
-	});
-
-	if (missing.length !== 0) {
-		if (PINSET_CONFIG['serviceWorker'] && PINSET_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// Servis çalışanı kurulumu sorunu çözebilir
-			Promise.race([
-				serviceWorkerRegistrationPromise.then(function (registration) {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(function () { return engine.installServiceWorker(); }),
-				new Promise(function (resolve) {
-					setTimeout(function () { resolve(); }, 2000);
-				}),
-			]).then(function () {
-				window.location.reload();
-			}).catch(function (err) {
-				console.error('Error while registering service worker:', err);
-				displayFailureNotice(missing.join('\n'), MSG_UNSUPPORTED);
-			});
-		} else {
-			displayFailureNotice(missing.join('\n'), MSG_UNSUPPORTED);
-		}
-	} else {
-		setStatusMode('progress');
-		setProgress(0);
-		const sizes = PINSET_CONFIG['fileSizes'] || {};
-		let knownTotal = 0;
-		Object.keys(sizes).forEach(function (k) { knownTotal += sizes[k]; });
-		engine.startGame({
-			'onProgress': function (current, total) {
-				const denom = total > 0 ? total : knownTotal;
-				if (current > 0 && denom > 0) {
-					// Son %2'lik dilim motorun başlatılması için ayrılır
-					setProgress(Math.min(98, (current / denom) * 98));
-				}
-			},
-		}).then(function () {
-			setProgress(100);
-			setStatusMode('hidden');
-		}, function (err) {
-			displayFailureNotice(err, MSG_FAILURE);
-		});
-	}
-}());
+};
+/* PINSET_BOOT */
 		</script>
 	</body>
 </html>

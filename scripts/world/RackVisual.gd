@@ -175,7 +175,7 @@ func refresh_from_state() -> void:
 	var bag_sc: float = lerpf(1.15, 1.42, clampf(prog / 100.0, 0.0, 1.0))
 	bag_sprite.scale = Vector2(bag_sc, bag_sc)
 
-	var m_tex_path := "res://assets/ui/mushrooms/" + mid + ".png"
+	var m_tex_path := GameData.mushroom_icon_path(mid)
 	var show_crop: bool = (st_id == "fruiting" or st_id == "harvest_ready" or st_id == "ready" or (prog >= 55.0 and fruiting_opened))
 	if show_crop and ResourceLoader.exists(m_tex_path):
 		crop_sprite.visible = true

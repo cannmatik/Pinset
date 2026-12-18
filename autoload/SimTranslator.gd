@@ -47,6 +47,13 @@ func get_growth_stage(progress: float, fruiting_opened: bool = false) -> Diction
 	}
 
 func get_rack_stage(rack: Dictionary) -> Dictionary:
+	var issue := String(rack.get("mold_id", ""))
+	if not issue.is_empty():
+		var label := "Sorunlu poşet"
+		if issue == "pseudomonas_blotch": label = "Şapkada leke"
+		elif issue.begins_with("false_alarm"): label = "Şüpheli belirti"
+		elif issue.contains("mold") or issue.contains("cobweb"): label = "Küf belirtisi"
+		return {"id":"mold","name":label,"short":"Karantina","hint":"Önce bu rafı kontrol et."}
 	if String(rack.get("mushroom_id", "")) == "":
 		return {
 			"id": "empty",

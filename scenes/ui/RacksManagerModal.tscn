@@ -1,0 +1,88 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/RacksManagerModal.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="2_close"]
+
+[node name="RacksManagerModal" type="PanelContainer"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(300, 170)
+offset_right = 760.0
+offset_bottom = 520.0
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(104,48)
+layout_mode = 2
+theme_type_variation = &"ActiveTabButton"
+text = "Raflar"
+
+[node name="DepotBtn" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(104, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Depo"
+
+[node name="SummaryLabel" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodMutedLabel"
+text = "0 Dolu • 0 Şokla • 0 HASAT!"
+horizontal_alignment = 2
+text_overrun_behavior = 3
+
+[node name="CloseBtn" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+icon = ExtResource("2_close")
+icon_alignment = 1
+
+[node name="BatchRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InoculateAllBtn" type="Button" parent="VBox/BatchRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodButton"
+text = "Tümünü Aşıla"
+
+[node name="ShockAllBtn" type="Button" parent="VBox/BatchRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"GreenButton"
+text = "Tümünü Şokla"
+
+[node name="HarvestAllBtn" type="Button" parent="VBox/BatchRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"GreenButton"
+text = "Tümünü Hasat Et"
+
+[node name="FilterRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Grid" type="GridContainer" parent="VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2

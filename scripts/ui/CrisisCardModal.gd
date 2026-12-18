@@ -21,6 +21,9 @@ const TEX_KRAL_RIFKI := preload("res://assets/ui/kral_rifki_portre_pixel.png")
 @onready var dialogue_label: Label = $VBox/Scroll/BodyVBox/StoryCard/StoryRow/TextCol/DialogueLabel
 @onready var choices_list: VBoxContainer = $VBox/Scroll/BodyVBox/ChoicesList
 
+func _ready() -> void:
+	TouchScrollHelper.attach($VBox/Scroll)
+
 func apply_responsive(viewport_size: Vector2) -> void:
 	story_row.vertical = viewport_size.x < 520.0
 
@@ -39,6 +42,8 @@ func populate(payload: Dictionary) -> void:
 	event_title.text = title_txt
 	dialogue_label.text = dlg_txt
 	portrait.texture = _pick_speaker_portrait(crisis_id, title_txt, dlg_txt)
+	if portrait.texture == TEX_KRAL_RIFKI:
+		AudioManager.play_voice("rifki_taunt_2")
 
 	for child in choices_list.get_children():
 		child.queue_free()
@@ -59,7 +64,7 @@ func populate(payload: Dictionary) -> void:
 			btn.text = String(ch.get("label", cid))
 			btn.pressed.connect(func():
 				GameState.resolve_crisis(cid)
-				resolved.emit()
+				if GameState.active_crisis.is_empty(): resolved.emit()
 			)
 			enabled_btns.append(btn)
 		else:

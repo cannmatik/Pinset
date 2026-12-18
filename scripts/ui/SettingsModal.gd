@@ -11,7 +11,8 @@ signal close_requested
 @onready var pull_btn: Button = $VBox/AccountCard/VBox/BtnRow/PullBtn
 @onready var sign_out_btn: Button = $VBox/AccountCard/VBox/BtnRow/SignOutBtn
 @onready var replay_intro_btn: Button = $VBox/ActionRow/ReplayIntroBtn
-@onready var guide_btn: Button = $VBox/GuideBtn
+@onready var guide_btn: Button = $VBox/GuideRow/GuideToggleBtn
+@onready var guide_reset_btn: Button = $VBox/GuideRow/GuideResetBtn
 @onready var save_btn: Button = $VBox/ActionRow/SaveBtn
 
 func _ready() -> void:
@@ -33,6 +34,13 @@ func _ready() -> void:
 		get_tree().change_scene_to_file("res://scenes/IntroCutscene.tscn")
 	)
 	guide_btn.pressed.connect(func():
+		GameState.guide_dismissed = not GameState.guide_dismissed
+		GameState.save_game()
+		EventBus.guide_step_changed.emit(GameState.guide_step)
+		refresh()
+		EventBus.toast_requested.emit("Rehber & görevler gizlendi." if GameState.guide_dismissed else "Rehber & görevler açıldı!", "info")
+	)
+	guide_reset_btn.pressed.connect(func():
 		GameState.show_guide_again()
 		close_requested.emit()
 		EventBus.toast_requested.emit("Raisa Hoca rehberi yeniden başladı!", "info")
@@ -55,8 +63,8 @@ func _ready() -> void:
 	if EventBus.has_signal("cloud_auth_changed"):
 		EventBus.connect("cloud_auth_changed", func(_info): refresh())
 	save_btn.pressed.connect(func():
-		GameState.save_game()
-		EventBus.toast_requested.emit("Oyun başarıyla kaydedildi!", "success")
+		if GameState.save_game():
+			EventBus.toast_requested.emit("Bu cihazda kaydedildi.", "success")
 	)
 
 	master_slider.focus_neighbor_bottom = sfx_slider.get_path()
@@ -96,15 +104,19 @@ func refresh() -> void:
 	var email: String = String(info.get("email", ""))
 	if is_google:
 		account_status_lbl.text = (dname + " (" + email + ")") if (dname != "" and email != "") else (dname if dname != "" else email)
+		if info.get("status","")=="Kayıt çakıştı": account_status_lbl.text = "Bulut değişti. Yerel kayıt korundu."
 		sign_in_btn.visible = false
 		pull_btn.visible = true
 		sign_out_btn.visible = true
 		pull_btn.disabled = busy
 		sign_out_btn.disabled = busy
 	else:
-		account_status_lbl.text = "Misafir (Yerel + Bulut Yedek)"
+		account_status_lbl.text = "Misafir • " + String(info.get("status", "Yerel Kayıt"))
 		sign_in_btn.visible = true
 		sign_in_btn.text = "Bağlanıyor..." if busy else "Google ile Giriş Yap"
 		sign_in_btn.disabled = busy
 		pull_btn.visible = false
 		sign_out_btn.visible = false
+	var guide_on: bool = not bool(GameState.guide_dismissed)
+	guide_btn.text = "Rehber & Görevler: Açık" if guide_on else "Rehber & Görevler: Kapalı"
+	guide_btn.theme_type_variation = &"GreenButton" if guide_on else &"WoodButton"

@@ -155,6 +155,7 @@ theme_override_constants/separation = 6
 [node name="ContractsTitle" type="Label" parent="VBox/Scroll/MainSplit/RightCol"]
 layout_mode = 2
 theme_type_variation = &"WoodTitleLabel"
+autowrap_mode = 3
 text = "Gurme Şef & İhracat Siparişleri (7 Kontrat)"
 
 [node name="ContractsGrid" type="GridContainer" parent="VBox/Scroll/MainSplit/RightCol"]

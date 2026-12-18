@@ -8,7 +8,7 @@
       "group": "team",
       "name": "Can",
       "role_badge": "Sistem & İklim Ustası",
-      "backstory_flavor": "Eski kurumsal yazılım danışmanı; balkondaki iki rafa bile akıllı otomasyon kurmadan rahat edemez.",
+      "backstory_flavor": "Kurumsal hayatta yıllarca ERP otomasyonuyla uğraşan Can, şimdi Doğaçların balkonundaki iki rafı otomatikleştiriyor.",
       "default_room": "ev_odasi",
       "assets": {
         "portrait_2k": "res://assets/nano_banana_3/can_buyuk_model_2k.png",
@@ -35,7 +35,7 @@
       "group": "team",
       "name": "Doğa",
       "role_badge": "Verim & Düzen Mimarı",
-      "backstory_flavor": "Endüstri mühendisi; kronometresiyle gereksiz her adımı kesip hasat bereketini katlar.",
+      "backstory_flavor": "Endüstri mühendisi Doğa, ilk hasatta herkesin kaç adım attığını saydı. İki rafın yerini değiştirip yolu yarıya indirdi.",
       "default_room": "ev_odasi",
       "assets": {
         "portrait_2k": "res://assets/nano_banana_3/doga_buyuk_model_2k.png",
@@ -45,7 +45,7 @@
       "sim": {
         "yield_bonus_per_lv": 0.04,
         "batch_cost_discount_per_lv": 0.03,
-        "damping_spoilage_override_lv3": 0.0
+        "damping_spoilage_override_lv3": 0
       },
       "ui": {
         "perk_headline": "Her raftan daha bol hasat çıkarır ve kompost masrafını düşürür.",
@@ -62,7 +62,7 @@
       "group": "team",
       "name": "Doğaç",
       "role_badge": "Steril Aşılama & Kültür Ustası",
-      "backstory_flavor": "Ağ güvenliği uzmanlığından mikolojiye geçti; steril çalışma disipliniyle küflere geçit vermez.",
+      "backstory_flavor": "Cisco’da kapalı devre iletişim sistemleri kuran Doğaç, ağ güvenliğini mantar ağına da taşıdı. Küfün erişim izni yok.",
       "default_room": "ev_odasi",
       "assets": {
         "portrait_2k": "res://assets/nano_banana_3/dogac_buyuk_model_2k.png",
@@ -127,8 +127,14 @@
       "ui": {
         "perk_headline": "Gönül puanı arttıkça ücretsiz küf kurtarma, nadir mantar kültürleri ve kalite sertifikası verir.",
         "cozy_quotes": [
-          "Temizlik bu işin kalbidir çocuklar! Aşılama ne kadar sterilse sepetiniz o kadar dolar.",
-          "Eşofmanla eski Hal kamyonunun başında bekleyen Kral Rıfkı sadece ucuz tonaja bakar; siz Beşiktaş şeflerine taze koku ve gerçek lezzet götürün!"
+          "Çocuklar, bu iş sabır ister. Acele eden ancak küf toplar!",
+          "Bir şeyi merak ederseniz, defterim hep burada.",
+          "Şu iki rafa iyi bakın çocuklar… İlk müşteriniz kim olacak dersiniz?"
+        ],
+        "quote_voices": [
+          "raisa_intro",
+          "raisa_note",
+          "raisa_first"
         ]
       }
     },
@@ -148,9 +154,12 @@
         "perk_headline": "Fulya Hal'de %12.6 kesintiyle piyasayı tutar; şef kontratlarıyla hakimiyetini kırdıkça panikler!",
         "special_headline": "Zayıf Noktası: Soğuk dolapta taze bekleyen gurme mantarlara ve Akaretler şeflerine karşı çaresizdir.",
         "cozy_quotes": [
-          "Siyah eşofmanım, altın kolyem ve eski Hal kamyonumla bu Hal'in kralı benim; bana rakip mi çıkacaksınız?!",
-          "Komisyonum %12.6, işine gelirse! Beşiktaş'ta kilosu iki yüzü aşan mantar satanı duymadım ben!",
-          "Yine mi Akaretler şefleri sizin sepeti kapatmış?! Kamyonun kontağını çevirip Fulya'ya ucuz mal yığacağım!"
+          "Sektörün yüzde doksan beşi benim. Beşi de rekabet olsun diye duruyor.",
+          "Fulya’da benim bir tek rakibim var. Onu da her sabah aynada görüyorum!",
+          "Ben fiyatı kâğıda yazmam evladım. Söylerim, gazete basar.",
+          "Benim kamyonun mazotu sizin cironuz. O da rölantide.",
+          "Şef seni mi aradı? Vah vah… Demek bana ulaşamamış.",
+          "İki rafla bana kafa mı tutuyorsunuz? Benim şoförün torpidosunda üç raf var!"
         ]
       }
     }
@@ -175,8 +184,8 @@
       "req_rep": 8,
       "racks": 4,
       "daily_bill": 135,
-      "unlocks_summary": "4 Raf • Kompost & Paketleme Odası • Pembe & Altın İstiridye",
-      "ui_benefit": "4 raf • Kiralık ve masraflı ara durak, ama Pembe & Altın İstiridye kilidini açar."
+      "unlocks_summary": "4 Raf • Hazırlık tezgâhı ve paketleme köşesi",
+      "ui_benefit": "Dört rafta pembe ve altın istiridye yetiştirebilirsin."
     },
     {
       "lv": 3,
@@ -187,8 +196,8 @@
       "req_district": "koyici",
       "racks": 8,
       "daily_bill": 240,
-      "unlocks_summary": "8 Raf • Misel Lab & Kuluçka Odası • Şirket Kurulumu • Şitake & Kral İstiridye",
-      "ui_benefit": "8 raf • Yalıtımlı kendi çadırımız; kira derdi biter, Şitake ve seri üretim açılır."
+      "unlocks_summary": "8 Raf • Misel ve kuluçka alanları • Şirket kurma",
+      "ui_benefit": "Gerekli makineleri kurunca şitake ve kral istiridye yetiştirebilirsin."
     },
     {
       "lv": 4,
@@ -199,8 +208,8 @@
       "req_company": true,
       "racks": 14,
       "daily_bill": 460,
-      "unlocks_summary": "14 Raf • Aslan Yelesi • Otomasyon İşçi Ekibi",
-      "ui_benefit": "14 raf • Güçlü hava akışıyla tüm raflarda +%20 bereket."
+      "unlocks_summary": "14 Raf • Aslan yelesi ve reishi için yeni makineler",
+      "ui_benefit": "İkinci raf katıyla aynı anda altı poşet daha büyütebilirsin."
     },
     {
       "lv": 5,
@@ -211,8 +220,8 @@
       "req_district": "akaretler",
       "racks": 24,
       "daily_bill": 820,
-      "unlocks_summary": "24 Raf • Kestane & Kırmızı Reishi",
-      "ui_benefit": "24 raf • Yaz sıcağı krizlerinden etkilenmez, tam iklim kontrolü."
+      "unlocks_summary": "24 Raf • Kestane, maitake ve kordiseps için ekipman",
+      "ui_benefit": "On yeni raf açılır ve ürün işleme seçeneklerin artar."
     },
     {
       "lv": 6,
@@ -223,8 +232,8 @@
       "req_district": "ortakoy",
       "racks": 40,
       "daily_bill": 2050,
-      "unlocks_summary": "40 Raf • Kordiseps & Tam Otomasyon",
-      "ui_benefit": "40 raf + Özel Biyoreaktör Katı ile küresel üretim merkezi."
+      "unlocks_summary": "40 Raf • Biyoreaktör",
+      "ui_benefit": "Biyoreaktörü kurarak trüf izolatı çalışabilirsin."
     }
   ],
   "besiktas_districts": [
@@ -235,31 +244,13 @@
       "unlock_cost_tl": 0,
       "perk_ui": "Evimiz, Balkon Atölyesi ve Raisa Hoca'nın Serası",
       "polygon_pct": [
-        [
-          0,
-          0
-        ],
-        [
-          47,
-          0
-        ],
-        [
-          43,
-          20
-        ],
-        [
-          18,
-          43
-        ],
-        [
-          0,
-          32
-        ]
+        [0, 0],
+        [47, 0],
+        [43, 20],
+        [18, 43],
+        [0, 32]
       ],
-      "label_pct": [
-        23,
-        15
-      ],
+      "label_pct": [44, 18],
       "building_id": "raisa_office",
       "center_node": 4
     },
@@ -270,35 +261,14 @@
       "unlock_cost_tl": 1800,
       "perk_ui": "Mahalle Pazarı açılır • Hızlı nakit satış (+%15 hız)",
       "polygon_pct": [
-        [
-          43,
-          20
-        ],
-        [
-          57,
-          34
-        ],
-        [
-          68,
-          45
-        ],
-        [
-          53,
-          60
-        ],
-        [
-          40,
-          73
-        ],
-        [
-          18,
-          43
-        ]
+        [43, 20],
+        [57, 34],
+        [68, 45],
+        [53, 60],
+        [40, 73],
+        [18, 43]
       ],
-      "label_pct": [
-        43,
-        47
-      ],
+      "label_pct": [22, 39],
       "building_id": "bazaar",
       "center_node": 8
     },
@@ -310,31 +280,13 @@
       "min_rep": 15,
       "perk_ui": "Gurme Şef Siparişleri açılır (+%18 restoran primi)",
       "polygon_pct": [
-        [
-          0,
-          32
-        ],
-        [
-          18,
-          43
-        ],
-        [
-          40,
-          73
-        ],
-        [
-          38,
-          99
-        ],
-        [
-          0,
-          100
-        ]
+        [0, 32],
+        [18, 43],
+        [40, 73],
+        [38, 99],
+        [0, 100]
       ],
-      "label_pct": [
-        18,
-        74
-      ],
+      "label_pct": [10, 75],
       "building_id": "restaurants",
       "center_node": 11
     },
@@ -345,39 +297,15 @@
       "unlock_cost_tl": 15000,
       "perk_ui": "Karşı Yakaya Vapur Sevkiyatı (+%12 tüm satış fiyatları)",
       "polygon_pct": [
-        [
-          40,
-          73
-        ],
-        [
-          53,
-          60
-        ],
-        [
-          69,
-          46
-        ],
-        [
-          76,
-          58
-        ],
-        [
-          84,
-          88
-        ],
-        [
-          60,
-          100
-        ],
-        [
-          38,
-          99
-        ]
+        [40, 73],
+        [53, 60],
+        [69, 46],
+        [76, 58],
+        [84, 88],
+        [60, 100],
+        [38, 99]
       ],
-      "label_pct": [
-        60,
-        76
-      ],
+      "label_pct": [44, 91],
       "building_id": null,
       "center_node": 14
     },
@@ -388,360 +316,862 @@
       "unlock_cost_tl": 35000,
       "perk_ui": "Ekipman indirimi (-%15) & eşofmanlı Kral Rıfkı'nın eski Hal kamyonuyla yüzleşme",
       "polygon_pct": [
-        [
-          47,
-          0
-        ],
-        [
-          83,
-          0
-        ],
-        [
-          81,
-          22
-        ],
-        [
-          69,
-          46
-        ],
-        [
-          57,
-          34
-        ],
-        [
-          43,
-          20
-        ]
+        [47, 0],
+        [83, 0],
+        [81, 22],
+        [69, 46],
+        [57, 34],
+        [43, 20]
       ],
-      "label_pct": [
-        62,
-        21
-      ],
+      "label_pct": [10, 9],
       "building_id": "wholesale_hall",
       "center_node": 16
     },
     {
       "id": "ortakoy",
       "index": 5,
-      "name": "Çırağan & Ortaköy Rıhtımı",
+      "name": "Çırağan & Ortaköy",
       "unlock_cost_tl": 95000,
       "perk_ui": "Kurutulmuş & Özüt ürünlerde Boğaz İhracatı (+%25 prim)",
       "polygon_pct": [
-        [
-          83,
-          0
-        ],
-        [
-          100,
-          0
-        ],
-        [
-          100,
-          86
-        ],
-        [
-          84,
-          88
-        ],
-        [
-          76,
-          58
-        ],
-        [
-          69,
-          46
-        ],
-        [
-          81,
-          22
-        ]
+        [83, 0],
+        [100, 0],
+        [100, 86],
+        [84, 88],
+        [76, 58],
+        [69, 46],
+        [81, 22]
       ],
-      "label_pct": [
-        86,
-        46
-      ],
+      "label_pct": [88, 16],
       "building_id": "export_port",
       "center_node": 19
     }
   ],
   "besiktas_street_network": {
-    "map_texture": "res://assets/nano_banana_3/besiktas_harita_izometrik_2k.jpg",
+    "map_texture": "res://assets/map/besiktas.png",
     "nodes": [
       {
         "id": 0,
-        "name": "Ihlamurdere Cd. (Evimiz & Balkon)",
-        "x_pct": 12.5,
-        "y_pct": 22.0,
+        "name": "Doğaç & Sude’nin Evi",
+        "x_pct": 61.662679,
+        "y_pct": 25.611052,
         "district": "ihlamurdere",
-        "is_home": true
+        "is_home": true,
+        "area": "atolye_yokusu"
       },
       {
         "id": 1,
-        "name": "Ihlamurdere Batı Kavşağı",
-        "x_pct": 4.5,
-        "y_pct": 31.0,
-        "district": "ihlamurdere"
+        "name": "Can & Doğa’nın Evi",
+        "x_pct": 33.672249,
+        "y_pct": 27.842721,
+        "district": "ihlamurdere",
+        "area": "dikilitas"
       },
       {
         "id": 2,
-        "name": "Abbasağa Üst Sokak",
-        "x_pct": 27.5,
-        "y_pct": 6.8,
-        "district": "ihlamurdere"
+        "name": "Dikilitaş Yokuşu",
+        "x_pct": 25.239234,
+        "y_pct": 26.461211,
+        "district": "ihlamurdere",
+        "area": "dikilitas",
+        "shop": "Saha Büfesi",
+        "owner": "Tarık",
+        "favorite": "oyster",
+        "local_index": 0
       },
       {
         "id": 3,
-        "name": "Maşuklar Yokuşu",
-        "x_pct": 17.8,
-        "y_pct": 42.2,
-        "district": "ihlamurdere"
+        "name": "Süleyman Seba Kavşağı",
+        "x_pct": 40.789474,
+        "y_pct": 26.567481,
+        "district": "ihlamurdere",
+        "shop": "Seba Büfesi",
+        "area": "ihlamurdere",
+        "owner": "Şenol",
+        "favorite": "oyster",
+        "local_index": 0
       },
       {
         "id": 4,
-        "name": "Abbasağa Parkı (Raisa Hoca Serası)",
-        "x_pct": 35.5,
-        "y_pct": 25.2,
+        "name": "Ihlamurdere Cad.",
+        "x_pct": 48.564593,
+        "y_pct": 27.098831,
         "district": "ihlamurdere",
-        "building": "raisa_office"
+        "building": "raisa_office",
+        "shop": "Ihlamurdere Manavı",
+        "area": "ihlamurdere",
+        "owner": "Cemil",
+        "favorite": "oyster",
+        "local_index": 1
       },
       {
         "id": 5,
-        "name": "Şehit Asım Cd. Tedarikçi Köşesi",
-        "x_pct": 42.8,
-        "y_pct": 19.2,
+        "name": "Ihlamur Yıldız Cad.",
+        "x_pct": 54.366029,
+        "y_pct": 28.90542,
         "district": "ihlamurdere",
-        "building": "supplier"
+        "building": "supplier",
+        "shop": "Yıldız Lokantası",
+        "area": "atolye_yokusu",
+        "owner": "Yıldız",
+        "favorite": "oyster",
+        "local_index": 0
       },
       {
         "id": 6,
-        "name": "Sinanpaşa Köyiçi Girişi",
-        "x_pct": 28.2,
-        "y_pct": 56.2,
-        "district": "koyici"
+        "name": "Ihlamur Kasrı Yolu",
+        "x_pct": 36.901914,
+        "y_pct": 27.736451,
+        "district": "ihlamurdere",
+        "area": "dikilitas",
+        "shop": "Dikilitaş Börekçisi",
+        "owner": "Ece",
+        "favorite": "oyster",
+        "local_index": 1
       },
       {
         "id": 7,
-        "name": "Balıkçılar Çarşısı Tezgahı",
-        "x_pct": 41.2,
-        "y_pct": 44.5,
+        "name": "Aşık Garip Sk.",
+        "x_pct": 30.203349,
+        "y_pct": 49.628055,
         "district": "koyici",
-        "building": "bazaar"
+        "building": "bazaar",
+        "shop": "Aşık Garip Bakkalı",
+        "area": "koyici",
+        "owner": "Adnan",
+        "favorite": "oyster",
+        "local_index": 0
       },
       {
         "id": 8,
-        "name": "BJK Çarşı & Kartal Heykeli",
-        "x_pct": 48.8,
-        "y_pct": 56.5,
-        "district": "koyici"
+        "name": "Ortabahçe Cad.",
+        "x_pct": 26.196172,
+        "y_pct": 56.64187,
+        "district": "koyici",
+        "shop": "Çarşı Lokantası",
+        "area": "koyici",
+        "owner": "Melek",
+        "favorite": "pink_yellow_oyster",
+        "local_index": 1
       },
       {
         "id": 9,
-        "name": "Ortabahçe Cd. Kavşağı",
-        "x_pct": 40.0,
-        "y_pct": 73.2,
-        "district": "koyici"
+        "name": "Akaretler Üst Caddesi",
+        "x_pct": 15.789474,
+        "y_pct": 62.592986,
+        "district": "koyici",
+        "area": "koyici"
       },
       {
         "id": 10,
-        "name": "Şair Nedim Cd.",
-        "x_pct": 8.0,
-        "y_pct": 52.5,
-        "district": "akaretler"
+        "name": "Akaretler Alt Caddesi",
+        "x_pct": 18.002392,
+        "y_pct": 71.09458,
+        "district": "akaretler",
+        "area": "akaretler",
+        "shop": "Galeri Kafe",
+        "owner": "Suna",
+        "favorite": "pink_yellow_oyster",
+        "local_index": 0
       },
       {
         "id": 11,
-        "name": "Süleyman Seba Cd. (Akaretler Bistroları)",
-        "x_pct": 25.0,
-        "y_pct": 84.5,
+        "name": "Akaretler Lokantaları",
+        "x_pct": 18.660287,
+        "y_pct": 83.103082,
         "district": "akaretler",
-        "building": "restaurants"
+        "building": "restaurants",
+        "shop": "Akaretler Bistro",
+        "area": "akaretler",
+        "owner": "Defne",
+        "favorite": "king_oyster",
+        "local_index": 1
       },
       {
         "id": 12,
-        "name": "Vişnezade Dönemeci",
-        "x_pct": 9.5,
-        "y_pct": 91.5,
-        "district": "akaretler"
+        "name": "Akaretler Sahil",
+        "x_pct": 23.564593,
+        "y_pct": 90.648247,
+        "district": "akaretler",
+        "area": "akaretler",
+        "shop": "Sıraevler Izgara",
+        "owner": "Deniz",
+        "favorite": "oyster",
+        "local_index": 2
       },
       {
         "id": 13,
-        "name": "Barbaros Bulvarı Sahil",
-        "x_pct": 54.0,
-        "y_pct": 63.0,
-        "district": "meydan_iskele"
+        "name": "Kartal Heykeli Önü",
+        "x_pct": 26.435407,
+        "y_pct": 64.718385,
+        "district": "koyici",
+        "area": "koyici"
       },
       {
         "id": 14,
-        "name": "Beşiktaş Vapur İskelesi",
-        "x_pct": 61.5,
-        "y_pct": 80.2,
+        "name": "Çarşı ve İskele Meydanı",
+        "x_pct": 41.267943,
+        "y_pct": 85.44102,
         "district": "meydan_iskele",
-        "building": "ferry_pier"
+        "building": "ferry_pier",
+        "shop": "İskele Kafe",
+        "area": "meydan_iskele",
+        "owner": "Gül",
+        "favorite": "oyster",
+        "local_index": 0
       },
       {
         "id": 15,
-        "name": "Fulya Üst Yolu",
-        "x_pct": 61.5,
-        "y_pct": 4.2,
-        "district": "fulya_hal"
+        "name": "Fulya Üst Viraj",
+        "x_pct": 22.84689,
+        "y_pct": 25.823592,
+        "district": "fulya_hal",
+        "area": "fulya_hal",
+        "shop": "Hal Çorbacısı",
+        "owner": "Kadir",
+        "favorite": "oyster",
+        "local_index": 0
       },
       {
         "id": 16,
-        "name": "Fulya Toptan Hal (Kral Rıfkı Meydanı)",
-        "x_pct": 56.5,
-        "y_pct": 31.5,
+        "name": "Fulya Hal Girişi",
+        "x_pct": 15.251196,
+        "y_pct": 20.191286,
         "district": "fulya_hal",
-        "building": "wholesale_hall"
+        "building": "wholesale_hall",
+        "shop": "Fulya Hal Deposu",
+        "area": "fulya_hal",
+        "owner": "Basri",
+        "favorite": "oyster",
+        "local_index": 1
       },
       {
         "id": 17,
-        "name": "Barbaros Orta Kavşağı",
-        "x_pct": 69.2,
-        "y_pct": 45.5,
-        "district": "fulya_hal"
+        "name": "Fulya Hal Avlusu",
+        "x_pct": 20.155502,
+        "y_pct": 17.321998,
+        "district": "fulya_hal",
+        "area": "fulya_hal",
+        "shop": "Kasa Pazarı",
+        "owner": "Erol",
+        "favorite": "pink_yellow_oyster",
+        "local_index": 2
       },
       {
         "id": 18,
-        "name": "Çırağan Cd. Boğaz Hattı",
-        "x_pct": 76.5,
-        "y_pct": 36.8,
-        "district": "ortakoy"
+        "name": "Çırağan Sahil Yolu",
+        "x_pct": 55.023923,
+        "y_pct": 80.871413,
+        "district": "ortakoy",
+        "area": "ciragan",
+        "shop": "Çırağan Saray Mutfağı",
+        "owner": "Şef Selin",
+        "favorite": "lions_mane",
+        "local_index": 0,
+        "company": true
       },
       {
         "id": 19,
-        "name": "Ortaköy Camii & İhracat Rıhtımı",
-        "x_pct": 80.2,
-        "y_pct": 57.5,
+        "name": "Ortaköy Sahili",
+        "x_pct": 90.011962,
+        "y_pct": 49.628055,
         "district": "ortakoy",
-        "building": "export_port"
+        "building": "export_port",
+        "shop": "Sahil Kumpircisi",
+        "area": "ortakoy",
+        "owner": "Fikret",
+        "favorite": "oyster",
+        "local_index": 0
+      },
+      {
+        "id": 20,
+        "name": "Beşiktaş Balıkçılar Çarşısı",
+        "x_pct": 33.851675,
+        "y_pct": 60.148778,
+        "district": "koyici",
+        "area": "koyici",
+        "shop": "Balıkçılar Çarşısı",
+        "owner": "Volkan",
+        "favorite": "oyster",
+        "local_index": 2,
+        "company": true
+      },
+      {
+        "id": 21,
+        "name": "Kartal Meyhaneleri",
+        "x_pct": 22.787081,
+        "y_pct": 55.685441,
+        "district": "koyici",
+        "area": "koyici",
+        "shop": "Kartal Meyhaneleri",
+        "owner": "Meltem",
+        "favorite": "king_oyster",
+        "local_index": 3,
+        "company": true
+      },
+      {
+        "id": 22,
+        "name": "Feriye Sofrası",
+        "district": "ortakoy",
+        "x_pct": 69.617225,
+        "y_pct": 49.096706,
+        "area": "ortakoy",
+        "shop": "Feriye Sofrası",
+        "owner": "Ceyda",
+        "favorite": "lions_mane",
+        "local_index": 1,
+        "company": true
+      },
+      {
+        "id": 23,
+        "name": "İskele Terası",
+        "district": "ortakoy",
+        "x_pct": 75.897129,
+        "y_pct": 55.154091,
+        "area": "ortakoy",
+        "shop": "İskele Terası",
+        "owner": "Sarp",
+        "favorite": "shiitake",
+        "local_index": 2,
+        "company": true
+      },
+      {
+        "id": 24,
+        "name": "Ortaköy Lokantası",
+        "district": "ortakoy",
+        "x_pct": 74.102871,
+        "y_pct": 32.093518,
+        "area": "ortakoy",
+        "shop": "Ortaköy Lokantası",
+        "owner": "Berrin",
+        "favorite": "oyster",
+        "local_index": 3,
+        "company": true
+      },
+      {
+        "id": 25,
+        "area": "atolye_yokusu",
+        "name": "Fıstık Fırını",
+        "district": "ihlamurdere",
+        "x_pct": 59.688995,
+        "y_pct": 29.22423,
+        "shop": "Fıstık Fırını",
+        "owner": "Hakan",
+        "favorite": "oyster",
+        "local_index": 1
+      },
+      {
+        "id": 26,
+        "area": "atolye_yokusu",
+        "name": "Balkon Kahvaltı",
+        "district": "ihlamurdere",
+        "x_pct": 57.954545,
+        "y_pct": 30.180659,
+        "shop": "Balkon Kahvaltı",
+        "owner": "Nermin",
+        "favorite": "pink_yellow_oyster",
+        "local_index": 2
+      },
+      {
+        "id": 27,
+        "area": "atolye_yokusu",
+        "name": "Yokuş Şarküteri",
+        "district": "ihlamurdere",
+        "x_pct": 60.107656,
+        "y_pct": 29.755579,
+        "shop": "Yokuş Şarküteri",
+        "owner": "Orhan",
+        "favorite": "oyster",
+        "local_index": 3
+      },
+      {
+        "id": 28,
+        "area": "ciragan",
+        "name": "Yokuş Pastanesi",
+        "district": "ortakoy",
+        "x_pct": 60.825359,
+        "y_pct": 32.943677,
+        "shop": "Yokuş Pastanesi",
+        "owner": "Jale",
+        "favorite": "oyster",
+        "local_index": 1
+      },
+      {
+        "id": 29,
+        "area": "ciragan",
+        "name": "Çırağan Teras",
+        "district": "ortakoy",
+        "x_pct": 67.404306,
+        "y_pct": 38.044633,
+        "shop": "Çırağan Teras",
+        "owner": "Ozan",
+        "favorite": "shiitake",
+        "local_index": 2
+      },
+      {
+        "id": 30,
+        "area": "dikilitas",
+        "name": "Çınar Manavı",
+        "district": "ihlamurdere",
+        "x_pct": 28.827751,
+        "y_pct": 26.036132,
+        "shop": "Çınar Manavı",
+        "owner": "Nihat",
+        "favorite": "pink_yellow_oyster",
+        "local_index": 2
+      },
+      {
+        "id": 31,
+        "area": "ihlamurdere",
+        "name": "Abbasağa Sofrası",
+        "district": "ihlamurdere",
+        "x_pct": 43.480861,
+        "y_pct": 26.354942,
+        "shop": "Abbasağa Sofrası",
+        "owner": "Figen",
+        "favorite": "pink_yellow_oyster",
+        "local_index": 2
+      },
+      {
+        "id": 32,
+        "area": "ihlamurdere",
+        "name": "Park Kafe",
+        "district": "ihlamurdere",
+        "x_pct": 46.411483,
+        "y_pct": 26.354942,
+        "shop": "Park Kafe",
+        "owner": "Zeki",
+        "favorite": "oyster",
+        "local_index": 3
+      },
+      {
+        "id": 33,
+        "area": "atolye_yokusu",
+        "name": "Sokak 33",
+        "district": "ihlamurdere",
+        "x_pct": 57.177033,
+        "y_pct": 31.030818
+      },
+      {
+        "id": 34,
+        "area": "ihlamurdere",
+        "name": "Sokak 34",
+        "district": "ihlamurdere",
+        "x_pct": 57.177033,
+        "y_pct": 33.368757
+      },
+      {
+        "id": 35,
+        "area": "ihlamurdere",
+        "name": "Sokak 35",
+        "district": "ihlamurdere",
+        "x_pct": 55.681818,
+        "y_pct": 37.300744
+      },
+      {
+        "id": 36,
+        "area": "ihlamurdere",
+        "name": "Sokak 36",
+        "district": "ihlamurdere",
+        "x_pct": 50.478469,
+        "y_pct": 48.990436
+      },
+      {
+        "id": 37,
+        "area": "koyici",
+        "name": "Sokak 37",
+        "district": "koyici",
+        "x_pct": 48.26555,
+        "y_pct": 53.666312
+      },
+      {
+        "id": 38,
+        "area": "koyici",
+        "name": "Sokak 38",
+        "district": "koyici",
+        "x_pct": 44.437799,
+        "y_pct": 57.27949
+      },
+      {
+        "id": 39,
+        "area": "koyici",
+        "name": "Sokak 39",
+        "district": "koyici",
+        "x_pct": 41.746411,
+        "y_pct": 57.17322
+      },
+      {
+        "id": 40,
+        "area": "koyici",
+        "name": "Sokak 40",
+        "district": "koyici",
+        "x_pct": 37.5,
+        "y_pct": 59.192349
+      },
+      {
+        "id": 41,
+        "area": "koyici",
+        "name": "Sokak 41",
+        "district": "koyici",
+        "x_pct": 27.57177,
+        "y_pct": 52.284803
+      },
+      {
+        "id": 42,
+        "area": "koyici",
+        "name": "Sokak 42",
+        "district": "koyici",
+        "x_pct": 25,
+        "y_pct": 58.660999
+      },
+      {
+        "id": 43,
+        "area": "koyici",
+        "name": "Sokak 43",
+        "district": "koyici",
+        "x_pct": 22.607656,
+        "y_pct": 59.617428
+      },
+      {
+        "id": 44,
+        "area": "koyici",
+        "name": "Sokak 44",
+        "district": "koyici",
+        "x_pct": 19.677033,
+        "y_pct": 60.042508
+      },
+      {
+        "id": 45,
+        "area": "akaretler",
+        "name": "Sokak 45",
+        "district": "akaretler",
+        "x_pct": 15.610048,
+        "y_pct": 64.824655
+      },
+      {
+        "id": 46,
+        "area": "akaretler",
+        "name": "Yokuş Ramen",
+        "district": "akaretler",
+        "x_pct": 16.566986,
+        "y_pct": 67.800213,
+        "shop": "Yokuş Ramen",
+        "owner": "Bora",
+        "favorite": "shiitake",
+        "local_index": 3
+      },
+      {
+        "id": 47,
+        "area": "akaretler",
+        "name": "Sokak 47",
+        "district": "akaretler",
+        "x_pct": 19.318182,
+        "y_pct": 75.345377
+      },
+      {
+        "id": 48,
+        "area": "akaretler",
+        "name": "Sokak 48",
+        "district": "akaretler",
+        "x_pct": 19.318182,
+        "y_pct": 79.914984
+      },
+      {
+        "id": 49,
+        "area": "akaretler",
+        "name": "Sokak 49",
+        "district": "akaretler",
+        "x_pct": 17.523923,
+        "y_pct": 85.65356
+      },
+      {
+        "id": 50,
+        "area": "akaretler",
+        "name": "Sokak 50",
+        "district": "akaretler",
+        "x_pct": 15.789474,
+        "y_pct": 90.541977
+      },
+      {
+        "id": 51,
+        "area": "akaretler",
+        "name": "Sokak 51",
+        "district": "akaretler",
+        "x_pct": 17.105263,
+        "y_pct": 92.029756
+      },
+      {
+        "id": 52,
+        "area": "akaretler",
+        "name": "Sokak 52",
+        "district": "akaretler",
+        "x_pct": 20.933014,
+        "y_pct": 91.817216
+      },
+      {
+        "id": 53,
+        "area": "meydan_iskele",
+        "name": "Rıhtım Tostçusu",
+        "district": "meydan_iskele",
+        "x_pct": 28.708134,
+        "y_pct": 89.054198,
+        "shop": "Rıhtım Tostçusu",
+        "owner": "Aziz",
+        "favorite": "pink_yellow_oyster",
+        "local_index": 2
+      },
+      {
+        "id": 54,
+        "area": "meydan_iskele",
+        "name": "Barbaros Lokantası",
+        "district": "meydan_iskele",
+        "x_pct": 33.552632,
+        "y_pct": 87.141339,
+        "shop": "Barbaros Lokantası",
+        "owner": "Yasemin",
+        "favorite": "shiitake",
+        "local_index": 3
+      },
+      {
+        "id": 55,
+        "area": "meydan_iskele",
+        "name": "Vapur Mutfağı",
+        "district": "meydan_iskele",
+        "x_pct": 38.875598,
+        "y_pct": 84.909671,
+        "shop": "Vapur Mutfağı",
+        "owner": "Naci",
+        "favorite": "oyster",
+        "local_index": 1,
+        "company": false
+      },
+      {
+        "id": 56,
+        "area": "meydan_iskele",
+        "name": "Sokak 56",
+        "district": "meydan_iskele",
+        "x_pct": 44.437799,
+        "y_pct": 84.697131
+      },
+      {
+        "id": 57,
+        "area": "ciragan",
+        "name": "Saray Davetleri",
+        "district": "ortakoy",
+        "x_pct": 48.624402,
+        "y_pct": 83.528162,
+        "shop": "Saray Davetleri",
+        "owner": "Aylin",
+        "favorite": "king_oyster",
+        "local_index": 3,
+        "company": true
+      },
+      {
+        "id": 58,
+        "area": "ciragan",
+        "name": "Sokak 58",
+        "district": "ortakoy",
+        "x_pct": 61.303828,
+        "y_pct": 77.045696
+      },
+      {
+        "id": 59,
+        "area": "ciragan",
+        "name": "Sokak 59",
+        "district": "ortakoy",
+        "x_pct": 66.088517,
+        "y_pct": 73.857598
+      },
+      {
+        "id": 60,
+        "area": "ciragan",
+        "name": "Sokak 60",
+        "district": "ortakoy",
+        "x_pct": 67.942584,
+        "y_pct": 70.456961
+      },
+      {
+        "id": 61,
+        "area": "ciragan",
+        "name": "Sokak 61",
+        "district": "ortakoy",
+        "x_pct": 69.138756,
+        "y_pct": 63.655685
+      },
+      {
+        "id": 62,
+        "area": "ortakoy",
+        "name": "Sokak 62",
+        "district": "ortakoy",
+        "x_pct": 71.650718,
+        "y_pct": 58.660999
+      },
+      {
+        "id": 63,
+        "area": "ortakoy",
+        "name": "Sokak 63",
+        "district": "ortakoy",
+        "x_pct": 71.471292,
+        "y_pct": 53.347503
+      },
+      {
+        "id": 64,
+        "area": "ortakoy",
+        "name": "Sokak 64",
+        "district": "ortakoy",
+        "x_pct": 87.021531,
+        "y_pct": 52.603613
+      },
+      {
+        "id": 65,
+        "area": "ortakoy",
+        "name": "Sokak 65",
+        "district": "ortakoy",
+        "x_pct": 82.236842,
+        "y_pct": 55.154091
+      },
+      {
+        "id": 66,
+        "area": "ortakoy",
+        "name": "Sokak 66",
+        "district": "ortakoy",
+        "x_pct": 79.007177,
+        "y_pct": 56.216791
+      },
+      {
+        "id": 67,
+        "area": "fulya_hal",
+        "name": "Sabahçı Lokantası",
+        "district": "fulya_hal",
+        "x_pct": 21.889952,
+        "y_pct": 21.997875,
+        "shop": "Sabahçı Lokantası",
+        "owner": "Nur",
+        "favorite": "king_oyster",
+        "local_index": 3,
+        "company": false
+      },
+      {
+        "id": 68,
+        "area": "fulya_hal",
+        "name": "Sokak 68",
+        "district": "fulya_hal",
+        "x_pct": 19.019139,
+        "y_pct": 20.403826
+      },
+      {
+        "id": 69,
+        "area": "fulya_hal",
+        "name": "Sokak 69",
+        "district": "fulya_hal",
+        "x_pct": 17.22488,
+        "y_pct": 20.722635
       }
     ],
     "edges": [
-      [
-        0,
-        1
+      [1, 6],
+      [2, 15],
+      [8, 21],
+      [8, 13],
+      [8, 20],
+      [16, 17],
+      [22, 23],
+      [22, 24],
+      [3, 6],
+      [4, 5],
+      [0, 25],
+      [25, 26],
+      [26, 5],
+      [0, 27],
+      [27, 28],
+      [28, 29],
+      [29, 24],
+      [1, 30],
+      [30, 2],
+      [3, 31],
+      [31, 32],
+      [32, 4],
+      [5, 33],
+      [33, 34],
+      [34, 35],
+      [35, 36],
+      [36, 37],
+      [37, 38],
+      [38, 39],
+      [39, 40],
+      [40, 20],
+      [7, 41],
+      [41, 8],
+      [8, 42],
+      [42, 43],
+      [43, 44],
+      [44, 9],
+      [9, 45],
+      [45, 46],
+      [46, 10],
+      [10, 47],
+      [47, 48],
+      [48, 11],
+      [11, 49],
+      [49, 50],
+      [50, 51],
+      [51, 52],
+      [52, 12],
+      [12, 53],
+      [53, 54],
+      [54, 55],
+      [55, 14],
+      [14, 56],
+      [56, 57],
+      [57, 18],
+      [18, 58],
+      [58, 59],
+      [59, 60],
+      [60, 61],
+      [61, 62],
+      [62, 63],
+      [63, 22],
+      [19, 64],
+      [64, 65],
+      [65, 66],
+      [66, 23],
+      [15, 67],
+      [67, 68],
+      [68, 69],
+      [69, 16]
+    ],
+    "bends_px": {
+      "1-6": [],
+      "2-15": [],
+      "8-21": [
+        [409, 546]
       ],
-      [
-        0,
-        2
+      "8-13": [
+        [430, 569]
       ],
-      [
-        1,
-        3
+      "8-20": [
+        [467, 558],
+        [520, 577]
       ],
-      [
-        2,
-        5
+      "16-17": [
+        [287, 180],
+        [311, 171]
       ],
-      [
-        3,
-        4
+      "22-23": [
+        [1184, 488],
+        [1227, 518]
       ],
-      [
-        4,
-        5
+      "22-24": [
+        [1166, 424],
+        [1148, 375],
+        [1142, 352],
+        [1170, 327]
       ],
-      [
-        3,
-        6
-      ],
-      [
-        4,
-        7
-      ],
-      [
-        5,
-        7
-      ],
-      [
-        6,
-        7
-      ],
-      [
-        6,
-        9
-      ],
-      [
-        7,
-        8
-      ],
-      [
-        8,
-        9
-      ],
-      [
-        1,
-        10
-      ],
-      [
-        3,
-        10
-      ],
-      [
-        10,
-        11
-      ],
-      [
-        9,
-        11
-      ],
-      [
-        11,
-        12
-      ],
-      [
-        8,
-        13
-      ],
-      [
-        9,
-        13
-      ],
-      [
-        13,
-        14
-      ],
-      [
-        5,
-        16
-      ],
-      [
-        7,
-        16
-      ],
-      [
-        15,
-        16
-      ],
-      [
-        16,
-        17
-      ],
-      [
-        8,
-        17
-      ],
-      [
-        13,
-        17
-      ],
-      [
-        15,
-        18
-      ],
-      [
-        17,
-        18
-      ],
-      [
-        17,
-        19
-      ],
-      [
-        18,
-        19
+      "3-6": [],
+      "4-5": [
+        [864, 263]
       ]
-    ]
+    }
   },
   "raisa_friendship_tiers": [
     {
@@ -781,7 +1211,7 @@
       "title": "Hafta Sonu Kursuna Taze Numune",
       "desc_ui": "Yeni öğrencilere göstermek için Abbasağa Serası'na 5 kg Yaprak İstiridye götür.",
       "req_mushroom": "oyster",
-      "req_kg": 5.0,
+      "req_kg": 5,
       "reward_heart": 10,
       "reward_rd": 15
     },
@@ -812,6 +1242,66 @@
     }
   ],
   "b2b_contracts": [
+    {
+      "id": "c_saray",
+      "client": "Çırağan Saray Mutfağı",
+      "district": "ortakoy",
+      "target_node": 18,
+      "mushroom": "lions_mane",
+      "kg": 12,
+      "price_mult": 2.05,
+      "rep_reward": 9
+    },
+    {
+      "id": "c_balikcilar",
+      "client": "Beşiktaş Balıkçılar Çarşısı",
+      "district": "koyici",
+      "target_node": 20,
+      "mushroom": "oyster",
+      "kg": 6,
+      "price_mult": 1.5,
+      "rep_reward": 4
+    },
+    {
+      "id": "c_meyhaneler",
+      "client": "Kartal Meyhaneleri",
+      "district": "koyici",
+      "target_node": 21,
+      "mushroom": "king_oyster",
+      "kg": 8,
+      "price_mult": 1.7,
+      "rep_reward": 6
+    },
+    {
+      "id": "c_feriye",
+      "client": "Feriye Sofrası",
+      "district": "ortakoy",
+      "target_node": 22,
+      "mushroom": "lions_mane",
+      "kg": 6,
+      "price_mult": 1.85,
+      "rep_reward": 7
+    },
+    {
+      "id": "c_teras",
+      "client": "İskele Terası",
+      "district": "ortakoy",
+      "target_node": 23,
+      "mushroom": "shiitake",
+      "kg": 8,
+      "price_mult": 1.75,
+      "rep_reward": 7
+    },
+    {
+      "id": "c_ortakoy",
+      "client": "Ortaköy Lokantası",
+      "district": "ortakoy",
+      "target_node": 24,
+      "mushroom": "oyster",
+      "kg": 12,
+      "price_mult": 1.55,
+      "rep_reward": 7
+    },
     {
       "id": "c_karakoy",
       "client": "Karaköy Lokantası",

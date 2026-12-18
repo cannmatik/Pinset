@@ -18,6 +18,7 @@ signal close_requested
 @onready var hum_btn: Button = $VBox/Scroll/Body/HumCard/VBox/ScaleRow/HumBtn
 @onready var air_val: Label = $VBox/Scroll/Body/AirCard/Row/Info/AirVal
 @onready var air_btn: Button = $VBox/Scroll/Body/AirCard/Row/AirBtn
+@onready var auto_climate_btn: Button = $VBox/Scroll/Body/AutoClimateCard/Row/AutoClimateBtn
 
 var _temp_norm: float = 0.5
 var _hum_norm: float = 0.5
@@ -30,6 +31,11 @@ func _ready() -> void:
 	dry_btn.pressed.connect(func(): GameState.adjust_room_rh(-1); refresh())
 	hum_btn.pressed.connect(func(): GameState.adjust_room_rh(1); refresh())
 	air_btn.pressed.connect(func(): GameState.trigger_fresh_air(); refresh())
+	auto_climate_btn.pressed.connect(func():
+		if GameState.has_method("toggle_auto_setting"):
+			GameState.call("toggle_auto_setting", "climate")
+		refresh()
+	)
 
 	temp_zone_bar.resized.connect(_position_markers)
 	hum_zone_bar.resized.connect(_position_markers)
@@ -37,6 +43,8 @@ func _ready() -> void:
 	EventBus.climate_adjusted.connect(func(_t, _r, _a): if visible: refresh())
 	EventBus.time_period_changed.connect(func(_p, _l): if visible: refresh())
 	EventBus.rack_state_updated.connect(func(_rid): if visible: refresh())
+	if EventBus.has_signal("auto_settings_changed"):
+		EventBus.connect("auto_settings_changed", func(_s): if visible: refresh())
 
 	# Eksiksiz Gamepad / Steam Deck focus zinciri
 	cool_btn.focus_neighbor_top = close_btn.get_path()
@@ -52,12 +60,18 @@ func _ready() -> void:
 	hum_btn.focus_neighbor_left = dry_btn.get_path()
 	hum_btn.focus_neighbor_bottom = air_btn.get_path()
 	air_btn.focus_neighbor_top = hum_btn.get_path()
-	air_btn.focus_neighbor_bottom = close_btn.get_path()
+	air_btn.focus_neighbor_bottom = auto_climate_btn.get_path()
+	auto_climate_btn.focus_neighbor_top = air_btn.get_path()
+	auto_climate_btn.focus_neighbor_bottom = close_btn.get_path()
 	close_btn.focus_neighbor_bottom = cool_btn.get_path()
-	close_btn.focus_neighbor_top = air_btn.get_path()
+	close_btn.focus_neighbor_top = auto_climate_btn.get_path()
 	refresh()
 
 func refresh() -> void:
+	var unlocked := GameState.progression.allows("automation")
+	$VBox/Scroll/Body/AutoClimateCard.visible = unlocked
+	air_btn.focus_neighbor_bottom = auto_climate_btn.get_path() if unlocked else close_btn.get_path()
+	close_btn.focus_neighbor_top = auto_climate_btn.get_path() if unlocked else air_btn.get_path()
 	var clim: Dictionary = GameState.get_current_room_climate()
 	var t_c: float = float(clim.get("temp_c", 18.0))
 	var rh: float = float(clim.get("rh_pct", 85.0))
@@ -68,6 +82,8 @@ func refresh() -> void:
 	mood_label.text = String(mood.get("badge", "Denge İdeal"))
 	mood_label.theme_type_variation = &"SuccessLabel" if sev == 0 else (&"DangerLabel" if sev >= 2 else &"InkBoldLabel")
 	hint_label.text = String(mood.get("hint", ""))
+	if sev>0:
+		hint_label.text += " Büyüme yavaşlayabilir." if sev==1 else " Kalite düşebilir, kriz riski artar."
 	stage_hint_label.text = GameState.get_active_climate_hint_tr()
 
 	var t_info: Dictionary = SimTranslator.get_temp_level_info(t_c)
@@ -87,6 +103,12 @@ func refresh() -> void:
 	var a_info: Dictionary = SimTranslator.get_air_level_info(co2)
 	air_val.text = String(a_info.get("label", "Dengeli Hava")) + (" (Aktif)" if GameState.fresh_air_timer > 0.0 else "")
 	air_val.theme_type_variation = _tone_to_variation(String(a_info.get("tone", "ok")))
+
+	var raw_auto = GameState.get("auto_settings")
+	var auto_d: Dictionary = raw_auto if raw_auto is Dictionary else {}
+	var auto_clim_on: bool = bool(auto_d.get("climate", false))
+	auto_climate_btn.text = "Oto İklim: Açık" if auto_clim_on else "Oto İklim: Kapalı"
+	auto_climate_btn.theme_type_variation = &"GreenButton" if auto_clim_on else &"WoodButton"
 
 	_position_markers()
 	call_deferred("_position_markers")

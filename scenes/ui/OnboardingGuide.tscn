@@ -64,11 +64,14 @@ text = "Rehber 1/6"
 
 [node name="BodyCard" type="PanelContainer" parent="Card/HBox/VBox"]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 0
 theme_type_variation = &"ParchmentCard"
 
 [node name="BodyLabel" type="Label" parent="Card/HBox/VBox/BodyCard"]
+custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
 theme_type_variation = &"InkLabel"
 text = "Raf #1'e tıkla!"
 autowrap_mode = 3

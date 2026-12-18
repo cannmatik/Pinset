@@ -23,12 +23,12 @@ theme_override_constants/separation = 8
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"WoodTitleLabel"
-text = "Atölye, Mekan & Ekipmanlar"
+text = "Atölye"
 clip_text = true
 
 [node name="CountLabel" type="Label" parent="VBox/Header"]
 layout_mode = 2
-text = "1 / 32 Kurulu"
+text = ""
 
 [node name="CloseBtn" type="Button" parent="VBox/Header"]
 custom_minimum_size = Vector2(48, 48)
@@ -36,6 +36,38 @@ layout_mode = 2
 theme_type_variation = &"WoodButton"
 icon = ExtResource("2_close")
 icon_alignment = 1
+
+[node name="MainTabs" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TabEquipment" type="Button" parent="VBox/MainTabs"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ActiveTabButton"
+text = "Ekipman"
+
+[node name="TabFacility" type="Button" parent="VBox/MainTabs"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodButton"
+text = "Tesis"
+
+[node name="TabMushrooms" type="Button" parent="VBox/MainTabs"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodButton"
+text = "Mantarlar"
+
+[node name="TabAutomation" type="Button" parent="VBox/MainTabs"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodButton"
+text = "Otomasyon"
 
 [node name="CategoryTabs" type="HFlowContainer" parent="VBox"]
 layout_mode = 2
@@ -46,13 +78,37 @@ theme_override_constants/v_separation = 6
 layout_mode = 2
 scroll_deadzone = 12
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
 [node name="ScrollContent" type="VBoxContainer" parent="VBox/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
+
+[node name="EquipmentStrip" type="PanelContainer" parent="VBox/Scroll/ScrollContent"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="Row" type="BoxContainer" parent="VBox/Scroll/ScrollContent/EquipmentStrip"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SummaryLabel" type="Label" parent="VBox/Scroll/ScrollContent/EquipmentStrip/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"InkBoldLabel"
+text = "Sv.1 Evimiz (2 Raf) • Sonraki: 6.000 TL"
+autowrap_mode = 3
+
+[node name="QuickUpgradeBtn" type="Button" parent="VBox/Scroll/ScrollContent/EquipmentStrip/Row"]
+custom_minimum_size = Vector2(148, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Seviye Atlat"
 
 [node name="FacilityCard" type="PanelContainer" parent="VBox/Scroll/ScrollContent"]
+visible = false
 layout_mode = 2
 theme_type_variation = &"ParchmentCard"
 
@@ -88,12 +144,13 @@ theme_type_variation = &"WoodButton"
 text = "Şirket: Sv.3"
 
 [node name="UpgradeBtn" type="Button" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox/TopRow"]
-custom_minimum_size = Vector2(168, 48)
+custom_minimum_size = Vector2(190, 48)
 layout_mode = 2
 theme_type_variation = &"GreenButton"
-text = "12.000 TL Büyüt"
+text = "6.000 TL • Seviye Atlat"
 
-[node name="ReqFlow" type="HFlowContainer" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox"]
+[node name="ReqFlow" type="VBoxContainer" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox"]
+theme_override_constants/separation = 6
 layout_mode = 2
 theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 4
@@ -109,6 +166,167 @@ size_flags_horizontal = 3
 theme_override_constants/h_separation = 6
 theme_override_constants/v_separation = 6
 columns = 3
+
+[node name="AutomationView" type="VBoxContainer" parent="VBox/Scroll/ScrollContent"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BatchCard" type="PanelContainer" parent="VBox/Scroll/ScrollContent/AutomationView"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ScrollContent/AutomationView/BatchCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="VBox/Scroll/ScrollContent/AutomationView/BatchCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "1 Tıkla Toplu İşlem"
+
+[node name="BtnFlow" type="HFlowContainer" parent="VBox/Scroll/ScrollContent/AutomationView/BatchCard/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+
+[node name="BatchInocBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/BatchCard/VBox/BtnFlow"]
+custom_minimum_size = Vector2(148, 48)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "Tümünü Aşıla"
+
+[node name="BatchShockBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/BatchCard/VBox/BtnFlow"]
+custom_minimum_size = Vector2(148, 48)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "Tümünü Şokla"
+
+[node name="BatchHarvestBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/BatchCard/VBox/BtnFlow"]
+custom_minimum_size = Vector2(158, 48)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "Tümünü Hasat Et"
+
+[node name="AutoPanel" type="PanelContainer" parent="VBox/Scroll/ScrollContent/AutomationView"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="BoxContainer" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox/HeaderRow"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "Akıllı Otomasyon"
+
+[node name="Hint" type="Label" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkMutedLabel"
+text = "Oyun ilerlerken açık işler sırayla tekrarlanır. Düşük ustalıkta ürün kaybı olabilir."
+autowrap_mode = 3
+
+[node name="BtnFlow" type="HFlowContainer" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="AutoInocBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox/BtnFlow"]
+custom_minimum_size = Vector2(138, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Oto Aşıla: Kapalı"
+
+[node name="AutoShockBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox/BtnFlow"]
+custom_minimum_size = Vector2(138, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Oto Şokla: Kapalı"
+
+[node name="AutoHarvestBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox/BtnFlow"]
+custom_minimum_size = Vector2(138, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Oto Hasat: Kapalı"
+
+[node name="AutoClimateBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox/BtnFlow"]
+custom_minimum_size = Vector2(138, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Oto İklim: Kapalı"
+
+[node name="EventsPanel" type="PanelContainer" parent="VBox/Scroll/ScrollContent/AutomationView"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "Atölye Bakım & Etkinlikler"
+
+[node name="OzoneRow" type="BoxContainer" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Info" type="Label" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel/VBox/OzoneRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Ozon Sterilizasyon: Aktif küfleri temizler + 1 gün -%70 küf kalkanı sağlar."
+autowrap_mode = 3
+
+[node name="OzoneBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel/VBox/OzoneRow"]
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "Ozon Sterilizasyon (450 TL)"
+
+[node name="NightRow" type="BoxContainer" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Info" type="Label" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel/VBox/NightRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Gece Tarifesi: Günlük elektrik giderlerini kalıcı olarak -%35 düşürür."
+autowrap_mode = 3
+
+[node name="NightTariffBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel/VBox/NightRow"]
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Gece Tarifesi: Kapalı"
+
+[node name="TastingRow" type="BoxContainer" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Info" type="Label" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel/VBox/TastingRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = &"InkLabel"
+text = "Tadım günü   •   +4 itibar ve bugün satışlarda %20 ek gelir."
+autowrap_mode = 3
+
+[node name="TastingBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/EventsPanel/VBox/TastingRow"]
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "Gurme Tadım Günü (600 TL)"
 
 [node name="ItemsGrid" type="GridContainer" parent="VBox/Scroll/ScrollContent"]
 layout_mode = 2

@@ -5,6 +5,7 @@ extends Node
 
 const BGM_DIR := "res://assets/audio/bgm/"
 const SFX_DIR := "res://assets/audio/sfx/"
+const VOICE_DIR := "res://assets/audio/voice/"
 const EXTENSIONS := [".ogg", ".wav", ".mp3"]
 const CROSSFADE_SEC := 1.0
 const SFX_POOL_SIZE := 6
@@ -20,6 +21,14 @@ const KNOWN_TRACKS := [
 
 var _player_a: AudioStreamPlayer = null
 var _player_b: AudioStreamPlayer = null
+signal voice_finished(id: String)
+var _current_voice := ""
+var _voice_player: AudioStreamPlayer = null
+const MUSIC_UNDER_VOICE_DB := -17.0
+const RIFKI_MUSIC_DB := -13.0
+var _music_bus := -1
+var _voice_duck_tween: Tween = null
+var _last_rifki_quote := -1
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var _sfx_pool_idx: int = 0
 var _sfx_streams: Dictionary = {}
@@ -32,13 +41,25 @@ var _fade_tween: Tween = null
 var _stream_cache: Dictionary = {}
 var _last_vol_key: String = ""
 var _bg_muted: bool = false
+var _web_audio: JavaScriptObject
+var _check_focus_in := 0.0
+var _master_was_muted := false
 var _last_cash: int = -1
 var _last_action_sfx_ms: int = 0
 var _sfx_rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		_web_audio = JavaScriptBridge.get_interface("pinsetAudio")
 	_sfx_rng.randomize()
 	_ensure_sfx_bus()
+	# Both sides of a crossfade pass through this bus. Fades never write the speech attenuation.
+	_music_bus = AudioServer.get_bus_index(&"Music")
+	if _music_bus < 0:
+		_music_bus = AudioServer.bus_count
+		AudioServer.add_bus(_music_bus)
+		AudioServer.set_bus_name(_music_bus,&"Music")
+		AudioServer.set_bus_send(_music_bus,&"Master")
 	_player_a = AudioStreamPlayer.new()
 	_player_b = AudioStreamPlayer.new()
 	_player_a.name = "BgmPlayerA"
@@ -53,6 +74,17 @@ func _ready() -> void:
 	add_child(_player_b)
 
 	var sfx_bus := _resolve_bus(&"SFX")
+	_voice_player = AudioStreamPlayer.new()
+	_voice_player.name = "VoicePlayer"
+	_voice_player.bus = sfx_bus
+	_voice_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	_voice_player.finished.connect(func():
+		var ended := _current_voice
+		_current_voice = ""
+		_unduck_bgm_after_voice()
+		if not ended.is_empty(): voice_finished.emit(ended))
+	add_child(_voice_player)
+
 	for i in range(SFX_POOL_SIZE):
 		var p := AudioStreamPlayer.new()
 		p.name = "SfxPlayer_" + str(i)
@@ -71,25 +103,36 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
+	# Canvas focus notifications may arrive out of order after a mobile tab switch.
+	if _web_audio != null:
+		if what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_APPLICATION_RESUMED:
+			_check_focus_in = 0.0
+		return
 	match what:
 		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
-			if not _bg_muted:
-				_bg_muted = true
-				AudioServer.set_bus_mute(0, true)
-				if _player_a != null:
-					_player_a.stream_paused = true
-				if _player_b != null:
-					_player_b.stream_paused = true
+			_set_background(true)
 		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_WM_WINDOW_FOCUS_IN:
-			if _bg_muted:
-				_bg_muted = false
-				AudioServer.set_bus_mute(0, false)
-				if _player_a != null:
-					_player_a.stream_paused = false
-				if _player_b != null:
-					_player_b.stream_paused = false
+			_set_background(false)
 
-func _process(_delta: float) -> void:
+func _set_background(paused: bool) -> void:
+	if _bg_muted == paused:
+		return
+	_bg_muted = paused
+	if paused:
+		_master_was_muted = AudioServer.is_bus_mute(0)
+	AudioServer.set_bus_mute(0, paused or _master_was_muted)
+	for player in [_player_a, _player_b, _voice_player]:
+		if player != null:
+			player.stream_paused = paused
+	if not paused:
+		sync_volumes()
+
+func _process(delta: float) -> void:
+	if _web_audio != null:
+		_check_focus_in -= delta
+		if _check_focus_in <= 0.0:
+			_check_focus_in = 0.1
+			_set_background(bool(_web_audio.background))
 	# SettingsModal slider'ları GameState.settings değiştirdiğinde anında senkronize et
 	var m_vol: float = float(GameState.settings.get("master_vol", 0.85))
 	var mus_vol: float = float(GameState.settings.get("music_vol", 0.70))
@@ -126,16 +169,16 @@ func _connect_signals() -> void:
 		EventBus.district_selected.connect(func(_id): play_sfx("open"))
 	if EventBus.has_signal("rack_clicked"):
 		EventBus.rack_clicked.connect(func(_idx, _pos = Vector2.ZERO): play_sfx("open"))
-	if EventBus.has_signal("cash_changed"):
-		EventBus.cash_changed.connect(_on_cash_changed)
 	if EventBus.has_signal("sude_tour_progress"):
-		EventBus.sude_tour_progress.connect(func(_d, _t, _p, _s): play_sfx("coin"))
+		EventBus.sude_tour_progress.connect(func(_d, _t, _p, _s): play_sfx("note" if GameState.sude_research else "coin"))
+	EventBus.machine_placed.connect(func(_room,_eq): play_sfx("install"))
+	EventBus.auto_settings_changed.connect(func(_settings): play_sfx("switch"))
+	EventBus.quest_completed.connect(func(_id): play_sfx("reward"))
+	EventBus.worker_hired.connect(func(_id): play_sfx("reward"))
 	if EventBus.has_signal("rack_harvested"):
 		EventBus.rack_harvested.connect(func(_idx, _m, _kg): play_sfx("harvest"))
 	if EventBus.has_signal("climate_adjusted"):
 		EventBus.climate_adjusted.connect(func(_t, _h, _a): play_sfx("action"))
-	if EventBus.has_signal("rack_state_updated"):
-		EventBus.rack_state_updated.connect(_on_rack_state_updated_sfx)
 	if EventBus.has_signal("facility_upgraded"):
 		EventBus.facility_upgraded.connect(func(_lv): play_sfx("upgrade"))
 	if EventBus.has_signal("district_unlocked"):
@@ -167,17 +210,6 @@ func _wire_button_node(node: Node) -> void:
 	if node is BaseButton and not node.has_meta("_pinset_sfx_wired"):
 		node.set_meta("_pinset_sfx_wired", true)
 		(node as BaseButton).pressed.connect(func(): play_sfx("click"))
-
-func _on_cash_changed(new_cash: int, delta: int = 0, _world_pos: Variant = Vector2.ZERO) -> void:
-	if delta > 0 or (_last_cash >= 0 and new_cash > _last_cash):
-		play_sfx("coin")
-	_last_cash = new_cash
-
-func _on_rack_state_updated_sfx(_rack_idx: int) -> void:
-	var now: int = Time.get_ticks_msec()
-	if now - _last_action_sfx_ms >= 150:
-		_last_action_sfx_ms = now
-		play_sfx("action")
 
 func _resolve_bus(preferred: StringName) -> StringName:
 	if AudioServer.get_bus_index(preferred) >= 0:
@@ -240,6 +272,9 @@ func _get_target_sfx_db() -> float:
 
 func sync_volumes() -> void:
 	var target_db: float = _get_target_music_db()
+	if _voice_player != null and _voice_player.playing:
+		_voice_player.volume_db = _get_target_sfx_db() + 2.0
+		_duck_bgm_for_voice()
 	var active_p: AudioStreamPlayer = _player_a if _active_is_a else _player_b
 	if active_p != null and active_p.playing and (_fade_tween == null or not _fade_tween.is_valid()):
 		active_p.volume_db = target_db
@@ -276,6 +311,7 @@ func play_bgm(track_id: String, fade_sec: float = CROSSFADE_SEC) -> void:
 		return
 
 	_fade_tween = create_tween()
+	_fade_tween.finished.connect(sync_volumes)
 	_fade_tween.set_parallel(true)
 	_fade_tween.tween_property(in_p, "volume_db", target_db, fade_sec).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	if out_p.playing:
@@ -286,29 +322,36 @@ func play_bgm(track_id: String, fade_sec: float = CROSSFADE_SEC) -> void:
 		)
 
 func _synth_all_sfx() -> void:
-	_sfx_streams["click"] = _make_tone_wav([{"f0": 520.0, "f1": 320.0, "start_ms": 0.0, "dur_ms": 38.0, "tri": 0.25}], 42, 0.28)
-	_sfx_streams["open"] = _make_tone_wav([{"f0": 340.0, "f1": 560.0, "start_ms": 0.0, "dur_ms": 75.0, "tri": 0.18}], 80, 0.24)
-	_sfx_streams["close"] = _make_tone_wav([{"f0": 460.0, "f1": 280.0, "start_ms": 0.0, "dur_ms": 65.0, "tri": 0.20}], 70, 0.24)
+	var cues := {"install":[250,165,330],"pack":[520,740],"batch":[196,247,294],"switch":[385,484],"note":[784,660,784],"reward":[523,659,784,1047],"arrival":[392,523,659]}
+	for key in cues:
+		var notes := []
+		for hz in cues[key]:
+			notes.append({"f0":hz,"f1":hz*0.99,"start_ms":notes.size()*62,"dur_ms":98,"tri":0.06})
+		_sfx_streams[key] = _make_tone_wav(notes,notes.size()*62+50,0.19)
+	# Yumuşak, düşük frekanslı, cozy ahşap/marimba sinüs tonları (sert bip yok)
+	_sfx_streams["click"] = _make_tone_wav([{"f0": 320.0, "f1": 210.0, "start_ms": 0.0, "dur_ms": 24.0, "tri": 0.04}], 26, 0.22)
+	_sfx_streams["open"] = _make_tone_wav([{"f0": 290.0, "f1": 420.0, "start_ms": 0.0, "dur_ms": 62.0, "tri": 0.05}], 66, 0.20)
+	_sfx_streams["close"] = _make_tone_wav([{"f0": 380.0, "f1": 240.0, "start_ms": 0.0, "dur_ms": 56.0, "tri": 0.05}], 60, 0.20)
 	_sfx_streams["coin"] = _make_tone_wav([
-		{"f0": 987.77, "f1": 987.77, "start_ms": 0.0, "dur_ms": 75.0, "tri": 0.10},
-		{"f0": 1318.51, "f1": 1318.51, "start_ms": 55.0, "dur_ms": 105.0, "tri": 0.08},
-	], 165, 0.24)
+		{"f0": 659.25, "f1": 659.25, "start_ms": 0.0, "dur_ms": 70.0, "tri": 0.04},
+		{"f0": 880.00, "f1": 880.00, "start_ms": 50.0, "dur_ms": 95.0, "tri": 0.03},
+	], 150, 0.22)
 	_sfx_streams["harvest"] = _make_tone_wav([
-		{"f0": 523.25, "f1": 523.25, "start_ms": 0.0, "dur_ms": 95.0, "tri": 0.15},
-		{"f0": 659.25, "f1": 659.25, "start_ms": 55.0, "dur_ms": 105.0, "tri": 0.15},
-		{"f0": 783.99, "f1": 783.99, "start_ms": 110.0, "dur_ms": 115.0, "tri": 0.12},
-	], 228, 0.25)
-	_sfx_streams["action"] = _make_tone_wav([{"f0": 420.0, "f1": 620.0, "start_ms": 0.0, "dur_ms": 90.0, "tri": 0.20}], 95, 0.24)
+		{"f0": 440.00, "f1": 440.00, "start_ms": 0.0, "dur_ms": 85.0, "tri": 0.06},
+		{"f0": 554.37, "f1": 554.37, "start_ms": 50.0, "dur_ms": 95.0, "tri": 0.06},
+		{"f0": 659.25, "f1": 659.25, "start_ms": 100.0, "dur_ms": 110.0, "tri": 0.05},
+	], 215, 0.22)
+	_sfx_streams["action"] = _make_tone_wav([{"f0": 340.0, "f1": 460.0, "start_ms": 0.0, "dur_ms": 68.0, "tri": 0.05}], 72, 0.20)
 	_sfx_streams["upgrade"] = _make_tone_wav([
-		{"f0": 523.25, "f1": 523.25, "start_ms": 0.0, "dur_ms": 130.0, "tri": 0.12},
-		{"f0": 659.25, "f1": 659.25, "start_ms": 65.0, "dur_ms": 140.0, "tri": 0.12},
-		{"f0": 783.99, "f1": 783.99, "start_ms": 130.0, "dur_ms": 150.0, "tri": 0.12},
-		{"f0": 1046.50, "f1": 1046.50, "start_ms": 195.0, "dur_ms": 155.0, "tri": 0.10},
-	], 355, 0.24)
+		{"f0": 440.00, "f1": 440.00, "start_ms": 0.0, "dur_ms": 120.0, "tri": 0.05},
+		{"f0": 554.37, "f1": 554.37, "start_ms": 60.0, "dur_ms": 130.0, "tri": 0.05},
+		{"f0": 659.25, "f1": 659.25, "start_ms": 120.0, "dur_ms": 140.0, "tri": 0.05},
+		{"f0": 880.00, "f1": 880.00, "start_ms": 180.0, "dur_ms": 150.0, "tri": 0.04},
+	], 335, 0.22)
 	_sfx_streams["alert"] = _make_tone_wav([
-		{"f0": 390.0, "f1": 310.0, "start_ms": 0.0, "dur_ms": 65.0, "tri": 0.25},
-		{"f0": 390.0, "f1": 310.0, "start_ms": 78.0, "dur_ms": 72.0, "tri": 0.25},
-	], 155, 0.26)
+		{"f0": 310.0, "f1": 250.0, "start_ms": 0.0, "dur_ms": 58.0, "tri": 0.06},
+		{"f0": 290.0, "f1": 230.0, "start_ms": 72.0, "dur_ms": 65.0, "tri": 0.06},
+	], 142, 0.20)
 
 func _make_tone_wav(notes: Array, total_ms: int, gain: float = 0.26) -> AudioStreamWAV:
 	var n_samples: int = maxi(1, int(roundf(float(SFX_SAMPLE_RATE) * float(total_ms) / 1000.0)))
@@ -353,6 +396,15 @@ func get_sfx_stream(sfx_id: String) -> AudioStream:
 		return _sfx_streams[sfx_id]
 	return _load_stream(SFX_DIR, sfx_id, false)
 
+func _get_sfx_offset_db(sfx_id: String) -> float:
+	match sfx_id:
+		"click":
+			return -11.0
+		"open", "close":
+			return -13.0
+		_:
+			return -9.0
+
 func play_sfx(sfx_id: String, pitch_jitter: float = 0.04) -> void:
 	if sfx_id == "" or _bg_muted or _sfx_pool.is_empty():
 		return
@@ -372,9 +424,62 @@ func play_sfx(sfx_id: String, pitch_jitter: float = 0.04) -> void:
 	if not is_instance_valid(chosen):
 		return
 	chosen.stream = st
-	chosen.volume_db = _get_target_sfx_db()
+	chosen.volume_db = _get_target_sfx_db() + _get_sfx_offset_db(sfx_id)
 	chosen.pitch_scale = _sfx_rng.randf_range(1.0 - pitch_jitter, 1.0 + pitch_jitter) if pitch_jitter > 0.0 else 1.0
 	chosen.play()
+
+# Replik ve ses numarasını aynı seçimden üret. Oyun ekonomisinin rastgeleliğini etkileme.
+func play_rifki_quote() -> int:
+	var character: Dictionary = GameData.character_by_id.get("kral_rifki", {})
+	var quotes: Array = character.get("ui", {}).get("cozy_quotes", [])
+	if quotes.is_empty():
+		return -1
+	var index := _sfx_rng.randi_range(0, quotes.size() - 1)
+	if index == _last_rifki_quote and quotes.size() > 1:
+		index = (index + _sfx_rng.randi_range(1, quotes.size() - 1)) % quotes.size()
+	_last_rifki_quote = index
+	play_voice("rifki_taunt_" + str(index + 1))
+	return index
+
+func play_voice(voice_id: String) -> void:
+	if voice_id == "" or _bg_muted or _voice_player == null:
+		return
+	if DisplayServer.get_name() == "headless":
+		return
+	var st: AudioStream = _load_stream(VOICE_DIR, voice_id, false)
+	if st == null:
+		return
+	if _voice_player.playing:
+		_voice_player.stop()
+	_current_voice = voice_id
+	_voice_player.stream = st
+	_voice_player.volume_db = _get_target_sfx_db() + 2.0
+	_voice_player.play()
+	_duck_bgm_for_voice()
+
+func stop_voice() -> void:
+	_current_voice = ""
+	if _voice_player != null and _voice_player.playing:
+		_voice_player.stop()
+		_unduck_bgm_after_voice()
+
+func _duck_bgm_for_voice() -> void:
+	if _voice_duck_tween and _voice_duck_tween.is_valid(): _voice_duck_tween.kill()
+	# Reduce before the first syllable, including a replay in the middle of a fade.
+	var rifki := _current_voice.begins_with("rifki_") or _current_voice == "story_4"
+	var gain := RIFKI_MUSIC_DB if rifki else MUSIC_UNDER_VOICE_DB
+	if _get_target_sfx_db() <= -79.0: gain = 0.0
+	AudioServer.set_bus_volume_db(_music_bus,gain)
+
+func _unduck_bgm_after_voice() -> void:
+	if _voice_duck_tween and _voice_duck_tween.is_valid(): _voice_duck_tween.kill()
+	var gain := AudioServer.get_bus_volume_db(_music_bus)
+	_voice_duck_tween = create_tween()
+	_voice_duck_tween.tween_interval(0.45)
+	_voice_duck_tween.tween_method(_set_music_gain,gain,0.0,1.05).set_trans(Tween.TRANS_SINE)
+
+func _set_music_gain(gain: float) -> void:
+	AudioServer.set_bus_volume_db(_music_bus,gain)
 
 func _on_player_finished(player: AudioStreamPlayer) -> void:
 	var active_p: AudioStreamPlayer = _player_a if _active_is_a else _player_b

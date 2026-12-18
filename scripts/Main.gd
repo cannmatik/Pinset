@@ -3,7 +3,6 @@ extends Node2D
 ## OTO İşçi Aktörleri, Sabit İç Mekan Işığı + Dış Mekan Beşiktaş Haritası Gece-Gündüz Atmosferi,
 ## 1.0x Ekran-Uzayı Net Piksel Etiketler, Seçilebilir Ortaklar ve 20 Kavşak AStar2D Sude Kurye Ağı
 
-const RACK_VISUAL_SCENE := preload("res://scenes/world/RackVisual.tscn")
 const PARTNER_ACTOR_SCENE := preload("res://scenes/world/PartnerActor.tscn")
 const TEX_WORKSHOP_ICO := preload("res://assets/ui/icons/icon_dock_workshop.png")
 const TEX_MARKET_ICO := preload("res://assets/ui/icons/icon_dock_market.png")
@@ -33,43 +32,18 @@ const LOCKED_ROOM_DESCS := {
 # Oda kesiti (cutout) 1.0x kamerada ferah oturur; çevresini Beşiktaş avlu manzarası (BackdropScenery) kaplar
 const HOME_BG_SCALE := Vector2(0.84, 0.84)       # 1600x1000 -> 1344x840
 const HOME_COORD_K := 0.84 / 0.98                # Balkon yerleşimleri 0.98 ölçeğinde ayarlandı; 0.84'e orantılanır
-const COMPLEX_BG_SCALE := Vector2(0.66, 0.66)    # 2720x1530 -> 1795x1010
-const BACKDROP_SCALE := Vector2(1.6, 1.6)        # 1344x756 -> 2150x1210: tüm kamera sınırlarını kenarsız kaplar
-const BESIKTAS_MAP_SCALE := Vector2(0.66, 0.66)  # 2720x1530 -> 1795x1010
+const COMPLEX_BG_SCALE := Vector2(0.88, 0.88)    # 2720x1530 -> 2394x1346 (geniş, ferah 5 odalı kompleks)
+const BACKDROP_SCALE := Vector2(2.0, 2.0)        # 1344x756 -> 2688x1512: tüm kamera sınırlarını kenarsız kaplar
+const BESIKTAS_MAP_SCALE := Vector2(1.2, 1.2)
 
-const HOME_WALK_BOUNDS := Rect2(Vector2(-300.0, -4.0), Vector2(540.0, 178.0))
-const COMPLEX_WALK_BOUNDS := Rect2(Vector2(-560.0, -230.0), Vector2(1140.0, 540.0))
-
-const ROOM_PATROLS := {
-	"ev_odasi": [Vector2(-175, 96), Vector2(-55, 126), Vector2(45, 92), Vector2(155, 118)],
-	"lab_odasi": [Vector2(125, 76), Vector2(205, 108), Vector2(155, 134), Vector2(85, 112)],
-	"pazar_satis": [Vector2(-120, 124), Vector2(-15, 136), Vector2(110, 124), Vector2(-45, 100)],
-	"soguk_depo": [Vector2(-215, 106), Vector2(-135, 130), Vector2(-65, 106), Vector2(-165, 80)]
+const FloorPlan := preload("res://scripts/world/WorkshopFloor.gd")
+const LOCATIONS := {
+	2:preload("res://assets/map/container.png"),
+	3:preload("res://assets/map/tent.png"),
+	4:preload("res://assets/map/greenhouse.png"),
+	5:preload("res://assets/map/isolated.png")
 }
 
-const HOME_RACK_SLOTS := [
-	Vector2(-150.0, -96.0),
-	Vector2(115.0, -108.0)
-]
-
-const COMPLEX_RACK_SLOTS := [
-	Vector2(-360.0, -210.0),
-	Vector2(-190.0, -210.0),
-	Vector2(140.0, -245.0),
-	Vector2(315.0, -215.0),
-	Vector2(-505.0, 135.0),
-	Vector2(-350.0, 195.0),
-	Vector2(-215.0, 255.0),
-	Vector2(-415.0, 40.0),
-	Vector2(360.0, -65.0),
-	Vector2(505.0, -25.0),
-	Vector2(280.0, 185.0),
-	Vector2(450.0, 230.0),
-	Vector2(-65.0, 65.0),
-	Vector2(115.0, 95.0)
-]
-
-# Yalnızca dış mekan Beşiktaş Haritası için gün-saat atmosferi
 const TINT_COLORS := {
 	"day": Color(1.0, 1.0, 1.0, 1.0),
 	"peak": Color(1.0, 0.90, 0.76, 1.0),
@@ -92,46 +66,36 @@ const ROOM_VIEW_CONFIG := {
 		"title": "Üretim Odası",
 		"show_racks": true,
 		"tint": Color(1.00, 1.00, 1.00, 1.0),
-		"focus_complex": Vector2(-140.0, 75.0),
-		"machine_slots_home": [Vector2(-410.0, 155.0), Vector2(360.0, 125.0), Vector2(355.0, -85.0)],
-		"machine_slots_complex": [Vector2(-460.0, -85.0), Vector2(-150.0, 165.0), Vector2(110.0, 165.0), Vector2(360.0, 95.0)],
-		"station_pos": Vector2.ZERO
+		"focus_complex": Vector2(-520,340),
+		"station_pos": Vector2(-520,164)
 	},
 	"compost_room": {
 		"title": "Kompost & Poşetleme",
 		"show_racks": false,
 		"tint": Color(1.00, 0.98, 0.94, 1.0),
-		"focus_complex": Vector2(40.0, -70.0),
-		"machine_slots_home": [Vector2(-250.0, -60.0), Vector2(240.0, -60.0), Vector2(-240.0, 130.0), Vector2(240.0, 130.0)],
-		"machine_slots_complex": [Vector2(-230.0, -135.0), Vector2(260.0, -135.0), Vector2(-230.0, 65.0), Vector2(260.0, 65.0)],
-		"station_pos": Vector2(15.0, -35.0)
+		"focus_complex": Vector2(0,135),
+		"station_pos": Vector2(0,-41)
 	},
 	"packing_cold_room": {
 		"title": "Soğuk Depo & Paketleme",
 		"show_racks": false,
 		"tint": Color(0.95, 0.99, 1.00, 1.0),
-		"focus_complex": Vector2(120.0, -110.0),
-		"machine_slots_home": [Vector2(-250.0, -60.0), Vector2(240.0, -60.0), Vector2(-240.0, 130.0), Vector2(240.0, 130.0)],
-		"machine_slots_complex": [Vector2(-150.0, -180.0), Vector2(340.0, -180.0), Vector2(-150.0, 20.0), Vector2(340.0, 20.0)],
-		"station_pos": Vector2(105.0, -85.0)
+		"focus_complex": Vector2(550,360),
+		"station_pos": Vector2(550,184)
 	},
 	"spawn_lab_room": {
 		"title": "Misel & Steril Lab",
 		"show_racks": false,
 		"tint": Color(0.97, 1.00, 0.99, 1.0),
-		"focus_complex": Vector2(180.0, -15.0),
-		"machine_slots_home": [Vector2(-250.0, -60.0), Vector2(240.0, -60.0), Vector2(-240.0, 130.0), Vector2(240.0, 130.0)],
-		"machine_slots_complex": [Vector2(-60.0, -115.0), Vector2(410.0, -115.0), Vector2(-60.0, 95.0), Vector2(410.0, 95.0)],
-		"station_pos": Vector2(175.0, -10.0)
+		"focus_complex": Vector2(620,-104),
+		"station_pos": Vector2(620,-280)
 	},
 	"incubation_room": {
 		"title": "Kuluçka Odası",
 		"show_racks": true,
 		"tint": Color(1.00, 0.98, 0.93, 1.0),
-		"focus_complex": Vector2(-90.0, -135.0),
-		"machine_slots_home": [Vector2(-410.0, 155.0), Vector2(360.0, 125.0), Vector2(355.0, -85.0)],
-		"machine_slots_complex": [Vector2(-430.0, -80.0), Vector2(-120.0, -40.0), Vector2(230.0, -70.0), Vector2(420.0, -130.0)],
-		"station_pos": Vector2.ZERO
+		"focus_complex": Vector2(-480,-150),
+		"station_pos": Vector2(-480,-326)
 	}
 }
 
@@ -151,11 +115,12 @@ const ROOM_VIEW_CONFIG := {
 @onready var hud: CanvasLayer = $MainHUD
 @onready var cloud_nudge_modal: CanvasLayer = $CloudBackupNudgeModal
 
+var machines := preload("res://scripts/world/MachinePlacement.gd").new()
+var atlas := preload("res://scripts/world/NeighborhoodView.gd").new()
 var showing_besiktas_map: bool = false
 var _active_room: String = "fruiting_room"
 var _previewing_locked: bool = false
 var _locked_preview_card: PanelContainer = null
-var _rack_visuals: Dictionary = {}
 var _partner_actors: Dictionary = {}
 var _selected_partner: PartnerActor = null
 var _room_slot_entries: Array[Dictionary] = [] # {world_pos: Vector2, button: Button, y_off: float}
@@ -173,30 +138,32 @@ var _is_verify_shots_run: bool = false
 
 var tex_home := preload("res://assets/nano_banana_3/ev_ve_balkon_cutout.png")
 var tex_complex := preload("res://assets/nano_banana_3/tesis_izometrik_cutout.png")
-var tex_besiktas := preload("res://assets/nano_banana_3/besiktas_harita_izometrik_2k.jpg")
+var tex_besiktas := preload("res://assets/map/besiktas.png")
 
 func _ready() -> void:
+	# Direct game launches (including F6) also respect the story revision.
+	if get_tree().current_scene == self and GameState.needs_intro():
+		GameState.simulation_active = false
+		process_mode = Node.PROCESS_MODE_DISABLED
+		get_tree().change_scene_to_file.call_deferred("res://scenes/IntroCutscene.tscn")
+		return
 	GameState.simulation_active = true
 	if get_tree().root.has_node("AudioManager"):
 		get_tree().root.get_node("AudioManager").play_bgm("bgm_workshop_cozy", 0.8)
 	var gs_room: Variant = GameState.get("active_room")
 	if typeof(gs_room) == TYPE_STRING and String(gs_room) != "":
 		_active_room = String(gs_room)
-
-	hud.set_bubble_avoid_provider(_get_rack_avoid_rects)
-	_spawn_partner_actors()
-	_rebuild_racks()
 	besiktas_map.setup(tex_besiktas.get_size() * BESIKTAS_MAP_SCALE, map_overlay, Callable(cam, "is_dragging_or_recent"))
+	_spawn_partner_actors()
 	backdrop.scale = BACKDROP_SCALE
 	backdrop.position = Vector2.ZERO
 	_setup_room_spotlight()
 	cam.set_cover_sprite(backdrop)
 	cam.setup(world_bg, Callable(hud, "has_active_modal"))
-
-	EventBus.rack_state_updated.connect(_on_rack_state_updated)
-	EventBus.rack_conditioned.connect(_on_rack_conditioned)
-	EventBus.rack_harvested.connect(_on_rack_harvested)
 	EventBus.team_updated.connect(_refresh_partner_patrols)
+	EventBus.placement_changed.connect(func():
+		for cid in _partner_actors:
+			_partner_actors[cid].set_waypoints(FloorPlan.patrol(cid),true))
 	EventBus.inventory_changed.connect(_rebuild_room_stations_and_workers)
 	EventBus.time_period_changed.connect(func(pid: String, _lbl: String): _apply_time_tint(pid, true))
 	EventBus.facility_upgraded.connect(func(_lv):
@@ -204,7 +171,6 @@ func _ready() -> void:
 		_refresh_partner_patrols()
 		_active_room = String(GameState.get("active_room")) if typeof(GameState.get("active_room")) == TYPE_STRING else "fruiting_room"
 		_refresh_world_visuals()
-		_rebuild_racks()
 		_rebuild_room_stations_and_workers()
 		_apply_time_tint(GameState.get_time_period_id(), true)
 	)
@@ -214,16 +180,15 @@ func _ready() -> void:
 		EventBus.connect("machine_placed", func(_r, _e): _rebuild_room_stations_and_workers())
 	if EventBus.has_signal("worker_hired"):
 		EventBus.connect("worker_hired", func(_w): _rebuild_room_stations_and_workers())
-	if EventBus.has_signal("sude_tour_started"):
-		EventBus.connect("sude_tour_started", func(_kg, _tl): _sync_sude_workshop_visibility(false))
-	if EventBus.has_signal("sude_tour_finished"):
-		EventBus.connect("sude_tour_finished", func(_tl):
-			_sync_sude_workshop_visibility(true)
-			if not showing_besiktas_map and _partner_actors.has("sude"):
-				_select_partner(_partner_actors["sude"], "Döndüm! Kasaları Beşiktaş'ta kapış kapış sattım!")
-		)
+	EventBus.partner_place_changed.connect(_sync_partner_place)
+	EventBus.partner_place_changed.connect(func(id, place):
+		if showing_besiktas_map and id=="sude" and place=="workshop":
+			_apply_time_tint(GameState.get_time_period_id(),true))
+	EventBus.follow_sude_requested.connect(_watch_sude)
+	EventBus.sude_tour_started.connect(func(_kg, _tl): _watch_sude())
 	EventBus.world_view_toggled.connect(func(is_map: bool):
 		showing_besiktas_map = is_map
+		cam.map_navigation = is_map
 		if not is_map and _previewing_locked:
 			# Haritadan Atölyeye dönünce kilitli oda önizlemesinde kalma; ana üretim odasına dön
 			_previewing_locked = false
@@ -238,6 +203,13 @@ func _ready() -> void:
 		_refresh_world_visuals()
 	)
 
+	add_child(atlas)
+	atlas.setup(self)
+	map_overlay.get_parent().add_child(machines)
+	machines.setup(self)
+	hud.backdrop_dim.visibility_changed.connect(func():
+		if hud.backdrop_dim.visible and cloud_nudge_modal.visible:
+			cloud_nudge_modal.close_nudge())
 	get_viewport().size_changed.connect(_on_viewport_resized)
 	_refresh_world_visuals()
 	_rebuild_room_stations_and_workers()
@@ -265,10 +237,10 @@ func _maybe_trigger_cloud_backup_nudge() -> void:
 		return
 	if is_instance_valid(cloud_nudge_modal) and cloud_nudge_modal.visible:
 		return
-	if hud.has_method("has_active_modal") and hud.has_active_modal():
+	if machines.machine != "" or GameState.ledger.closed() or GameState.ledger.arrears>0:
 		return
-	if is_instance_valid(hud.get("onboarding_guide")) and hud.onboarding_guide.visible:
-		pass # OnboardingGuide layer=5, CloudBackupNudgeModal layer=12 üzerinde açılır; ok yine de gizlenir
+	if not GameState.guide_dismissed and GameState.guide_step < 8:
+		return
 	if bool(CloudSaveService.get("is_google_signed_in")):
 		return
 	var progressed: bool = GameState.guide_step >= 5 or GameState.day >= 2 or GameState.cash >= 4200
@@ -305,13 +277,14 @@ func _on_room_changed(room_id: String) -> void:
 		unlocked = bool(GameState.call("is_room_unlocked", room_id))
 	_previewing_locked = not unlocked
 	_active_room = room_id
+	_refresh_partner_patrols()
 	_deselect_partner()
 	hud.hide_partner_bubble()
 	_refresh_world_visuals()
 	_rebuild_room_stations_and_workers()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if showing_besiktas_map or hud.has_active_modal():
+	if showing_besiktas_map or hud.has_active_modal() or machines.machine != "":
 		return
 
 	var tap_pos := Vector2.ZERO
@@ -338,17 +311,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _selected_partner != null and is_instance_valid(_selected_partner):
 		var world_pos: Vector2 = get_viewport().get_canvas_transform().affine_inverse() * tap_pos
 		var clamped_pos: Vector2 = _clamp_to_walkable_floor(world_pos)
-		_selected_partner.command_move_to(clamped_pos)
-		_show_move_marker(clamped_pos)
+		if _selected_partner.command_move_to(clamped_pos):
+			_show_move_marker(clamped_pos)
+		else:
+			EventBus.toast_requested.emit("Yol kapalı. Makineyi taşıyabilirsin.", "info")
 
 func _clamp_to_walkable_floor(world_pos: Vector2) -> Vector2:
-	var bounds: Rect2 = COMPLEX_WALK_BOUNDS
-	if GameState.facility_level <= 1:
-		bounds = Rect2(HOME_WALK_BOUNDS.position * HOME_COORD_K, HOME_WALK_BOUNDS.size * HOME_COORD_K)
-	return Vector2(
-		clampf(world_pos.x, bounds.position.x, bounds.end.x),
-		clampf(world_pos.y, bounds.position.y, bounds.end.y)
-	)
+	var room := GameState.partner_room(_selected_partner.char_id) if is_instance_valid(_selected_partner) else GameState.active_room
+	return FloorPlan.nearest(world_pos,room)
 
 func _show_move_marker(world_pos: Vector2) -> void:
 	move_marker.position = Vector2(roundf(world_pos.x), roundf(world_pos.y))
@@ -378,24 +348,26 @@ func _spawn_partner_actors() -> void:
 			continue
 		var actor := PARTNER_ACTOR_SCENE.instantiate() as PartnerActor
 		actors_ysort.add_child(actor)
-		var room_id: String = String(GameState.team_state.get(cid, {}).get("room", "ev_odasi"))
-		var pts: Array[Vector2] = _get_patrol_for_room(room_id)
+		var pts := FloorPlan.patrol(cid)
 		actor.setup(cid, load(sp_path), pts, Callable(cam, "is_dragging_or_recent"), i)
 		actor.partner_tapped.connect(_on_partner_tapped)
-		if cid == "sude" and bool(GameState.get("sude_tour_active")):
-			actor.visible = false
 		_partner_actors[cid] = actor
+		_sync_partner_place(cid, GameState.partner_places.get(cid, "workshop"))
 
-func _sync_sude_workshop_visibility(is_present: bool) -> void:
-	if not _partner_actors.has("sude"):
+func _sync_partner_place(cid: String, place: String) -> void:
+	var actor: PartnerActor = _partner_actors.get(cid)
+	if not is_instance_valid(actor):
 		return
-	var sude_actor: PartnerActor = _partner_actors["sude"]
-	if not is_instance_valid(sude_actor):
-		return
-	sude_actor.visible = is_present
-	if not is_present and _selected_partner == sude_actor:
+	actor.visible = place == "workshop" and (GameState.facility_level==1 or GameState.partner_room(cid)==_active_room)
+	actor.set_process(actor.visible)
+	if not actor.visible and _selected_partner == actor:
 		_deselect_partner()
 		hud.hide_partner_bubble()
+
+func _watch_sude() -> void:
+	if GameState.partner_is_inside("sude"):
+		return
+	EventBus.world_view_toggled.emit(true)
 
 func _on_partner_tapped(actor: PartnerActor) -> void:
 	_last_actor_tap_msec = Time.get_ticks_msec()
@@ -423,56 +395,14 @@ func _deselect_partner() -> void:
 		_selected_partner.set_selected(false)
 	_selected_partner = null
 
-func _get_rack_avoid_rects() -> Array:
-	var out: Array = []
-	for rv in _rack_visuals.values():
-		if is_instance_valid(rv) and rv.has_method("get_screen_avoid_rect"):
-			var rc: Rect2 = rv.get_screen_avoid_rect()
-			if rc.size.x > 1.0 and rc.size.y > 1.0:
-				out.append(rc)
-	for entry in _room_slot_entries:
-		var b: Button = entry.get("button", null)
-		if is_instance_valid(b) and b.visible:
-			out.append(Rect2(b.position, b.size).grow(6.0))
-	return out
-
 func _refresh_partner_patrols() -> void:
-	for cid in _partner_actors.keys():
-		var room_id: String = String(GameState.team_state.get(cid, {}).get("room", "ev_odasi"))
-		var actor: PartnerActor = _partner_actors[cid]
-		actor.set_waypoints(_get_patrol_for_room(room_id))
+	for cid in _partner_actors:
+		_sync_partner_place(cid,GameState.partner_places.get(cid,"workshop"))
+		_partner_actors[cid].set_waypoints(FloorPlan.patrol(cid))
 
-func _get_patrol_for_room(room_id: String) -> Array[Vector2]:
-	var raw: Array = ROOM_PATROLS.get(room_id, ROOM_PATROLS["ev_odasi"])
-	var k: float = HOME_COORD_K if GameState.facility_level <= 1 else 1.0
-	var out: Array[Vector2] = []
-	for p in raw:
-		out.append(Vector2(p) * k)
-	return out
-
-func _rebuild_racks() -> void:
-	for child in racks_layer.get_children():
-		child.queue_free()
-	_rack_visuals.clear()
-
-	var slots: Array = HOME_RACK_SLOTS if GameState.facility_level <= 1 else COMPLEX_RACK_SLOTS
-	var active_count: int = mini(GameState.get_active_rack_count(), slots.size())
-	var btns: Array[Button] = []
-	for i in range(active_count):
-		var rid: int = i + 1
-		var rv := RACK_VISUAL_SCENE.instantiate() as RackVisual
-		rv.position = Vector2(slots[i]) * (HOME_COORD_K if GameState.facility_level <= 1 else 1.0)
-		racks_layer.add_child(rv)
-		rv.setup(rid, Callable(cam, "is_dragging_or_recent"), workshop_overlay)
-		_rack_visuals[rid] = rv
-		var focus_btn: Button = rv.get_focus_button()
-		if focus_btn != null:
-			focus_btn.add_to_group("rack_label_" + str(rid))
-		btns.append(focus_btn)
-
-	for i in range(btns.size()):
-		btns[i].focus_neighbor_left = btns[(i - 1 + btns.size()) % btns.size()].get_path()
-		btns[i].focus_neighbor_right = btns[(i + 1) % btns.size()].get_path()
+func floor_focus(room: String) -> Vector2:
+	if FloorPlan.small(room): return FloorPlan.contact(FloorPlan.CENTERS[room])
+	return ROOM_VIEW_CONFIG[room].focus_complex
 
 func _clear_room_stations_and_workers() -> void:
 	for c in room_stations_layer.get_children():
@@ -483,23 +413,6 @@ func _clear_room_stations_and_workers() -> void:
 		c.queue_free()
 	_room_slot_entries.clear()
 	_worker_entries.clear()
-
-func _get_machines_for_room(room_id: String) -> Array[String]:
-	var out: Array[String] = []
-	if GameState.has_method("get_machines_in_room"):
-		var raw: Variant = GameState.call("get_machines_in_room", room_id)
-		if typeof(raw) == TYPE_ARRAY:
-			for m in raw:
-				out.append(String(m))
-			return out
-	for eq_id in GameState.owned_equipment.keys():
-		if not bool(GameState.owned_equipment.get(eq_id, false)):
-			continue
-		var eq_def: Dictionary = GameData.equipment_by_id.get(eq_id, {})
-		var rid: String = String(eq_def.get("room_id", "fruiting_room"))
-		if rid == room_id:
-			out.append(String(eq_id))
-	return out
 
 func _get_workers_for_room(room_id: String) -> Array:
 	if GameState.has_method("get_workers_in_room"):
@@ -535,12 +448,10 @@ func _rebuild_room_stations_and_workers() -> void:
 	var is_home: bool = false
 
 	# 1. Oda içi ana etkileşim istasyonu (Kompost / Paketleme / Steril Lab)
-	var st_pos: Vector2 = cfg.get("station_pos", Vector2.ZERO)
+	var st_pos: Vector2 = floor_focus(_active_room)+Vector2(0,-204) if FloorPlan.small(_active_room) else cfg.get("station_pos", Vector2.ZERO)
 	if _active_room == "compost_room":
-		var bags_val: Variant = GameState.get("prepared_bags")
-		var bags: int = int(bags_val) if bags_val != null else 0
 		var b := _create_station_button(
-			"Kompost Karıştır & Poşetle (Stok: " + str(bags) + " Poşet)",
+			"Ekim için hazırla",
 			&"GreenButton",
 			TEX_WORKSHOP_ICO,
 			Vector2(260.0, 50.0)
@@ -548,37 +459,32 @@ func _rebuild_room_stations_and_workers() -> void:
 		b.pressed.connect(func():
 			if cam.is_dragging_or_recent():
 				return
-			if GameState.has_method("produce_own_compost_batch"):
-				GameState.call("produce_own_compost_batch")
-				_rebuild_room_stations_and_workers()
-			else:
-				EventBus.toast_requested.emit("Kompost harcı karıştırılıp poşetlendi!", "success")
+			hud.station.open("batch")
 		)
 		_room_slot_entries.append({"world_pos": st_pos, "button": b, "y_off": 0.0})
 
 	elif _active_room == "packing_cold_room":
-		var total_kg: float = 0.0
-		for v in GameState.inventory_kg.values():
-			total_kg += float(v)
-		var pack_lbl: String = "Taze Paketle & Soğut (" + str(snappedf(total_kg, 0.1)) + " kg)"
+		var total_kg := GameState.storehouse.packable_kg()
+		var pack_lbl := ("Hasadı paketle   •   %.1f kg" % total_kg).replace(".",",") if total_kg > 0 else "Hasadı paketle"
 		var b := _create_station_button(pack_lbl, &"GreenButton", TEX_MARKET_ICO, Vector2(260.0, 50.0))
 		b.pressed.connect(func():
 			if cam.is_dragging_or_recent():
 				return
-			var status_txt := "Soğuk depo taze stokları koruyor."
-			if GameState.has_method("get_packing_status_tr"):
-				status_txt = String(GameState.call("get_packing_status_tr"))
-			EventBus.toast_requested.emit(status_txt, "success")
-			EventBus.drawer_requested.emit("market")
+			hud.station.open("pack")
 		)
 		_room_slot_entries.append({"world_pos": st_pos, "button": b, "y_off": 0.0})
 
+	elif _active_room == "incubation_room":
+		var b := _create_station_button("Kuluçka takibi",&"GreenButton",TEX_WORKSHOP_ICO,Vector2(260,50))
+		b.pressed.connect(func():
+			if not cam.is_dragging_or_recent(): hud.station.open("incubation"))
+		_room_slot_entries.append({"world_pos":st_pos,"button":b,"y_off":0.0})
 	elif _active_room == "spawn_lab_room":
 		var sterile_txt := "Standart Steril"
 		if GameState.has_method("get_lab_sterile_level_tr"):
 			sterile_txt = String(GameState.call("get_lab_sterile_level_tr"))
 		var b := _create_station_button(
-			"Steril Aşılama Tezgahı • " + sterile_txt,
+			"Misel tezgâhı",
 			&"ActiveTabButton",
 			TEX_COMFORT_ICO,
 			Vector2(260.0, 50.0)
@@ -586,48 +492,17 @@ func _rebuild_room_stations_and_workers() -> void:
 		b.pressed.connect(func():
 			if cam.is_dragging_or_recent():
 				return
-			EventBus.toast_requested.emit("Steril Tezgah: " + sterile_txt + " — HEPA/ULPA filtreler küf riskini kırar.", "info")
+			EventBus.toast_requested.emit("Laboratuvar ekipmanını bu odada kurabilirsin.", "info")
 			EventBus.drawer_requested.emit("workshop")
 		)
 		_room_slot_entries.append({"world_pos": st_pos, "button": b, "y_off": 0.0})
 
-	# 2. Fiziksel Makine Yuvaları (3-4 piksel yuva)
-	var slot_positions: Array = cfg.get("machine_slots_home" if is_home else "machine_slots_complex", [])
-	var installed: Array[String] = _get_machines_for_room(_active_room)
-	for i in range(slot_positions.size()):
-		var wpos: Vector2 = slot_positions[i]
-		# Küçük zemin yuvası çerçevesi (2.5D piksel makine kaidesi)
-		var pad := Polygon2D.new()
-		pad.polygon = PackedVector2Array([
-			Vector2(-24, -10), Vector2(24, -10), Vector2(30, 6), Vector2(-30, 6)
-		])
-		pad.position = wpos
-		var has_m: bool = i < installed.size()
-		pad.color = Color(0.95, 0.78, 0.34, 0.34) if has_m else Color(0.32, 0.22, 0.14, 0.30)
-		room_stations_layer.add_child(pad)
-
-		var btn_txt: String = _short_machine_name(installed[i]) if has_m else "[+ Makine Yerleştir]"
-		var var_name: StringName = &"ActiveTabButton" if has_m else &"WoodButton"
-		var b := _create_station_button(btn_txt, var_name, TEX_WORKSHOP_ICO if has_m else null, Vector2(174.0, 44.0))
-		b.pressed.connect(func():
-			if cam.is_dragging_or_recent():
-				return
-			EventBus.drawer_requested.emit("workshop")
-		)
-		_room_slot_entries.append({"world_pos": wpos, "button": b, "y_off": 8.0})
-
-	# 3. Odadaki İşe Alınmış İşçi Aktörleri ([OTO] rozeti ile)
+	# 2. Odadaki İşe Alınmış İşçi Aktörleri (yalnızca piksel karakter sprite'ı, zeminde dev pankart yok)
 	var workers: Array = _get_workers_for_room(_active_room)
-	var w_base: Vector2 = cfg.get("station_pos", Vector2.ZERO)
 	for wi in range(workers.size()):
 		var wd: Dictionary = workers[wi]
-		var wid: String = String(wd.get("id", "worker"))
-		var wname: String = String(wd.get("short_name", wd.get("name", "İşçi")))
 		var is_auto: bool = bool(wd.get("auto", true))
-		var wpos: Vector2 = w_base + Vector2(12.0 + float(wi) * 140.0, 96.0)
-		if _active_room == "fruiting_room" or _active_room == "incubation_room":
-			wpos = Vector2(-190.0 + float(wi) * 145.0, 172.0)
-
+		var wpos := FloorPlan.worker(_active_room,wi)
 		var wroot := Node2D.new()
 		wroot.position = Vector2(roundf(wpos.x), roundf(wpos.y))
 		var sp := Sprite2D.new()
@@ -638,17 +513,7 @@ func _rebuild_room_stations_and_workers() -> void:
 		sp.modulate = Color(0.92, 1.0, 0.90) if is_auto else Color(0.82, 0.82, 0.82)
 		wroot.add_child(sp)
 		workers_layer.add_child(wroot)
-
-		var badge_txt: String = ("[OTO] " if is_auto else "[DUR] ") + wname
-		var badge := _create_station_button(badge_txt, &"GreenButton" if is_auto else &"WoodButton", null, Vector2(146.0, 38.0))
-		badge.pressed.connect(func():
-			if cam.is_dragging_or_recent():
-				return
-			if GameState.has_method("toggle_worker_auto"):
-				GameState.call("toggle_worker_auto", wid)
-				_rebuild_room_stations_and_workers()
-		)
-		_worker_entries.append({"root": wroot, "sprite": sp, "badge": badge, "phase": float(wi) * 1.4})
+		_worker_entries.append({"root": wroot, "sprite": sp, "badge": null, "phase": float(wi) * 1.4})
 
 	_sync_room_overlay_positions()
 
@@ -665,7 +530,7 @@ func _create_station_button(txt: String, variation: StringName, ico: Texture2D, 
 	return b
 
 func _sync_room_overlay_positions() -> void:
-	var vis: bool = not showing_besiktas_map
+	var vis: bool = not showing_besiktas_map and machines.machine == "" and not hud.has_active_modal()
 	room_stations_overlay.visible = vis
 	if not vis:
 		return
@@ -763,7 +628,8 @@ func _spawn_locked_room_card(room_title: String) -> void:
 				var met: bool = bool(c.get("met", false))
 				var clbl := Label.new()
 				clbl.theme_type_variation = &"SuccessLabel" if met else &"DangerLabel"
-				clbl.text = ("[✓] " if met else "[ ] ") + String(c.get("label", ""))
+				clbl.text = ("Tamam   " if met else "Eksik   ") + String(c.get("label", ""))
+				clbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				chk_flow.add_child(clbl)
 			vb.add_child(chk_flow)
 
@@ -796,7 +662,7 @@ func _spawn_locked_room_card(room_title: String) -> void:
 	up_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	up_btn.custom_minimum_size = Vector2(0, 44)
 	up_btn.theme_type_variation = &"GreenButton"
-	up_btn.text = "Tesis Büyüt (Atölye)"
+	up_btn.text = "Seviye Atlat"
 	up_btn.pressed.connect(func():
 		EventBus.drawer_requested.emit("workshop")
 	)
@@ -805,18 +671,6 @@ func _spawn_locked_room_card(room_title: String) -> void:
 	room_stations_overlay.add_child(card)
 	_locked_preview_card = card
 	_sync_room_overlay_positions()
-
-func _on_rack_state_updated(rack_id: int) -> void:
-	if _rack_visuals.has(rack_id):
-		_rack_visuals[rack_id].refresh_from_state()
-
-func _on_rack_conditioned(rack_id: int) -> void:
-	if _rack_visuals.has(rack_id):
-		_rack_visuals[rack_id].play_conditioned_fx()
-
-func _on_rack_harvested(rack_id: int, _m_id: String, kg: float) -> void:
-	if _rack_visuals.has(rack_id):
-		_rack_visuals[rack_id].play_harvest_fx(kg)
 
 func _get_facility_tint() -> Color:
 	if showing_besiktas_map:
@@ -829,20 +683,20 @@ func _get_active_room_tint() -> Color:
 	var cfg: Dictionary = ROOM_VIEW_CONFIG.get(_active_room, ROOM_VIEW_CONFIG["fruiting_room"])
 	return cfg.get("tint", Color.WHITE)
 
-func _apply_time_tint(period_id: String, animate: bool) -> void:
+func _apply_time_tint(_period_id: String, animate: bool) -> void:
 	# Atölye içinde ASLA gece/akşam kararması yapma; dış mekan atmosferi yalnızca Beşiktaş Haritasında!
 	var target_col: Color
 	if showing_besiktas_map:
-		target_col = TINT_COLORS.get(period_id, Color.WHITE)
+		target_col = TINT_COLORS.get(GameState.street_period(), Color.WHITE)
 	elif _previewing_locked:
 		target_col = Color(1.0, 0.99, 0.96, 1.0)
 	else:
 		target_col = _get_facility_tint() * _get_active_room_tint()
+	if _tint_tween and _tint_tween.is_valid():
+		_tint_tween.kill()
 	if not animate:
 		world_tint.color = target_col
 		return
-	if _tint_tween and _tint_tween.is_valid():
-		_tint_tween.kill()
 	_tint_tween = create_tween()
 	_tint_tween.tween_property(world_tint, "color", target_col, 0.65)
 
@@ -850,6 +704,7 @@ func _refresh_world_visuals() -> void:
 	var focus_pt := Vector2.ZERO
 	backdrop.visible = not showing_besiktas_map
 	if showing_besiktas_map:
+		cam.set_min_zoom_override(0.45)
 		world_bg.texture = tex_besiktas
 		world_bg.scale = BESIKTAS_MAP_SCALE
 		racks_layer.visible = false
@@ -867,10 +722,17 @@ func _refresh_world_visuals() -> void:
 		var rcfg: Dictionary = ROOM_VIEW_CONFIG.get(_active_room, ROOM_VIEW_CONFIG["fruiting_room"])
 		var show_racks: bool = (not _previewing_locked) and bool(rcfg.get("show_racks", true))
 		if lv <= 1 and not _previewing_locked:
+			cam.set_min_zoom_override(0.0)
 			world_bg.texture = tex_home
 			world_bg.scale = HOME_BG_SCALE
 			focus_pt = Vector2.ZERO
+		elif FloorPlan.small(_active_room):
+			cam.set_min_zoom_override(0.83)
+			world_bg.texture = LOCATIONS[lv]
+			world_bg.scale = Vector2.ONE*FloorPlan.SOLO_SCALE
+			focus_pt = floor_focus(_active_room)
 		else:
+			cam.set_min_zoom_override(WorkshopCamera.COMPLEX_MIN_ZOOM)
 			world_bg.texture = tex_complex
 			world_bg.scale = COMPLEX_BG_SCALE
 			var atm: Dictionary = FACILITY_ATMOSPHERE.get(lv, FACILITY_ATMOSPHERE[1])
@@ -885,6 +747,11 @@ func _refresh_world_visuals() -> void:
 		map_overlay.visible = false
 	_apply_time_tint(GameState.get_time_period_id(), false)
 	cam.reset_to_cover(focus_pt)
+	if not showing_besiktas_map and GameState.facility_level>=2:
+		cam._apply_zoom(1.32 if _active_room in ["compost_room","packing_cold_room"] else (0.94 if _active_room=="fruiting_room" else 1.08))
+		cam.position = focus_pt
+		cam.clamp_now()
+		cam.reset_smoothing()
 	if not showing_besiktas_map and _previewing_locked:
 		var vp_sz: Vector2 = get_viewport_rect().size
 		var z_target: float = 1.22 if vp_sz.y > vp_sz.x else 1.36
@@ -968,14 +835,8 @@ func _run_verify_shots(out_dir: String) -> void:
 		# Faz 4 Oda + Fiziksel Makine Yuvası + OTO İşçi doğrulaması (bellek içi önizleme)
 		var prev_lv: int = GameState.facility_level
 		var prev_room: String = _active_room
-		var prev_machines: Array = GameState.placed_machines.get("compost_room", []).duplicate() if GameState.get("placed_machines") != null else []
 		var prev_workers: Dictionary = GameState.hired_workers.duplicate(true) if GameState.get("hired_workers") != null else {}
 		GameState.facility_level = maxi(2, prev_lv)
-		if GameState.get("placed_machines") != null:
-			var pm: Array = GameState.placed_machines.get("compost_room", []).duplicate()
-			if not pm.has("compost_mixer"):
-				pm.append("compost_mixer")
-			GameState.placed_machines["compost_room"] = pm
 		if GameState.get("hired_workers") != null:
 			GameState.hired_workers["compost_master"] = {"hired": true, "auto": true, "room": "compost_room"}
 		_active_room = "compost_room"
@@ -985,8 +846,6 @@ func _run_verify_shots(out_dir: String) -> void:
 		await _wait_frames(8)
 		_save_shot(out_dir, "16x9_room_compost.png")
 		GameState.facility_level = prev_lv
-		if GameState.get("placed_machines") != null:
-			GameState.placed_machines["compost_room"] = prev_machines
 		if GameState.get("hired_workers") != null:
 			GameState.hired_workers = prev_workers
 		_active_room = prev_room
@@ -994,13 +853,10 @@ func _run_verify_shots(out_dir: String) -> void:
 		_refresh_world_visuals()
 		_rebuild_room_stations_and_workers()
 
-		# Radial menü doğrulaması
-		if _rack_visuals.has(1):
-			var rv: RackVisual = _rack_visuals[1]
-			EventBus.rack_clicked.emit(1, get_viewport().get_canvas_transform() * rv.global_position)
-			await _wait_frames(18)
-			_save_shot(out_dir, "16x9_radial.png")
-			hud.close_all_modals()
+		hud.open_racks_modal()
+		await _wait_frames(8)
+		_save_shot(out_dir, "16x9_racks.png")
+		hud.close_all_modals()
 
 		# İklim Dengesi popup
 		hud.open_climate_modal()

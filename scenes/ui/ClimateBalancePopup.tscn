@@ -359,3 +359,24 @@ custom_minimum_size = Vector2(138, 48)
 layout_mode = 2
 theme_type_variation = &"GreenButton"
 text = "Havalandır"
+
+[node name="AutoClimateCard" type="PanelContainer" parent="VBox/Scroll/Body"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="Row" type="HBoxContainer" parent="VBox/Scroll/Body/AutoClimateCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AutoClimateNote" type="Label" parent="VBox/Scroll/Body/AutoClimateCard/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkMutedLabel"
+text = "İstiridye iklime dayanıklıdır; ileri mantarlarda hassas iklim ve Oto İklim verimi korur."
+autowrap_mode = 3
+
+[node name="AutoClimateBtn" type="Button" parent="VBox/Scroll/Body/AutoClimateCard/Row"]
+custom_minimum_size = Vector2(158, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Oto İklim: Kapalı"

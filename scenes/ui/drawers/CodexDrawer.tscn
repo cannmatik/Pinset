@@ -25,7 +25,7 @@ theme_override_constants/separation = 8
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"WoodTitleLabel"
-text = "Raisa Hoca & Mikoloji Defteri"
+text = "Defter"
 clip_text = true
 
 [node name="RdPill" type="PanelContainer" parent="VBox/Header"]
@@ -82,6 +82,8 @@ theme_override_constants/v_separation = 6
 
 [node name="Scroll" type="ScrollContainer" parent="VBox"]
 layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
 scroll_deadzone = 12
 size_flags_vertical = 3
 

@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "PİNSET — Mushroom Empire",
+  "short_name": "PİNSET",
+  "description": "Balkonundaki iki rafla başla, Beşiktaş'ta mantar atölyeni büyüt.",
+  "lang": "tr",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/",
+  "background_color": "#24170E",
+  "theme_color": "#24170E",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/apple-touch-icon.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

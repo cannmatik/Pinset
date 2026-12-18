@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1792" height="1024" viewBox="0 0 1792 1024">
+<rect width="1792" height="1024" fill="#349fa6"/>
+<path fill="#8fa456" stroke="#f7dabc" stroke-width="12" d="M0 925L465 925L745 899L940 820L1100 770L1400 600L1792 492V0H0Z"/>
+<path fill="none" stroke="#d9cba2" stroke-width="42" stroke-linejoin="round" d="M0 254L441 254L694 397L700 555L870 759L1160 613L1440 461L1792 390M0 660L345 751L700 555L546 435L0 450M450 0L441 254L280 444M1090 0L1020 268L694 397M1020 268L1290 360L1440 461M1020 268L870 759M345 751L290 1024M700 555L870 759L750 898M870 759L139 867"/>
+<g fill="#c26638" stroke="#814934" stroke-width="3">
+<rect x="27" y="46" width="265" height="142"/><rect x="508" y="35" width="189" height="141"/>
+<rect x="1090" y="186" width="216" height="73"/><rect x="565" y="526" width="91" height="51"/><rect x="491" y="463" width="77" height="73"/>
+<rect x="30" y="736" width="227" height="80"/><rect x="1350" y="238" width="307" height="96"/>
+</g><path stroke="#494136" stroke-width="20" d="M598 642L598 605L564 582M598 605L625 582"/>
+<g fill="#f1deb7"><rect x="714" y="856" width="65" height="106"/><rect x="1106" y="643" width="99" height="53"/><circle cx="1563" cy="492" r="55"/></g>
+<g font-size="28" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="#26190e">
+<text x="166" y="104">FULYA</text><text x="166" y="147">warehouses</text><text x="604" y="93">C + D</text><text x="604" y="129">home</text><text x="1184" y="165">D + S</text><text x="1184" y="224">home</text><text x="877" y="170">park</text><text x="334" y="520">MEYHANELER</text><text x="618" y="493">FISH MARKET</text><text x="600" y="669">EAGLE</text><text x="147" y="780">AKARETLER</text><text x="741" y="955">PIER</text><text x="1150" y="668">PALACE</text><text x="1512" y="301">RESTAURANTS</text><text x="1566" y="496">MOSQUE</text><text x="1414" y="814">BOSPHORUS</text>
+</g></svg>

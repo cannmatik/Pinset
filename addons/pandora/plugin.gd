@@ -27,7 +27,7 @@ func _enter_tree() -> void:
 	add_export_plugin(_exporter)
 	PandoraSettings.initialize()
 
-	if Engine.is_editor_hint():
+	if _has_main_screen():
 			editor_view = PandoraEditor.instantiate()
 			editor_view.hide()
 			get_editor_interface().get_editor_main_screen().add_child(editor_view)
@@ -51,7 +51,8 @@ func _apply_changes() -> void:
 
 func _exit_tree() -> void:
 	if Engine.is_editor_hint() and is_instance_valid(editor_view):
-		remove_control_from_bottom_panel(editor_view)
+		if ProjectSettings.settings_changed.is_connected(editor_view._on_settings_changed):
+			ProjectSettings.settings_changed.disconnect(editor_view._on_settings_changed)
 		editor_view.queue_free()
 		remove_inspector_plugin(entity_inspector)
 
@@ -67,7 +68,7 @@ func _make_visible(visible: bool) -> void:
 
 
 func _has_main_screen() -> bool:
-	return Engine.is_editor_hint()
+	return Engine.is_editor_hint() and DisplayServer.get_name() != "headless"
 
 
 func _get_plugin_name() -> String:
@@ -81,6 +82,9 @@ class PandoraExportPlugin extends EditorExportPlugin:
 	# Override the _export_begin method to add the data.pandora file during export
 	func _export_begin(features: PackedStringArray, is_debug: bool, path: String, flags: int):
 		var pandora_path = PandoraSettings.get_data_path()
+		# A project with no Pandora entities has no data file to bundle.
+		if not FileAccess.file_exists(pandora_path):
+			return
 		var file = FileAccess.open(pandora_path, FileAccess.READ)
 		if not file:
 			printerr("Unable to export Pandora data: ", FileAccess.get_open_error())

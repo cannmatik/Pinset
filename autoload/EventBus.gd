@@ -34,6 +34,18 @@ signal climate_adjusted(temp_trim: int, rh_trim: int, air_boost: float)
 signal partner_quote_requested(char_id: String, quote_text: String, screen_pos: Vector2)
 
 signal district_unlocked(district_id: String)
+signal progression_changed
+signal placement_requested(equipment: String)
+signal placement_changed
+signal raisa_board_requested
+signal lesson_action(topic: String)
+signal lesson_requested(topic: String)
+signal cashbook_requested(call_rifki: bool)
+signal visit_area(area: String)
+signal story_requested(shop_id: int)
+signal contract_requested(contract_id: String)
+signal workshop_tab_requested(tab: String)
+signal shop_selected(district_id: String, target: int)
 signal district_selected(district_id: String)
 signal courier_dispatched(district_id: String, target_node: int, label_tr: String, payout_tl: int)
 signal courier_arrived(district_id: String, payout_tl: int)
@@ -45,9 +57,19 @@ signal cloud_auth_changed(user_info: Dictionary)
 signal cloud_save_loaded(source: String)
 signal cloud_backup_nudge_requested()
 signal cloud_backup_nudge_visibility_changed(is_open: bool)
+signal partner_place_changed(char_id: String, place: String)
+signal partner_trip_requested(char_id: String)
+signal station_requested(mode: String, subject: String)
+signal errands_loaded
+signal follow_sude_requested
+signal sude_route_reset
 signal sude_tour_started(total_kg: float, expected_tl: int)
 signal sude_tour_progress(done_stops: int, total_stops: int, stop_tl: int, shop_name: String)
 signal sude_tour_finished(total_earned_tl: int)
+signal auto_settings_changed(settings: Dictionary)
+signal mastery_updated(mushroom_id: String, level: int)
+signal racks_modal_requested(zone_filter: String)
+signal bulk_seed_requested
 
 func _ready() -> void:
 	climate_popup_requested.connect(func(): climate_controls_requested.emit())

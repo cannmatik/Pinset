@@ -3,22 +3,22 @@ extends Control
 const TOTAL_STEPS := 8
 
 const STEP_TEXTS := [
-	"Hoş geldin! Balkondaki Raf #1 kuluçkasını tamamladı — üstüne tıkla ve menüyü aç!",
-	"Harika! Şimdi yeşil 'Şokla (Çiz)' butonuna bas; poşete hava girince mantarlar pinlemeye başlar.",
-	"Raf #1 büyürken boş durma! Boş Raf #2'ye tıkla ve 'Misel Aşıla' ile yeni poşet yerleştir (+150 TL ödül).",
-	"Şimdi üstteki iklim ikonuna tıkla; sıcaklık, nem ve taze havayı dengede tut ki verim artsın!",
-	"Raf #1 neredeyse hazır! 'HASAT!' çıkınca topla (+200 TL ve +1 İtibar).",
-	"Alttan 'Pazar'ı aç ve 'Sude'yi Tura Gönder' ile ilk satışını (+%25 kârla) başlat (+250 TL, +2 İtibar)!",
-	"Şimdi 'Beşiktaş Haritası'nı aç! Sude'nin dükkan dükkan satış turunu izle ve komşu bölgeleri gör.",
-	"Son adım: 'Atölye' sekmesini aç ve Sv.2 Konteyner'e geçiş koşullarını incele (+400 TL, +2 İtibar)!",
+	"Balkonda ilk poşet hazır. Raflar’a dokun.",
+	"İlk rafı aç ve Şokla (Çiz) seçeneğini kullan.",
+	"İkinci rafta Aşıla’ya dokun ve bir tür seç.",
+	"Raflar’daki İklim düğmesinden odayı kontrol et.",
+	"Şapkalar büyüyünce Raflar’dan Hasat Et’i seç.",
+	"Pazar’ı aç. Sude ilk sepeti satsın.",
+	"İstediğin zaman atölyeye dön. Satışları görmek için Sude’yi izle.",
+	"Atölye’yi açıp Kiralık Konteyner için gerekenlere bak.",
 ]
 
 const STAGE_TIPS := {
-	2: "Sv.2 Konteyner açıldı! İkinci rafı da büyütüp iklimi dengede tut; yeni Beşiktaş durakları seni bekliyor.",
-	3: "Sv.3 Küçük Dükkan'a geçtin! Özel mantar türleri artık daha kârlı; Sude'nin turunu sıklaştır.",
-	4: "Sv.4 Bodrum Katı açıldı! Daha çok rafı aynı anda yönet, iklim dengesiyle hasat kaliteni zirveye taşı.",
-	5: "Sv.5 Müstakil Ev Atölyesi! Yüksek itibarlı türlerle Beşiktaş'ın gözdesi olmaya hazırsın.",
-	6: "Sv.6 Büyük Çiftlik! Tüm Beşiktaş'a taze mantar ulaştıran usta bir yetiştiricisin. Keyfini çıkar!",
+	2: "Kiralık Konteyner’de dört rafın var. Raflar ile hepsini birlikte yönet.",
+	3: "Atölye’den şirket kurunca Köyiçi’nde balıkçı ve meyhane kontratları açılır.",
+	4: "Ranzalı Sera’da hazır rafları Raflar’dan birlikte hasat edebilirsin.",
+	5: "İzole Odalar’da Raflar’ı açıp istediğin bölümü seç.",
+	6: "Biyoteknoloji Üssü’nde biyoreaktörü laboratuvara kur.",
 }
 
 @onready var card: PanelContainer = $Card
@@ -37,7 +37,6 @@ var _has_target: bool = false
 var _frame_visible: bool = false
 var _active_stage_tip_lv: int = 0
 var _shown_stage_tips: Dictionary = {}
-var _last_inventory_total: float = 0.0
 var _is_world_map: bool = false
 var _last_modal_open: bool = false
 
@@ -47,12 +46,18 @@ func _ready() -> void:
 	goal_btn.pressed.connect(_on_goal_pressed)
 	goal_hide_btn.pressed.connect(_on_goal_hide_pressed)
 
-	_last_inventory_total = _get_inventory_total()
 	_connect_signals()
 	_sync_step_state()
 	call_deferred("refresh")
 
 func _connect_signals() -> void:
+	EventBus.sude_tour_progress.connect(func(_done, _total, _tl, _shop):
+		if GameState.sude_research: return
+		if _get_step() == 6:
+			_advance_to(7)
+	)
+	EventBus.partner_place_changed.connect(func(_id,_place): refresh())
+	EventBus.inventory_changed.connect(refresh)
 	if EventBus.has_signal("rack_clicked"):
 		EventBus.rack_clicked.connect(_on_rack_clicked)
 	if EventBus.has_signal("rack_state_updated"):
@@ -69,14 +74,15 @@ func _connect_signals() -> void:
 		EventBus.cash_changed.connect(_on_cash_changed)
 	if EventBus.has_signal("world_view_toggled"):
 		EventBus.world_view_toggled.connect(_on_world_view_toggled)
-	if EventBus.has_signal("drawer_requested"):
-		EventBus.drawer_requested.connect(_on_drawer_requested)
+	EventBus.lesson_action.connect(_on_action)
 	if EventBus.has_signal("facility_upgraded"):
 		EventBus.facility_upgraded.connect(_on_facility_upgraded)
 	if EventBus.has_signal("reputation_changed"):
 		EventBus.reputation_changed.connect(_on_state_changed_int)
 	if EventBus.has_signal("guide_step_changed"):
 		EventBus.guide_step_changed.connect(_on_guide_step_changed)
+	if EventBus.has_signal("room_changed"):
+		EventBus.room_changed.connect(_on_room_changed)
 
 func _process(delta: float) -> void:
 	_pulse_time += delta
@@ -92,13 +98,21 @@ func _draw() -> void:
 	pass
 
 func refresh() -> void:
+	if not is_inside_tree(): return
 	var step := _get_step()
 	var dismissed := bool(GameState.guide_dismissed)
 	var modal_open := _is_parent_modal_open()
 	_last_modal_open = modal_open
 
-	if _active_stage_tip_lv > 0:
-		card.visible = not modal_open
+	if GameState.ledger.closed() or (GameState.ledger.low() and GameState.sales_ready()):
+		card.visible = false
+		pointer_arrow.hide()
+		_refresh_goal_pill(dismissed, modal_open)
+		visible = goal_pill.visible
+		return
+
+	if _active_stage_tip_lv > 0 and not dismissed:
+		card.visible = not modal_open and not _is_world_map
 		step_badge.text = "Tebrikler! Sv.%d" % _active_stage_tip_lv
 		body_label.text = str(STAGE_TIPS.get(_active_stage_tip_lv, "Yeni tesis seviyesi açıldı!"))
 		goal_pill.visible = false
@@ -110,8 +124,25 @@ func refresh() -> void:
 
 	if not dismissed and step < TOTAL_STEPS:
 		card.visible = not modal_open and not _is_world_map
-		step_badge.text = "Rehber %d/%d" % [step + 1, TOTAL_STEPS]
-		body_label.text = STEP_TEXTS[clampi(step, 0, TOTAL_STEPS - 1)]
+		step_badge.text = ["İlk ekim","İlk hasat","İlk satış","Atölyeni büyüt"][0 if step < 3 else (1 if step < 5 else (2 if step < 7 else 3))]
+		body_label.text = STEP_TEXTS[step]
+		if step == 4:
+			var rid := _find_harvest_or_furthest_rack_id()
+			var rack: Dictionary = GameState.racks[rid - 1]
+			if str(rack.get("mold_id","")) != "":
+				body_label.text = "Raf #%d sorunlu. Raflar’dan Karantina’yı seç." % rid
+			elif float(rack.progress) >= 100.0:
+				body_label.text = "Raf #%d hazır. Raflar’dan Hasat Et’i seç." % rid
+			elif str(rack.mushroom_id) == "":
+				body_label.text = "Boş rafa misel aşılayarak yeni bir poşet başlat."
+			elif not bool(rack.fruiting_opened) and float(rack.progress) >= 55:
+				body_label.text = "Raf #%d büyümeye hazır. Şokla (Çiz) ile poşeti aç." % rid
+		elif step == 5 and _get_inventory_total() < 0.05:
+			body_label.text = "Depo boş. Raflar’dan yeni bir hasat topla."
+		elif step == 6 and not _is_world_map:
+			body_label.text = "Sude yolda. İlk ödeme dükkâna vardığında gelecek."
+		elif step == 7 and _is_world_map:
+			body_label.text = "İlk ödeme geldi. Atölye’ye dönüp yeni tesise göz at."
 		goal_pill.visible = false
 	else:
 		card.visible = false
@@ -120,31 +151,33 @@ func refresh() -> void:
 		pointer_arrow.visible = false
 		_refresh_goal_pill(dismissed, modal_open)
 	visible = card.visible or goal_pill.visible
+	if card.visible:
+		_position_card_default(get_viewport_rect().size)
 
 func _refresh_goal_pill(dismissed: bool, modal_open: bool) -> void:
-	var lv := int(GameState.facility_level)
-	if dismissed or modal_open or _is_world_map or lv >= 6:
-		goal_pill.visible = false
+	goal_pill.visible = false
+	if modal_open or _is_world_map:
 		return
-	var next_lv := lv + 1
-	var req_text := "Hedef Sv.%d" % next_lv
-	if GameState.has_method("get_facility_upgrade_requirements"):
-		var req: Dictionary = GameState.get_facility_upgrade_requirements(next_lv)
-		var name_str := str(req.get("name", "Tesis"))
-		var cost := int(req.get("cost", 0))
-		var cash_now := int(GameState.cash)
-		var rep_now := int(GameState.reputation)
-		var rep_req := _extract_rep_req(req)
-		if rep_req > 0:
-			req_text = "Hedef Sv.%d %s • %s/%s TL • ★ %d/%d" % [
-				next_lv, name_str, _fmt_num(cash_now), _fmt_num(cost), rep_now, rep_req
-			]
+	var ledger := GameState.ledger
+	if ledger.closed():
+		goal_btn.text = "Üretim durdu • Kasayı aç"
+	elif dismissed:
+		return
+	elif ledger.low():
+		if GameState.sales_ready() and _get_inventory_total() > 0.05 and GameState.partner_is_inside("sude"):
+			goal_btn.text = "Stok var • Satış yap"
+		elif not GameState.partner_is_inside("sude"):
+			goal_btn.text = "Sude yolda • İzle"
+		elif ledger.loan == 0:
+			goal_btn.text = "Kasa sıkıştı • Rıfkı’yı ara"
 		else:
-			req_text = "Hedef Sv.%d %s • %s/%s TL" % [
-				next_lv, name_str, _fmt_num(cash_now), _fmt_num(cost)
-			]
-	goal_btn.text = req_text
+			goal_btn.text = "Kasayı kontrol et"
+	elif GameState.story.needs_help():
+		goal_btn.text = "Raisa’dan poşet iste"
+	else:
+		return
 	goal_pill.visible = true
+	goal_hide_btn.visible = not ledger.closed()
 	_position_goal_pill(get_viewport_rect().size)
 
 func _position_goal_pill(vp: Vector2) -> void:
@@ -155,22 +188,6 @@ func _position_goal_pill(vp: Vector2) -> void:
 	var max_w := vp.x - 24.0
 	if goal_pill.size.x > max_w:
 		goal_pill.size.x = max_w
-
-func _extract_rep_req(req: Dictionary) -> int:
-	var checks: Array = req.get("checks", [])
-	for ch in checks:
-		if typeof(ch) == TYPE_DICTIONARY and str(ch.get("id", "")) == "reputation":
-			var lbl := str(ch.get("label", ""))
-			var digits := ""
-			for i in range(lbl.length()):
-				var c := lbl[i]
-				if c >= "0" and c <= "9":
-					digits += c
-				elif digits != "":
-					break
-			if digits != "":
-				return int(digits)
-	return 0
 
 func _fmt_num(val: int) -> String:
 	var s := str(abs(val))
@@ -184,14 +201,26 @@ func _fmt_num(val: int) -> String:
 	return ("-" + out) if val < 0 else out
 
 func _sync_step_state() -> void:
-	var step := _get_step()
-	if step >= TOTAL_STEPS or bool(GameState.guide_dismissed):
+	if GameState.guide_dismissed or _get_step() >= TOTAL_STEPS:
 		return
+	if GameState.facility_level >= 2:
+		_set_step(TOTAL_STEPS)
+		return
+	if GameState.progression.flags.has("sale"):
+		_set_step(7)
+	elif GameState.first_harvest_done:
+		_set_step(6 if GameState.sude_tour_active else 5)
+	else:
+		_sync_racks()
+
+func _sync_racks() -> void:
 	var racks: Array = GameState.racks
-	if step == 1 and racks.size() > 0 and bool(racks[0].get("fruiting_opened", false)):
+	if racks.size() < 2:
+		return
+	if _get_step() <= 1 and bool(racks[0].fruiting_opened):
 		_advance_to(2)
-	elif step == 2 and racks.size() > 1 and str(racks[1].get("mushroom_id", "")) != "":
-		_advance_to(3, 150, 0, "Harika! İlk adımı attın: +150 TL ödül!")
+	if _get_step() == 2 and str(racks[1].mushroom_id) != "":
+		_advance_to(3, 150, 0, "İkinci raf doldu! +150 TL")
 
 func _get_step() -> int:
 	return clampi(int(GameState.guide_step), 0, TOTAL_STEPS)
@@ -207,9 +236,14 @@ func _set_step(step: int) -> void:
 
 func _advance_to(next_step: int, bonus_cash: int = 0, bonus_rep: int = 0, toast_msg: String = "") -> void:
 	var cur := _get_step()
-	if next_step <= cur:
+	if GameState.guide_dismissed or next_step <= cur:
 		return
+	var eligible := next_step > GameState.guide_reward_step
+	GameState.guide_reward_step = maxi(GameState.guide_reward_step, next_step)
 	_set_step(next_step)
+	if not eligible:
+		refresh()
+		return
 	if bonus_cash > 0:
 		if GameState.has_method("add_money"):
 			GameState.add_money(bonus_cash, "Rehber Ödülü")
@@ -224,7 +258,7 @@ func _advance_to(next_step: int, bonus_cash: int = 0, bonus_rep: int = 0, toast_
 	if toast_msg != "" and EventBus.has_signal("toast_requested"):
 		EventBus.toast_requested.emit(toast_msg, "good")
 	if GameState.has_method("save_game"):
-		GameState.save_game()
+		GameState.save_game.call_deferred()
 	refresh()
 
 func _on_rack_clicked(rack_id: int, _screen_pos: Vector2) -> void:
@@ -232,17 +266,10 @@ func _on_rack_clicked(rack_id: int, _screen_pos: Vector2) -> void:
 		_advance_to(1)
 
 func _on_rack_state_updated(_rack_id: int) -> void:
-	var step := _get_step()
-	var racks: Array = GameState.racks
-	if step == 1 and racks.size() > 0 and bool(racks[0].get("fruiting_opened", false)):
-		_advance_to(2)
-	elif step == 2 and racks.size() > 1 and str(racks[1].get("mushroom_id", "")) != "":
-		_advance_to(3, 150, 0, "Yeni misel aşılandı! +150 TL ödül kazandın.")
-	var inv_now := _get_inventory_total()
-	if step == 4 and inv_now > _last_inventory_total:
-		_advance_to(5, 200, 1, "İlk hasat tamam! +200 TL ve +1 İtibar!")
-	_last_inventory_total = inv_now
-	refresh()
+	if _get_step() <= 2:
+		_sync_racks()
+	if _get_step() <= 4:
+		refresh()
 
 func _on_climate_touched() -> void:
 	if _get_step() == 3:
@@ -253,19 +280,15 @@ func _on_climate_adjusted(_t: float, _r: float, _a: float) -> void:
 		_advance_to(4)
 
 func _on_rack_harvested(_rack_id: int, _m_id: String, _kg: float) -> void:
-	_last_inventory_total = _get_inventory_total()
-	if _get_step() == 4:
+	if _get_step() <= 4:
 		_advance_to(5, 200, 1, "İlk hasat tamam! +200 TL ve +1 İtibar!")
 
 func _on_sude_tour_started(_total_kg: float = 0.0, _expected_tl: int = 0) -> void:
+	if GameState.sude_research: return
 	if _get_step() == 5:
 		_advance_to(6, 250, 2, "Sude yola çıktı! +250 TL ve +2 İtibar!")
 
 func _on_cash_changed(_new_amount: int, delta: int, _world_origin: Vector2) -> void:
-	var inv_now := _get_inventory_total()
-	if _get_step() == 5 and delta > 0 and inv_now < _last_inventory_total:
-		_advance_to(6, 250, 2, "İlk satış gerçekleşti! +250 TL ve +2 İtibar!")
-	_last_inventory_total = inv_now
 	refresh()
 
 func _on_state_changed_int(_val: int) -> void:
@@ -273,24 +296,30 @@ func _on_state_changed_int(_val: int) -> void:
 
 func _on_world_view_toggled(is_map: bool) -> void:
 	_is_world_map = is_map
-	if _get_step() == 6 and is_map:
-		_advance_to(7)
-	else:
-		refresh()
+	refresh()
 
-func _on_drawer_requested(drawer_id: String) -> void:
-	if _get_step() == 7 and drawer_id == "workshop":
+func _on_action(id: String) -> void:
+	if id == "sale" and _get_step() == 5:
+		_advance_to(7, 250, 2, "İlk satış gerçekleşti! +250 TL ve +2 İtibar!")
+	elif id == "sale" and _get_step() == 6:
+		_advance_to(7)
+	elif _get_step() == 7 and id == "workshop_opened":
 		_advance_to(8, 400, 2, "Rehber tamamlandı! +400 TL ve +2 İtibar kazandın!")
 	else:
 		refresh()
 
 func _on_facility_upgraded(new_lv: int) -> void:
-	if new_lv >= 2 and STAGE_TIPS.has(new_lv) and not _shown_stage_tips.has(new_lv):
+	if new_lv >= 2:
+		_set_step(TOTAL_STEPS)
+	if not GameState.guide_dismissed and new_lv >= 2 and STAGE_TIPS.has(new_lv) and not _shown_stage_tips.has(new_lv):
 		_shown_stage_tips[new_lv] = true
 		_active_stage_tip_lv = new_lv
 	refresh()
 
 func _on_guide_step_changed(_step: int) -> void:
+	refresh()
+
+func _on_room_changed(_rid: String) -> void:
 	refresh()
 
 func _on_skip_pressed() -> void:
@@ -304,8 +333,17 @@ func _on_skip_pressed() -> void:
 	refresh()
 
 func _on_goal_pressed() -> void:
-	if EventBus.has_signal("drawer_requested"):
-		EventBus.drawer_requested.emit("workshop")
+	if GameState.ledger.closed():
+		EventBus.cashbook_requested.emit(false)
+	elif GameState.ledger.low():
+		if GameState.sales_ready() and _get_inventory_total() > 0.05 and GameState.partner_is_inside("sude"):
+			EventBus.drawer_requested.emit("market")
+		elif not GameState.partner_is_inside("sude"):
+			EventBus.follow_sude_requested.emit()
+		else:
+			EventBus.cashbook_requested.emit(GameState.ledger.loan == 0)
+	else:
+		EventBus.cashbook_requested.emit(false)
 
 func _on_goal_hide_pressed() -> void:
 	GameState.guide_dismissed = true
@@ -327,8 +365,16 @@ func _get_inventory_total() -> float:
 
 func _is_parent_modal_open() -> bool:
 	var p := get_parent()
-	if p != null and p.is_node_ready() and p.has_method("has_active_modal"):
-		return bool(p.has_active_modal())
+	if p != null and p.is_node_ready():
+		if p.has_method("has_active_modal") and bool(p.has_active_modal()):
+			return true
+		if "_active_room_id" in p and str(p.get("_active_room_id")) != "fruiting_room":
+			return true
+	var root := get_tree().current_scene
+	if root != null:
+		var nudge := root.find_child("CloudBackupNudgeModal", true, false)
+		if nudge != null and "visible" in nudge and bool(nudge.get("visible")):
+			return true
 	return false
 
 func _update_target_and_layout() -> void:
@@ -356,21 +402,18 @@ func _resolve_step_target_rect(step: int) -> Rect2:
 		0:
 			return _get_rack_screen_rect(1)
 		1:
-			return Rect2()
+			return _get_rack_screen_rect(1)
 		2:
 			return _get_rack_screen_rect(2)
 		3:
-			return _get_control_rect(hud.find_child("ComfortPill", true, false))
+			return _get_rack_screen_rect(1)
 		4:
 			var harvest_id := _find_harvest_or_furthest_rack_id()
 			return _get_rack_screen_rect(harvest_id)
 		5:
 			return _get_control_rect(_find_dock_btn(hud, "MarketBtn", "btn_market", "Pazar"))
 		6:
-			var map_btn := hud.find_child("MapFloatBtn", true, false)
-			if map_btn is Control and map_btn.is_visible_in_tree():
-				return _get_control_rect(map_btn)
-			return _get_control_rect(hud.find_child("SceneSwitchBtn", true, false))
+			return Rect2()
 		7:
 			return _get_control_rect(_find_dock_btn(hud, "WorkshopBtn", "btn_workshop", "Atölye"))
 	return Rect2()
@@ -393,33 +436,29 @@ func _find_harvest_or_furthest_rack_id() -> int:
 	var racks: Array = GameState.racks
 	var best_id := 1
 	var best_prog := -1.0
-	for i in range(racks.size()):
+	var issue := 0
+	for i in range(mini(racks.size(),GameState.get_active_rack_count())):
 		var r: Dictionary = racks[i]
+		if str(r.get("mold_id","")) != "":
+			if issue == 0: issue = i + 1
+			continue
 		if str(r.get("mushroom_id", "")) == "":
 			continue
 		var prog := float(r.get("progress", 0.0))
-		if prog >= 1.0:
+		if prog >= 100.0:
 			return i + 1
 		if prog > best_prog:
 			best_prog = prog
 			best_id = i + 1
-	return best_id
+	return issue if issue > 0 else best_id
 
 func _get_control_rect(node: Node) -> Rect2:
 	if node is Control and node.is_visible_in_tree():
 		return (node as Control).get_global_rect()
 	return Rect2()
 
-func _get_rack_screen_rect(rack_id: int) -> Rect2:
-	var root := get_tree().current_scene
-	if root == null:
-		return Rect2()
-	for node in root.find_children("*", "Node2D", true, false):
-		if "rack_id" in node and int(node.get("rack_id")) == rack_id:
-			var xform: Transform2D = node.get_viewport().get_canvas_transform()
-			var screen_pos: Vector2 = xform * (node as Node2D).global_position
-			return Rect2(screen_pos - Vector2(46.0, 56.0), Vector2(92.0, 96.0))
-	return Rect2()
+func _get_rack_screen_rect(_rack_id: int) -> Rect2:
+	return _get_control_rect(get_parent().find_child("RacksFloatBtn",true,false))
 
 func _layout_pointer(vp: Vector2) -> void:
 	var radial := get_parent().find_child("RadialRackMenu", true, false)
@@ -463,9 +502,14 @@ func _position_card_default(vp: Vector2, arrow_below: bool = false) -> void:
 	if not card.visible:
 		return
 	var cw := minf(480.0, vp.x - 24.0)
-	card.custom_minimum_size.x = cw
-	card.size.x = cw
-	var base_y := 64.0 if vp.x < 820.0 else 72.0
+	var body_w := clampf(cw - 134.0, 180.0, 260.0)
+	body_label.custom_minimum_size = Vector2(body_w, 0)
+	card.custom_minimum_size = Vector2(cw, 0)
+	card.size = Vector2(cw, 0)
+	card.reset_size()
+	card.size.y = clampf(card.get_combined_minimum_size().y, 76.0, 196.0)
+	var base_y := 64.0 if vp.x < 820.0 else 68.0
 	if vp.x < 820.0 and arrow_below and pointer_arrow.visible:
 		base_y += 54.0
-	card.position = Vector2(maxf(12.0, (vp.x - cw) * 0.5), base_y)
+	var card_x := 14.0 if vp.x >= 820.0 else maxf(12.0, (vp.x - cw) * 0.5)
+	card.position = Vector2(card_x, base_y)

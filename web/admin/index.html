@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PİNSET • Atölye panosu</title>
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="panel.css">
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="panel.js"></script></head>
+<body><main>
+<header><img src="/icon-192.png" alt="" width="64" height="64"><h1>PİNSET<br>Oyuncu panosu</h1>
+<button id="exit" hidden>Çıkış</button></header>
+<p id="notice" role="status">Yönetici hesabınla giriş yap.</p>
+<button id="login" disabled>Google ile giriş yap</button>
+<div id="panel" hidden>
+<div class="totals">
+<section>Son 2 dakika<strong id="active"></strong>aktif hesap</section>
+<section>Bugün<strong id="today"></strong>tekil hesap</section>
+<section>Geri dönen<strong id="repeat"></strong>bugün</section>
+<section>Son 7 gün<strong id="week"></strong>tekil hesap</section>
+</div>
+<div class="summary"><span id="activity"></span><button id="refresh">Yenile</button></div>
+<nav aria-label="Raporlar">
+<button data-view="overview" aria-pressed="true">Genel</button><button data-view="progress">İlerleme</button>
+<button data-view="saves">Firebase</button><button data-view="live">Canlı</button>
+</nav>
+<div id="overview" class="view grid">
+<section><h2>Son 7 gün</h2><div class="legend">Tekil hesap <span>Site açılışı</span></div>
+<div id="trend"></div><p id="retention"></p><small>Geri dönenler bugün ve önceki altı günde en az birer kez oynadı. Günler İstanbul saatine göre ayrılır.</small>
+<button id="export">CSV indir</button></section>
+<section><h2>Bugünkü açılışlar</h2><p id="share"></p><div id="sources"></div><small>Yeniden açılışlar sayılır. Oyuna girmeyenler de dahildir.</small></section>
+</div>
+<div id="progress" class="view grid" hidden>
+<section><h2>Oyuncular nereye ulaştı?</h2><p id="tracking"></p><div id="steps"></div><small>Bugün görülen son durumlar. Yüzdeler ilerleme bildiren hesaplara göre hesaplanır.</small></section>
+<section><h2>Bugün tesis seviyeleri</h2><div id="levels"></div><h2>Oyunun çalıştığı ortam</h2><div id="platforms"></div></section>
+</div>
+<div id="saves" class="view grid" hidden>
+<section><h2>Firestore kayıt kontrolü</h2><div id="slots"></div>
+<p id="sync"></p><small>Kayıt varlığı, son değişikliklerin yüklendiğini garanti etmez. Kontrol oyuncu bağlıyken yenilenir. Oyun dosyası yöneticilere açılmaz.</small></section>
+<section><h2>Bugünkü Firebase oturumları</h2><div id="providers"></div><p>Bir hesap aynı gün bir kez sayılır. Ayrı misafir profilleri ayrı hesaptır.</p><small>Misafir girişi ile yetkili Google girişi farklıdır. Yönetim erişimini yalnızca pano sahibi düzenler.</small></section>
+</div>
+<div id="live" class="view" hidden><p>Son iki dakika içinde bildirim gönderen hesaplar</p><div class="grid" id="stats"></div></div>
+<section id="access" hidden><details><summary>Yöneticiler</summary>
+<p>Ek yöneticiler toplu istatistikleri görür. Erişim listesini değiştiremez.</p>
+<form id="invite"><input id="email" type="email" aria-label="Google hesabı" maxlength="254" required placeholder="Google hesabının e-postası"><button>Ekle</button></form>
+<div id="admins"></div></details></section></div>
+</main></body></html>

@@ -1,7 +1,7 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  publish = "builds/web"
+  publish = "builds/web/publish"
 
 [build.environment]
   SECRETS_SCAN_OMIT_PATHS = "data/firebase_config.json,builds/web/index.pck"
@@ -16,15 +16,50 @@
   for = "/*.wasm"
   [headers.values]
     Content-Type = "application/wasm"
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/game/*"
+  [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "no-cache"
 
 [[headers]]
   for = "/*.pck"
   [headers.values]
     Content-Type = "application/octet-stream"
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "no-cache, must-revalidate"
 
 [[headers]]
   for = "/index.html"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/Pinset-v1.5-intro.mp4"
+  [headers.values]
+    Content-Type = "video/mp4"
+    Content-Disposition = 'attachment; filename="Pinset-v1.5-intro.mp4"'
+    Cache-Control = "no-cache, must-revalidate"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"

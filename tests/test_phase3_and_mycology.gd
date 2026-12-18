@@ -5,7 +5,7 @@ extends Node
 ## 3) 5 Ayrı Oda + 32 Ekipman/Makine Yerleşimi + Hazır Kompost (%35) vs Kendi Kompostu + Paketleme Bonusu
 ## 4) 5 İşçi Alımı & Otomasyon Döngüsü + Günlük Maaş
 ## 5) Şirket Kuruluşu (Sv.3 + 6.500 TL), Kontrat Kilidi, Resmi Denetimler & Kral Rıfkı Müdahale Eşiği
-## 6) Terminoloji & Katman-2 Denetimi + Faz 3 Beşiktaş 6 Bölge + 20 Kavşak AStar2D + Save/Load Roundtrip
+## 6) Terminoloji & Katman-2 Denetimi + Faz 3 Beşiktaş 6 Bölge + 70 Kavşak AStar2D + Save/Load Roundtrip
 
 var _failures: Array[String] = []
 var _passed: int = 0
@@ -84,7 +84,7 @@ func _run_all() -> void:
 
 	# Her mantar türünde temp_c, incubation_temp_c, rh_pct, incubation_days ve fruiting_days tanımlı olmalı
 	var m_list: Array = gd.mushrooms_db.get("list", [])
-	_assert_true(m_list.size() == 10, "Exactly 10 mushroom species loaded")
+	_assert_true(m_list.size() == 11 and gd.mushroom_by_id.has("white_button"), "11 market varieties with white button")
 	for m in m_list:
 		var m_id := String(m.get("id", ""))
 		var sim_d: Dictionary = m.get("sim", {})
@@ -171,7 +171,14 @@ func _run_all() -> void:
 
 	# Makine satın alma + odaya yerleşim + kendi kompost üretimi + paketleme bonusu
 	_assert_true(gs.buy_equipment("compost_mixer"), "Buy compost_mixer succeeds at Lv.2")
+	_assert_true(not gs.is_equipment_active("compost_mixer"),"Purchase waits for installation")
+	_assert_true(not gs.place_machine_in_room("compost_mixer","fruiting_room",0),"Reject wrong room")
+	_assert_true(gs.place_machine_in_room("compost_mixer","compost_room",0),"Install mixer")
+	_assert_true(gs.place_machine_in_room("compost_mixer","compost_room",1),"Move mixer")
+	_assert_true(gs.store_machine("compost_mixer") and not gs.is_equipment_active("compost_mixer"),"Stored mixer inactive")
+	_assert_true(gs.place_machine_in_room("compost_mixer","compost_room",1),"Reinstall mixer")
 	_assert_true(gs.get_machines_in_room("compost_room").has("compost_mixer"), "compost_mixer placed in compost_room")
+	_assert_true(gs.produce_own_compost_batch()==0 and gs.supplies.buy_liners(0,6),"Production needs empty bags")
 	var made_bags: int = gs.produce_own_compost_batch()
 	_assert_true(made_bags == 6 and gs.prepared_bags == 6, "Own compost batch produces 4+2=6 bags with mixer")
 	_assert_true(gs.inoculate_rack(3, "oyster"), "Inoculate rack 3 uses own prepared bag")
@@ -179,6 +186,8 @@ func _run_all() -> void:
 
 	var price_before_pack: int = gs.get_mushroom_unit_price("oyster", "b2b")
 	_assert_true(gs.buy_equipment("auto_packaging_line"), "Buy auto_packaging_line succeeds at Lv.2")
+	_assert_true(gs.get_mushroom_unit_price("oyster","b2b") == price_before_pack,"Stored packaging line has no bonus")
+	_assert_true(gs.place_machine_in_room("auto_packaging_line","packing_cold_room",0),"Install packaging line")
 	_assert_true(gs.get_machines_in_room("packing_cold_room").has("auto_packaging_line"), "auto_packaging_line placed in packing_cold_room")
 	var price_after_pack: int = gs.get_mushroom_unit_price("oyster", "b2b")
 	_assert_true(price_after_pack > price_before_pack, "auto_packaging_line boosts direct sell price (+18%): " + str(price_after_pack) + " vs " + str(price_before_pack))
@@ -278,7 +287,7 @@ func _run_all() -> void:
 	_assert_true(int(dispatched["count"]) == 1 and String(dispatched["dist"]) == "koyici", "Contract delivery dispatches courier to koyici")
 	eb.courier_dispatched.disconnect(cb)
 
-	# 7. FAZ 3: 20 KAVŞAK AStar2D SOKAK AĞI TESTİ
+	# 7. FAZ 3: 70 DURAK AStar2D SOKAK AĞI TESTİ
 	var map_scene := load("res://scenes/world/BesiktasMapLayer.tscn") as PackedScene
 	_assert_true(map_scene != null, "BesiktasMapLayer.tscn loads cleanly")
 	var map_inst := map_scene.instantiate() as BesiktasMapLayer
@@ -287,7 +296,7 @@ func _run_all() -> void:
 	add_child(map_inst)
 	map_inst.setup(Vector2(1795.2, 1009.8), dummy_ui)
 
-	_assert_true(map_inst.astar.get_point_count() == 20, "AStar2D has exactly 20 Besiktas street nodes")
+	_assert_true(map_inst.astar.get_point_count() == 70, "AStar2D includes Köyiçi and Ortaköy contract stops")
 	var path_ak: PackedInt64Array = map_inst.get_street_path_ids(0, 11)
 	_assert_true(path_ak.size() >= 3 and path_ak[0] == 0 and path_ak[path_ak.size() - 1] == 11, "AStar2D finds valid multi-hop path 0 -> 11 (" + str(path_ak) + ")")
 
@@ -303,6 +312,7 @@ func _run_all() -> void:
 	var pts: PackedVector2Array = map_inst.dispatch_courier_to_district("ortakoy", "İhracat Testi", 15000)
 	_assert_true(pts.size() >= 2, "dispatch_courier_to_district produces valid world polyline")
 
+	preload("res://tests/CheckNeighborhoods.gd").new().run(map_inst, _assert_true)
 	map_inst.queue_free()
 	dummy_ui.queue_free()
 
@@ -379,8 +389,8 @@ func _run_all() -> void:
 		add_child(ws)
 		await get_tree().process_frame
 		_assert_true(String(ws.get("_selected_category")) == "current_room", "WorkshopDrawer defaults to current_room instead of Tümü")
-		_assert_true(ws._tab_ids.has("mushrooms") and ws._tab_ids[1] == "mushrooms", "WorkshopDrawer includes Mantarlar (10) tab right after Bu Oda")
-		_assert_true(ws._tab_ids[ws._tab_ids.size() - 1] == "all", "WorkshopDrawer places Tümü (32) tab last")
+		_assert_true(ws._tab_ids.size()==2 and ws._tab_ids[1]=="storage","Workshop separates room items from stored machines")
+		_assert_true(not ws.roadmap_grid.visible and not ws._tab_ids.has("all"),"No catalog or full roadmap on first page")
 		ws.queue_free()
 
 	gs.apply_showcase_tier(3)
@@ -394,6 +404,7 @@ func _run_all() -> void:
 		for w in ["mercedes", "tohum", "fısfıs", "meyveye aç", "meyveleme"]:
 			_assert_true(src_low.find(w) < 0, script_path + " contains no forbidden term: " + w)
 
+	_check_business_rules(gs)
 	# Eski save'i geri yükle
 	if had_save:
 		var f := FileAccess.open(gs.SAVE_PATH, FileAccess.WRITE)
@@ -427,3 +438,61 @@ func _scan_ui_strings(node: Variant, path: String, forbidden_all: Array, forbidd
 			for w2 in forbidden_layer2:
 				if low.find(String(w2)) >= 0:
 					_assert_true(false, "Layer-2 engineering jargon '" + String(w2) + "' found at " + path + ": " + String(node))
+
+func _check_business_rules(gs) -> void:
+	gs.reset_save_for_debug()
+	gs.guide_dismissed = true
+	_assert_true(not gs.progression.allows("market") and not gs.progression.allows("codex"),"Dismissal does not grant features")
+	gs.cash = 0
+	gs.inventory_kg.clear()
+	gs.prepared_bags = 0
+	var quote: Dictionary = gs.ledger.bag_offer()
+	_assert_true(not quote.is_empty() and gs.ledger.loan==0, "Offer incurs no debt")
+	gs.cash = 400
+	_assert_true(not gs.inoculate_rack(2,"oyster",true,quote) and gs.ledger.loan==0,"Stale credit refused")
+	gs.cash = 0
+	_assert_true(gs.inoculate_rack(2,"oyster",true,quote) and gs.ledger.loan==quote.total and gs.cash==0,"One credit purchase")
+	_assert_true(gs.racks[1].progress==35.0 and gs.racks[1].receipt.source=="Kral Rıfkı","Miselli bag has rack progress and source")
+	_assert_true(gs.ledger.bag_offer().is_empty() and not gs.inoculate_rack(2,"oyster",true,quote),"Duplicate credit refused")
+	gs.load_game()
+	_assert_true(gs.ledger.loan==quote.total and gs.racks[1].progress==35.0,"Loan and rack persist atomically")
+	_assert_true(gs.ledger.settle(40)==30 and gs.ledger.loan==quote.total-10,"Quarter of a sale pays down the debt")
+	gs.reset_save_for_debug()
+	gs.facility_level = 6
+	gs.company_founded = true
+	gs.cash = 500000
+	gs.unlocked_districts.append("fulya_hal")
+	for id in GameData.equipment_by_id: gs.owned_equipment[id]=true
+	var legacy: Dictionary = gs.export_save_dict().duplicate(true)
+	legacy.erase("machine_placements")
+	legacy.erase("progression")
+	legacy.erase("intro_version")
+	legacy.intro_seen = true
+	gs.apply_save_dict(legacy,false)
+	_assert_true(gs.needs_intro() and gs.intro_seen,"Older revision shows skippable story")
+	_assert_true(gs.machine_placements.size()==GameData.equipment_by_id.size()-gs.Layout.PASSIVE.size(),"All legacy machines fit")
+	for id in gs.machine_placements:
+		_assert_true(gs.Layout.available(id,gs.machine_placements).size()>=2,"Spare position for "+id)
+	var occupied: int = gs.machine_placements.auto_bagger_machine.slot
+	_assert_true(not gs.place_machine_in_room("compost_mixer","compost_room",occupied),"Occupied position refused")
+	gs.store_machine("compost_mixer")
+	gs.load_game()
+	_assert_true(gs.owned_equipment.compost_mixer and not gs.is_equipment_active("compost_mixer"),"Storage survives reload")
+	var plot = gs.story
+	plot.restore({})
+	_assert_true(plot.claim("fulya_hal") and plot.phone_available() and not plot.revealed(),"Anonymous caller after company")
+	var bad := []
+	for i in range(1,9):
+		var receipt: Dictionary = plot.register_bag(false)
+		if receipt.bad: bad.append(i)
+		if i==4: _assert_true(is_equal_approx(plot.quality_factor({"receipt":receipt}),0.8),"Bad receipt becomes evidence")
+	_assert_true(bad==[4,7] and plot.claim("fulya_hal"),"Two bad deliveries and evidence")
+	gs.raisa_score=39
+	_assert_true(not plot.claim("fulya_hal") and not plot.revealed(),"39 trust keeps the name hidden")
+	gs.raisa_score=40
+	_assert_true(plot.claim("fulya_hal") and not plot.revealed(),"Trust alone never reveals the caller")
+	_assert_true(plot.claim("fulya_hal") and plot.revealed() and not plot.phone_available() and not plot.state.supplier,"Investigating the seal reveals the caller")
+	gs.supplies.buy_liners(gs.batch_quote().liner,3*gs.get_compost_batch_size())
+	for i in 3: gs.produce_own_compost_batch()
+	_assert_true(plot.claim("fulya_hal") and plot.independent(),"Three independent batches after reveal")
+	gs.reset_save_for_debug()

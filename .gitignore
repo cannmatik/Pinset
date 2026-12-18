@@ -19,3 +19,4 @@ builds/steam_mac/
 builds/steam_linux/
 builds/android/
 builds/ios/
+node_modules/

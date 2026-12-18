@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/OnboardingGuide.tscn" id="14_guide"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/icon_workshop_home.png" id="15_home_ico"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/icon_map_besiktas.png" id="16_map_ico"]
+[ext_resource type="PackedScene" path="res://scenes/ui/RacksManagerModal.tscn" id="17_racks"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_comfort_cozy.png" id="18_rack_ico"]
 
 [node name="MainHUD" type="CanvasLayer"]
 layer = 10
@@ -109,14 +111,18 @@ layout_mode = 0
 visible = false
 layout_mode = 0
 
+[node name="RacksManagerModal" parent="SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot" instance=ExtResource("17_racks")]
+visible = false
+layout_mode = 0
+
 [node name="ToastCenter" type="CenterContainer" parent="SafeAreaRoot/LayoutVBox/CenterStage"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -60.0
-offset_bottom = -8.0
+offset_top = -120.0
+offset_bottom = -68.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
@@ -129,6 +135,9 @@ theme_type_variation = &"ParchmentCard"
 
 [node name="ToastLabel" type="Label" parent="SafeAreaRoot/LayoutVBox/CenterStage/ToastCenter/ToastBanner"]
 layout_mode = 2
+mouse_filter = 2
+autowrap_mode = 3
+horizontal_alignment = 1
 theme_type_variation = &"InkBoldLabel"
 text = "Bildirim"
 
@@ -146,12 +155,28 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="RoomsFloatBtn" type="Button" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar"]
+[node name="WorkshopButtons" type="VBoxContainer" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar"]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="RoomsFloatBtn" type="Button" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/WorkshopButtons"]
 custom_minimum_size = Vector2(132, 48)
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../RacksFloatBtn")
 theme_type_variation = &"WoodButton"
 text = "Tesisler"
 icon = ExtResource("15_home_ico")
+
+[node name="RacksFloatBtn" type="Button" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/WorkshopButtons"]
+visible = false
+custom_minimum_size = Vector2(142, 48)
+layout_mode = 2
+focus_neighbor_top = NodePath("../RoomsFloatBtn")
+theme_type_variation = &"WoodButton"
+text = "Raflar"
+icon = ExtResource("18_rack_ico")
 
 [node name="Spacer" type="Control" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar"]
 layout_mode = 2
@@ -162,6 +187,7 @@ mouse_filter = 2
 visible = false
 custom_minimum_size = Vector2(124, 48)
 layout_mode = 2
+size_flags_vertical = 8
 theme_type_variation = &"WoodButton"
 text = "Harita"
 icon = ExtResource("16_map_ico")

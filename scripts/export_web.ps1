@@ -3,15 +3,18 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\export_web.ps1
 #   powershell -ExecutionPolicy Bypass -File scripts\export_web.ps1 -SkipExport     (yalnizca kopyala + dogrula)
 param(
-	[string]$GodotExe = "C:\Users\Matik\Desktop\Godot_v4.8-stable_win64.exe",
+	[string]$GodotExe = "$HOME\Desktop\Godot_v4.8-stable_win64.exe",
 	[string]$PresetName = "Web (HTML5 Single-Thread WASM)",
 	[string]$OutDir = "",
+	[string]$IntroVideo = "",
+	[string]$StoryVideo = "",
 	[switch]$SkipExport
 )
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $outDir = if ($OutDir -ne "") { $OutDir } else { Join-Path $root "builds\web" }
+$outDir = [IO.Path]::GetFullPath($outDir)
 $indexHtml = Join-Path $outDir "index.html"
 $logFile = Join-Path $env:TEMP "pinset_web_export.log"
 
@@ -25,14 +28,35 @@ if (-not $SkipExport) {
 	if (-not (Test-Path $GodotExe)) { Fail ("Godot bulunamadi: " + $GodotExe) }
 	New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 	Write-Host "Web export basliyor..." -ForegroundColor Cyan
-	$argStr = ('--headless --path "{0}" --export-release "{1}" "{2}" --log-file "{3}"' -f $root, $PresetName, $indexHtml, $logFile)
-	$p = Start-Process -FilePath $GodotExe -ArgumentList $argStr -Wait -PassThru -NoNewWindow
+	$stage = Join-Path $root (".godot\web-source-" + [guid]::NewGuid())
+	node (Join-Path $PSScriptRoot "prepare_web.cjs") $stage
+	if ($LASTEXITCODE) { Fail "Web kopyasi olusturulamadi" }
+	$prepare = Start-Process -FilePath $GodotExe -ArgumentList ('--headless --path "{0}" --import --log-file "{1}"' -f $stage, "$stage\import.log") -Wait -PassThru -WindowStyle Hidden
+	if ($prepare.ExitCode -ne 0) { Fail "Import: $stage\import.log" }
+	$argStr = ('--headless --path "{0}" --export-release "{1}" "{2}" --log-file "{3}"' -f $stage, $PresetName, $indexHtml, $logFile)
+	$p = Start-Process -FilePath $GodotExe -ArgumentList $argStr -Wait -PassThru -WindowStyle Hidden
 	if ($p.ExitCode -ne 0) { Fail ("Export basarisiz (EXIT=" + $p.ExitCode + "). Log: " + $logFile) }
 	if (-not (Test-Path $indexHtml)) { Fail "builds\web\index.html olusmadi." }
+	if (Select-String -Path $logFile -Pattern 'SCRIPT ERROR|^ERROR: (?!Window 0 spawned at invalid position:)' -Quiet) { Fail "Export hatasi: $logFile" }
+	if ((Split-Path -Parent $stage) -eq (Join-Path $root ".godot") -and (Split-Path -Leaf $stage) -match '^web-source-[0-9a-f-]{36}$') {
+		Remove-Item -LiteralPath $stage -Recurse -Force
+	}
 	Write-Host "Export tamam." -ForegroundColor Green
 }
 
 if (-not (Test-Path $indexHtml)) { Fail "builds\web\index.html yok (once export calistirin)." }
+
+if ($IntroVideo -and $StoryVideo) {
+	$introDir = Join-Path $outDir "intro"
+	New-Item -ItemType Directory -Force -Path $introDir | Out-Null
+	Copy-Item -LiteralPath (Join-Path $root "web\intro.html") -Destination (Join-Path $introDir "index.html") -Force
+	Copy-Item -LiteralPath (Join-Path $root "assets\audio\voice\rifki_intro.mp3") -Destination (Join-Path $outDir "Rifki.mp3") -Force
+	Copy-Item -LiteralPath $StoryVideo -Destination (Join-Path $outDir "Pinset-v1.5-Story.mp4") -Force
+}
+if ($IntroVideo) {
+	Copy-Item -LiteralPath $IntroVideo -Destination (Join-Path $outDir "Pinset-v1.5-intro.mp4") -Force
+	Copy-Item -LiteralPath (Join-Path $root "assets\audio\voice\narrator_0.mp3") -Destination (Join-Path $outDir "Pinset-acilis.mp3") -Force
+}
 
 # 2) Marka / ikon / splash / OG kopyalari
 $iconSrc = Join-Path $root "icon.png"
@@ -57,6 +81,21 @@ if (Test-Path $fontSrc) {
 	Copy-Item $fontSrc (Join-Path $outDir "pinset-font.ttf") -Force
 }
 Write-Host "Marka dosyalari kopyalandi (og-image, pinset-splash, favicon, apple-touch-icon, font)." -ForegroundColor Green
+
+Add-Type -AssemblyName System.Drawing
+$icon = [Drawing.Image]::FromFile($iconSrc)
+$small = New-Object Drawing.Bitmap(192,192)
+$gfx = [Drawing.Graphics]::FromImage($small)
+try {
+	$gfx.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::NearestNeighbor
+	$gfx.PixelOffsetMode = [Drawing.Drawing2D.PixelOffsetMode]::Half
+	$gfx.DrawImage($icon, 0, 0, 192, 192)
+	$small.Save((Join-Path $outDir "icon-192.png"), [Drawing.Imaging.ImageFormat]::Png)
+} finally { $gfx.Dispose(); $small.Dispose(); $icon.Dispose() }
+
+# App icons, immutable runtime and verified game chunks.
+node (Join-Path $PSScriptRoot "pack_web.cjs") $outDir
+if ($LASTEXITCODE) { Fail "Web paketleme basarisiz" }
 
 # 3) Godot-free dogrulama (gorunur metin, <title>, hata mesajlari)
 $html = Get-Content -Raw -Encoding UTF8 $indexHtml

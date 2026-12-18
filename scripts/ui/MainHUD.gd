@@ -27,10 +27,12 @@ const ROOM_STRIP_DEFS := [
 @onready var crisis_modal: PanelContainer = $SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot/CrisisCardModal
 @onready var climate_modal: PanelContainer = $SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot/ClimateBalancePopup
 @onready var district_modal: PanelContainer = $SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot/DistrictModal
+@onready var racks_modal: PanelContainer = $SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot/RacksManagerModal
 @onready var toast_banner: PanelContainer = $SafeAreaRoot/LayoutVBox/CenterStage/ToastCenter/ToastBanner
 @onready var toast_label: Label = $SafeAreaRoot/LayoutVBox/CenterStage/ToastCenter/ToastBanner/ToastLabel
 @onready var thumb_zone_bar: HBoxContainer = $SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar
-@onready var rooms_float_btn: Button = $SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/RoomsFloatBtn
+@onready var rooms_float_btn: Button = $SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/WorkshopButtons/RoomsFloatBtn
+@onready var racks_float_btn: Button = $SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/WorkshopButtons/RacksFloatBtn
 @onready var map_float_btn: Button = $SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/MapFloatBtn
 @onready var bottom_dock: CenterContainer = $SafeAreaRoot/LayoutVBox/BottomDock
 @onready var partner_bubble: PanelContainer = $PartnerBubble
@@ -41,9 +43,11 @@ const ROOM_STRIP_DEFS := [
 
 var _drawers: Dictionary = {}
 var _room_buttons: Dictionary = {}
-var _active_room_id: String = "fruiting_room"
+var _active_room_id: String = ""
 var _compact_room_bar: bool = false
 var _active_drawer: String = ""
+var cashbook := preload("res://scripts/ui/Cashbook.gd").new()
+var station := preload("res://scripts/ui/StationCard.gd").new()
 var _is_map_view: bool = false
 var _toast_tween: Tween = null
 var _bubble_tween: Tween = null
@@ -55,7 +59,15 @@ var _rooms_header_info: Label = null
 var _rooms_return_btn: Button = null
 var _speed_before_crisis: float = 1.0
 
+var lessons := preload("res://scripts/ui/TutorialDirector.gd").new()
+
 func _ready() -> void:
+	add_child(lessons)
+	EventBus.lesson_requested.connect(func(id):
+		if racks_modal.visible: lessons.guide_racks(racks_modal,id=="racks_refresh")
+		elif _drawers.has(_active_drawer): lessons.start(id,_drawers[_active_drawer])
+		_layout_modals.call_deferred())
+
 	_drawers = {
 		"workshop": workshop_drawer,
 		"team": team_drawer,
@@ -84,13 +96,55 @@ func _ready() -> void:
 	district_modal.clip_contents = true
 	district_modal.close_requested.connect(close_all_modals)
 
+	racks_modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	racks_modal.clip_contents = true
+	racks_modal.close_requested.connect(close_all_modals)
+	racks_modal.layout_changed.connect(func():
+		if racks_modal.visible:
+			call_deferred("_layout_modals")
+	)
+	racks_modal.seed_select_requested.connect(_on_seed_wheel_requested)
+	EventBus.bulk_seed_requested.connect(_on_seed_wheel_requested.bind(0,Vector2.ZERO))
+
 	radial_menu.seed_wheel_requested.connect(_on_seed_wheel_requested)
 	seed_wheel.visibility_changed.connect(_sync_backdrop_state)
 
+	EventBus.raisa_board_requested.connect(func():
+		if crisis_modal.visible: return
+		close_all_modals()
+		_drawers.codex.set_subtab("raisa")
+		open_drawer("codex"))
+	EventBus.workshop_tab_requested.connect(func(tab):
+		if crisis_modal.visible: return
+		close_all_modals()
+		open_drawer("workshop")
+		_drawers.workshop._set_main_tab(tab))
+	EventBus.contract_requested.connect(func(id):
+		if crisis_modal.visible: return
+		if not GameState.company_founded:
+			EventBus.workshop_tab_requested.emit("facility")
+			return
+		close_all_modals()
+		_drawers.market.contract_target = id
+		_drawers.market.section = "contracts"
+		_drawers.market.get_node("VBox/Scroll").scroll_vertical = 0
+		open_drawer("market"))
+	EventBus.story_requested.connect(func(id):
+		if crisis_modal.visible:
+			return
+		close_all_modals()
+		_drawers["codex"].open_story(id)
+		open_drawer("codex")
+	)
+	EventBus.inventory_changed.connect(_refresh_thumb_buttons)
+	EventBus.partner_place_changed.connect(func(id,_place):
+		if id == "sude": _refresh_thumb_buttons())
+	EventBus.progression_changed.connect(_refresh_thumb_buttons)
 	EventBus.drawer_requested.connect(open_drawer)
 	EventBus.settings_requested.connect(open_settings)
 	EventBus.climate_controls_requested.connect(open_climate_modal)
 	EventBus.district_selected.connect(open_district_modal)
+	EventBus.shop_selected.connect(open_district_modal)
 	EventBus.rack_clicked.connect(_on_rack_clicked)
 	EventBus.crisis_card_triggered.connect(open_crisis)
 	EventBus.toast_requested.connect(_show_toast)
@@ -98,7 +152,18 @@ func _ready() -> void:
 		EventBus.connect("partner_quote_requested", _on_partner_quote_requested)
 	if EventBus.has_signal("room_changed"):
 		EventBus.connect("room_changed", _on_room_changed)
-	EventBus.facility_upgraded.connect(func(_lv): refresh_room_bar())
+	if EventBus.has_signal("guide_step_changed"):
+		EventBus.guide_step_changed.connect(func(_s): _refresh_thumb_buttons())
+	if EventBus.has_signal("racks_modal_requested"):
+		EventBus.connect("racks_modal_requested", open_racks_modal)
+	if EventBus.has_signal("rack_state_updated"):
+		EventBus.rack_state_updated.connect(func(_rid): _refresh_thumb_buttons())
+	if EventBus.has_signal("rack_harvested"):
+		EventBus.rack_harvested.connect(func(_rid, _mid, _kg): _refresh_thumb_buttons())
+	EventBus.facility_upgraded.connect(func(_lv):
+		refresh_room_bar()
+		_refresh_thumb_buttons()
+	)
 	EventBus.world_view_toggled.connect(func(is_map: bool):
 		_is_map_view = is_map
 		if is_instance_valid(room_bar_center):
@@ -108,14 +173,26 @@ func _ready() -> void:
 	)
 
 	_build_room_bar()
+	drawer_slot.add_child(cashbook)
+	drawer_slot.add_child(station)
+	station.setup(self)
+	cashbook.setup(self)
 	_build_rooms_modal()
+	# Wrapped lesson text can briefly grow the panel before it gets its final
+	# width. Restore the stage bounds when the minimum settles after a refresh.
+	for panel: Control in [codex_drawer, _rooms_modal]:
+		panel.minimum_size_changed.connect(func():
+			if panel.visible: _layout_modals.call_deferred())
 	rooms_float_btn.pressed.connect(_on_rooms_float_pressed)
+	racks_float_btn.pressed.connect(func():
+		if GameState.guide_step == 0 and not GameState.guide_dismissed:
+			GameState.set_guide_step(1)
+		open_racks_modal("all")
+	)
 	map_float_btn.pressed.connect(_on_map_float_pressed)
 	get_viewport().size_changed.connect(_on_viewport_size_changed)
 	center_stage.resized.connect(_layout_modals)
 	_on_viewport_size_changed()
-	if _is_test_tools_enabled() and OS.has_feature("web"):
-		_spawn_web_test_pill()
 
 func _build_room_bar() -> void:
 	if is_instance_valid(room_bar_hbox):
@@ -173,7 +250,21 @@ func _refresh_thumb_buttons() -> void:
 	thumb_zone_bar.visible = not blocked
 	if blocked:
 		return
-	rooms_float_btn.visible = not _is_map_view
+	rooms_float_btn.visible = not _is_map_view and GameState.progression.allows("rooms")
+	racks_float_btn.focus_neighbor_top = rooms_float_btn.get_path() if rooms_float_btn.visible else NodePath()
+	var show_racks_btn := not _is_map_view
+	racks_float_btn.visible = show_racks_btn
+	if show_racks_btn:
+		var active_cnt: int = GameState.get_active_rack_count() if GameState.has_method("get_active_rack_count") else GameState.racks.size()
+		var ready_cnt := 0
+		for i in range(mini(active_cnt, GameState.racks.size())):
+			var st := String(SimTranslator.get_rack_stage(GameState.racks[i]).get("id", ""))
+			if st == "ready_to_fruit" or st == "harvest_ready":
+				ready_cnt += 1
+		var kg := 0.0
+		for qty in GameState.inventory_kg.values(): kg += float(qty)
+		racks_float_btn.text = ("Raflar · %.1f kg" % kg).replace(".",",") if GameState.progression.allows("depot") else "Raflar"
+		racks_float_btn.theme_type_variation = &"GreenButton" if ready_cnt > 0 else &"WoodButton"
 	if _active_room_id != "fruiting_room":
 		rooms_float_btn.text = "<- Üretime Dön"
 		rooms_float_btn.theme_type_variation = &"GreenButton"
@@ -182,13 +273,13 @@ func _refresh_thumb_buttons() -> void:
 		rooms_float_btn.text = "Tesisler"
 		rooms_float_btn.theme_type_variation = &"WoodButton"
 		rooms_float_btn.icon = TEX_HOME
-	map_float_btn.visible = _compact_room_bar
+	map_float_btn.visible = _compact_room_bar and (_is_map_view or GameState.progression.allows("map"))
 	if _is_map_view:
 		map_float_btn.text = "<- Atölye"
 		map_float_btn.icon = TEX_HOME
 		map_float_btn.theme_type_variation = &"GreenButton"
 	else:
-		map_float_btn.text = "Harita"
+		map_float_btn.text = "Harita" if GameState.partner_is_inside("sude") else "Sude’yi izle"
 		map_float_btn.icon = TEX_MAP
 		map_float_btn.theme_type_variation = &"WoodButton"
 
@@ -209,8 +300,6 @@ func _switch_to_fruiting_room() -> void:
 	_active_room_id = "fruiting_room"
 	if GameState.has_method("set_active_room"):
 		GameState.call("set_active_room", "fruiting_room")
-	if EventBus.has_signal("room_changed"):
-		EventBus.emit_signal("room_changed", "fruiting_room")
 	_refresh_thumb_buttons()
 
 func _build_rooms_modal() -> void:
@@ -231,11 +320,12 @@ func _build_rooms_modal() -> void:
 
 	var title := Label.new()
 	title.theme_type_variation = &"WoodTitleLabel"
-	title.text = "Tesisler & Odalar"
+	title.text = "Çalışma Alanları"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(title)
 
 	var close_b := Button.new()
+	close_b.name = "CloseBtn"
 	close_b.custom_minimum_size = Vector2(48, 48)
 	close_b.theme_type_variation = &"WoodButton"
 	close_b.icon = TEX_CLOSE
@@ -259,6 +349,8 @@ func _build_rooms_modal() -> void:
 	vb.add_child(_rooms_return_btn)
 
 	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.follow_focus = true
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.scroll_deadzone = 12
 	vb.add_child(sc)
@@ -278,6 +370,7 @@ func open_rooms_modal() -> void:
 	close_all_modals()
 	_refresh_rooms_modal()
 	_rooms_modal.visible = true
+	lessons.start("rooms",_rooms_modal)
 	_layout_modals()
 	call_deferred("_layout_modals")
 	_sync_backdrop_state()
@@ -293,7 +386,7 @@ func _refresh_rooms_modal() -> void:
 	for rd in ROOM_STRIP_DEFS:
 		var rid: String = String(rd["id"])
 		var unlocked: bool = _is_room_unlocked_safe(rid)
-		var is_cur: bool = (rid == _active_room_id)
+		var is_cur: bool = (rid == GameState.active_room)
 		var card := PanelContainer.new()
 		card.theme_type_variation = &"ParchmentCard"
 		var row := HBoxContainer.new()
@@ -304,65 +397,48 @@ func _refresh_rooms_modal() -> void:
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var nm := Label.new()
 		nm.theme_type_variation = &"InkBoldLabel"
-		nm.text = String(rd["full"])
+		nm.text = GameState.get_room_name_tr(rid)
 		info.add_child(nm)
 
 		var st := Label.new()
 		st.theme_type_variation = &"SuccessLabel" if unlocked else &"InkMutedLabel"
 		st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if unlocked:
-			st.text = "Şu an buradasın" if is_cur else "Açık • Kullanıma hazır"
+			st.text = "Buradasın" if is_cur else "Kullanıma hazır"
 		else:
-			var req_txt: String = String(rd["unlock_name"]) + " gerekir"
-			if GameState.has_method("get_facility_upgrade_requirements"):
-				var req: Dictionary = GameState.call("get_facility_upgrade_requirements", int(rd["unlock_lv"]))
-				var parts: PackedStringArray = []
-				for chk in req.get("checks", []):
-					if typeof(chk) == TYPE_DICTIONARY and String(chk.get("id", "")) != "prev_lv":
-						parts.append(String(chk.get("label", "")))
-				if not parts.is_empty():
-					req_txt += " • " + " • ".join(parts)
-			st.text = req_txt
+			st.text = "Sv.%d ile açılır" % GameState.get_room_unlock_lv(rid)
 		info.add_child(st)
 		row.add_child(info)
 
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(118, 48)
+		btn.custom_minimum_size = Vector2(114, 48)
+		btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		if is_cur:
 			btn.text = "Aktif"
 			btn.disabled = true
 			btn.theme_type_variation = &"ActiveTabButton"
 		elif unlocked:
-			btn.text = "Odaya Geç"
+			btn.text = "Seç"
 			btn.theme_type_variation = &"GreenButton"
 		else:
-			btn.text = "Önizle"
+			btn.text = "Kilitli"
+			btn.disabled = true
 			btn.icon = TEX_LOCK
 			btn.theme_type_variation = &"WoodButton"
 		btn.pressed.connect(func():
-			_active_room_id = rid
-			if unlocked and GameState.has_method("set_active_room"):
-				GameState.call("set_active_room", rid)
-			if EventBus.has_signal("room_changed"):
-				EventBus.emit_signal("room_changed", rid)
-			close_all_modals()
+			if unlocked and GameState.set_active_room(rid):
+				_active_room_id = rid
+				close_all_modals()
 		)
 		row.add_child(btn)
-		if not unlocked:
-			var upg_btn := Button.new()
-			upg_btn.custom_minimum_size = Vector2(126, 48)
-			upg_btn.text = "Atölyede Büyüt"
-			upg_btn.theme_type_variation = &"GreenButton"
-			upg_btn.pressed.connect(func(): open_drawer("workshop"))
-			row.add_child(upg_btn)
 		_rooms_list_box.add_child(card)
 
 func has_active_modal() -> bool:
-	return _active_drawer != "" or settings_modal.visible or crisis_modal.visible or climate_modal.visible or district_modal.visible or (_rooms_modal != null and _rooms_modal.visible) or radial_menu.visible or seed_wheel.visible
+	return has_blocking_modal() or radial_menu.visible or seed_wheel.visible
 
 func has_blocking_modal() -> bool:
 	## Raf yanı menüleri hariç, ekranı kaplayan çekmece & modal'lar
-	return _active_drawer != "" or settings_modal.visible or crisis_modal.visible or climate_modal.visible or district_modal.visible or (_rooms_modal != null and _rooms_modal.visible)
+	return _active_drawer != "" or settings_modal.visible or crisis_modal.visible or climate_modal.visible or district_modal.visible or cashbook.visible or station.visible or racks_modal.visible or (_rooms_modal != null and _rooms_modal.visible)
 
 func _on_backdrop_input(event: InputEvent) -> void:
 	if crisis_modal.visible:
@@ -373,7 +449,7 @@ func _on_backdrop_input(event: InputEvent) -> void:
 		close_all_modals()
 
 func open_crisis(payload: Dictionary) -> void:
-	if GameState.game_speed > 0.0:
+	if not crisis_modal.visible:
 		_speed_before_crisis = GameState.game_speed
 	GameState.set_game_speed(0.0)
 	close_all_modals()
@@ -381,16 +457,18 @@ func open_crisis(payload: Dictionary) -> void:
 	crisis_modal.apply_responsive(vp_size)
 	crisis_modal.populate(payload)
 	crisis_modal.visible = true
+	lessons.start("crisis",crisis_modal)
 	_layout_modals()
 	call_deferred("_layout_modals")
 	_sync_backdrop_state()
 
 func _on_crisis_resolved() -> void:
 	crisis_modal.visible = false
-	GameState.set_game_speed(maxf(1.0, _speed_before_crisis))
+	GameState.set_game_speed(_speed_before_crisis)
 	_sync_backdrop_state()
 
 func open_drawer(tab_id: String) -> void:
+	if not GameState.progression.allows(tab_id): return
 	if crisis_modal.visible:
 		return
 	if tab_id == "rooms":
@@ -415,6 +493,8 @@ func open_drawer(tab_id: String) -> void:
 	if target.has_method("refresh"):
 		target.refresh()
 	target.visible = true
+	lessons.start(target.lesson_topic() if target.has_method("lesson_topic") else tab_id,target)
+	if tab_id == "workshop": EventBus.lesson_action.emit("workshop_opened")
 	bottom_dock.set_active_tab(tab_id)
 	_layout_modals()
 	call_deferred("_layout_modals")
@@ -422,6 +502,20 @@ func open_drawer(tab_id: String) -> void:
 
 	if InputHelper.is_gamepad() and target.has_node("VBox/Header/CloseBtn"):
 		target.get_node("VBox/Header/CloseBtn").grab_focus()
+
+func open_racks_modal(zone_filter: String = "all") -> void:
+	if crisis_modal.visible:
+		return
+	close_all_modals()
+	if racks_modal.has_method("open_with_filter"):
+		racks_modal.open_with_filter(zone_filter)
+	racks_modal.visible = true
+	lessons.guide_racks(racks_modal)
+	_layout_modals()
+	call_deferred("_layout_modals")
+	_sync_backdrop_state()
+	if InputHelper.is_gamepad() and racks_modal.has_node("VBox/Header/CloseBtn"):
+		racks_modal.get_node("VBox/Header/CloseBtn").grab_focus()
 
 func open_settings() -> void:
 	if crisis_modal.visible:
@@ -448,18 +542,20 @@ func open_climate_modal() -> void:
 	close_all_modals()
 	climate_modal.refresh()
 	climate_modal.visible = true
+	lessons.start("climate",climate_modal)
 	_layout_modals()
 	call_deferred("_layout_modals")
 	_sync_backdrop_state()
 	if InputHelper.is_gamepad() and climate_modal.has_node("VBox/Scroll/Body/TempCard/VBox/ScaleRow/CoolBtn"):
 		climate_modal.get_node("VBox/Scroll/Body/TempCard/VBox/ScaleRow/CoolBtn").grab_focus()
 
-func open_district_modal(dist_id: String) -> void:
+func open_district_modal(dist_id: String, target: int = -1) -> void:
 	if crisis_modal.visible:
 		return
 	close_all_modals()
-	district_modal.open_for_district(dist_id)
+	district_modal.open_for_district(dist_id, target)
 	district_modal.visible = true
+	lessons.start("district",district_modal)
 	_layout_modals()
 	call_deferred("_layout_modals")
 	_sync_backdrop_state()
@@ -567,6 +663,7 @@ func _position_partner_bubble(screen_pos: Vector2, vp_size: Vector2) -> void:
 	partner_bubble.position = Vector2(roundf(best_pos.x), roundf(best_pos.y))
 
 func close_all_modals() -> void:
+	lessons.stop()
 	hide_partner_bubble()
 	_active_drawer = ""
 	for d in _drawers.values():
@@ -574,6 +671,9 @@ func close_all_modals() -> void:
 	settings_modal.visible = false
 	climate_modal.visible = false
 	district_modal.visible = false
+	cashbook.hide()
+	station.hide()
+	racks_modal.visible = false
 	if _rooms_modal != null:
 		_rooms_modal.visible = false
 	radial_menu.close_menu()
@@ -586,15 +686,21 @@ func _on_rack_clicked(rack_id: int, screen_pos: Vector2) -> void:
 	radial_menu.open_for_rack(rack_id, screen_pos)
 
 func _on_seed_wheel_requested(rack_id: int, screen_pos: Vector2) -> void:
+	lessons.complete("seed")
 	close_all_modals()
 	seed_wheel.open_for_rack(rack_id, screen_pos)
+	if rack_id>0: lessons.start("sow",seed_wheel)
 	_sync_backdrop_state()
 
 func _sync_backdrop_state() -> void:
-	var any_modal: bool = _active_drawer != "" or settings_modal.visible or crisis_modal.visible or climate_modal.visible or district_modal.visible or (_rooms_modal != null and _rooms_modal.visible) or seed_wheel.visible
+	var any_modal: bool = has_blocking_modal() or seed_wheel.visible
 	backdrop_dim.visible = any_modal
+	GameState.modal_open = any_modal
 	backdrop_dim.color = Color(0.07, 0.03, 0.015, 0.28 if seed_wheel.visible else 0.48)
 	_refresh_thumb_buttons()
+
+func _exit_tree() -> void:
+	GameState.modal_open = false
 
 func _on_viewport_size_changed() -> void:
 	PlatformService.sync_responsive_viewport_scale(get_window())
@@ -611,6 +717,10 @@ func _on_viewport_size_changed() -> void:
 	call_deferred("_layout_modals")
 
 func _layout_modals() -> void:
+	if not is_inside_tree(): return
+	_fit_toast()
+	cashbook.layout()
+	station.layout()
 	var vp_size: Vector2 = get_viewport().get_visible_rect().size
 	var stage_size: Vector2 = center_stage.size
 	if stage_size.x < 100.0 or stage_size.y < 100.0:
@@ -618,6 +728,17 @@ func _layout_modals() -> void:
 
 	var portrait: bool = PlatformService.is_portrait(vp_size)
 	var wide_pc: bool = (not portrait) and stage_size.x >= 960.0
+	var toast_host := toast_banner.get_parent() as Control
+	var reserve := 0.0
+	if toast_banner.visible and (not _active_drawer.is_empty() or (station.visible and station.mode=="batch")):
+		reserve = minf(152,toast_banner.get_combined_minimum_size().y+12)
+		toast_host.offset_top = -reserve
+		toast_host.offset_bottom = -4
+	else:
+		var clearance := 118 if GameState.progression.allows("rooms") else 68
+		toast_host.offset_top = -clearance-52
+		toast_host.offset_bottom = -clearance
+	stage_size.y -= reserve
 	for d in _drawers.values():
 		d.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		var max_w: float = 1180.0 if wide_pc else 920.0
@@ -659,6 +780,24 @@ func _layout_modals() -> void:
 	district_modal.position = Vector2(roundf(maxf(0.0, (stage_size.x - dw) * 0.5)), roundf(maxf(0.0, (stage_size.y - dh) * 0.5)))
 	district_modal.size = Vector2(dw, dh)
 
+	racks_modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	var rkw: float = roundf(minf(stage_size.x - 16.0, 920.0 if wide_pc else 760.0))
+	var rkh: float = roundf(minf(stage_size.y - 12.0, 540.0) if not portrait else clampf(stage_size.y - 12.0, 360.0, stage_size.y - 12.0))
+	var depot: bool = racks_modal._zone_filter == "depot"
+	var count: int = racks_modal.grid.get_child_count()
+	var rows := ceili(count / (1.0 if rkw < 760 else 2.0))
+	var content_h := (104 if depot or not GameState.progression.allows("batch") else 212) + rows*104
+	if lessons.panel == racks_modal: content_h += 68
+	if depot:
+		for item in GameState.storehouse.rows():
+			content_h += maxi(0, item.lots.size()-1)*26
+	rkh = minf(rkh,maxf(194,content_h))
+	if depot and count <= 1:
+		rkw = minf(rkw,500.0)
+	racks_modal.position = Vector2(roundf(maxf(0.0, (stage_size.x - rkw) * 0.5)), roundf(maxf(0.0, (stage_size.y - rkh) * 0.5)))
+	racks_modal.size = Vector2(rkw, rkh)
+	racks_modal.apply_responsive(Vector2(rkw,vp_size.y))
+
 	if _rooms_modal != null:
 		_rooms_modal.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		var rw: float = roundf(minf(stage_size.x - 16.0, 560.0))
@@ -666,6 +805,12 @@ func _layout_modals() -> void:
 		var rh: float = roundf(minf(stage_size.y - 16.0, 480.0) if not portrait else minf(stage_size.y - 16.0, 560.0))
 		_rooms_modal.position = Vector2(roundf(maxf(0.0, (stage_size.x - rw) * 0.5)), roundf(maxf(0.0, (stage_size.y - rh) * 0.5)))
 		_rooms_modal.size = Vector2(rw, rh)
+
+func _fit_toast() -> void:
+	var available := minf(660, center_stage.size.x - 64)
+	var font := toast_label.get_theme_font("font")
+	var width := font.get_multiline_string_size(toast_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,toast_label.get_theme_font_size("font_size")).x
+	toast_label.custom_minimum_size.x = clampf(ceilf(width)+8,100,maxf(100,available))
 
 func _show_toast(msg: String, kind: String) -> void:
 	toast_label.text = msg
@@ -676,7 +821,9 @@ func _show_toast(msg: String, kind: String) -> void:
 			toast_label.theme_type_variation = &"DangerLabel"
 		_:
 			toast_label.theme_type_variation = &"InkBoldLabel"
+	_fit_toast()
 	toast_banner.visible = true
+	_layout_modals.call_deferred()
 	toast_banner.modulate = Color(1, 1, 1, 1)
 	if _toast_tween and _toast_tween.is_valid():
 		_toast_tween.kill()
@@ -684,13 +831,15 @@ func _show_toast(msg: String, kind: String) -> void:
 	_toast_tween = create_tween()
 	_toast_tween.tween_interval(toast_sec)
 	_toast_tween.tween_property(toast_banner, "modulate:a", 0.0, 0.5)
-	_toast_tween.tween_callback(func(): toast_banner.visible = false)
+	_toast_tween.tween_callback(func():
+		toast_banner.visible = false
+		_layout_modals.call_deferred())
 
 func _unhandled_input(event: InputEvent) -> void:
 	if crisis_modal.visible:
 		return
 	if event.is_action_pressed("ui_close_modal"):
-		if _active_drawer != "" or settings_modal.visible or climate_modal.visible or district_modal.visible or radial_menu.visible or seed_wheel.visible:
+		if has_active_modal():
 			close_all_modals()
 			get_viewport().set_input_as_handled()
 			return
@@ -712,7 +861,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("tab_next"):
 		_cycle_tab(1)
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("toggle_world"):
+	elif event.is_action_pressed("toggle_world") and (_is_map_view or GameState.progression.allows("map")):
 		EventBus.world_view_toggled.emit(not _is_map_view)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("toggle_pause"):
@@ -723,25 +872,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _is_test_tools_enabled() -> bool:
-	if OS.is_debug_build():
-		return true
-	if OS.has_feature("web") and Engine.has_singleton("JavaScriptBridge"):
-		var res: Variant = JavaScriptBridge.eval("window.location.search.indexOf('test=1') >= 0")
-		return bool(res)
-	return false
-
-func _spawn_web_test_pill() -> void:
-	var btn := Button.new()
-	btn.name = "WebTestExplorerPill"
-	btn.text = "Evreler (Test)"
-	btn.theme_type_variation = &"WoodButton"
-	btn.custom_minimum_size = Vector2(124, 38)
-	btn.position = Vector2(14, 72)
-	btn.pressed.connect(_toggle_debug_overlay)
-	add_child(btn)
+	return OS.is_debug_build()
 
 func _cycle_tab(step: int) -> void:
-	var order: Array = bottom_dock.TAB_ORDER
+	var order: Array = bottom_dock.TAB_ORDER.filter(GameState.progression.allows)
+	if order.is_empty(): return
 	if _active_drawer == "":
 		open_drawer(String(order[0] if step > 0 else order[order.size() - 1]))
 		return

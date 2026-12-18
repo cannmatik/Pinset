@@ -31,7 +31,7 @@ icon = ExtResource("2_work")
 [node name="BtnTeam" type="Button" parent="DockPanel/HBox"]
 custom_minimum_size = Vector2(138, 52)
 layout_mode = 2
-text = "Ekip"
+text = "Karakterler"
 icon = ExtResource("3_team")
 
 [node name="BtnMarket" type="Button" parent="DockPanel/HBox"]
