@@ -164,6 +164,7 @@ func _run_all() -> void:
 	_assert_true(gs.produce_own_compost_batch() == 0, "Cannot produce own compost at Lv.1")
 
 	gs.cash = 100000
+	gs.reputation = 8
 	_assert_true(gs.upgrade_facility() and gs.facility_level == 2 and gs.get_active_rack_count() == 4, "Upgrade Lv.1 -> Lv.2 expands to 4 racks")
 	_assert_true(gs.is_room_unlocked("compost_room") and gs.is_room_unlocked("packing_cold_room"), "Lv.2 unlocks compost_room & packing_cold_room")
 	_assert_true(not gs.is_room_unlocked("spawn_lab_room"), "Lv.2 spawn_lab_room still locked")
@@ -194,7 +195,9 @@ func _run_all() -> void:
 	_assert_true(not gs.toggle_worker_auto("harvest_worker"), "toggle_worker_auto turns auto off")
 	_assert_true(gs.toggle_worker_auto("harvest_worker"), "toggle_worker_auto turns auto back on")
 
-	# Sv.3 Mantar Çadırı + Şirket Kuruluşu
+	# Sv.3 Mantar Çadırı + Şirket Kuruluşu (Koşullar: 25.000 TL, 18 İtibar, Köyiçi açık)
+	gs.reputation = 18
+	gs.unlock_district("koyici")
 	_assert_true(gs.upgrade_facility() and gs.facility_level == 3 and gs.get_active_rack_count() == 8, "Upgrade Lv.2 -> Lv.3 expands to 8 racks")
 	_assert_true(gs.is_room_unlocked("spawn_lab_room") and gs.is_room_unlocked("incubation_room"), "Lv.3 unlocks spawn_lab_room & incubation_room")
 	_assert_true(gs.hire_worker("incubation_keeper"), "Hire incubation_keeper succeeds at Lv.3")
@@ -209,7 +212,6 @@ func _run_all() -> void:
 
 	# Şirket kurulmadan kontrat reddedilmeli (Köyiçi açık olsa bile!)
 	gs.reputation = 20
-	gs.unlock_district("koyici")
 	gs.inventory_kg["oyster"] = 12.0
 	_assert_true(not gs.deliver_contract("c_karakoy"), "B2B contract blocked until company_founded == true")
 

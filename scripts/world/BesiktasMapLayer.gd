@@ -3,15 +3,20 @@ class_name BesiktasMapLayer
 ## Faz 3-4: Beşiktaş 6 Bölge Sis Haritası + 20 Kavşak AStar2D Sokak Ağı & Sude Kurye + Kral Rıfkı Hal Kamyonu
 
 const TEX_BESIKTAS_MAP := preload("res://assets/nano_banana_3/besiktas_harita_izometrik_2k.jpg")
-const DEFAULT_MAP_SCALE := Vector2(0.66, 0.66)
-const DEFAULT_MAP_SIZE := Vector2(1795.2, 1009.8)
+const DEFAULT_MAP_SCALE := Vector2(0.85, 0.85)
+const DEFAULT_MAP_SIZE := Vector2(2176.0, 1224.0)
 
 const TEX_SUDE := preload("res://assets/nano_banana_3/sude_chibi_sprite_hd.png")
+const TEX_VAPUR := preload("res://assets/ui/besiktas_vapur_sprite.png")
+const TEX_STEAM_PX := preload("res://assets/ui/fx/px_sparkle_gold.png")
 const TEX_LOCK := preload("res://assets/ui/icons/icon_lock_pixel.png")
 const TEX_HOME := preload("res://assets/ui/icons/icon_workshop_home.png")
 const TEX_STAR := preload("res://assets/ui/icons/icon_star_filled.png")
 const TEX_BASKET := preload("res://assets/ui/icons/icon_dock_market.png")
 const TEX_CROWN := preload("res://assets/ui/icons/icon_crown_rifki.png")
+const TEX_COIN := preload("res://assets/ui/icons/icon_lira_coin.png")
+const TEX_HARVEST := preload("res://assets/ui/icons/icon_act_harvest.png")
+const TEX_MAP_ICON := preload("res://assets/ui/icons/icon_map_besiktas.png")
 const PATH_RIFKI_TRUCK := "res://assets/ui/kral_rifki_truck_pixel.png"
 
 const FOG_LOCKED_DAY := Color(0.08, 0.06, 0.05, 0.68)
@@ -60,6 +65,14 @@ void fragment() {
 }
 """
 const DISTRICT_FOG_ORDER: Array[String] = ["ihlamurdere", "koyici", "akaretler", "meydan_iskele", "fulya_hal", "ortakoy"]
+const FOG_REGION_CENTERS := {
+	"ihlamurdere": Vector2(0.19, 0.24),
+	"fulya_hal": Vector2(0.52, 0.16),
+	"koyici": Vector2(0.47, 0.50),
+	"akaretler": Vector2(0.18, 0.72),
+	"meydan_iskele": Vector2(0.61, 0.77),
+	"ortakoy": Vector2(0.84, 0.45),
+}
 const DISTRICT_FOG_RADII := {
 	"ihlamurdere": Vector2(0.24, 0.24),
 	"koyici": Vector2(0.22, 0.23),
@@ -68,6 +81,24 @@ const DISTRICT_FOG_RADII := {
 	"fulya_hal": Vector2(0.21, 0.22),
 	"ortakoy": Vector2(0.22, 0.34),
 }
+const DISTRICT_PIN_PCT := {
+	"ihlamurdere": Vector2(10.5, 11.0),
+	"fulya_hal": Vector2(52.0, 8.5),
+	"koyici": Vector2(36.0, 34.0),
+	"akaretler": Vector2(14.5, 86.5),
+	"meydan_iskele": Vector2(55.5, 88.5),
+	"ortakoy": Vector2(85.5, 25.0),
+}
+const MERCHANT_SPOTS := [
+	{"dist": "ihlamurdere", "pct": Vector2(26.5, 31.0), "name": "Ihlamurdere Manavı", "fav": "Yaprak İstiridye", "icon": "harvest"},
+	{"dist": "ihlamurdere", "pct": Vector2(29.8, 21.5), "name": "Raisa Hoca Serası", "fav": "Kırmızı Reishi & Aslan Yelesi", "icon": "home"},
+	{"dist": "koyici", "pct": Vector2(41.5, 58.0), "name": "Balık Pazarı Tezgahı", "fav": "Pembe & Yaprak İstiridye", "icon": "basket"},
+	{"dist": "koyici", "pct": Vector2(53.5, 47.0), "name": "Çarşı Lokantası", "fav": "Şitake & Kral İstiridye", "icon": "coin"},
+	{"dist": "akaretler", "pct": Vector2(23.5, 74.5), "name": "Akaretler Bistro", "fav": "Aslan Yelesi & Şitake", "icon": "star"},
+	{"dist": "meydan_iskele", "pct": Vector2(58.0, 71.5), "name": "İskele Kafe", "fav": "Altın İstiridye & Kestane", "icon": "map"},
+	{"dist": "fulya_hal", "pct": Vector2(52.5, 22.0), "name": "Fulya Hal Deposu", "fav": "Toptan İstiridye Kasaları", "icon": "crown"},
+	{"dist": "ortakoy", "pct": Vector2(81.5, 51.0), "name": "Ortaköy Şef Mutfağı", "fav": "Kordiseps & Gurme Şapka", "icon": "star"},
+]
 const ROUTE_ACTIVE_GOLD := Color(1.0, 0.86, 0.24, 0.98)
 const ROUTE_ACTIVE_NIGHT := Color(1.0, 0.94, 0.40, 1.0)
 const ROUTE_RETURN_GOLD := Color(0.98, 0.82, 0.38, 0.78)
@@ -76,32 +107,44 @@ const SUDE_SALES_LINES := {
 	"ihlamurdere": [
 		"Ihlamurdere yokuşunu bu sepetle çıktım abi, bir çay + iki kilo anlaşalım!",
 		"Abla taptaze sabah kesimi, halin buzhanede beklemiş mantarına benzemez!",
+		"Ihlamur Kasrı önünden geçerken koku mahalleyi sardı, iki kasa ayırıyorum!",
 	],
 	"koyici": [
 		"Abi bu istiridyeyi tereyağında çevir, bütün Çarşı kokusuna gelir!",
 		"Köyiçi esnafı kıymet bilir; bugün 2 kilo bırakıyorum, yarın 5 kilo yaz!",
 		"Abi 'düşünelim' deme, iki sokak ötedeki lokanta hepsini kapatıyor!",
+		"Köyiçi esnafı sabah ilk beni bekliyor, taze kasa geldi mi diye!",
 	],
 	"akaretler": [
 		"Şefim tadımlık şapka getirdim, menüye koymazsan yarın yine kapındayım!",
 		"Akaretler'de gurme tabak bizden sorulur, bu kasayı kaçırma şefim!",
+		"Şefim geçen haftaki şapkalar tabakta kalmamış, bugünkü hasat daha da iri!",
 	],
 	"meydan_iskele": [
 		"Vapur düdüğü çalmadan kasaları teslim etmem lazım, sıcak sıcak taze hasat!",
 		"İskele önü kalabalık, akşama kadar bir tek şapka kalmaz tezgahta!",
+		"Vapurun simitçisi bile mantarlı tost yapmaya başladı, yetişemiyoruz!",
 	],
 	"ortakoy": [
 		"Ortaköy sahilde kumpirin yanına gurme mantar yakışır, dene de gör!",
+		"Boğaz esintisi altında taze şapka gibisi yok, şefim menüye yaz!",
 	],
 	"fulya_hal": [
 		"Kral Rıfkı kamyonu çekmeden taze kasayı içeri alalım, şefler bekliyor!",
-		"Sude geldi, kasa geldi! Beşiktaş'ın en taze şapkaları kapında!",
+		"Haldeki kasalar soğukta bekler, bizimki sabahtan mis gibi sepetle gelir!",
 	],
 }
 const SUDE_GENERAL_LINES: Array[String] = [
-	"Kral Rıfkı kamyonu çekmeden taze kasayı içeri alalım, şefler bekliyor!",
 	"Sude geldi, kasa geldi! Beşiktaş'ın en taze şapkaları kapında!",
 	"Sabah kesimi şapkalar sepetimde; bir kilo deneyen ertesi gün beş istiyor!",
+	"Abi bir çay koy, iki kilo taze istiridyeyi de tezgaha bırakayım!",
+	"Beşiktaş'ın kedileri bile sepetin peşinden geliyor, koku şahane!",
+	"Abla akşam yemeğine tereyağlı istiridye kavurma yap, bütün apartman kapına dizilir!",
+	"Martılar vapurdan simit kapıyor, biz Beşiktaş'tan sipariş kapıyoruz!",
+	"Abi 'yarın bakarız' diyen dükkan ertesi gün iki katı istiyor, benden söylemesi!",
+	"Güneş açtı, Beşiktaş sokakları şenlendi; taze hasat kapıda!",
+	"Yağmur yağsa da sepetin üstü kapalı, mantarlarımız kuru ve diri!",
+	"¡Hola amigo! ¿Quieres setas frescas? ...Pardon abi, sizi İspanyol turist sandım! Taze istiridye ister misiniz?",
 ]
 
 @onready var fog_root: Node2D = $FogPolygons
@@ -122,6 +165,7 @@ var _map_size: Vector2 = DEFAULT_MAP_SIZE
 var _node_positions: Dictionary = {} # node_id: int -> Vector2
 var _node_districts: Dictionary = {} # node_id: int -> String
 var _node_buildings: Dictionary = {} # node_id: int -> String
+var _node_names: Dictionary = {} # node_id: int -> String
 var _node_markers: Dictionary = {} # node_id: int -> Polygon2D
 var _edges_data: Array = []
 var _edge_lines: Array[Dictionary] = []
@@ -144,6 +188,17 @@ var _truck_speed: float = 36.0
 var _truck_loaded: bool = false
 var _truck_home_pos: Vector2 = Vector2.ZERO
 
+# Boğaz Şehir Hatları Vapuru
+var _vapur_root: Node2D = null
+var _vapur_sprite: Sprite2D = null
+var _vapur_steam: CPUParticles2D = null
+var _vapur_waypoints: Array[Vector2] = []
+var _vapur_wp_idx: int = 1
+var _vapur_dir: int = 1
+var _vapur_wait: float = 2.0
+var _vapur_t: float = 0.0
+var _merchant_btns: Array[Dictionary] = []
+
 # Sude Kurye Durumu
 var _courier_path: Array[Vector2] = []
 var _courier_idx: int = 0
@@ -157,6 +212,9 @@ var _courier_target_payout: int = 0
 var _courier_label_text: String = ""
 var _courier_idle_wait: float = 1.0
 var _courier_tour_target_node: int = -1
+var _tour_mode: bool = false
+var _tour_stops_remaining: int = 0
+var _tour_visited_nodes: Array[int] = []
 var _courier_tag_panel: PanelContainer = null
 var _courier_tag_label: Label = null
 var _sude_bubble_panel: PanelContainer = null
@@ -184,6 +242,8 @@ func _ready() -> void:
 		EventBus.world_view_toggled.connect(_on_world_view_toggled)
 	if EventBus.has_signal("company_founded_changed"):
 		EventBus.company_founded_changed.connect(_on_company_founded_changed)
+	if EventBus.has_signal("sude_tour_started"):
+		EventBus.sude_tour_started.connect(_on_sude_tour_started)
 
 func _exit_tree() -> void:
 	_clear_overlay_ui()
@@ -286,6 +346,16 @@ func _clear_overlay_ui() -> void:
 	if is_instance_valid(_sude_hit_btn):
 		_sude_hit_btn.queue_free()
 	_sude_hit_btn = null
+	for m in _merchant_btns:
+		var mb: Variant = m.get("btn")
+		if is_instance_valid(mb):
+			(mb as Control).queue_free()
+	_merchant_btns.clear()
+	if is_instance_valid(_vapur_root):
+		_vapur_root.queue_free()
+	_vapur_root = null
+	_vapur_sprite = null
+	_vapur_steam = null
 
 func _build_map() -> void:
 	for tw in _district_tweens.values():
@@ -308,6 +378,7 @@ func _build_map() -> void:
 	_node_positions.clear()
 	_node_districts.clear()
 	_node_buildings.clear()
+	_node_names.clear()
 	_node_markers.clear()
 	_edge_lines.clear()
 	astar.clear()
@@ -326,7 +397,7 @@ func _build_map() -> void:
 			continue
 		dist_by_id[did] = d
 		var lbl_pct: Array = d.get("label_pct", [50, 50])
-		var pct_vec := Vector2(float(lbl_pct[0]), float(lbl_pct[1]))
+		var pct_vec: Vector2 = DISTRICT_PIN_PCT.get(did, Vector2(float(lbl_pct[0]), float(lbl_pct[1])))
 		var lpos: Vector2 = _pct_to_world(pct_vec.x, pct_vec.y)
 		_district_label_pct[did] = pct_vec
 		_district_label_world[did] = lpos
@@ -334,7 +405,9 @@ func _build_map() -> void:
 		if _ui_parent != null:
 			var pin := Button.new()
 			pin.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			pin.custom_minimum_size = Vector2(148.0, 48.0)
+			pin.custom_minimum_size = Vector2(0.0, 28.0)
+			pin.add_theme_font_size_override("font_size", 15)
+			pin.add_theme_constant_override("h_separation", 4)
 			pin.focus_mode = Control.FOCUS_ALL
 			pin.mouse_filter = Control.MOUSE_FILTER_STOP
 			pin.pressed.connect(func(): _on_pin_pressed(did))
@@ -345,7 +418,8 @@ func _build_map() -> void:
 	for did in DISTRICT_FOG_ORDER:
 		var d_info: Dictionary = dist_by_id.get(did, {})
 		var lbl_pct: Array = d_info.get("label_pct", [50, 50])
-		centers.append(Vector2(float(lbl_pct[0]) / 100.0, float(lbl_pct[1]) / 100.0))
+		var fog_uv: Vector2 = FOG_REGION_CENTERS.get(did, Vector2(float(lbl_pct[0]) / 100.0, float(lbl_pct[1]) / 100.0))
+		centers.append(fog_uv)
 		radii.append(DISTRICT_FOG_RADII.get(did, Vector2(0.22, 0.24)))
 		_fog_unlock_values.append(1.0 if GameState.is_district_unlocked(did) else 0.0)
 
@@ -375,9 +449,11 @@ func _build_map() -> void:
 		var npos: Vector2 = _pct_to_world(float(n.get("x_pct", 50.0)), float(n.get("y_pct", 50.0)))
 		var ndist: String = String(n.get("district", "ihlamurdere"))
 		var nbuilding: String = String(n.get("building", ""))
+		var nname: String = String(n.get("name", ""))
 		_node_positions[nid] = npos
 		_node_districts[nid] = ndist
 		_node_buildings[nid] = nbuilding
+		_node_names[nid] = nname
 		astar.add_point(nid, npos)
 		astar_full.add_point(nid, npos)
 
@@ -391,8 +467,10 @@ func _build_map() -> void:
 			astar.connect_points(a, b, true)
 			astar_full.connect_points(a, b, true)
 
-	# 3. Kral Rıfkı Eski Hal Kamyonu (Node 16 Fulya Toptan Hal civarı)
+	# 3. Kral Rıfkı Eski Hal Kamyonu & Boğaz Şehir Hatları Vapuru & Esnaf İkonları
 	_setup_rifki_truck_patrol()
+	_setup_vapur()
+	_setup_merchant_icons()
 
 	# 4. Sude Kurye Ekran-Uzayı Etiketi & Satış Konuşma Balonu (1.0x CanvasLayer, sıfır bulanıklık)
 	if _ui_parent != null:
@@ -412,15 +490,22 @@ func _build_map() -> void:
 		_sude_bubble_panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_sude_bubble_panel.theme_type_variation = &"ParchmentCard"
 		_sude_bubble_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_sude_bubble_panel.custom_minimum_size = Vector2(220.0, 0.0)
+		_sude_bubble_panel.custom_minimum_size = Vector2(180.0, 0.0)
 		_sude_bubble_panel.visible = false
+		var bubble_pad := MarginContainer.new()
+		bubble_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bubble_pad.add_theme_constant_override("margin_left", 8)
+		bubble_pad.add_theme_constant_override("margin_right", 8)
+		bubble_pad.add_theme_constant_override("margin_top", 6)
+		bubble_pad.add_theme_constant_override("margin_bottom", 6)
 		_sude_bubble_label = Label.new()
 		_sude_bubble_label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		_sude_bubble_label.theme_type_variation = &"InkBoldLabel"
 		_sude_bubble_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_sude_bubble_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_sude_bubble_label.custom_minimum_size = Vector2(204.0, 0.0)
-		_sude_bubble_panel.add_child(_sude_bubble_label)
+		_sude_bubble_label.custom_minimum_size = Vector2(164.0, 0.0)
+		bubble_pad.add_child(_sude_bubble_label)
+		_sude_bubble_panel.add_child(bubble_pad)
 		_ui_parent.add_child(_sude_bubble_panel)
 
 		_sude_hit_btn = Button.new()
@@ -438,6 +523,91 @@ func _build_map() -> void:
 		courier_root.position = _node_positions[0]
 
 	refresh_districts_state()
+
+func _setup_vapur() -> void:
+	_vapur_waypoints.clear()
+	_vapur_waypoints.append(_pct_to_world(73.5, 81.0)) # Beşiktaş İskelesi açıkları
+	_vapur_waypoints.append(_pct_to_world(83.5, 76.0)) # Açık Boğaz suları
+	_vapur_waypoints.append(_pct_to_world(91.5, 63.0)) # Ortaköy sahili
+	_vapur_waypoints.append(_pct_to_world(95.5, 36.0)) # Boğaz Köprüsü altı
+	_vapur_wp_idx = 1
+	_vapur_dir = 1
+	_vapur_wait = 2.0
+	_vapur_t = 0.0
+
+	_vapur_root = Node2D.new()
+	_vapur_root.name = "BosphorusVapurRoot"
+	_vapur_root.z_index = 9
+	_vapur_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_vapur_root.position = _vapur_waypoints[0]
+	add_child(_vapur_root)
+
+	_vapur_sprite = Sprite2D.new()
+	_vapur_sprite.texture = TEX_VAPUR
+	_vapur_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_vapur_sprite.scale = Vector2(0.55, 0.55)
+	_vapur_sprite.position = Vector2(0.0, -24.0)
+	_vapur_root.add_child(_vapur_sprite)
+
+	_vapur_steam = CPUParticles2D.new()
+	_vapur_steam.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_vapur_steam.texture = TEX_STEAM_PX
+	_vapur_steam.position = Vector2(-4.0, -52.0)
+	_vapur_steam.amount = 3
+	_vapur_steam.lifetime = 1.4
+	_vapur_steam.direction = Vector2(-0.2, -1.0)
+	_vapur_steam.spread = 18.0
+	_vapur_steam.gravity = Vector2(0.0, -14.0)
+	_vapur_steam.initial_velocity_min = 12.0
+	_vapur_steam.initial_velocity_max = 20.0
+	_vapur_steam.scale_amount_min = 0.7
+	_vapur_steam.scale_amount_max = 1.2
+	_vapur_steam.color = Color(0.95, 0.94, 0.90, 0.65)
+	_vapur_root.add_child(_vapur_steam)
+
+func _setup_merchant_icons() -> void:
+	if _ui_parent == null:
+		return
+	for spot in MERCHANT_SPOTS:
+		var btn := Button.new()
+		btn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		btn.custom_minimum_size = Vector2(30.0, 30.0)
+		btn.theme_type_variation = &"WoodButton"
+		btn.focus_mode = Control.FOCUS_NONE
+		btn.mouse_filter = Control.MOUSE_FILTER_STOP
+		var ic_key: String = String(spot.get("icon", "basket"))
+		match ic_key:
+			"harvest":
+				btn.icon = TEX_HARVEST
+			"home":
+				btn.icon = TEX_HOME
+			"coin":
+				btn.icon = TEX_COIN
+			"star":
+				btn.icon = TEX_STAR
+			"map":
+				btn.icon = TEX_MAP_ICON
+			"crown":
+				btn.icon = TEX_CROWN
+			_:
+				btn.icon = TEX_BASKET
+		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		btn.expand_icon = false
+		var s_name: String = String(spot.get("name", "Esnaf"))
+		var s_fav: String = String(spot.get("fav", "İstiridye"))
+		btn.tooltip_text = s_name + " (" + s_fav + ")"
+		btn.pressed.connect(func():
+			if _drag_guard.is_valid() and bool(_drag_guard.call()):
+				return
+			EventBus.toast_requested.emit(s_name + " • Favori: " + s_fav, "info")
+		)
+		_ui_parent.add_child(btn)
+		var pct: Vector2 = spot.get("pct", Vector2(50, 50))
+		_merchant_btns.append({
+			"btn": btn,
+			"dist": String(spot.get("dist", "ihlamurdere")),
+			"world": _pct_to_world(pct.x, pct.y),
+		})
 
 func _setup_rifki_truck_patrol() -> void:
 	_truck_waypoints.clear()
@@ -661,6 +831,7 @@ func _process(delta: float) -> void:
 			_hide_sude_sales_bubble(false)
 	var dt: float = delta * maxf(0.5, GameState.game_speed)
 	_step_rifki_truck(dt)
+	_step_vapur(dt)
 
 	if _courier_path.is_empty():
 		_courier_idle_wait -= dt
@@ -724,6 +895,45 @@ func _step_rifki_truck(dt: float) -> void:
 	if absf(dir.x) > 0.05 and rifki_truck_sprite != null:
 		rifki_truck_sprite.flip_h = dir.x < 0.0
 
+func _step_vapur(dt: float) -> void:
+	if _vapur_root == null or _vapur_sprite == null or _vapur_waypoints.size() < 2:
+		return
+	_vapur_t += dt
+	var bob_y: float = sin(_vapur_t * 2.6) * 2.5
+	_vapur_sprite.position.y = -24.0 + bob_y
+	_vapur_sprite.rotation = sin(_vapur_t * 1.9) * 0.025
+	if _vapur_wait > 0.0:
+		_vapur_wait -= dt
+		return
+	var target: Vector2 = _vapur_waypoints[_vapur_wp_idx]
+	var diff: Vector2 = target - _vapur_root.position
+	var dist: float = diff.length()
+	if dist <= 4.0:
+		_vapur_root.position = target
+		if _vapur_wp_idx == 0:
+			_vapur_wait = 2.5
+			_vapur_dir = 1
+		elif _vapur_wp_idx == _vapur_waypoints.size() - 1:
+			_vapur_wait = 1.0
+			_vapur_dir = -1
+		_vapur_wp_idx = clampi(_vapur_wp_idx + _vapur_dir, 0, _vapur_waypoints.size() - 1)
+		return
+	var step: float = minf(dist, 48.0 * dt)
+	var dir: Vector2 = diff / dist
+	_vapur_root.position += dir * step
+	if absf(dir.x) > 0.05:
+		_vapur_sprite.flip_h = dir.x < 0.0
+		if _vapur_steam != null:
+			_vapur_steam.position.x = 4.0 if _vapur_sprite.flip_h else -4.0
+
+func _on_sude_tour_started(_total_kg: float, _expected_tl: int) -> void:
+	_tour_mode = true
+	_tour_stops_remaining = 3
+	_tour_visited_nodes.clear()
+	_courier_idle_wait = 0.1
+	if not _courier_delivering and not _courier_returning:
+		_pick_idle_street_stroll()
+
 func _finish_courier_leg() -> void:
 	_courier_path.clear()
 	_courier_idx = 0
@@ -759,12 +969,22 @@ func _finish_courier_leg() -> void:
 			_courier_tag_panel.visible = false
 		_courier_idle_wait = 3.0
 	else:
-		_courier_idle_wait = 6.5
 		var arrived_nid: int = _courier_tour_target_node if _courier_tour_target_node >= 0 else _find_nearest_unlocked_node(courier_root.position)
 		_courier_node_id = arrived_nid
 		_courier_tour_target_node = -1
 		var dist_id: String = String(_node_districts.get(arrived_nid, "ihlamurdere"))
-		_show_sude_sales_bubble(dist_id)
+		var earned_tl: int = 0
+		if _tour_mode and _tour_stops_remaining > 0:
+			var shop_name: String = String(_node_names.get(arrived_nid, _short_district_name(dist_id, "Beşiktaş Esnafı")))
+			if GameState.has_method("complete_sude_tour_stop"):
+				earned_tl = int(GameState.complete_sude_tour_stop(shop_name))
+			_tour_stops_remaining -= 1
+			if _tour_stops_remaining <= 0:
+				_tour_mode = false
+			_courier_idle_wait = 4.5
+		else:
+			_courier_idle_wait = 6.5
+		_show_sude_sales_bubble(dist_id, earned_tl)
 
 func _pick_idle_street_stroll() -> void:
 	var from_id: int = _find_nearest_unlocked_node(courier_root.position)
@@ -773,15 +993,24 @@ func _pick_idle_street_stroll() -> void:
 	for nid in _node_positions.keys():
 		if astar.is_point_disabled(nid) or nid == from_id:
 			continue
+		if _tour_mode and _tour_visited_nodes.has(nid):
+			continue
 		fallback_nodes.append(nid)
 		var bldg: String = String(_node_buildings.get(nid, ""))
 		if bldg != "" or nid == 3 or nid == 8:
 			shop_nodes.append(nid)
 	var pool: Array[int] = shop_nodes if not shop_nodes.is_empty() else fallback_nodes
+	if pool.is_empty() and _tour_mode:
+		_tour_visited_nodes.clear()
+		for nid in _node_positions.keys():
+			if not astar.is_point_disabled(nid) and nid != from_id:
+				pool.append(nid)
 	if pool.is_empty():
 		_courier_idle_wait = 3.0
 		return
 	var to_id: int = pool[_rng.randi_range(0, pool.size() - 1)]
+	if _tour_mode:
+		_tour_visited_nodes.append(to_id)
 	var pts: PackedVector2Array = astar.get_point_path(from_id, to_id)
 	if pts.size() < 2:
 		_courier_idle_wait = 2.0
@@ -820,7 +1049,7 @@ func _pick_sales_line(dist_id: String) -> String:
 	_last_sude_line = chosen
 	return chosen
 
-func _show_sude_sales_bubble(dist_id: String) -> void:
+func _show_sude_sales_bubble(dist_id: String, earned_tl: int = 0) -> void:
 	if not is_visible_in_tree() or _courier_delivering or _courier_returning:
 		return
 	if not is_instance_valid(_sude_bubble_panel) or not is_instance_valid(_sude_bubble_label):
@@ -828,11 +1057,15 @@ func _show_sude_sales_bubble(dist_id: String) -> void:
 	if _sude_bubble_tween != null and _sude_bubble_tween.is_valid():
 		_sude_bubble_tween.kill()
 	var quote: String = _pick_sales_line(dist_id)
+	if earned_tl > 0:
+		quote += "\n(+" + _format_tl(earned_tl) + " Satış!)"
 	_sude_bubble_label.text = quote
 	var vp_x: float = get_viewport_rect().size.x
-	var max_lbl_w: float = clampf(vp_x - 48.0, 180.0, 264.0)
+	var max_panel_w: float = clampf(vp_x - 36.0, 180.0, 235.0)
+	var max_lbl_w: float = max_panel_w - 24.0
 	_sude_bubble_label.custom_minimum_size = Vector2(max_lbl_w, 0.0)
-	_sude_bubble_panel.custom_minimum_size = Vector2(max_lbl_w + 16.0, 0.0)
+	_sude_bubble_panel.custom_minimum_size = Vector2(180.0, 0.0)
+	_sude_bubble_panel.size = Vector2(max_panel_w, 0.0)
 	_sude_bubble_panel.reset_size()
 	_sude_bubble_panel.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	_sude_bubble_panel.visible = true
@@ -878,7 +1111,7 @@ func _sync_overlay_positions() -> void:
 		var wpos: Vector2 = _district_label_world.get(did, Vector2.ZERO)
 		var spos: Vector2 = xf * (global_position + wpos)
 		var bw: float = maxf(pin.size.x, pin.get_combined_minimum_size().x)
-		var bh: float = maxf(pin.size.y, 48.0)
+		var bh: float = maxf(pin.size.y, 28.0)
 		var on_screen: bool = spos.x >= -bw * 0.6 and spos.x <= vp.x + bw * 0.6 and spos.y >= -bh * 0.8 and spos.y <= vp.y + bh * 0.8
 		pin.visible = on_screen
 		if not on_screen:
@@ -888,6 +1121,20 @@ func _sync_overlay_positions() -> void:
 		var ppos := Vector2(roundf(px), roundf(py))
 		pin.position = ppos
 		pin_rects.append(Rect2(ppos, Vector2(bw, bh)))
+
+	for m in _merchant_btns:
+		var mb: Button = m.get("btn") as Button
+		if not is_instance_valid(mb):
+			continue
+		var dist_open: bool = GameState.is_district_unlocked(String(m.get("dist", "ihlamurdere")))
+		if not vis or not dist_open:
+			mb.visible = false
+			continue
+		var mspos: Vector2 = xf * (global_position + (m.get("world", Vector2.ZERO) as Vector2))
+		var m_on: bool = mspos.x >= -24.0 and mspos.x <= vp.x + 24.0 and mspos.y >= top_safe - 12.0 and mspos.y <= vp.y - bottom_safe + 12.0
+		mb.visible = m_on
+		if m_on:
+			mb.position = Vector2(roundf(mspos.x - 15.0), roundf(mspos.y - 15.0))
 
 	if is_instance_valid(_courier_tag_panel):
 		var show_tag: bool = vis and (_courier_delivering or _courier_returning)
@@ -925,18 +1172,30 @@ func _sync_overlay_positions() -> void:
 		else:
 			var cspos3: Vector2 = xf * courier_root.global_position
 			var bsz: Vector2 = _sude_bubble_panel.get_combined_minimum_size()
-			bsz.x = maxf(bsz.x, _sude_bubble_panel.size.x)
+			bsz.x = clampf(maxf(bsz.x, _sude_bubble_panel.size.x), 180.0, 235.0)
 			bsz.y = maxf(bsz.y, _sude_bubble_panel.size.y)
+			var head_top_y: float = cspos3.y - 72.0
 			var bx: float = clampf(cspos3.x - bsz.x * 0.5, 8.0, maxf(8.0, vp.x - bsz.x - 8.0))
-			var by: float = clampf(cspos3.y - bsz.y - 58.0, top_safe, maxf(top_safe, vp.y - bsz.y - bottom_safe))
+			var by: float = head_top_y - bsz.y - 12.0
+			if by < top_safe:
+				# Sude haritanın üstüne yakınsa yüzüne indirme; sağına veya soluna yerleştir
+				var right_x: float = cspos3.x + 38.0
+				var left_x: float = cspos3.x - bsz.x - 38.0
+				if right_x + bsz.x <= vp.x - 8.0:
+					bx = right_x
+				else:
+					bx = maxf(8.0, left_x)
+				by = clampf(cspos3.y - bsz.y * 0.75, top_safe, maxf(top_safe, vp.y - bsz.y - bottom_safe))
+			var sude_face_rect := Rect2(cspos3.x - 30.0, cspos3.y - 74.0, 60.0, 78.0)
 			var b_rect := Rect2(Vector2(bx, by), bsz)
 			for pr in pin_rects:
 				if b_rect.intersects(pr.grow(4.0)):
-					var below_y2: float = pr.end.y + 8.0
-					if below_y2 + bsz.y <= vp.y - bottom_safe:
-						by = below_y2
-					elif pr.position.y - bsz.y - 8.0 >= top_safe:
-						by = pr.position.y - bsz.y - 8.0
+					var cand_above: float = pr.position.y - bsz.y - 8.0
+					var cand_below: float = pr.end.y + 8.0
+					if cand_above >= top_safe and not Rect2(Vector2(bx, cand_above), bsz).intersects(sude_face_rect):
+						by = cand_above
+					elif cand_below + bsz.y <= vp.y - bottom_safe and not Rect2(Vector2(bx, cand_below), bsz).intersects(sude_face_rect):
+						by = cand_below
 					b_rect = Rect2(Vector2(bx, by), bsz)
 			_sude_bubble_panel.position = Vector2(roundf(bx), roundf(by))
 

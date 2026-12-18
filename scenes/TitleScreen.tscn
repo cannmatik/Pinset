@@ -250,7 +250,7 @@ text = "Google ile Giriş Yap"
 layout_mode = 2
 theme_type_variation = &"WoodSuccessLabel"
 theme_override_colors/font_color = Color(0.95, 0.89, 0.76, 0.9)
-text = "Pinset by Can Matik v1.0.0"
+text = "Pinset by Can Matik v1.2.0"
 horizontal_alignment = 1
 autowrap_mode = 3
 

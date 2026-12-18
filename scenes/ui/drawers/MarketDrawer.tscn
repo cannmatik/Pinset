@@ -103,11 +103,25 @@ theme_type_variation = &"InkMutedLabel"
 text = "Eşofmanlı Kral Rıfkı eski mavi kamyonuyla Hal'i tutuyor; şeflere doğrudan sat!"
 autowrap_mode = 3
 
-[node name="SellAllBtn" type="Button" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox"]
-custom_minimum_size = Vector2(0, 42)
+[node name="ActionRow" type="BoxContainer" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox"]
 layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SudeTourBtn" type="Button" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"GreenButton"
-text = "Tüm Sepeti Hızlı Sat"
+text = "Sude'yi Tura Gönder (+%25)"
+autowrap_mode = 3
+
+[node name="SellAllBtn" type="Button" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodButton"
+text = "Hızlı Satış (Anında)"
+autowrap_mode = 3
 
 [node name="CratesTitle" type="Label" parent="VBox/Scroll/MainSplit/LeftCol"]
 layout_mode = 2

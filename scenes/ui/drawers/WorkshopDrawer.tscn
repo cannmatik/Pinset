@@ -93,6 +93,11 @@ layout_mode = 2
 theme_type_variation = &"GreenButton"
 text = "12.000 TL Büyüt"
 
+[node name="ReqFlow" type="HFlowContainer" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 4
+
 [node name="RoadmapTitle" type="Label" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox"]
 layout_mode = 2
 theme_type_variation = &"InkBoldLabel"

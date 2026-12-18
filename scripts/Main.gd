@@ -11,6 +11,18 @@ const TEX_COMFORT_ICO := preload("res://assets/ui/icons/icon_comfort_cozy.png")
 const TEX_WORKER_SPRITE := preload("res://assets/nano_banana_3/doga_chibi_sprite_hd.png")
 const TEX_WORKER_ALT := preload("res://assets/nano_banana_3/can_chibi_sprite_hd.png")
 const TEX_LOCK_ICO := preload("res://assets/ui/icons/icon_lock_pixel.png")
+const ROOM_SPOTLIGHT_SHADER := """
+shader_type canvas_item;
+uniform vec2 spot_uv = vec2(0.5, 0.5);
+uniform vec2 spot_radius_uv = vec2(0.24, 0.28);
+uniform float dim_alpha = 0.68;
+void fragment() {
+	vec2 d = (UV - spot_uv) / max(vec2(0.01), spot_radius_uv);
+	float dist = length(d);
+	float mask = smoothstep(0.62, 1.18, dist);
+	COLOR = vec4(0.04, 0.03, 0.02, mask * dim_alpha);
+}
+"""
 const LOCKED_ROOM_DESCS := {
 	"compost_room": {"lv": 2, "unlock": "Sv.2 Külüstür Konteyner", "desc": "Hazır kompost masrafını bırakıp kendi harcını karıştırdığın ve otomatik poşetlediğin oda."},
 	"packing_cold_room": {"lv": 2, "unlock": "Sv.2 Külüstür Konteyner", "desc": "Hasat edilen taze mantarları +2°C soğuk dolapta koruyup nefes alan paketlere doldurduğun oda."},
@@ -148,6 +160,8 @@ var _partner_actors: Dictionary = {}
 var _selected_partner: PartnerActor = null
 var _room_slot_entries: Array[Dictionary] = [] # {world_pos: Vector2, button: Button, y_off: float}
 var _worker_entries: Array[Dictionary] = []    # {root: Node2D, sprite: Sprite2D, badge: Button, phase: float}
+var _room_spotlight_rect: ColorRect = null
+var _room_spotlight_mat: ShaderMaterial = null
 var _worker_anim_t: float = 0.0
 var _tint_tween: Tween = null
 var _marker_tween: Tween = null
@@ -175,6 +189,7 @@ func _ready() -> void:
 	besiktas_map.setup(tex_besiktas.get_size() * BESIKTAS_MAP_SCALE, map_overlay, Callable(cam, "is_dragging_or_recent"))
 	backdrop.scale = BACKDROP_SCALE
 	backdrop.position = Vector2.ZERO
+	_setup_room_spotlight()
 	cam.set_cover_sprite(backdrop)
 	cam.setup(world_bg, Callable(hud, "has_active_modal"))
 
@@ -199,6 +214,14 @@ func _ready() -> void:
 		EventBus.connect("machine_placed", func(_r, _e): _rebuild_room_stations_and_workers())
 	if EventBus.has_signal("worker_hired"):
 		EventBus.connect("worker_hired", func(_w): _rebuild_room_stations_and_workers())
+	if EventBus.has_signal("sude_tour_started"):
+		EventBus.connect("sude_tour_started", func(_kg, _tl): _sync_sude_workshop_visibility(false))
+	if EventBus.has_signal("sude_tour_finished"):
+		EventBus.connect("sude_tour_finished", func(_tl):
+			_sync_sude_workshop_visibility(true)
+			if not showing_besiktas_map and _partner_actors.has("sude"):
+				_select_partner(_partner_actors["sude"], "Döndüm! Kasaları Beşiktaş'ta kapış kapış sattım!")
+		)
 	EventBus.world_view_toggled.connect(func(is_map: bool):
 		showing_besiktas_map = is_map
 		if not is_map and _previewing_locked:
@@ -359,7 +382,20 @@ func _spawn_partner_actors() -> void:
 		var pts: Array[Vector2] = _get_patrol_for_room(room_id)
 		actor.setup(cid, load(sp_path), pts, Callable(cam, "is_dragging_or_recent"), i)
 		actor.partner_tapped.connect(_on_partner_tapped)
+		if cid == "sude" and bool(GameState.get("sude_tour_active")):
+			actor.visible = false
 		_partner_actors[cid] = actor
+
+func _sync_sude_workshop_visibility(is_present: bool) -> void:
+	if not _partner_actors.has("sude"):
+		return
+	var sude_actor: PartnerActor = _partner_actors["sude"]
+	if not is_instance_valid(sude_actor):
+		return
+	sude_actor.visible = is_present
+	if not is_present and _selected_partner == sude_actor:
+		_deselect_partner()
+		hud.hide_partner_bubble()
 
 func _on_partner_tapped(actor: PartnerActor) -> void:
 	_last_actor_tap_msec = Time.get_ticks_msec()
@@ -715,6 +751,22 @@ func _spawn_locked_room_card(room_title: String) -> void:
 	req_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(req_lbl)
 
+	var req_lv: int = int(info.get("lv", 2))
+	if GameState.has_method("get_facility_upgrade_requirements"):
+		var req_data: Dictionary = GameState.call("get_facility_upgrade_requirements", req_lv)
+		var checks: Array = req_data.get("checks", [])
+		if not checks.is_empty():
+			var chk_flow := HFlowContainer.new()
+			chk_flow.add_theme_constant_override("h_separation", 10)
+			chk_flow.add_theme_constant_override("v_separation", 4)
+			for c in checks:
+				var met: bool = bool(c.get("met", false))
+				var clbl := Label.new()
+				clbl.theme_type_variation = &"SuccessLabel" if met else &"DangerLabel"
+				clbl.text = ("[✓] " if met else "[ ] ") + String(c.get("label", ""))
+				chk_flow.add_child(clbl)
+			vb.add_child(chk_flow)
+
 	var d_lbl := Label.new()
 	d_lbl.theme_type_variation = &"InkLabel"
 	d_lbl.text = String(info.get("desc", ""))
@@ -783,7 +835,7 @@ func _apply_time_tint(period_id: String, animate: bool) -> void:
 	if showing_besiktas_map:
 		target_col = TINT_COLORS.get(period_id, Color.WHITE)
 	elif _previewing_locked:
-		target_col = Color(0.76, 0.78, 0.86, 1.0)
+		target_col = Color(1.0, 0.99, 0.96, 1.0)
 	else:
 		target_col = _get_facility_tint() * _get_active_room_tint()
 	if not animate:
@@ -833,6 +885,46 @@ func _refresh_world_visuals() -> void:
 		map_overlay.visible = false
 	_apply_time_tint(GameState.get_time_period_id(), false)
 	cam.reset_to_cover(focus_pt)
+	if not showing_besiktas_map and _previewing_locked:
+		var vp_sz: Vector2 = get_viewport_rect().size
+		var z_target: float = 1.22 if vp_sz.y > vp_sz.x else 1.36
+		cam.zoom = Vector2(z_target, z_target)
+		cam.position = focus_pt
+		cam.clamp_now()
+	_update_room_spotlight(focus_pt)
+
+func _setup_room_spotlight() -> void:
+	if _room_spotlight_rect != null:
+		return
+	var wr: Node2D = $WorldRoot
+	var rect := ColorRect.new()
+	rect.name = "RoomSpotlightMask"
+	rect.z_index = 4
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.visible = false
+	var tex_sz: Vector2 = tex_complex.get_size() * COMPLEX_BG_SCALE
+	rect.position = -tex_sz * 0.5 - Vector2(300.0, 300.0)
+	rect.size = tex_sz + Vector2(600.0, 600.0)
+	var sh := Shader.new()
+	sh.code = ROOM_SPOTLIGHT_SHADER
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	rect.material = mat
+	wr.add_child(rect)
+	_room_spotlight_rect = rect
+	_room_spotlight_mat = mat
+
+func _update_room_spotlight(focus_pt: Vector2) -> void:
+	if _room_spotlight_rect == null or _room_spotlight_mat == null:
+		return
+	var show_spot: bool = (not showing_besiktas_map) and _previewing_locked
+	_room_spotlight_rect.visible = show_spot
+	if not show_spot:
+		return
+	var rel: Vector2 = focus_pt - _room_spotlight_rect.position
+	var uv: Vector2 = rel / _room_spotlight_rect.size
+	_room_spotlight_mat.set_shader_parameter("spot_uv", uv)
+	_room_spotlight_mat.set_shader_parameter("spot_radius_uv", Vector2(0.18, 0.22))
 
 func _on_viewport_resized() -> void:
 	cam.clamp_now()

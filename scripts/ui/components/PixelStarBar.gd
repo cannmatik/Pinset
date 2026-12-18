@@ -29,11 +29,12 @@ func _apply(label_text: String, filled: int, max_stars: int) -> void:
 	title_label.visible = label_text != ""
 	for child in stars_row.get_children():
 		child.queue_free()
+	stars_row.add_theme_constant_override("separation", 3)
 	var clamped_filled: int = clampi(filled, 0, max_stars)
 	for i in range(max_stars):
 		var ico := TextureRect.new()
 		ico.texture = TEX_STAR_FILLED if i < clamped_filled else TEX_STAR_EMPTY
-		ico.custom_minimum_size = Vector2(20, 20)
+		ico.custom_minimum_size = Vector2(18, 18)
 		ico.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ico.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		ico.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

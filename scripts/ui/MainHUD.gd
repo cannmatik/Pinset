@@ -309,7 +309,20 @@ func _refresh_rooms_modal() -> void:
 
 		var st := Label.new()
 		st.theme_type_variation = &"SuccessLabel" if unlocked else &"InkMutedLabel"
-		st.text = ("Şu an buradasın" if is_cur else "Açık • Kullanıma hazır") if unlocked else ("Kilitli • " + String(rd["unlock_name"]))
+		st.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if unlocked:
+			st.text = "Şu an buradasın" if is_cur else "Açık • Kullanıma hazır"
+		else:
+			var req_txt: String = String(rd["unlock_name"]) + " gerekir"
+			if GameState.has_method("get_facility_upgrade_requirements"):
+				var req: Dictionary = GameState.call("get_facility_upgrade_requirements", int(rd["unlock_lv"]))
+				var parts: PackedStringArray = []
+				for chk in req.get("checks", []):
+					if typeof(chk) == TYPE_DICTIONARY and String(chk.get("id", "")) != "prev_lv":
+						parts.append(String(chk.get("label", "")))
+				if not parts.is_empty():
+					req_txt += " • " + " • ".join(parts)
+			st.text = req_txt
 		info.add_child(st)
 		row.add_child(info)
 
@@ -335,6 +348,13 @@ func _refresh_rooms_modal() -> void:
 			close_all_modals()
 		)
 		row.add_child(btn)
+		if not unlocked:
+			var upg_btn := Button.new()
+			upg_btn.custom_minimum_size = Vector2(126, 48)
+			upg_btn.text = "Atölyede Büyüt"
+			upg_btn.theme_type_variation = &"GreenButton"
+			upg_btn.pressed.connect(func(): open_drawer("workshop"))
+			row.add_child(upg_btn)
 		_rooms_list_box.add_child(card)
 
 func has_active_modal() -> bool:

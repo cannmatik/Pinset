@@ -16,7 +16,9 @@ const SUDE_FALLBACK_PORTRAIT_PATH := "res://assets/nano_banana_3/sude_buyuk_mode
 @onready var baron_pct_label: Label = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/TopRow/BaronPct
 @onready var baron_bar: ProgressBar = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/BaronBar
 @onready var baron_hint_label: Label = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/HintLabel
-@onready var sell_all_btn: Button = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/SellAllBtn
+@onready var action_row: BoxContainer = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/ActionRow
+@onready var sude_tour_btn: Button = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/ActionRow/SudeTourBtn
+@onready var sell_all_btn: Button = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/ActionRow/SellAllBtn
 @onready var crates_title: Label = $VBox/Scroll/MainSplit/LeftCol/CratesTitle
 @onready var crates_grid: GridContainer = $VBox/Scroll/MainSplit/LeftCol/CratesGrid
 @onready var company_lock_banner: PanelContainer = $VBox/Scroll/MainSplit/LeftCol/CompanyLockBanner
@@ -25,21 +27,23 @@ const SUDE_FALLBACK_PORTRAIT_PATH := "res://assets/nano_banana_3/sude_buyuk_mode
 var _focusable_buttons: Array[Button] = []
 var _compact: bool = false
 var _wide: bool = false
+var _tour_tick_acc: float = 0.0
 
 func _ready() -> void:
 	TouchScrollHelper.attach($VBox/Scroll)
 	close_btn.pressed.connect(func(): close_requested.emit())
-	sell_all_btn.pressed.connect(func():
-		var was_company: bool = GameState.company_founded
-		var earned: int = GameState.sell_all_direct_besiktas()
-		if not was_company and earned > 0:
-			EventBus.toast_requested.emit("Sude sepeti kaptı, Beşiktaş esnafına taze taze sattı!", "success")
-		refresh()
-	)
+	sude_tour_btn.pressed.connect(_on_sude_tour_pressed)
+	sell_all_btn.pressed.connect(_on_sell_all_pressed)
 	EventBus.inventory_changed.connect(func(): if visible: refresh())
 	EventBus.market_updated.connect(func(): if visible: refresh())
 	EventBus.company_founded_changed.connect(func(_f): if visible: refresh())
 	EventBus.cash_changed.connect(func(_n, _d, _o): if visible: refresh())
+	if EventBus.has_signal("sude_tour_started"):
+		EventBus.connect("sude_tour_started", func(_kg, _tl): if visible: refresh())
+	if EventBus.has_signal("sude_tour_progress"):
+		EventBus.connect("sude_tour_progress", func(_d, _t, _p, _s): if visible: refresh())
+	if EventBus.has_signal("sude_tour_finished"):
+		EventBus.connect("sude_tour_finished", func(_tl): if visible: refresh())
 	refresh()
 
 func _load_card_portrait(is_company: bool) -> void:
@@ -62,20 +66,24 @@ func apply_responsive(viewport_size: Vector2) -> void:
 		return
 	title_label.text = "Beşiktaş Pazarı" if _compact else "Beşiktaş Pazarı & Şef Siparişleri"
 	main_split.vertical = not _wide
+	action_row.vertical = _compact
 	if _wide:
 		crates_grid.columns = 1
 		contracts_grid.columns = 2
 		rifki_portrait.custom_minimum_size = Vector2(96, 96)
+		sude_tour_btn.custom_minimum_size = Vector2(0, 38)
 		sell_all_btn.custom_minimum_size = Vector2(0, 38)
 	elif _compact:
 		crates_grid.columns = 1
 		contracts_grid.columns = 1
 		rifki_portrait.custom_minimum_size = Vector2(64, 64)
+		sude_tour_btn.custom_minimum_size = Vector2(0, 48)
 		sell_all_btn.custom_minimum_size = Vector2(0, 48)
 	else:
 		crates_grid.columns = 2
 		contracts_grid.columns = 2
 		rifki_portrait.custom_minimum_size = Vector2(96, 96)
+		sude_tour_btn.custom_minimum_size = Vector2(0, 44)
 		sell_all_btn.custom_minimum_size = Vector2(0, 44)
 	if visible:
 		refresh()
@@ -90,25 +98,48 @@ func refresh() -> void:
 	var total_kg: float = 0.0
 	for v in GameState.inventory_kg.values():
 		total_kg += float(v)
+	var kg_str := str(snappedf(total_kg, 0.1)) + " kg"
+
+	var tour_active: bool = GameState.get("sude_tour_active") == true
+	var stops_done_raw = GameState.get("sude_tour_stops_done")
+	var stops_done: int = int(stops_done_raw) if stops_done_raw != null else 0
+	var stops_total_raw = GameState.get("sude_tour_stops_total")
+	var stops_total: int = maxi(1, int(stops_total_raw) if stops_total_raw != null else 3)
+	if tour_active:
+		var act_raw = GameState.get("sude_tour_activity")
+		var act: String = String(act_raw) if (act_raw != null and String(act_raw) != "") else "Beşiktaş esnafını geziyor"
+		var rem_sec: int = int(GameState.call("get_sude_tour_remaining_sec")) if GameState.has_method("get_sude_tour_remaining_sec") else maxi(1, (stops_total - stops_done) * 7)
+		sude_tour_btn.theme_type_variation = &"ActiveTabButton"
+		sude_tour_btn.disabled = false
+		sude_tour_btn.text = "Sude Turda (" + str(stops_done) + "/" + str(stops_total) + " • ~" + str(rem_sec) + " sn • Haritada İzle)"
+		baron_hint_label.text = "Sude satışta: " + act + " • ~" + str(rem_sec) + " sn sonra dönecek"
+	else:
+		sude_tour_btn.theme_type_variation = &"GreenButton"
+		sude_tour_btn.disabled = total_kg <= 0.05
+		sude_tour_btn.text = ("Sude'yi Tura Gönder (+%25 • " + kg_str + ")") if total_kg > 0.05 else "Tur İçin Stok Yok"
+
+	sell_all_btn.theme_type_variation = &"WoodButton"
 	sell_all_btn.disabled = total_kg <= 0.05
+	sell_all_btn.text = ("Hızlı Satış (Anında • " + kg_str + ")") if total_kg > 0.05 else "Hızlı Satış (Stok Yok)"
 
 	if not is_company:
 		baron_title_label.text = "Sude • Mahalle Satışı (%0)"
 		baron_pct_label.visible = false
 		baron_bar.visible = false
-		baron_hint_label.text = "Sude taze mantarları sepetle Ihlamurdere ve mahalle esnafına komisyonsuz götürür."
-		sell_all_btn.text = "Sude'yi Pazara Gönder (" + str(snappedf(total_kg, 0.1)) + " kg)" if total_kg > 0.05 else "Sepette Stok Yok"
+		if not tour_active:
+			baron_hint_label.text = "Sude dükkan turunda +%25 kârla gezer; acil nakit için Hızlı Satış anında öder."
 	else:
 		baron_title_label.text = "Kral Rıfkı Hakimiyeti"
 		baron_pct_label.visible = true
 		baron_pct_label.text = "%" + str(int(round(pct)))
 		baron_bar.visible = true
 		baron_bar.value = pct
-		baron_hint_label.text = "Eşofmanlı Kral Rıfkı eski mavi kamyonuyla Hal'i tutuyor; şeflere doğrudan sat!"
-		sell_all_btn.text = "Sude ile Mahallede Sat (" + str(snappedf(total_kg, 0.1)) + " kg • %0)" if total_kg > 0.05 else "Sepette Stok Yok"
+		if not tour_active:
+			baron_hint_label.text = "Eşofmanlı Kral Rıfkı Hal'i tutuyor; Sude ile dükkan turunda +%25 kâr veya anında hızlı satış!"
 
 	_focusable_buttons.clear()
 	_focusable_buttons.append(close_btn)
+	_focusable_buttons.append(sude_tour_btn)
 	_focusable_buttons.append(sell_all_btn)
 
 	_rebuild_crates()
@@ -163,31 +194,28 @@ func _rebuild_crates() -> void:
 		stock_lbl.text = (str(stock_kg) + " kg") if stock_kg > 0.05 else "Stok Yok"
 		top_row.add_child(stock_lbl)
 
-		var btn_row := HBoxContainer.new()
-		btn_row.add_theme_constant_override("separation", 6)
-		vbox.add_child(btn_row)
-
 		var hal_price: int = GameState.get_mushroom_unit_price(mid, "hal")
 		var b2b_price: int = GameState.get_mushroom_unit_price(mid, "b2b")
 
-		var direct_btn := Button.new()
-		direct_btn.custom_minimum_size = Vector2(0, btn_h)
-		direct_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		direct_btn.theme_type_variation = &"GreenButton"
-		direct_btn.text = "Sude ile Sat (%0): " + str(b2b_price) + " TL"
-		direct_btn.disabled = stock_kg <= 0.05
-		direct_btn.pressed.connect(func():
-			GameState.sell_mushroom(mid, "b2b")
-			refresh()
-		)
-		btn_row.add_child(direct_btn)
-		_focusable_buttons.append(direct_btn)
+		var info_lbl := Label.new()
+		info_lbl.theme_type_variation = &"InkMutedLabel"
+		info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if stock_kg > 0.05:
+			var basket_val: int = int(round(stock_kg * float(b2b_price)))
+			info_lbl.text = "Birim: " + str(b2b_price) + " TL/kg • Sepet Değeri: " + str(basket_val) + " TL"
+		else:
+			info_lbl.text = "Birim: " + str(b2b_price) + " TL/kg"
+		vbox.add_child(info_lbl)
 
 		if GameState.company_founded:
+			var btn_row := HBoxContainer.new()
+			btn_row.add_theme_constant_override("separation", 6)
+			vbox.add_child(btn_row)
+
 			var hal_btn := Button.new()
 			hal_btn.custom_minimum_size = Vector2(0, btn_h)
 			hal_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			hal_btn.text = "Hal (-%12.6): " + str(hal_price) + " TL"
+			hal_btn.text = "Toptan Hal (-%12.6): " + str(hal_price) + " TL"
 			hal_btn.disabled = stock_kg <= 0.05
 			hal_btn.pressed.connect(func():
 				GameState.sell_mushroom(mid, "hal")
@@ -332,6 +360,43 @@ func _short_dist(did: String, full_name: String) -> String:
 		"ihlamurdere":
 			return "Ihlamurdere"
 	return full_name
+
+func _process(delta: float) -> void:
+	if not visible or GameState.get("sude_tour_active") != true:
+		_tour_tick_acc = 0.0
+		return
+	_tour_tick_acc += delta
+	if _tour_tick_acc < 1.0:
+		return
+	_tour_tick_acc = 0.0
+	var stops_done_raw = GameState.get("sude_tour_stops_done")
+	var stops_done: int = int(stops_done_raw) if stops_done_raw != null else 0
+	var stops_total_raw = GameState.get("sude_tour_stops_total")
+	var stops_total: int = maxi(1, int(stops_total_raw) if stops_total_raw != null else 3)
+	var act_raw = GameState.get("sude_tour_activity")
+	var act: String = String(act_raw) if (act_raw != null and String(act_raw) != "") else "Beşiktaş esnafını geziyor"
+	var rem_sec: int = int(GameState.call("get_sude_tour_remaining_sec")) if GameState.has_method("get_sude_tour_remaining_sec") else maxi(1, (stops_total - stops_done) * 7)
+	sude_tour_btn.text = "Sude Turda (" + str(stops_done) + "/" + str(stops_total) + " • ~" + str(rem_sec) + " sn • Haritada İzle)"
+	baron_hint_label.text = "Sude satışta: " + act + " • ~" + str(rem_sec) + " sn sonra dönecek"
+
+func _on_sude_tour_pressed() -> void:
+	if GameState.get("sude_tour_active") == true:
+		close_requested.emit()
+		EventBus.world_view_toggled.emit(true)
+		return
+	if GameState.has_method("start_sude_sales_tour"):
+		var res: Dictionary = GameState.call("start_sude_sales_tour")
+		if bool(res.get("ok", false)):
+			refresh()
+	else:
+		_on_sell_all_pressed()
+
+func _on_sell_all_pressed() -> void:
+	var was_company: bool = GameState.company_founded
+	var earned: int = GameState.sell_all_direct_besiktas()
+	if not was_company and earned > 0:
+		EventBus.toast_requested.emit("Sude sepeti kaptı, Beşiktaş esnafına anında sattı!", "success")
+	refresh()
 
 func _wire_focus_chain() -> void:
 	var n := _focusable_buttons.size()

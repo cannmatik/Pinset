@@ -9,7 +9,7 @@
 | Öğe | Gerçek Yol / Değer | Açıklama |
 | :--- | :--- | :--- |
 | **Oyun Adı & Alt Başlık** | `PINSET — Mushroom Empire` | Başlık ekranı (`scenes/TitleScreen.tscn`) ve Web `<title>` |
-| **İmza / Sürüm** | `Pinset by Can Matik v1.0.0` | `TitleScreen`, `SettingsModal` ve `web/pinset_shell.html` alt bilgisi |
+| **İmza / Sürüm** | `Pinset by Can Matik v1.2.0` | `TitleScreen`, `SettingsModal` ve `web/pinset_shell.html` alt bilgisi |
 | **Uygulama İkonu** | `icon.png` (512×512 RGBA) | Saf mantar temalı şeffaf köşeli piksel ikon (`project.godot` -> `config/icon`) |
 | **Açılış Splash Görseli** | `assets/ui/pinset_boot_splash.png` (800×600) | `#24170E` zeminli (`Color(0.141176, 0.090196, 0.054902, 1)`) piksel açılış ekranı |
 | **Sosyal Medya / OG Kapak** | `assets/ui/pinset_thumbnail_og.png` (1200×630) | Web export sırasında `og-image.png` olarak kopyalanır |
@@ -76,8 +76,9 @@
 6. **`autoload/GameState.gd`:**
    - **Zaman & Üretim:** Sakin `SECONDS_PER_GAME_DAY = 120.0` gün saati; `empty -> compost -> incubation -> ready_to_fruit -> fruiting -> harvest_ready` mikoloji yaşam döngüsü.
    - **FTUE & Mikoloji Hızı:** `guide_step < 4` ve `facility_level == 1` iken ilk şoklanan rafta `3.0x` rehber desteği (1x hızda ~8–10 sn ilk hasat); ardından gerçek `incubation_days` / `fruiting_days` oranları.
-   - **Tesis, Otomasyon & Şirket:** 5 oda, 32 makine yerleşimi, 5 kiralanabilir işçi, `Sv.3 + 6.500 TL` şirket kurulum kapısı (`company_founded`), B2B kontratlar ve Kral Rıfkı rekabeti.
-   - **Beşiktaş & Sude Turu (`scripts/world/BesiktasMapLayer.gd`):** 6 bölge fog-of-war + 20 kavşaklı `AStar2D` sokak ağı üzerinde Sude'nin mağaza mağaza satış turu (3.5 sn dükkan duruşu, 15 komik Beşiktaş esnaf/şef repliği, 1.0x piksel parşömen balon).
+   - **Tesis, Otomasyon & Şirket:** 5 oda, 32 makine yerleşimi, 5 kiralanabilir işçi, `get_facility_upgrade_requirements(target_lv)` ile net `[✓]`/`[ ]` geçiş koşulları (nakit, itibar, bölge, şirket), `Sv.3 + 25.000 TL` şirket kurulum kapısı (`company_founded`), B2B kontratlar ve Kral Rıfkı rekabeti.
+   - **8 Adımlı Rehber & Hedef Takipçisi (`OnboardingGuide`):** `guide_step` `0..7` (`8` tamamlandı) ödüllü başlangıç rehberi + rehber sonrası dinamik `Sıradaki Hedef` çubuğu.
+   - **Pazar & Sude 3 Dükkan Satış Turu (`MarketDrawer` + `BesiktasMapLayer.gd`):** `Hızlı Satış` (`sell_all_direct_besiktas`) ve ayrı `Sude'yi Tura Gönder (+%25)` (`start_sude_sales_tour` -> `complete_sude_tour_stop`) mekaniği; 6 bölge çatlaksız `ShaderMaterial` sis + 20 kavşaklı görünmez `AStar2D` sokak ağı üzerinde yüzü kapatmayan kompakt 1.0x piksel parşömen balon.
    - **Taşınabilir Kayıt (`export_save_dict` / `apply_save_dict`):** `updated_at` (`last_saved_at`) zaman damgalı yerel JSON + bulut senkronizasyon sözleşmesi.
 7. **`autoload/CloudSaveService.gd` + `web/pinset_shell.html`:**
    - Firebase projesi: `pinset-mushroom-empire` (`data/firebase_config.json` — HTML içine gizli/hardcode anahtar gömülmez, `window.pinsetAuth.init(configJson)` ile verilir).

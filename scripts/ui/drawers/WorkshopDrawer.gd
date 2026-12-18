@@ -18,6 +18,7 @@ const TEX_MUSH := preload("res://assets/ui/icons/icon_act_seed.png")
 @onready var facility_desc: Label = $VBox/Scroll/ScrollContent/FacilityCard/VBox/TopRow/InfoVBox/FacilityDesc
 @onready var company_btn: Button = $VBox/Scroll/ScrollContent/FacilityCard/VBox/TopRow/CompanyBtn
 @onready var upgrade_btn: Button = $VBox/Scroll/ScrollContent/FacilityCard/VBox/TopRow/UpgradeBtn
+@onready var req_flow: HFlowContainer = $VBox/Scroll/ScrollContent/FacilityCard/VBox/ReqFlow
 @onready var roadmap_title: Label = $VBox/Scroll/ScrollContent/FacilityCard/VBox/RoadmapTitle
 @onready var roadmap_grid: GridContainer = $VBox/Scroll/ScrollContent/FacilityCard/VBox/RoadmapGrid
 @onready var category_tabs: HFlowContainer = $VBox/CategoryTabs
@@ -37,6 +38,10 @@ func _ready() -> void:
 	EventBus.cash_changed.connect(func(_n, _d, _o): if visible: refresh())
 	EventBus.facility_upgraded.connect(func(_lv): if visible: refresh())
 	EventBus.company_founded_changed.connect(func(_f): if visible: refresh())
+	if EventBus.has_signal("reputation_changed"):
+		EventBus.connect("reputation_changed", func(_r): if visible: refresh())
+	if EventBus.has_signal("district_unlocked"):
+		EventBus.connect("district_unlocked", func(_d): if visible: refresh())
 	if EventBus.has_signal("room_changed"):
 		EventBus.connect("room_changed", func(_r):
 			if _selected_category == "current_room" and visible:
@@ -171,15 +176,51 @@ func _refresh_facility_card() -> void:
 	var cur: Dictionary = GameState.get_current_facility_tier()
 	var nxt: Dictionary = GameState.get_next_facility_tier()
 	facility_title.text = "Mekan Sv." + str(int(cur.get("lv", 1))) + ": " + String(cur.get("name", "")) + " (" + str(int(cur.get("racks", 2))) + " Raf)"
+	for c in req_flow.get_children():
+		c.queue_free()
+
 	if nxt.is_empty():
 		facility_desc.text = "Zirve tesis seviyesine ulaşıldı!"
+		req_flow.visible = false
 		upgrade_btn.text = "Tam Kapasite"
 		upgrade_btn.disabled = true
+		upgrade_btn.tooltip_text = ""
 	else:
-		var nxt_cost: int = int(nxt.get("cost", 0))
-		facility_desc.text = "Sonraki: " + String(nxt.get("name", "")) + " — " + String(nxt.get("ui_benefit", ""))
+		var nxt_lv: int = int(nxt.get("lv", GameState.facility_level + 1))
+		var req: Dictionary = {}
+		if GameState.has_method("get_facility_upgrade_requirements"):
+			req = GameState.call("get_facility_upgrade_requirements", nxt_lv)
+		else:
+			var fc: int = int(nxt.get("cost", 0))
+			req = {
+				"lv": nxt_lv,
+				"name": String(nxt.get("name", "")),
+				"cost": fc,
+				"all_met": GameState.cash >= fc,
+				"unlocks_summary": String(nxt.get("ui_benefit", "")),
+				"checks": [{"id": "cash", "label": "Nakit: " + _format_tl(GameState.cash) + " / " + _format_tl(fc), "met": GameState.cash >= fc}]
+			}
+
+		var nxt_cost: int = int(req.get("cost", nxt.get("cost", 0)))
+		var unlocks_txt: String = String(req.get("unlocks_summary", nxt.get("ui_benefit", "")))
+		facility_desc.text = "Sonraki: Sv." + str(nxt_lv) + " " + String(req.get("name", nxt.get("name", ""))) + "\nAçılacaklar: " + unlocks_txt
+
+		var unmet_list: Array[String] = []
+		var checks: Array = req.get("checks", [])
+		for chk in checks:
+			var met: bool = bool(chk.get("met", false))
+			var lbl_txt: String = String(chk.get("label", ""))
+			var lbl := Label.new()
+			lbl.theme_type_variation = &"SuccessLabel" if met else &"DangerLabel"
+			lbl.text = ("[✓] " if met else "[ ] ") + lbl_txt
+			req_flow.add_child(lbl)
+			if not met:
+				unmet_list.append(lbl_txt)
+		req_flow.visible = not checks.is_empty()
+
 		upgrade_btn.text = _format_tl(nxt_cost) + " Büyüt"
-		upgrade_btn.disabled = GameState.cash < nxt_cost
+		upgrade_btn.disabled = not bool(req.get("all_met", false))
+		upgrade_btn.tooltip_text = "" if unmet_list.is_empty() else ("Eksik koşullar: " + ", ".join(unmet_list))
 
 	if GameState.company_founded:
 		company_btn.theme_type_variation = &"ActiveTabButton"
@@ -205,15 +246,32 @@ func _rebuild_facility_roadmap() -> void:
 	var cur_lv: int = GameState.facility_level
 	for t in tiers:
 		var lv: int = int(t.get("lv", 1))
-		var nm: String = _chip_tier_name(lv, String(t.get("name", "Mekan"))) if _wide else String(t.get("name", "Mekan"))
+		var full_nm: String = String(t.get("name", "Mekan"))
+		var nm: String = _chip_tier_name(lv, full_nm) if _wide else full_nm
 		var cost: int = int(t.get("cost", 0))
 		var r_cnt: int = int(t.get("racks", 2))
-		var ben: String = String(t.get("ui_benefit", ""))
+		var ben: String = String(t.get("unlocks_summary", t.get("ui_benefit", "")))
+		var req_parts: Array[String] = []
+		if cost > 0:
+			req_parts.append(_short_tl(cost))
+		var req_rep: int = int(t.get("req_rep", 0))
+		if req_rep > 0:
+			req_parts.append("★" + str(req_rep))
+		var req_dist: String = String(t.get("req_district", ""))
+		if req_dist != "":
+			req_parts.append(req_dist.capitalize())
+		if bool(t.get("req_company", false)):
+			req_parts.append("Şirket")
+		var req_short := " • ".join(req_parts)
 
 		var cell := PanelContainer.new()
 		cell.theme_type_variation = &"ParchmentCard"
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cell.tooltip_text = "Sv." + str(lv) + " " + String(t.get("name", nm)) + ": " + ben
+		cell.tooltip_text = "Sv." + str(lv) + " " + full_nm + (" (" + req_short + ")" if req_short != "" else "") + ": " + ben
+		cell.gui_input.connect(func(ev: InputEvent):
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+				EventBus.toast_requested.emit("Sv." + str(lv) + " " + full_nm + (" [" + req_short + "]" if req_short != "" else "") + " → " + ben, "info")
+		)
 		if lv == cur_lv:
 			cell.modulate = Color(1.0, 0.98, 0.86, 1.0)
 		elif lv > cur_lv + 1:
@@ -258,9 +316,9 @@ func _rebuild_facility_roadmap() -> void:
 		elif lv == cur_lv:
 			status_str = "Şu An • " + str(r_cnt) + " Raf"
 		elif lv == cur_lv + 1:
-			status_str = "Sıra • " + str(r_cnt) + "R • " + _short_tl(cost)
+			status_str = "Sıra • " + str(r_cnt) + "R • " + req_short
 		else:
-			status_str = str(r_cnt) + " Raf • " + _short_tl(cost)
+			status_str = str(r_cnt) + " Raf" + (" • " + req_short if req_short != "" else "")
 		meta_lbl.text = status_str
 		if _wide:
 			meta_lbl.clip_text = true

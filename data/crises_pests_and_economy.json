@@ -128,7 +128,7 @@
         },
         {
           "id": "sell_discounted",
-          "label": "Hemen İndirimli Çorbalık Sat",
+          "label": "Esnaf Lokantasına İndirimli Sat (+280 TL)",
           "req": "none",
           "effect": "-%25 fiyatla nakde çevrilir."
         }

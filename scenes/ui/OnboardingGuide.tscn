@@ -81,3 +81,29 @@ tooltip_text = "Atla / Gizle"
 theme_type_variation = &"WoodButton"
 icon = ExtResource("3_close")
 icon_alignment = 1
+
+[node name="GoalPill" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 44.0
+
+[node name="HBox" type="HBoxContainer" parent="GoalPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GoalBtn" type="Button" parent="GoalPill/HBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodButton"
+text = "Hedef Sv.2 Konteyner"
+alignment = 0
+
+[node name="GoalHideBtn" type="Button" parent="GoalPill/HBox"]
+custom_minimum_size = Vector2(38, 38)
+layout_mode = 2
+tooltip_text = "Hedef Çubuğunu Gizle"
+theme_type_variation = &"WoodButton"
+icon = ExtResource("3_close")
+icon_alignment = 1

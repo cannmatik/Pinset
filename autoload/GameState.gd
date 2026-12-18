@@ -107,8 +107,23 @@ var _crisis_cooldown: float = 42.0
 var _worker_auto_timer: float = 0.0
 var _rng := RandomNumberGenerator.new()
 
+# Sude 3 Dükkan Satış Turu durumu
+var sude_tour_active: bool = false
+var sude_tour_stops_done: int = 0
+var sude_tour_stops_total: int = 3
+var sude_tour_earned_tl: int = 0
+var sude_tour_activity: String = ""
+var _sude_tour_stop_payouts: Array[int] = []
+var _sude_tour_bg_timer: float = 0.0
+
 func _ready() -> void:
 	_rng.randomize()
+	sude_tour_active = false
+	sude_tour_stops_done = 0
+	sude_tour_earned_tl = 0
+	sude_tour_activity = ""
+	_sude_tour_stop_payouts.clear()
+	_sude_tour_bg_timer = 0.0
 	_init_racks(40)
 	_init_placed_machines()
 	if not FileAccess.file_exists(SAVE_PATH):
@@ -410,16 +425,102 @@ func get_next_facility_tier() -> Dictionary:
 			return t
 	return {}
 
+func get_facility_upgrade_requirements(target_lv: int) -> Dictionary:
+	var tiers: Array = GameData.besiktas_db.get("facility_tiers", [])
+	var t_def: Dictionary = {}
+	for t in tiers:
+		if int(t.get("lv", 1)) == target_lv:
+			t_def = t
+			break
+	if t_def.is_empty():
+		return {"lv": target_lv, "name": "", "cost": 0, "all_met": false, "unlocks_summary": "", "checks": []}
+
+	var cost: int = int(t_def.get("cost", 0))
+	var req_rep: int = int(t_def.get("req_rep", 0))
+	var req_district: String = String(t_def.get("req_district", ""))
+	var req_company: bool = bool(t_def.get("req_company", false))
+	var checks: Array[Dictionary] = []
+
+	if target_lv > 1:
+		var prev_ok: bool = facility_level >= (target_lv - 1)
+		checks.append({
+			"id": "prev_lv",
+			"label": "Önceki Tesis: Sv." + str(target_lv - 1),
+			"met": prev_ok
+		})
+
+	checks.append({
+		"id": "cash",
+		"label": "Nakit: " + _fmt_tl_short(cash) + " / " + _fmt_tl_short(cost),
+		"met": cash >= cost
+	})
+
+	if req_rep > 0:
+		checks.append({
+			"id": "rep",
+			"label": "İtibar: " + str(reputation) + " / " + str(req_rep) + " ★",
+			"met": reputation >= req_rep
+		})
+
+	if req_district != "":
+		var d_name: String = String(GameData.district_by_id.get(req_district, {}).get("name", req_district))
+		checks.append({
+			"id": "district",
+			"label": "Bölge: " + d_name,
+			"met": unlocked_districts.has(req_district)
+		})
+
+	if req_company:
+		checks.append({
+			"id": "company",
+			"label": "Resmi Şirket Kurulumu (Sv.3)",
+			"met": company_founded
+		})
+
+	var all_met: bool = true
+	for c in checks:
+		if not bool(c.get("met", false)):
+			all_met = false
+			break
+
+	return {
+		"lv": target_lv,
+		"name": String(t_def.get("name", "Tesis Sv." + str(target_lv))),
+		"cost": cost,
+		"all_met": all_met and facility_level == (target_lv - 1),
+		"unlocks_summary": String(t_def.get("unlocks_summary", t_def.get("ui_benefit", ""))),
+		"checks": checks
+	}
+
+func _fmt_tl_short(val: int) -> String:
+	var s := str(abs(val))
+	var out := ""
+	var cnt := 0
+	for i in range(s.length() - 1, -1, -1):
+		out = s[i] + out
+		cnt += 1
+		if cnt % 3 == 0 and i > 0:
+			out = "." + out
+	return out + " TL"
+
 func upgrade_facility() -> bool:
 	var nxt: Dictionary = get_next_facility_tier()
 	if nxt.is_empty():
 		return false
-	var cost: int = int(nxt.get("cost", 0))
-	if cash < cost:
-		EventBus.toast_requested.emit("Mekan büyütme için nakit yetersiz!", "warning")
+	var target_lv: int = int(nxt.get("lv", facility_level + 1))
+	var req: Dictionary = get_facility_upgrade_requirements(target_lv)
+	if not bool(req.get("all_met", false)):
+		for chk in req.get("checks", []):
+			if not bool(chk.get("met", false)):
+				EventBus.toast_requested.emit("Eksik koşul: " + String(chk.get("label", "")), "warning")
+				return false
+		EventBus.toast_requested.emit("Mekan büyütme koşulları henüz tamamlanmadı!", "warning")
 		return false
+	var cost: int = int(req.get("cost", nxt.get("cost", 0)))
 	cash -= cost
-	facility_level = int(nxt.get("lv", facility_level + 1))
+	facility_level = target_lv
+	if facility_level >= 2:
+		ready_bag_mode = false
 	EventBus.cash_changed.emit(cash, -cost, Vector2.ZERO)
 	EventBus.facility_upgraded.emit(facility_level)
 	EventBus.toast_requested.emit(String(nxt.get("name", "Yeni Tesis")) + " açıldı!", "success")
@@ -544,6 +645,7 @@ func _process(delta: float) -> void:
 	EventBus.day_progressed.emit(day, get_season_id(), day_progress / 100.0)
 	_step_racks(dt)
 	_step_worker_automation(dt)
+	_step_sude_tour_bg(delta)
 	_tick_crisis_spawner(dt)
 
 func get_active_climate_hint_tr() -> String:
@@ -636,7 +738,7 @@ func _step_racks(dt: float) -> void:
 		var prev_p: float = cur_prog
 		var prev_stage: String = String(r.get("stage", st_id))
 		var speed_mult: float = lc_mult * hum_mult * can_bonus * climate_mult * koyici_mult
-		if opened and facility_level == 1 and guide_step < 4 and i == 0:
+		if opened and facility_level == 1 and guide_step < 5 and i == 0:
 			# İlk Hasat Rehber Desteği: Şoklamadan ~8-10 sn sonra hasat hazır olsun
 			speed_mult *= 3.0
 		var next_p: float = cur_prog
@@ -1127,7 +1229,7 @@ func resolve_crisis(choice_id: String) -> void:
 				_clear_rack(r_idx)
 			cash += 280
 			EventBus.cash_changed.emit(cash, 280, Vector2.ZERO)
-			toast_msg = "Çorbalık hızlı satışla +280 TL kurtarıldı."
+			toast_msg = "Mantarlar esnaf lokantasına indirimli satıldı (+280 TL)."
 			toast_tone = "info"
 		"ask_raisa", "ventilate_only":
 			if valid_rack:
@@ -1325,6 +1427,95 @@ func sell_mushroom(m_id: String, channel: String, district_id: String = "") -> i
 	EventBus.toast_requested.emit(m_name + " (" + ch_txt + "): +" + str(earned) + " TL", "success")
 	save_game()
 	return earned
+
+func start_sude_sales_tour() -> Dictionary:
+	if sude_tour_active:
+		return {"ok": false, "reason": "busy"}
+	var total_kg: float = 0.0
+	var total_expected: int = 0
+	var target_dist: String = get_best_direct_district()
+	for m_id in inventory_kg.keys():
+		var kg: float = float(inventory_kg[m_id])
+		if kg <= 0.05:
+			continue
+		total_kg += kg
+		var unit_p: float = float(get_mushroom_unit_price(m_id, "b2b", target_dist))
+		total_expected += int(round(kg * unit_p * 1.25))
+	if total_kg <= 0.05 or total_expected <= 0:
+		return {"ok": false, "reason": "empty"}
+
+	for m_id in inventory_kg.keys():
+		inventory_kg[m_id] = 0.0
+		inventory_age_days[m_id] = 0.0
+
+	var p1: int = int(floor(float(total_expected) * 0.30))
+	var p2: int = int(floor(float(total_expected) * 0.35))
+	var p3: int = maxi(1, total_expected - p1 - p2)
+	_sude_tour_stop_payouts = [p1, p2, p3]
+	sude_tour_active = true
+	sude_tour_stops_done = 0
+	sude_tour_stops_total = 3
+	sude_tour_earned_tl = 0
+	sude_tour_activity = "Ihlamurdere manavıyla pazarlık yapıyor"
+	_sude_tour_bg_timer = 7.5
+
+	EventBus.inventory_changed.emit()
+	EventBus.market_updated.emit()
+	EventBus.sude_tour_started.emit(snappedf(total_kg, 0.1), total_expected)
+	EventBus.toast_requested.emit("Sude " + str(snappedf(total_kg, 0.1)) + " kg mantarla Beşiktaş dükkan turuna çıktı (+%25)!", "success")
+	save_game()
+	return {"ok": true, "total_kg": snappedf(total_kg, 0.1), "expected_tl": total_expected}
+
+func complete_sude_tour_stop(shop_name: String = "Beşiktaş Esnafı") -> int:
+	if not sude_tour_active:
+		return 0
+	var idx: int = sude_tour_stops_done
+	var pay: int = _sude_tour_stop_payouts[idx] if idx < _sude_tour_stop_payouts.size() else 0
+	if pay > 0:
+		cash += pay
+		EventBus.cash_changed.emit(cash, pay, Vector2.ZERO)
+	sude_tour_stops_done += 1
+	sude_tour_earned_tl += pay
+	_sude_tour_bg_timer = 7.5
+	var next_acts := [
+		"Köyiçi esnafına tadım yaptırıyor",
+		"Çarşı şeflerine taze kasa bırakıyor",
+		"Sepeti toplayıp atölyeye dönüyor"
+	]
+	sude_tour_activity = next_acts[mini(sude_tour_stops_done - 1, next_acts.size() - 1)]
+
+	EventBus.sude_tour_progress.emit(sude_tour_stops_done, sude_tour_stops_total, pay, shop_name)
+	EventBus.toast_requested.emit("Sude (" + shop_name + "): +" + str(pay) + " TL!", "success")
+
+	if sude_tour_stops_done >= sude_tour_stops_total:
+		reputation += 1
+		EventBus.reputation_changed.emit(reputation)
+		baron_dominance_pct = maxf(0.0, baron_dominance_pct - 1.5)
+		sude_tour_active = false
+		sude_tour_activity = ""
+		_sude_tour_stop_payouts.clear()
+		var total_res: int = sude_tour_earned_tl
+		EventBus.sude_tour_finished.emit(total_res)
+		EventBus.market_updated.emit()
+		EventBus.toast_requested.emit("Sude 3 dükkan turunu tamamladı: +" + str(total_res) + " TL ve +1 İtibar!", "success")
+	save_game()
+	return pay
+
+func get_sude_tour_remaining_sec() -> int:
+	if not sude_tour_active:
+		return 0
+	var rem_stops: int = maxi(0, sude_tour_stops_total - sude_tour_stops_done - 1)
+	var raw_sec: float = maxf(0.0, _sude_tour_bg_timer) + float(rem_stops) * 7.5
+	return maxi(1, int(ceil(raw_sec / maxf(1.0, game_speed))))
+
+func _step_sude_tour_bg(delta: float) -> void:
+	if not sude_tour_active or not simulation_active:
+		return
+	_sude_tour_bg_timer -= delta * maxf(1.0, game_speed)
+	if _sude_tour_bg_timer <= 0.0:
+		var stops := ["Ihlamurdere Bakkalı", "Köyiçi Balıkçılar", "Çarşı Lokantası"]
+		var s_name: String = stops[mini(sude_tour_stops_done, stops.size() - 1)]
+		complete_sude_tour_stop(s_name)
 
 func sell_all_direct_besiktas(district_id: String = "") -> int:
 	var total_earned: int = 0
@@ -1661,7 +1852,7 @@ func apply_save_dict(parsed: Dictionary, emit_refresh: bool = true) -> bool:
 	company_founded = bool(parsed.get("company_founded", false))
 	intro_seen = bool(parsed.get("intro_seen", false))
 	# Rehber alanı olmayan eski kayıtlar rehberi tamamlanmış sayılır (devam eden oyuncuyu rahatsız etme)
-	guide_step = clampi(int(parsed.get("guide_step", 6)), 0, 6)
+	guide_step = clampi(int(parsed.get("guide_step", 8)), 0, 8)
 	guide_dismissed = bool(parsed.get("guide_dismissed", false))
 	cloud_nudge_shown = bool(parsed.get("cloud_nudge_shown", false))
 	baron_dominance_pct = float(parsed.get("baron_dominance_pct", baron_dominance_pct))
@@ -1784,6 +1975,12 @@ func reset_save_for_debug() -> void:
 	donated_mold_samples = 0
 	active_crisis.clear()
 	_worker_auto_timer = 0.0
+	sude_tour_active = false
+	sude_tour_stops_done = 0
+	sude_tour_earned_tl = 0
+	sude_tour_activity = ""
+	_sude_tour_stop_payouts.clear()
+	_sude_tour_bg_timer = 0.0
 	_init_racks(40)
 	save_game()
 	EventBus.cash_changed.emit(cash, 0, Vector2.ZERO)
@@ -1801,7 +1998,7 @@ func reset_save_for_debug() -> void:
 	EventBus.guide_step_changed.emit(guide_step)
 
 func set_guide_step(step: int) -> void:
-	var nxt: int = clampi(step, 0, 6)
+	var nxt: int = clampi(step, 0, 8)
 	if nxt == guide_step:
 		return
 	guide_step = nxt
@@ -1810,7 +2007,7 @@ func set_guide_step(step: int) -> void:
 
 func show_guide_again() -> void:
 	guide_dismissed = false
-	if guide_step >= 6:
+	if guide_step >= 8:
 		guide_step = 0
 	EventBus.guide_step_changed.emit(guide_step)
 	save_game()

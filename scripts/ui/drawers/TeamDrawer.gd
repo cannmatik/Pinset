@@ -55,6 +55,7 @@ var _angle_idx: int = 0
 var _quote_idx: int = 0
 var _char_buttons: Dictionary = {}
 var _compact: bool = false
+var _tour_tick_acc: float = 0.0
 
 func _ready() -> void:
 	TouchScrollHelper.attach($VBox/Scroll)
@@ -82,6 +83,12 @@ func _ready() -> void:
 	EventBus.raisa_score_changed.connect(func(_v): if visible: refresh())
 	EventBus.market_updated.connect(func(): if visible: refresh())
 	EventBus.cash_changed.connect(func(_n, _d, _o): if visible: refresh())
+	if EventBus.has_signal("sude_tour_started"):
+		EventBus.connect("sude_tour_started", func(_kg, _tl): if visible: refresh())
+	if EventBus.has_signal("sude_tour_progress"):
+		EventBus.connect("sude_tour_progress", func(_d, _t, _p, _s): if visible: refresh())
+	if EventBus.has_signal("sude_tour_finished"):
+		EventBus.connect("sude_tour_finished", func(_tl): if visible: refresh())
 
 	_build_char_tabs()
 	refresh()
@@ -257,9 +264,14 @@ func refresh() -> void:
 	perk_label.text = ("Rol: " if _selected_char == "kral_rifki" else "Yetenek: ") + String(ui_d.get("perk_headline", ""))
 
 	var spec: String = String(ui_d.get("special_headline", ""))
-	special_label.visible = spec != ""
-	special_label.text = spec
-	special_label.theme_type_variation = &"DangerLabel" if _selected_char == "kral_rifki" else &"SuccessLabel"
+	if _selected_char == "sude" and GameState.get("sude_tour_active") == true:
+		special_label.visible = true
+		special_label.text = _format_sude_tour_badge()
+		special_label.theme_type_variation = &"SuccessLabel"
+	else:
+		special_label.visible = spec != ""
+		special_label.text = spec
+		special_label.theme_type_variation = &"DangerLabel" if _selected_char == "kral_rifki" else &"SuccessLabel"
 
 	var quotes: Array = ui_d.get("cozy_quotes", [])
 	if not quotes.is_empty():
@@ -452,6 +464,25 @@ func _refresh_raisa_tiers() -> void:
 
 func _sanitize_flavor(txt: String) -> String:
 	return txt.replace("SAP danışmanı", "kurumsal yazılım danışmanı").replace("SAP", "kurumsal yazılım")
+
+func _format_sude_tour_badge() -> String:
+	var act_raw = GameState.get("sude_tour_activity")
+	var act: String = String(act_raw) if (act_raw != null and String(act_raw) != "") else ""
+	var rem_sec: int = int(GameState.call("get_sude_tour_remaining_sec")) if GameState.has_method("get_sude_tour_remaining_sec") else 15
+	if act != "":
+		return "Beşiktaş'ta Satışta: " + act + " (~" + str(rem_sec) + " sn)"
+	return "Beşiktaş'ta Satışta (~" + str(rem_sec) + " sn)"
+
+func _process(delta: float) -> void:
+	if not visible or _selected_char != "sude" or GameState.get("sude_tour_active") != true:
+		_tour_tick_acc = 0.0
+		return
+	_tour_tick_acc += delta
+	if _tour_tick_acc < 1.0:
+		return
+	_tour_tick_acc = 0.0
+	special_label.visible = true
+	special_label.text = _format_sude_tour_badge()
 
 func _format_tl(val: int) -> String:
 	var s := str(abs(val))

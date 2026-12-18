@@ -45,6 +45,9 @@ signal cloud_auth_changed(user_info: Dictionary)
 signal cloud_save_loaded(source: String)
 signal cloud_backup_nudge_requested()
 signal cloud_backup_nudge_visibility_changed(is_open: bool)
+signal sude_tour_started(total_kg: float, expected_tl: int)
+signal sude_tour_progress(done_stops: int, total_stops: int, stop_tl: int, shop_name: String)
+signal sude_tour_finished(total_earned_tl: int)
 
 func _ready() -> void:
 	climate_popup_requested.connect(func(): climate_controls_requested.emit())
