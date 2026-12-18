@@ -1,0 +1,136 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/TopResourceBar.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_lira_coin.png" id="2_coin"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_season_spring.png" id="3_season"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_comfort_cozy.png" id="4_comfort"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_star_rep.png" id="5_rep"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_map_besiktas.png" id="6_map"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_speed_1x.png" id="7_spd"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_settings_gear.png" id="8_gear"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_day_sun.png" id="9_sun"]
+
+[node name="TopResourceBar" type="BoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+script = ExtResource("1_script")
+
+[node name="LeftPills" type="HFlowContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="CashPill" type="PanelContainer" parent="LeftPills"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"BrassPill"
+
+[node name="HBox" type="HBoxContainer" parent="LeftPills/CashPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Ico" type="TextureRect" parent="LeftPills/CashPill/HBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("2_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="LeftPills/CashPill/HBox"]
+layout_mode = 2
+text = "3.500 TL"
+
+[node name="DayPill" type="PanelContainer" parent="LeftPills"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="LeftPills/DayPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Ico" type="TextureRect" parent="LeftPills/DayPill/HBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("3_season")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimeIco" type="TextureRect" parent="LeftPills/DayPill/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("9_sun")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="LeftPills/DayPill/HBox"]
+layout_mode = 2
+text = "Gün 1 • 06:00 • Bahar"
+
+[node name="ComfortPill" type="PanelContainer" parent="LeftPills"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+tooltip_text = "Sıcaklık, nem ve taze hava dengesi (Ayarlamak için tıkla)"
+
+[node name="HBox" type="HBoxContainer" parent="LeftPills/ComfortPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Ico" type="TextureRect" parent="LeftPills/ComfortPill/HBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("4_comfort")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="LeftPills/ComfortPill/HBox"]
+layout_mode = 2
+text = "Denge İdeal"
+
+[node name="RepPill" type="PanelContainer" parent="LeftPills"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+tooltip_text = "Beşiktaş Mahalle İtibarı"
+
+[node name="HBox" type="HBoxContainer" parent="LeftPills/RepPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Ico" type="TextureRect" parent="LeftPills/RepPill/HBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("5_rep")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Val" type="Label" parent="LeftPills/RepPill/HBox"]
+layout_mode = 2
+text = "5"
+
+[node name="RightBtns" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="SceneSwitchBtn" type="Button" parent="RightBtns"]
+custom_minimum_size = Vector2(184, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Beşiktaş Haritası"
+icon = ExtResource("6_map")
+
+[node name="SpeedBtn" type="Button" parent="RightBtns"]
+custom_minimum_size = Vector2(82, 48)
+layout_mode = 2
+tooltip_text = "Oyun Hızını Değiştir (Boşluk)"
+text = "1x"
+icon = ExtResource("7_spd")
+
+[node name="SettingsBtn" type="Button" parent="RightBtns"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "Ayarlar"
+icon = ExtResource("8_gear")
+icon_alignment = 1

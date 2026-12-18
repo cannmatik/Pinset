@@ -1,0 +1,543 @@
+{
+  "substrates": [
+    {
+      "id": "cotton_waste",
+      "min_compost_lv": 1,
+      "sim": {
+        "cost_per_bag_tl": 48,
+        "be_mult": 0.82,
+        "mold_risk_mult": 1.6,
+        "overheat_c_bonus": 4.5,
+        "inspection_fail_risk": 0.25
+      },
+      "ui": {
+        "name": "Ucuz Tekstil Pamuk Atığı",
+        "tagline": "Cebi rahatlatır ama sıkışıp kızışır; küf, sinek ve sulu mantar tuzağıdır!",
+        "stars": {
+          "cheapness": 5,
+          "yield": 1,
+          "cleanliness": 1
+        },
+        "codex_note": "Tekstil pamuk telefi su tutunca hava boşluklarını kapatır, merkezde >35-40°C anaerobik ısınma yaparak Trichoderma ve Bacillus patlamasına yol açar."
+      }
+    },
+    {
+      "id": "clean_hull_straw_60_40",
+      "min_compost_lv": 2,
+      "sim": {
+        "cost_per_bag_tl": 62,
+        "be_mult": 1.08,
+        "mold_risk_mult": 0.95,
+        "overheat_c_bonus": 0.5,
+        "inspection_fail_risk": 0.0
+      },
+      "ui": {
+        "name": "Temiz Pamuk Kapçığı & Saman (%60/%40)",
+        "tagline": "Saman lifleri sayesinde nefes alan, istiridye için bereketli ve güvenli harç.",
+        "stars": {
+          "cheapness": 4,
+          "yield": 3,
+          "cleanliness": 4
+        },
+        "codex_note": "%60 temiz pamuk çiğit kabuğu + %40 kıyılmış buğday samanı hem azot dengesini hem oksijen geçirgenliğini korur."
+      }
+    },
+    {
+      "id": "wheat_straw",
+      "min_compost_lv": 1,
+      "sim": {
+        "cost_per_bag_tl": 58,
+        "be_mult": 1.0,
+        "mold_risk_mult": 1.0,
+        "raw_straw_kg_tl": 4.0
+      },
+      "ui": {
+        "name": "Altın Buğday Samanı + Alçı",
+        "tagline": "Kireç veya sıcak buharla kolayca temizlenen güvenilir mahalle klasiği.",
+        "stars": {
+          "cheapness": 4,
+          "yield": 3,
+          "cleanliness": 3
+        },
+        "codex_note": "Kuru buğday samanı (~4.00 TL/kg) + %2-5 tarımsal alçı (CaSO4) topaklanmayı önler ve pH tamponu sağlar."
+      }
+    },
+    {
+      "id": "oak_sawdust_bran",
+      "min_compost_lv": 3,
+      "sim": {
+        "cost_per_bag_tl": 72,
+        "be_mult": 1.18,
+        "mold_risk_mult": 0.9,
+        "requires_pressure_steril": true,
+        "bran_kg_tl": 15.08
+      },
+      "ui": {
+        "name": "Kepekli Meşe & Kayın Talaşı",
+        "tagline": "Düdüklü kazan ister; Şitake, Kral İstiridye ve Reishi'ye tam kıvamında etli doku verir.",
+        "stars": {
+          "cheapness": 3,
+          "yield": 4,
+          "cleanliness": 4
+        },
+        "codex_note": "%80-85 sert ağaç (meşe/kayın) talaşı + %15-20 buğday kepeği (15.08 TL/kg). Çam/reçineli ağaç talaşı miseli baskıladığı için kullanılmaz."
+      }
+    },
+    {
+      "id": "masters_mix",
+      "min_compost_lv": 5,
+      "sim": {
+        "cost_per_bag_tl": 86,
+        "be_mult": 1.38,
+        "mold_risk_mult": 0.82,
+        "requires_15psi_autoclave": true
+      },
+      "ui": {
+        "name": "Şefin Altın Harcı",
+        "tagline": "Yarı soya kabuğu yarı meşe talaşı! Otoklavda pişer, hasat bereketini +%38 uçurur.",
+        "stars": {
+          "cheapness": 2,
+          "yield": 5,
+          "cleanliness": 5
+        },
+        "codex_note": "Master's Mix (%50 sert ağaç talaşı + %50 soya fasulyesi kabuğu): Aslan Yelesi ve Kral İstiridye'de ilk flaşta rekor biyolojik verim (%130-150 BE) sağlar."
+      }
+    },
+    {
+      "id": "phase3_compost_casing",
+      "min_compost_lv": 5,
+      "sim": {
+        "cost_per_bag_tl": 68,
+        "be_mult": 1.25,
+        "mold_risk_mult": 0.88,
+        "only_for": [
+          "chestnut_button"
+        ]
+      },
+      "ui": {
+        "name": "Olgun Kompost & Torf Örtü Toprağı",
+        "tagline": "Kestane ve Kültür mantarının meyve bağlaması için şart olan nemli kara örtü.",
+        "stars": {
+          "cheapness": 3,
+          "yield": 4,
+          "cleanliness": 4
+        },
+        "codex_note": "Agaricus bisporus ikincil çürükçüldür; Faz I-II-III fermente kompost üzerinde nemli torf + kireçtaşı örtü toprağı (casing) olmadan şapka oluşturmaz."
+      }
+    },
+    {
+      "id": "brown_rice_liquid_media",
+      "min_compost_lv": 5,
+      "sim": {
+        "cost_per_bag_tl": 95,
+        "be_mult": 1.3,
+        "mold_risk_mult": 0.78,
+        "only_for": [
+          "cordyceps",
+          "truffle_isolate"
+        ]
+      },
+      "ui": {
+        "name": "Esmer Pirinç & Besleyici Sıvı Kavanozu",
+        "tagline": "Altın Cordyceps ve Biyoreaktör Trüf üretimi için özel laboratuvar besiyeri.",
+        "stars": {
+          "cheapness": 1,
+          "yield": 5,
+          "cleanliness": 5
+        }
+      }
+    }
+  ],
+  "mushrooms": [
+    {
+      "id": "oyster",
+      "tier": 1,
+      "sim": {
+        "hal_gross_tl": 160,
+        "hal_net_tl": 139.84,
+        "b2b_price_tl": 220,
+        "retail_pack_tl": 340,
+        "growth_sec": 18,
+        "incubation_days": 2.5,
+        "fruiting_days": 1.5,
+        "yield_kg": 3.0,
+        "temp_c": [
+          12,
+          20
+        ],
+        "incubation_temp_c": [
+          20,
+          25
+        ],
+        "rh_pct": [
+          85,
+          92
+        ],
+        "max_co2_ppm": 900,
+        "shelf_life_days": 4
+      },
+      "ui": {
+        "name": "Yaprak İstiridye",
+        "tagline": "Hızlı büyüyen, naz yapmayan mahalle klasiği. Pazar sepetinin ilk göz ağrısı.",
+        "stars": {
+          "profit": 1,
+          "speed": 5,
+          "ease": 5
+        },
+        "unlock_req_ui": "Başlangıçta Açık",
+        "codex_note": "Pleurotus ostreatus: %75-150 Biyolojik Verim verir. Havasız kalırsa sapı uzar; yoğun spor döktüğü için zamanında hasat edilmelidir."
+      }
+    },
+    {
+      "id": "pink_yellow_oyster",
+      "tier": 2,
+      "sim": {
+        "hal_gross_tl": 210,
+        "b2b_price_tl": 360,
+        "retail_pack_tl": 520,
+        "growth_sec": 21,
+        "incubation_days": 2.0,
+        "fruiting_days": 1.0,
+        "yield_kg": 3.4,
+        "temp_c": [
+          18,
+          30
+        ],
+        "incubation_temp_c": [
+          24,
+          30
+        ],
+        "rh_pct": [
+          85,
+          90
+        ],
+        "max_co2_ppm": 1000,
+        "shelf_life_days": 1.0
+      },
+      "ui": {
+        "name": "Pembe & Altın İstiridye",
+        "tagline": "Yaz sıcağında bile coşan göz alıcı renkler! Ama çok narin, topladığın gün satmalısın.",
+        "stars": {
+          "profit": 2,
+          "speed": 4,
+          "ease": 3
+        },
+        "unlock_req_ui": "Külüstür Kiralık Konteyner (Sv.2)",
+        "codex_note": "Pleurotus djamor / citrinopileatus: 18-30°C sıcağı sever ve yazın soğutma faturasını kurtarır; ancak taze raf ömrü yalnızca 12-24 saattir!"
+      }
+    },
+    {
+      "id": "king_oyster",
+      "tier": 3,
+      "sim": {
+        "hal_gross_tl": 340,
+        "b2b_price_tl": 680,
+        "retail_pack_tl": 1650,
+        "growth_sec": 26,
+        "incubation_days": 4.0,
+        "fruiting_days": 2.5,
+        "yield_kg": 4.4,
+        "temp_c": [
+          12,
+          18
+        ],
+        "incubation_temp_c": [
+          20,
+          24
+        ],
+        "rh_pct": [
+          85,
+          90
+        ],
+        "intentional_high_co2_ppm": [
+          1000,
+          2000
+        ],
+        "shelf_life_days": 12
+      },
+      "ui": {
+        "name": "Kral İstiridye (Eryngii)",
+        "tagline": "Kalın etli gövdesiyle gurme şeflerin ızgara yıldızı; soğuk dolapta 2 hafta taş gibi durur!",
+        "stars": {
+          "profit": 3,
+          "speed": 3,
+          "ease": 3
+        },
+        "unlock_req_ui": "120L Kazan + Durgun Hava Kutusu",
+        "codex_note": "Pleurotus eryngii: Diğer türlerin aksine 1000-2000 ppm kontrollü yüksek CO2 altında küçük şapkalı, dev ve etli gövde oluşturur; 10-14 gün raf ömrüyle firesi en düşük gurme türdür."
+      }
+    },
+    {
+      "id": "shiitake",
+      "tier": 4,
+      "sim": {
+        "hal_gross_tl": 380,
+        "b2b_price_tl": 740,
+        "dried_price_tl": 2400,
+        "growth_sec": 30,
+        "incubation_days": 6.0,
+        "fruiting_days": 1.5,
+        "yield_kg": 4.0,
+        "temp_c": [
+          12,
+          20
+        ],
+        "incubation_temp_c": [
+          21,
+          24
+        ],
+        "rh_pct": [
+          85,
+          90
+        ],
+        "cold_shock_c": [
+          10,
+          15
+        ],
+        "max_co2_ppm": 1000,
+        "shelf_life_days": 8
+      },
+      "ui": {
+        "name": "Şitake",
+        "tagline": "Meşe talaşında olgunlaşan umami klasiği. Kral Rıfkı ile büyük pazar savaşı burada başlar!",
+        "stars": {
+          "profit": 3,
+          "speed": 3,
+          "ease": 3
+        },
+        "unlock_req_ui": "15L Düdüklü + Kendi Mantar Çadırımız",
+        "codex_note": "Lentinula edodes: Misel sarımı sonrası blok dış yüzeyinin kahverengileşmesi (browning) ve 10-15°C soğuk şoklama ile yüksek kaliteli şapka verir."
+      }
+    },
+    {
+      "id": "lions_mane",
+      "tier": 5,
+      "sim": {
+        "hal_gross_tl": 620,
+        "b2b_price_tl": 1150,
+        "dried_freeze_tl": 8250,
+        "growth_sec": 34,
+        "incubation_days": 3.5,
+        "fruiting_days": 2.0,
+        "yield_kg": 3.6,
+        "temp_c": [
+          16,
+          20
+        ],
+        "incubation_temp_c": [
+          20,
+          24
+        ],
+        "rh_pct": [
+          85,
+          95
+        ],
+        "max_co2_ppm": 850,
+        "shelf_life_days": 5
+      },
+      "ui": {
+        "name": "Aslan Yelesi",
+        "tagline": "Bembeyaz ponpon görünümüyle hem Akaretler şeflerinin hem sağlıklı yaşam butiklerinin gözdesi!",
+        "stars": {
+          "profit": 4,
+          "speed": 3,
+          "ease": 2
+        },
+        "unlock_req_ui": "Sıvı Kültür Kavanozu + Ranzalı Sera",
+        "codex_note": "Hericium erinaceus: Master's Mix harcında harikalar yaratır. CO2 1000 ppm üstüne çıkarsa top yerine mercan/boynuz gibi dallanır; kurutulmuşu ~8.250 TL/kg değerindedir."
+      }
+    },
+    {
+      "id": "chestnut_button",
+      "tier": 6,
+      "sim": {
+        "hal_gross_tl": 145,
+        "b2b_price_tl": 230,
+        "retail_pack_tl": 310,
+        "growth_sec": 23,
+        "incubation_days": 3.0,
+        "fruiting_days": 2.5,
+        "yield_kg": 5.8,
+        "temp_c": [
+          14,
+          18
+        ],
+        "incubation_temp_c": [
+          24,
+          26
+        ],
+        "rh_pct": [
+          85,
+          90
+        ],
+        "lux": 0,
+        "requires_casing": true,
+        "shelf_life_days": 6
+      },
+      "ui": {
+        "name": "Kestane Mantarı",
+        "tagline": "Karanlık odada kara örtü toprağından fışkıran, yüksek tonajlı bistro klasiği.",
+        "stars": {
+          "profit": 2,
+          "speed": 4,
+          "ease": 3
+        },
+        "unlock_req_ui": "Harç Tüneli & Örtü Toprağı",
+        "codex_note": "Agaricus bisporus (Kahverengi Kestane): Işığa ihtiyaç duymaz (0 lux), yalnızca Faz II/III kompost ve torf örtü toprağı üzerinde meyve bağlar."
+      }
+    },
+    {
+      "id": "reishi",
+      "tier": 7,
+      "sim": {
+        "raw_woody_tl": 1650,
+        "dried_slice_tl": 8500,
+        "organic_extract_powder_tl": 19180,
+        "growth_sec": 45,
+        "incubation_days": 3.5,
+        "fruiting_days": 7.5,
+        "yield_kg": 4.0,
+        "temp_c": [
+          21,
+          29
+        ],
+        "incubation_temp_c": [
+          24,
+          30
+        ],
+        "rh_pct": [
+          85,
+          90
+        ],
+        "max_co2_ppm": 1500,
+        "requires_processing": true,
+        "shelf_life_days": 60
+      },
+      "ui": {
+        "name": "Kırmızı Reishi",
+        "tagline": "Odunsu parlak şapkası tavada yenmez; kurutulup özüt şişesine girince servet kazandırır!",
+        "stars": {
+          "profit": 5,
+          "speed": 1,
+          "ease": 3
+        },
+        "unlock_req_ui": "Otoklav + Steril Hava Perdesi + Kurutma/Özüt",
+        "codex_note": "Ganoderma lucidum: Taze yemeklik değildir; kurutma (8.000-9.000 TL/kg) ve çift yönlü ekstraksiyon tozu/tentürü (~19.180 TL/kg) ile en yüksek katma değerli tıbbi türdür."
+      }
+    },
+    {
+      "id": "maitake",
+      "tier": 8,
+      "sim": {
+        "b2b_price_tl": 1950,
+        "dried_extract_tl": 9400,
+        "growth_sec": 42,
+        "incubation_days": 5.5,
+        "fruiting_days": 3.0,
+        "yield_kg": 3.0,
+        "temp_c": [
+          10,
+          16
+        ],
+        "incubation_temp_c": [
+          21,
+          24
+        ],
+        "rh_pct": [
+          90,
+          95
+        ],
+        "be_range": [
+          0.35,
+          0.45
+        ],
+        "shelf_life_days": 7
+      },
+      "ui": {
+        "name": "Maitake (Dans Eden Mantar)",
+        "tagline": "Nazlı büyür ama kat kat yapraklı buketini gören lüks şefler ne istesen öder.",
+        "stars": {
+          "profit": 4,
+          "speed": 2,
+          "ease": 1
+        },
+        "unlock_req_ui": "Temiz Oda + Güçlü Soğutma",
+        "codex_note": "Grifola frondosa: Biyolojik verimi düşüktür (%35-45 BE) ve 10-15.6°C serinlik ister; nadirliği sayesinde gurme astronomik fiyatla alıcı bulur."
+      }
+    },
+    {
+      "id": "cordyceps",
+      "tier": 9,
+      "sim": {
+        "b2b_price_tl": 3100,
+        "freeze_dry_export_tl": 14500,
+        "growth_sec": 40,
+        "incubation_days": 2.0,
+        "fruiting_days": 6.5,
+        "yield_kg": 3.0,
+        "temp_c": [
+          17,
+          19
+        ],
+        "incubation_temp_c": [
+          22,
+          25
+        ],
+        "rh_pct": [
+          80,
+          90
+        ],
+        "requires_red_blue_led": true,
+        "shelf_life_days": 14
+      },
+      "ui": {
+        "name": "Altın Cordyceps",
+        "tagline": "Serin odada pembe LED ışık altında kavanozlardan yükselen turuncu biyoteknoloji hazinesi!",
+        "stars": {
+          "profit": 5,
+          "speed": 2,
+          "ease": 1
+        },
+        "unlock_req_ui": "Otoklav + Temiz Oda & Pembe LED",
+        "codex_note": "Cordyceps militaris: Böcek kullanmadan vegan esmer pirinç besiyerinde üretilir; 20°C üstünde verimi keskin düşer."
+      }
+    },
+    {
+      "id": "truffle_isolate",
+      "tier": 10,
+      "sim": {
+        "b2b_price_tl": 8500,
+        "global_export_tl": 24000,
+        "growth_sec": 55,
+        "incubation_days": 0.0,
+        "fruiting_days": 5.0,
+        "yield_kg": 5.0,
+        "temp_c": [
+          20,
+          24
+        ],
+        "incubation_temp_c": [
+          20,
+          24
+        ],
+        "rh_pct": [
+          75,
+          88
+        ],
+        "bioreactor_g_per_l": 50.15,
+        "shelf_life_days": 90
+      },
+      "ui": {
+        "name": "Siyah Trüf Aroması & Misel Deri",
+        "tagline": "Biyoreaktör tanklarından Ortaköy rıhtımına uzanan küresel gastronomi ve sürdürülebilir moda zirvesi!",
+        "stars": {
+          "profit": 5,
+          "speed": 1,
+          "ease": 2
+        },
+        "unlock_req_ui": "Paslanmaz Biyoreaktör + Biyoteknoloji Üssü",
+        "codex_note": "Doğal trüf meşe bahçeleri pH 7.5-8.3 kireçli toprakta 5-10 yıl beklerken, sıvı fermantasyon biyoreaktörü 25 günde saf trüf misel aroması ve biyomalzeme üretir."
+      }
+    }
+  ]
+}

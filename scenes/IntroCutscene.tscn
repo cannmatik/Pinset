@@ -1,0 +1,161 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/IntroCutscene.gd" id="1_script"]
+
+[node name="IntroCutscene" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BgClip" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BgImage" type="TextureRect" parent="BgClip"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1360.0
+offset_bottom = 780.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StageTint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.05, 0.03, 0.35)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="LayoutVBox" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="SafeMargin/LayoutVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StepPill" type="PanelContainer" parent="SafeMargin/LayoutVBox/TopBar"]
+layout_mode = 2
+
+[node name="StepLabel" type="Label" parent="SafeMargin/LayoutVBox/TopBar/StepPill"]
+layout_mode = 2
+theme_type_variation = &"WoodTitleLabel"
+theme_override_font_sizes/font_size = 20
+text = "Sahne 1 / 5"
+
+[node name="Spacer" type="Control" parent="SafeMargin/LayoutVBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="SkipBtn" type="Button" parent="SafeMargin/LayoutVBox/TopBar"]
+custom_minimum_size = Vector2(116, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Atla >>"
+
+[node name="StageShowcase" type="CenterContainer" parent="SafeMargin/LayoutVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="DialogueCenter" type="CenterContainer" parent="SafeMargin/LayoutVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DialogueCard" type="PanelContainer" parent="SafeMargin/LayoutVBox/DialogueCenter"]
+custom_minimum_size = Vector2(920, 0)
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SpeakerPill" type="PanelContainer" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox/HeaderRow"]
+layout_mode = 2
+
+[node name="SpeakerLabel" type="Label" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox/HeaderRow/SpeakerPill"]
+layout_mode = 2
+theme_type_variation = &"WoodTitleLabel"
+theme_override_font_sizes/font_size = 20
+text = "Anlatıcı"
+
+[node name="Spacer" type="Control" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="DotsRow" type="HBoxContainer" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox/HeaderRow"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="DialogueText" type="Label" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = ""
+autowrap_mode = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HintLabel" type="Label" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox/ActionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkMutedLabel"
+text = "İlerlemek için tıkla veya Boşluk'a bas"
+autowrap_mode = 3
+
+[node name="NextBtn" type="Button" parent="SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox/ActionRow"]
+custom_minimum_size = Vector2(168, 48)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "Devam Et >"
+
+[node name="FadeRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.03, 0.02, 1)

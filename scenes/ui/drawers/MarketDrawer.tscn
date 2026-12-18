@@ -1,0 +1,150 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/drawers/MarketDrawer.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="2_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_crown_rifki.png" id="3_crown"]
+
+[node name="MarketDrawer" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodTitleLabel"
+text = "Beşiktaş Pazarı & Şef Siparişleri"
+clip_text = true
+
+[node name="CloseBtn" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+icon = ExtResource("2_close")
+icon_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MainSplit" type="BoxContainer" parent="VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="LeftCol" type="VBoxContainer" parent="VBox/Scroll/MainSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_override_constants/separation = 8
+
+[node name="BaronCard" type="PanelContainer" parent="VBox/Scroll/MainSplit/LeftCol"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="HBox" type="HBoxContainer" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RifkiPortrait" type="TextureRect" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_crown")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="TopRow" type="HBoxContainer" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BaronTitle" type="Label" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkBoldLabel"
+text = "Kral Rıfkı Hakimiyeti"
+clip_text = true
+
+[node name="BaronPct" type="Label" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/TopRow"]
+layout_mode = 2
+theme_type_variation = &"DangerLabel"
+text = "%68"
+
+[node name="BaronBar" type="ProgressBar" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_type_variation = &"RedProgressBar"
+value = 68.0
+show_percentage = false
+
+[node name="HintLabel" type="Label" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkMutedLabel"
+text = "Eşofmanlı Kral Rıfkı eski mavi kamyonuyla Hal'i tutuyor; şeflere doğrudan sat!"
+autowrap_mode = 3
+
+[node name="SellAllBtn" type="Button" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "Tüm Sepeti Hızlı Sat"
+
+[node name="CratesTitle" type="Label" parent="VBox/Scroll/MainSplit/LeftCol"]
+layout_mode = 2
+theme_type_variation = &"WoodTitleLabel"
+text = "Ahşap Mantar Kasaları"
+
+[node name="CratesGrid" type="GridContainer" parent="VBox/Scroll/MainSplit/LeftCol"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 1
+
+[node name="CompanyLockBanner" type="PanelContainer" parent="VBox/Scroll/MainSplit/LeftCol"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="LockLabel" type="Label" parent="VBox/Scroll/MainSplit/LeftCol/CompanyLockBanner"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "Şirket Kurulmadı: Şef & market kontratları Sv.3 Mantar Çadırı + Şirket Kuruluşu ile açılır. Mahalle satışı açık!"
+autowrap_mode = 3
+
+[node name="RightCol" type="VBoxContainer" parent="VBox/Scroll/MainSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.55
+theme_override_constants/separation = 6
+
+[node name="ContractsTitle" type="Label" parent="VBox/Scroll/MainSplit/RightCol"]
+layout_mode = 2
+theme_type_variation = &"WoodTitleLabel"
+text = "Gurme Şef & İhracat Siparişleri (7 Kontrat)"
+
+[node name="ContractsGrid" type="GridContainer" parent="VBox/Scroll/MainSplit/RightCol"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2

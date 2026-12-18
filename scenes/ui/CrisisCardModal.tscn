@@ -1,0 +1,93 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/CrisisCardModal.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_alert_crisis.png" id="2_alert"]
+
+[node name="CrisisCardModal" type="PanelContainer"]
+visible = false
+clip_contents = true
+layout_mode = 0
+offset_right = 560.0
+offset_bottom = 420.0
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AlertIcon" type="TextureRect" parent="VBox/Header"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+texture = ExtResource("2_alert")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeaderTitle" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodTitleLabel"
+text = "Atölye Olayı"
+clip_text = true
+
+[node name="BadgePill" type="PanelContainer" parent="VBox/Header"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+
+[node name="BadgeLabel" type="Label" parent="VBox/Header/BadgePill"]
+layout_mode = 2
+text = "ACİL"
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BodyVBox" type="VBoxContainer" parent="VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="StoryCard" type="PanelContainer" parent="VBox/Scroll/BodyVBox"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="StoryRow" type="BoxContainer" parent="VBox/Scroll/BodyVBox/StoryCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Portrait" type="TextureRect" parent="VBox/Scroll/BodyVBox/StoryCard/StoryRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextCol" type="VBoxContainer" parent="VBox/Scroll/BodyVBox/StoryCard/StoryRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="EventTitle" type="Label" parent="VBox/Scroll/BodyVBox/StoryCard/StoryRow/TextCol"]
+layout_mode = 2
+theme_type_variation = &"InkTitleLabel"
+text = "Olay Başlığı"
+autowrap_mode = 3
+
+[node name="DialogueLabel" type="Label" parent="VBox/Scroll/BodyVBox/StoryCard/StoryRow/TextCol"]
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Olay açıklaması"
+autowrap_mode = 3
+
+[node name="ChoicesTitle" type="Label" parent="VBox/Scroll/BodyVBox"]
+layout_mode = 2
+text = "Nasıl Müdahale Edelim?"
+
+[node name="ChoicesList" type="VBoxContainer" parent="VBox/Scroll/BodyVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8

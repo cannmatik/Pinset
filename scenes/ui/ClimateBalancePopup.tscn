@@ -1,0 +1,360 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ClimateBalancePopup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="2_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_comfort_cozy.png" id="3_cozy"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_comfort_dry.png" id="4_hum"]
+
+[node name="ClimateBalancePopup" type="PanelContainer"]
+visible = false
+custom_minimum_size = Vector2(360, 380)
+offset_right = 540.0
+offset_bottom = 440.0
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Ico" type="TextureRect" parent="VBox/Header"]
+texture_filter = 1
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+texture = ExtResource("3_cozy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodTitleLabel"
+text = "Oda İklim Dengesi"
+clip_text = true
+
+[node name="CloseBtn" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+icon = ExtResource("2_close")
+icon_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Body" type="VBoxContainer" parent="VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="StatusCard" type="PanelContainer" parent="VBox/Scroll/Body"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/Body/StatusCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MoodLabel" type="Label" parent="VBox/Scroll/Body/StatusCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"SuccessLabel"
+text = "Denge İdeal"
+
+[node name="HintLabel" type="Label" parent="VBox/Scroll/Body/StatusCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Sıcaklık ve nem ne az ne çok olmalı — orta yeşil bantta misel hızlanır, küf uzak durur."
+autowrap_mode = 3
+
+[node name="StageHintLabel" type="Label" parent="VBox/Scroll/Body/StatusCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkMutedLabel"
+text = "Kuluçka ılık & sakin, şoklama ve şapka gelişimi serin & dengeli nem ister."
+autowrap_mode = 3
+
+[node name="TempCard" type="PanelContainer" parent="VBox/Scroll/Body"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/Body/TempCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TopRow" type="HBoxContainer" parent="VBox/Scroll/Body/TempCard/VBox"]
+layout_mode = 2
+
+[node name="Lbl" type="Label" parent="VBox/Scroll/Body/TempCard/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkBoldLabel"
+text = "Sıcaklık Dengesi"
+
+[node name="Val" type="Label" parent="VBox/Scroll/Body/TempCard/VBox/TopRow"]
+layout_mode = 2
+theme_type_variation = &"SuccessLabel"
+text = "İdeal Sıcaklık"
+
+[node name="ScaleRow" type="HBoxContainer" parent="VBox/Scroll/Body/TempCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CoolBtn" type="Button" parent="VBox/Scroll/Body/TempCard/VBox/ScaleRow"]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+text = "- Serinlet"
+
+[node name="TempZoneBar" type="Control" parent="VBox/Scroll/Body/TempCard/VBox/ScaleRow"]
+custom_minimum_size = Vector2(110, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Frame" type="ColorRect" parent="VBox/Scroll/Body/TempCard/VBox/ScaleRow/TempZoneBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23, 0.14, 0.08, 1)
+
+[node name="Bands" type="HBoxContainer" parent="VBox/Scroll/Body/TempCard/VBox/ScaleRow/TempZoneBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="LowBand" type="ColorRect" parent="VBox/Scroll/Body/TempCard/VBox/ScaleRow/TempZoneBar/Bands"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.32, 0.54, 0.72, 1)
+
+[node name="IdealBand" type="ColorRect" parent="VBox/Scroll/Body/TempCard/VBox/ScaleRow/TempZoneBar/Bands"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.26, 0.62, 0.30, 1)
+
+[node name="HighBand" type="ColorRect" parent="VBox/Scroll/Body/TempCard/VBox/ScaleRow/TempZoneBar/Bands"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.76, 0.25, 0.20, 1)
+
+[node name="Marker" type="ColorRect" parent="VBox/Scroll/Body/TempCard/VBox/ScaleRow/TempZoneBar"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = -2.0
+offset_right = 60.0
+offset_bottom = 30.0
+color = Color(0.18, 0.10, 0.05, 1)
+
+[node name="Core" type="ColorRect" parent="VBox/Scroll/Body/TempCard/VBox/ScaleRow/TempZoneBar/Marker"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.94, 0.72, 1)
+
+[node name="HeatBtn" type="Button" parent="VBox/Scroll/Body/TempCard/VBox/ScaleRow"]
+custom_minimum_size = Vector2(92, 48)
+layout_mode = 2
+text = "+ Isıt"
+
+[node name="LegendRow" type="HBoxContainer" parent="VBox/Scroll/Body/TempCard/VBox"]
+layout_mode = 2
+
+[node name="LowLbl" type="Label" parent="VBox/Scroll/Body/TempCard/VBox/LegendRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkMutedLabel"
+text = "Az (Soğuk)"
+
+[node name="MidLbl" type="Label" parent="VBox/Scroll/Body/TempCard/VBox/LegendRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SuccessLabel"
+text = "İdeal"
+horizontal_alignment = 1
+
+[node name="HighLbl" type="Label" parent="VBox/Scroll/Body/TempCard/VBox/LegendRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DangerLabel"
+text = "Fazla (Kızışır!)"
+horizontal_alignment = 2
+
+[node name="HumCard" type="PanelContainer" parent="VBox/Scroll/Body"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/Body/HumCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TopRow" type="HBoxContainer" parent="VBox/Scroll/Body/HumCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Ico" type="TextureRect" parent="VBox/Scroll/Body/HumCard/VBox/TopRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("4_hum")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="VBox/Scroll/Body/HumCard/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkBoldLabel"
+text = "Nem Dengesi (Ne Az Ne Çok)"
+
+[node name="Val" type="Label" parent="VBox/Scroll/Body/HumCard/VBox/TopRow"]
+layout_mode = 2
+theme_type_variation = &"SuccessLabel"
+text = "İdeal Nem"
+
+[node name="ScaleRow" type="HBoxContainer" parent="VBox/Scroll/Body/HumCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DryBtn" type="Button" parent="VBox/Scroll/Body/HumCard/VBox/ScaleRow"]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+text = "- Azalt"
+
+[node name="HumZoneBar" type="Control" parent="VBox/Scroll/Body/HumCard/VBox/ScaleRow"]
+custom_minimum_size = Vector2(110, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Frame" type="ColorRect" parent="VBox/Scroll/Body/HumCard/VBox/ScaleRow/HumZoneBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23, 0.14, 0.08, 1)
+
+[node name="Bands" type="HBoxContainer" parent="VBox/Scroll/Body/HumCard/VBox/ScaleRow/HumZoneBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="LowBand" type="ColorRect" parent="VBox/Scroll/Body/HumCard/VBox/ScaleRow/HumZoneBar/Bands"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.78, 0.56, 0.24, 1)
+
+[node name="IdealBand" type="ColorRect" parent="VBox/Scroll/Body/HumCard/VBox/ScaleRow/HumZoneBar/Bands"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.26, 0.62, 0.30, 1)
+
+[node name="HighBand" type="ColorRect" parent="VBox/Scroll/Body/HumCard/VBox/ScaleRow/HumZoneBar/Bands"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.76, 0.25, 0.20, 1)
+
+[node name="Marker" type="ColorRect" parent="VBox/Scroll/Body/HumCard/VBox/ScaleRow/HumZoneBar"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = -2.0
+offset_right = 60.0
+offset_bottom = 30.0
+color = Color(0.18, 0.10, 0.05, 1)
+
+[node name="Core" type="ColorRect" parent="VBox/Scroll/Body/HumCard/VBox/ScaleRow/HumZoneBar/Marker"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.94, 0.72, 1)
+
+[node name="HumBtn" type="Button" parent="VBox/Scroll/Body/HumCard/VBox/ScaleRow"]
+custom_minimum_size = Vector2(92, 48)
+layout_mode = 2
+text = "+ Artır"
+
+[node name="LegendRow" type="HBoxContainer" parent="VBox/Scroll/Body/HumCard/VBox"]
+layout_mode = 2
+
+[node name="LowLbl" type="Label" parent="VBox/Scroll/Body/HumCard/VBox/LegendRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkMutedLabel"
+text = "Az (Kuru)"
+
+[node name="MidLbl" type="Label" parent="VBox/Scroll/Body/HumCard/VBox/LegendRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SuccessLabel"
+text = "İdeal"
+horizontal_alignment = 1
+
+[node name="HighLbl" type="Label" parent="VBox/Scroll/Body/HumCard/VBox/LegendRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DangerLabel"
+text = "Fazla (Küf!)"
+horizontal_alignment = 2
+
+[node name="AirCard" type="PanelContainer" parent="VBox/Scroll/Body"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="Row" type="HBoxContainer" parent="VBox/Scroll/Body/AirCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Info" type="VBoxContainer" parent="VBox/Scroll/Body/AirCard/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="VBox/Scroll/Body/AirCard/Row/Info"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "Taze Hava & Sirkülasyon"
+
+[node name="AirVal" type="Label" parent="VBox/Scroll/Body/AirCard/Row/Info"]
+layout_mode = 2
+theme_type_variation = &"InkMutedLabel"
+text = "Dengeli Hava"
+
+[node name="AirBtn" type="Button" parent="VBox/Scroll/Body/AirCard/Row"]
+custom_minimum_size = Vector2(138, 48)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "Havalandır"

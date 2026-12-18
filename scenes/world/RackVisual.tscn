@@ -1,0 +1,103 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/RackVisual.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/fx/rack_shelf_base.png" id="2_shelf"]
+[ext_resource type="Texture2D" path="res://assets/ui/fx/bag_stage_1.png" id="3_bag1"]
+[ext_resource type="Texture2D" path="res://assets/ui/fx/px_droplet.png" id="4_drop"]
+[ext_resource type="Texture2D" path="res://assets/ui/fx/px_sparkle_gold.png" id="5_sparkle"]
+[ext_resource type="Texture2D" path="res://assets/ui/fx/px_spore_green.png" id="6_spore"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_alert_crisis.png" id="7_alert"]
+
+[node name="RackVisual" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_script")
+
+[node name="ShelfSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("2_shelf")
+
+[node name="BagSprite" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(-18, -14)
+scale = Vector2(1.35, 1.35)
+texture = ExtResource("3_bag1")
+
+[node name="CropSprite" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(18, -16)
+scale = Vector2(1.5, 1.5)
+
+[node name="StatusBadge" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(44, -36)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("7_alert")
+
+[node name="SprayParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -14)
+emitting = false
+amount = 14
+texture = ExtResource("4_drop")
+lifetime = 0.65
+one_shot = true
+explosiveness = 0.85
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, 140)
+initial_velocity_min = 45.0
+initial_velocity_max = 95.0
+scale_amount_min = 1.2
+scale_amount_max = 1.8
+
+[node name="HarvestParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -16)
+emitting = false
+amount = 16
+texture = ExtResource("5_sparkle")
+lifetime = 0.85
+one_shot = true
+explosiveness = 0.9
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 95)
+initial_velocity_min = 60.0
+initial_velocity_max = 120.0
+scale_amount_min = 1.2
+scale_amount_max = 2.0
+
+[node name="MoldParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -14)
+emitting = false
+amount = 8
+texture = ExtResource("6_spore")
+lifetime = 1.1
+direction = Vector2(0, -1)
+spread = 80.0
+gravity = Vector2(0, -18)
+initial_velocity_min = 12.0
+initial_velocity_max = 28.0
+scale_amount_min = 1.0
+scale_amount_max = 1.5
+
+[node name="FloatLabel" type="Label" parent="."]
+visible = false
+offset_left = -75.0
+offset_top = -64.0
+offset_right = 75.0
+offset_bottom = -36.0
+theme_type_variation = &"BigStatLabel"
+text = "+3.0 kg"
+horizontal_alignment = 1
+
+[node name="HitButton" type="Button" parent="."]
+custom_minimum_size = Vector2(180, 48)
+offset_left = -90.0
+offset_top = 24.0
+offset_right = 90.0
+offset_bottom = 72.0
+theme_type_variation = &"WoodButton"
+text = "Raf #1 [Boş]"

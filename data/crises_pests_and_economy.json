@@ -1,0 +1,297 @@
+{
+  "macro_economy_dec_2026": {
+    "fx_rates": {
+      "usd_tl": 51.28,
+      "eur_tl": 54.98
+    },
+    "epdk_electricity_tariffs_tl_per_kwh": {
+      "residential_low": 3.24,
+      "residential_high": 4.86,
+      "residential_sktt_over_limit": 6.84,
+      "commercial_low": 6.59,
+      "commercial_high": 7.32,
+      "agricultural_irrigation_production": 4.92,
+      "three_time_day": 4.95,
+      "three_time_peak_17_22": 7.0,
+      "three_time_night_22_06": 3.26
+    },
+    "hal_law_5957_vs_b2b": {
+      "hal_total_deduction_pct": 12.6,
+      "hal_payment_delay_days": 21,
+      "b2b_direct_deduction_pct": 0.0,
+      "b2b_craft_pack_bonus_mult": 1.45,
+      "benchmark_100m2_amateur_monthly_net_tl": 38117,
+      "benchmark_100m2_integrated_monthly_net_tl": 195193
+    },
+    "labor_2026_tl": {
+      "minimum_wage_net_tl": 28075.5,
+      "employer_monthly_cost_tl": 39500.0,
+      "daily_helper_game_scaled_tl": 420
+    }
+  },
+  "molds_pests_and_crises": [
+    {
+      "id": "trichoderma_green_mold",
+      "is_false_alarm": false,
+      "ui_title": "Yeşil Küf Baskını!",
+      "ui_dialogue": "Doğaç elini kaldırdı: 'Sakın poşeti odanın içinde açmayın, sporlar toz gibi dağılır! Hemen dışarı çıkaralım ya da steril izolasyon yapalım.'",
+      "choices": [
+        {
+          "id": "dogac_pinset",
+          "label": "Doğaç Steril İzolasyonla Kurtarsın",
+          "req": "dogac_lv3",
+          "effect": "Mahsulün %50'si kurtulur, yayılma durur."
+        },
+        {
+          "id": "raisa_sample",
+          "label": "Kapalı Poşetle Raisa Hoca'ya Gönder",
+          "req": "none",
+          "effect": "Raf boşalır ama +18 Ar-Ge ve Gönül Puanı kazanılır."
+        },
+        {
+          "id": "open_inside_mistake",
+          "label": "Merak Edip Odada Aç (Tehlikeli!)",
+          "req": "none",
+          "effect": "Komşu 2 rafa daha spor sıçrar!"
+        }
+      ],
+      "codex_science": "Trichoderma harzianum: Gliotoksin salgılayarak miseli eritir; yeşil sporları hava akımıyla saniyeler içinde tüm çadıra yayılır."
+    },
+    {
+      "id": "cladobotryum_cobweb",
+      "is_false_alarm": false,
+      "ui_title": "Gri Örümcek Ağı Sarıyor!",
+      "ui_dialogue": "Raisa Hoca telefondan uyardı: 'Önce fanları kapat Can! Havalandırma açıkken dokunursanız pamuk gibi her yere uçar!'",
+      "choices": [
+        {
+          "id": "fans_off_salt",
+          "label": "Önce Fanı Kapat, Tuzlu Peçeteyle Ört",
+          "req": "none",
+          "effect": "Salgın tek rafta boğulur, mahsulün %70'i kurtulur!"
+        },
+        {
+          "id": "spray_water_mistake",
+          "label": "Üstüne Su Sıkıp Nemlendir",
+          "req": "none",
+          "effect": "Nemle iki kat hızlı büyür!"
+        }
+      ],
+      "codex_science": "Cladobotryum (Örümcek Ağı Küfü): Çok hızlı yayılır; müdahale öncesi fanlar kapatılmalı ve lokal H2O2 veya tuz örtüsü uygulanmalıdır."
+    },
+    {
+      "id": "neurospora_orange_mold",
+      "is_false_alarm": false,
+      "ui_title": "Turuncu Fırın Küfü Alarmı!",
+      "ui_dialogue": "Doğaç gözlerini açtı: 'Poşet filtresinden bile sızan turuncu toz var! Odayı hemen buharla yıkamamız lazım.'",
+      "choices": [
+        {
+          "id": "sealed_quarantine",
+          "label": "Islak Bezle Sarıp Acil Karantinaya Al",
+          "req": "none",
+          "effect": "Diğer raflar kurtulur, oda temizlenir."
+        }
+      ],
+      "codex_science": "Neurospora crassa: Filtre pamuklarının içinden büyüyerek geçebilen nadir ve çok agresif bir kontaminasyondur."
+    },
+    {
+      "id": "bacillus_sour_rot",
+      "is_false_alarm": false,
+      "ui_title": "Poşetlerden Ekşi Elma Kokusu Geliyor!",
+      "ui_dialogue": "Can iç çekti: 'Gece kısa süreli voltaj düşmüştü... Kazanın ısısı yetmeyince içeride bakteri uyanmış.'",
+      "choices": [
+        {
+          "id": "generator_shield",
+          "label": "Jeneratör Devredeydi, Sorun Yok!",
+          "req": "diesel_backup_generator",
+          "effect": "%0 kayıp!"
+        },
+        {
+          "id": "discard_sour",
+          "label": "Ekşiyen Partiyi Ayır",
+          "req": "none",
+          "effect": "Misel yürüyemez, parti yenilenir."
+        }
+      ],
+      "codex_science": "Bacillus endosporları kaynar suda ölmez; 121°C otoklav çevrimi kesintiye uğrarsa anaerobik ekşi çürüklük (sour rot) yapar."
+    },
+    {
+      "id": "pseudomonas_blotch",
+      "is_false_alarm": false,
+      "ui_title": "Şapkalarda Sarı-Kahve Islak Lekeler!",
+      "ui_dialogue": "Doğa şapkaları kontrol etti: 'Üstlerinde su damlası kalmış, havalandırmayı açıp kurutalım!'",
+      "choices": [
+        {
+          "id": "air_dry",
+          "label": "Taze Hava Fanını Aç, Sislemeyi Azalt",
+          "req": "hepa_fresh_air_fan",
+          "effect": "Lekeler durur, kalite korunur."
+        },
+        {
+          "id": "sell_discounted",
+          "label": "Hemen İndirimli Çorbalık Sat",
+          "req": "none",
+          "effect": "-%25 fiyatla nakde çevrilir."
+        }
+      ],
+      "codex_science": "Pseudomonas tolaasii: Mantar şapkası üzerinde 3-4 saatten uzun süre serbest su filmi kalırsa bakteriyel kahverengi leke oluşturur."
+    },
+    {
+      "id": "false_alarm_metabolites",
+      "is_false_alarm": true,
+      "ui_title": "Poşette Kehribar Sarısı Damlalar Var! Küf mü?!",
+      "ui_dialogue": "Yeni başlayan herkes panikler! Çöpe atmadan önce Raisa Hoca'ya fotoğraf atalım mı?",
+      "choices": [
+        {
+          "id": "ask_raisa",
+          "label": "Raisa Hoca'ya Sor",
+          "req": "none",
+          "effect": "Hoca güldü: 'Korkmayın çocuklar, o mantarın doğal savunma damlası! Çöpe atmayın, hasada devam!' (+10 Ustalık)"
+        },
+        {
+          "id": "panic_trash",
+          "label": "Panikle Poşeti Çöpe At!",
+          "req": "none",
+          "effect": "Sapasağlam poşeti boşuna çöpe attın!"
+        }
+      ],
+      "codex_science": "Misel metabolitleri ('mushroom pee'): Miselin kendini savunurken veya olgunlaşırken salgıladığı kehribar renkli zararsız sıvıdır; hastalık değildir."
+    },
+    {
+      "id": "false_alarm_fuzzy_feet",
+      "is_false_alarm": true,
+      "ui_title": "Mantar Diplerinde Beyaz Tüyler Çıktı!",
+      "ui_dialogue": "Can büyüteçle baktı: 'Eyvah beyaz küf mü bastı, yoksa sadece temiz hava mı istiyorlar?'",
+      "choices": [
+        {
+          "id": "ventilate_only",
+          "label": "Küf Değil! Pencereyi / Fanı Aç",
+          "req": "none",
+          "effect": "Tüyler yatıştı, mantarlar pırıl pırıl büyümeye devam etti! (+8 Ustalık)"
+        },
+        {
+          "id": "panic_trash",
+          "label": "Küf Sanıp İmha Et",
+          "req": "none",
+          "effect": "Sağlıklı mahsulü boşuna yaktın!"
+        }
+      ],
+      "codex_science": "Tüylü Ayak (Fuzzy Feet / Hava Miseli): Yüksek CO2 ve yetersiz hava sirkülasyonunda sap tabanında oluşan bembeyaz kendi miselidir; Örümcek Ağı Küfü (gri ve şapkayı saran) ile karıştırılmamalıdır."
+    },
+    {
+      "id": "rodent_tent_raid",
+      "is_false_alarm": false,
+      "ui_title": "Gece Çadıra Kemirgen Sızmış!",
+      "ui_dialogue": "Tahıl miselinin kokusunu alan fareler alt poşetleri kemirmiş!",
+      "choices": [
+        {
+          "id": "mesh_blocked",
+          "label": "Beton Zemin & Çelik Tel Geçit Vermedi!",
+          "req": "concrete_slab_rodent_mesh",
+          "effect": "%0 hasar, tıkır tıkır devam!"
+        },
+        {
+          "id": "patch_bags",
+          "label": "Delinen Poşetleri Ayır ve Onar",
+          "req": "none",
+          "effect": "1 raf kaybedilir, temizlik masrafı çıkar."
+        }
+      ]
+    },
+    {
+      "id": "sciarid_fly_swarm",
+      "is_false_alarm": false,
+      "ui_title": "Siyah Mantar Sinekleri Uçuşuyor!",
+      "ui_dialogue": "Özellikle ucuz pamuk harcı sinekleri çekti; ayaklarıyla küf taşımadan durduralım!",
+      "choices": [
+        {
+          "id": "mesh_traps",
+          "label": "35-Mesh Sineklik & Sarı Tuzaklar Yakaladı",
+          "req": "sciarid_35mesh_sticky_traps",
+          "effect": "Sürü içeri giremeden durduruldu!"
+        },
+        {
+          "id": "clean_sweep",
+          "label": "Genel Temizlik Yap",
+          "req": "none",
+          "effect": "Geçici yavaşlama ve ilaçlama masrafı."
+        }
+      ]
+    },
+    {
+      "id": "baron_rifki_dumping",
+      "is_false_alarm": false,
+      "ui_title": "Eşofmanlı Kral Rıfkı Hal'de Fiyat Kırdı!",
+      "ui_dialogue": "Sude elinde defterle geldi: 'Kral Rıfkı eşofmanını çekip eski model Hal kamyonuyla Fulya Hal'e ucuz mantar yığmış!'",
+      "choices": [
+        {
+          "id": "cold_storage_wait",
+          "label": "+2°C Soğuk Dolapta Beklet, Şeflere Sat",
+          "req": "modular_cold_room_2c",
+          "effect": "%0 fire, Hal komisyonu ödemeden tam kâr!"
+        },
+        {
+          "id": "sude_brand_story",
+          "label": "Sude Akaretler Şeflerine Tadım Yaptırsın",
+          "req": "sude_lv3",
+          "effect": "Şefler Rıfkı'nın kamyonundan inen sulu malı reddetti; +%25 primli satış!"
+        },
+        {
+          "id": "hal_compromise",
+          "label": "Mecbur Hal'e Düşük Fiyattan Ver",
+          "req": "none",
+          "effect": "%12.6 Hal kesintisi ve düşük fiyatla nakde dönülür."
+        }
+      ]
+    },
+    {
+      "id": "official_hygiene_inspection",
+      "is_false_alarm": false,
+      "requires_company": true,
+      "ui_title": "Resmi Tarım & Hijyen Denetimi!",
+      "ui_dialogue": "İlçe Tarım müfettişleri kapıda! Şirket kurduktan sonra temiz üretim kayıtları ve steril oda standartları kontrol ediliyor.",
+      "choices": [
+        {
+          "id": "hygiene_pass_clean",
+          "label": "Steril Oda & Hijyen Kayıtlarını Sun",
+          "req": "ffp3_spore_mask_locker",
+          "effect": "Tam not! +8 İtibar ve +2.500 TL kalite teşviki."
+        },
+        {
+          "id": "hygiene_pass_basic",
+          "label": "Genel Temizlik Kontrolüne Gir",
+          "req": "none",
+          "effect": "Temiz harç varsa +4 İtibar; ucuz pamuk harcında -650 TL idari uyarı."
+        }
+      ],
+      "codex_science": "Resmi işletme ruhsatlı mantar tesislerinde hijyen kaydı, zararlı sinek bariyerleri ve gıda temasına uygun temizlik prosedürleri düzenli denetlenir."
+    },
+    {
+      "id": "cold_chain_audit",
+      "is_false_alarm": false,
+      "requires_company": true,
+      "ui_title": "Gıda Güvenliği & Soğuk Zincir Denetimi!",
+      "ui_dialogue": "Şef restoranları ve market zincirleri adına denetim ekibi soğuk depo ile paketleme hattını incelemeye geldi!",
+      "choices": [
+        {
+          "id": "cold_audit_gold",
+          "label": "+2°C Soğuk Depo & Paketleme Hattını Göster",
+          "req": "modular_cold_room_2c",
+          "effect": "Altın onay! +10 İtibar ve +3.200 TL güven primi."
+        },
+        {
+          "id": "cold_audit_pack",
+          "label": "Otomatik Paketleme Kayıtlarını Sun",
+          "req": "auto_packaging_line",
+          "effect": "Hijyenik ambalaj onayı! +7 İtibar ve +1.800 TL prim."
+        },
+        {
+          "id": "cold_audit_warn",
+          "label": "Eksikleri Not Alıp Düzenleme Sözü Ver",
+          "req": "none",
+          "effect": "Denetim uyarısı ve -500 TL iyileştirme masrafı."
+        }
+      ],
+      "codex_science": "Taze kültür ve gurme mantarların hasat sonrası +2/+4°C soğuk zincirde nefes alan ambalajla korunması gıda güvenliği denetimlerinin temel ölçütüdür."
+    }
+  ]
+}

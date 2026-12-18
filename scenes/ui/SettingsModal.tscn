@@ -1,0 +1,126 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/SettingsModal.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="2_close"]
+
+[node name="SettingsModal" type="PanelContainer"]
+layout_mode = 0
+offset_right = 460.0
+offset_bottom = 385.0
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodTitleLabel"
+text = "Ayarlar & Kontroller"
+
+[node name="CloseBtn" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+icon = ExtResource("2_close")
+icon_alignment = 1
+
+[node name="AudioCard" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/AudioCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AudioTitle" type="Label" parent="VBox/AudioCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "Ses Seviyeleri"
+
+[node name="MasterRow" type="HBoxContainer" parent="VBox/AudioCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="VBox/AudioCard/VBox/MasterRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Ana Ses"
+
+[node name="Slider" type="HSlider" parent="VBox/AudioCard/VBox/MasterRow"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="SfxRow" type="HBoxContainer" parent="VBox/AudioCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="VBox/AudioCard/VBox/SfxRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Efekt Sesi"
+
+[node name="Slider" type="HSlider" parent="VBox/AudioCard/VBox/SfxRow"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="MusicRow" type="HBoxContainer" parent="VBox/AudioCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="VBox/AudioCard/VBox/MusicRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Müzik"
+
+[node name="Slider" type="HSlider" parent="VBox/AudioCard/VBox/MusicRow"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="ControlsCard" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="ControlsLabel" type="Label" parent="VBox/ControlsCard"]
+layout_mode = 2
+theme_type_variation = &"InkMutedLabel"
+text = "Kısayollar: 1-4 Sekmeler • M Harita • Boşluk Duraklat • Esc Kapat • Gamepad: LB/RB Sekme, B Kapat"
+autowrap_mode = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ReplayIntroBtn" type="Button" parent="VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodButton"
+text = "Hikayeyi Tekrar İzle"
+
+[node name="SaveBtn" type="Button" parent="VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"GreenButton"
+text = "Oyunu Kaydet"

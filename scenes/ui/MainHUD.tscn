@@ -1,0 +1,161 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MainHUD.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TopResourceBar.tscn" id="2_top"]
+[ext_resource type="PackedScene" path="res://scenes/ui/BottomDock.tscn" id="3_dock"]
+[ext_resource type="PackedScene" path="res://scenes/ui/RadialRackMenu.tscn" id="4_radial"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SeedWheelPopup.tscn" id="5_seed"]
+[ext_resource type="PackedScene" path="res://scenes/ui/drawers/WorkshopDrawer.tscn" id="6_work"]
+[ext_resource type="PackedScene" path="res://scenes/ui/drawers/TeamDrawer.tscn" id="7_team"]
+[ext_resource type="PackedScene" path="res://scenes/ui/drawers/MarketDrawer.tscn" id="8_mkt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/drawers/CodexDrawer.tscn" id="9_cdx"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsModal.tscn" id="10_set"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CrisisCardModal.tscn" id="11_crisis"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ClimateBalancePopup.tscn" id="12_climate"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DistrictModal.tscn" id="13_district"]
+
+[node name="MainHUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="BackdropDim" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0705882, 0.0313726, 0.0156863, 0.45)
+
+[node name="SafeAreaRoot" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="LayoutVBox" type="VBoxContainer" parent="SafeAreaRoot"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TopResourceBar" parent="SafeAreaRoot/LayoutVBox" instance=ExtResource("2_top")]
+layout_mode = 2
+
+[node name="RoomBarCenter" type="CenterContainer" parent="SafeAreaRoot/LayoutVBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RoomBarPanel" type="PanelContainer" parent="SafeAreaRoot/LayoutVBox/RoomBarCenter"]
+layout_mode = 2
+
+[node name="RoomBarHBox" type="HBoxContainer" parent="SafeAreaRoot/LayoutVBox/RoomBarCenter/RoomBarPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CenterStage" type="Control" parent="SafeAreaRoot/LayoutVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ActiveDrawerSlot" type="Control" parent="SafeAreaRoot/LayoutVBox/CenterStage"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WorkshopDrawer" parent="SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot" instance=ExtResource("6_work")]
+visible = false
+layout_mode = 0
+
+[node name="TeamDrawer" parent="SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot" instance=ExtResource("7_team")]
+visible = false
+layout_mode = 0
+
+[node name="MarketDrawer" parent="SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot" instance=ExtResource("8_mkt")]
+visible = false
+layout_mode = 0
+
+[node name="CodexDrawer" parent="SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot" instance=ExtResource("9_cdx")]
+visible = false
+layout_mode = 0
+
+[node name="SettingsModal" parent="SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot" instance=ExtResource("10_set")]
+visible = false
+layout_mode = 0
+
+[node name="CrisisCardModal" parent="SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot" instance=ExtResource("11_crisis")]
+visible = false
+layout_mode = 0
+
+[node name="ClimateBalancePopup" parent="SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot" instance=ExtResource("12_climate")]
+visible = false
+layout_mode = 0
+
+[node name="DistrictModal" parent="SafeAreaRoot/LayoutVBox/CenterStage/ActiveDrawerSlot" instance=ExtResource("13_district")]
+visible = false
+layout_mode = 0
+
+[node name="ToastCenter" type="CenterContainer" parent="SafeAreaRoot/LayoutVBox/CenterStage"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ToastBanner" type="PanelContainer" parent="SafeAreaRoot/LayoutVBox/CenterStage/ToastCenter"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="ToastLabel" type="Label" parent="SafeAreaRoot/LayoutVBox/CenterStage/ToastCenter/ToastBanner"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "Bildirim"
+
+[node name="BottomDock" parent="SafeAreaRoot/LayoutVBox" instance=ExtResource("3_dock")]
+layout_mode = 2
+
+[node name="PartnerBubble" type="PanelContainer" parent="."]
+visible = false
+z_index = 4
+mouse_filter = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="PartnerBubble"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="SpeakerLabel" type="Label" parent="PartnerBubble/VBox"]
+layout_mode = 2
+theme_type_variation = &"SuccessLabel"
+text = "Can"
+
+[node name="QuoteLabel" type="Label" parent="PartnerBubble/VBox"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Her şey yolunda!"
+autowrap_mode = 3
+
+[node name="RadialRackMenu" parent="." instance=ExtResource("4_radial")]
+visible = false
+
+[node name="SeedWheelPopup" parent="." instance=ExtResource("5_seed")]
+visible = false

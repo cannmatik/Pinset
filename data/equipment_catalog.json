@@ -1,0 +1,722 @@
+{
+    "meta":  {
+                 "currency":  "TRY (Aralık 2026 Baz Ekonomisi: 1 USD = 51.28 TL, 1 EUR = 54.98 TL)",
+                 "categories":  [
+                                    {
+                                        "id":  "climate_energy",
+                                        "name_ui":  "İklim \u0026 Enerji (Can)",
+                                        "icon":  "res://assets/ui/icons/icon_comfort_cozy.png"
+                                    },
+                                    {
+                                        "id":  "compost_steril",
+                                        "name_ui":  "Harç \u0026 Temizlik Mutfağı (Doğaç \u0026 Doğa)",
+                                        "icon":  "res://assets/ui/icons/icon_dock_workshop.png"
+                                    },
+                                    {
+                                        "id":  "mycology_lab",
+                                        "name_ui":  "Misel \u0026 Kültür Masası (Doğaç)",
+                                        "icon":  "res://assets/ui/icons/icon_rd_flask.png"
+                                    },
+                                    {
+                                        "id":  "biosecurity",
+                                        "name_ui":  "Koruma \u0026 Yalıtım",
+                                        "icon":  "res://assets/ui/icons/icon_act_quarantine.png"
+                                    },
+                                    {
+                                        "id":  "cold_chain_processing",
+                                        "name_ui":  "Soğuk Dolap \u0026 İşleme (Sude \u0026 Doğa)",
+                                        "icon":  "res://assets/ui/icons/icon_dock_market.png"
+                                    }
+                                ]
+             },
+    "items":  [
+                  {
+                      "id":  "hand_sprayer",
+                      "category":  "climate_energy",
+                      "unlock_facility_lv":  1,
+                      "cost_tl":  0,
+                      "sim":  {
+                                  "kw_draw":  0.0,
+                                  "rh_boost":  8.0,
+                                  "manual_speed_mult":  1.25
+                              },
+                      "ui":  {
+                                 "name":  "Kompost Probu \u0026 İklim Takip Seti",
+                                 "benefit":  "Odanın sıcaklık ve nemini elle dengeleyip kompost iç ısısını takip etmeni sağlar.",
+                                 "stars":  {
+                                               "efficiency":  2,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_can":  "Sıcaklık ve nem ne az ne çok olacak; probu taktık, balkonda iklimi kıvamında tutuyoruz!"
+                             },
+                      "room_id":  "fruiting_room"
+                  },
+                  {
+                      "id":  "diy_ultrasonic_humidifier",
+                      "category":  "climate_energy",
+                      "unlock_facility_lv":  1,
+                      "cost_tl":  2400,
+                      "sim":  {
+                                  "kw_draw":  0.35,
+                                  "target_rh_pct":  88.0,
+                                  "growth_mult":  1.12,
+                                  "yield_mult":  1.08
+                              },
+                      "ui":  {
+                                 "name":  "Varil Tipi Sis Makinesi",
+                                 "benefit":  "Odayı yumuşak bulut sisiyle besler; kuruma derdi biter, hasat +%8 artar.",
+                                 "stars":  {
+                                               "efficiency":  3,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_can":  "Mavi bidona 10\u0027lu sis modülü taktım, balkon Karadeniz yaylasına döndü!",
+                                 "codex_note":  "10\u0027lu piezo ultrasonik nebülizör + su geçirmez fan: Damla bırakmadan %85-92 bağıl nem üretir, Pseudomonas bakteriyel leke riskini azaltır."
+                             },
+                      "room_id":  "fruiting_room"
+                  },
+                  {
+                      "id":  "evaporative_pet_panel",
+                      "category":  "climate_energy",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  6800,
+                      "sim":  {
+                                  "kw_draw":  0.45,
+                                  "cooling_delta_c":  -6.5,
+                                  "summer_bill_reduction":  0.65
+                              },
+                      "ui":  {
+                                 "name":  "Su Perdesi (Selüloz Petek)",
+                                 "benefit":  "Yaz sıcağında odayı doğal su esintisiyle serinletir, klima faturasını %65 kırpar.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_can":  "Klima kompresörü faturayı yakıyordu; ıslak petek hem serin hem bedava gibi!",
+                                 "codex_note":  "Evaporatif selülozik soğutma pedi: Suyun buharlaşma gizli ısısıyla havayı hem soğutur hem nemlendirir; klasik split klimaya göre %60-75 daha az elektrik harcar."
+                             },
+                      "room_id":  "fruiting_room"
+                  },
+                  {
+                      "id":  "commercial_split_chiller",
+                      "category":  "climate_energy",
+                      "unlock_facility_lv":  3,
+                      "cost_tl":  28500,
+                      "sim":  {
+                                  "kw_draw":  3.2,
+                                  "cooling_delta_c":  -12.0,
+                                  "cold_shock_capable":  true
+                              },
+                      "ui":  {
+                                 "name":  "Güçlü Soğutucu Klima",
+                                 "benefit":  "Şitake ve Maitake\u0027nin meyve vermesi için gereken serin şoku sağlar; elektriği bol yakar.",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  2
+                                           },
+                                 "quote_can":  "Elektrik sayacı fırıldak gibi dönüyor ama Şitakeler serinliği görünce coştu!"
+                             },
+                      "room_id":  "fruiting_room"
+                  },
+                  {
+                      "id":  "hepa_fresh_air_fan",
+                      "category":  "climate_energy",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  5400,
+                      "sim":  {
+                                  "kw_draw":  0.25,
+                                  "co2_removal_ppm_per_sec":  180,
+                                  "spore_allergy_protection":  0.7
+                              },
+                      "ui":  {
+                                 "name":  "Filtreli Taze Hava Fanı",
+                                 "benefit":  "İçerideki basık havayı temizler; mantarların sapı uzamaz, şapkası etli büyür.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_doga":  "Temiz hava girince Aslan Yelesi mercan gibi dağılmayı bıraktı, bembeyaz top oldu!",
+                                 "codex_note":  "İstiridye ve Aslan Yelesi \u003c800-1000 ppm CO2 ister; yalnız Kral İstiridye kalın gövde için 1000-2000 ppm kontrollü CO2 sever."
+                             },
+                      "room_id":  "fruiting_room"
+                  },
+                  {
+                      "id":  "iot_vpd_night_tariff_panel",
+                      "category":  "climate_energy",
+                      "unlock_facility_lv":  3,
+                      "cost_tl":  16500,
+                      "sim":  {
+                                  "kw_draw":  0.05,
+                                  "night_tariff_kwh_tl":  3.26,
+                                  "peak_tariff_kwh_tl":  7.0,
+                                  "auto_shift_heavy_loads":  true
+                              },
+                      "ui":  {
+                                 "name":  "Can\u0027ın Akıllı Gece Sayacı Panosu",
+                                 "benefit":  "Ağır kazanları gece 22:00\u0027den sonra ucuz tarifede çalıştırır; enerji gideri %40 düşer!",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_can":  "Puant saatte kazan mı yakılır? Gece 22:01\u0027de sistem otomatik devreye giriyor!",
+                                 "codex_note":  "EPDK üç zamanlı tarife arbitrajı: Puant (17:00-22:00) ~7.00 TL/kWh iken Gece (22:00-06:00) ~3.26 TL/kWh seviyesindedir."
+                             },
+                      "room_id":  "incubation_room"
+                  },
+                  {
+                      "id":  "agricultural_tariff_permit",
+                      "category":  "climate_energy",
+                      "unlock_facility_lv":  3,
+                      "cost_tl":  14000,
+                      "sim":  {
+                                  "base_kwh_price_tl":  4.92,
+                                  "replaces_commercial_kwh_tl":  7.32
+                              },
+                      "ui":  {
+                                 "name":  "Tarımsal Üretim Elektrik Aboneliği",
+                                 "benefit":  "Pahalı dükkan tarifesinden resmi tarım tarifesine geçirir; her faturada kalıcı indirim sağlar.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_sude":  "Evrakları tamamlayıp tarımsal abonelik mührünü aldım, dükkan faturasından kurtulduk!"
+                             },
+                      "room_id":  "fruiting_room"
+                  },
+                  {
+                      "id":  "diesel_backup_generator",
+                      "category":  "climate_energy",
+                      "unlock_facility_lv":  3,
+                      "cost_tl":  34000,
+                      "sim":  {
+                                  "prevents_power_outage_spoilage":  true,
+                                  "prevents_bacillus_autoclave_fail":  true
+                              },
+                      "ui":  {
+                                 "name":  "Yedek Jeneratör",
+                                 "benefit":  "Elektrik kesildiğinde kazanların ve soğuk dolabın durup mahsulün ekşimesini tamamen önler.",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  3
+                                           },
+                                 "quote_dogac":  "Kazan tam basınçtayken elektrik gitse bütün parti ekşirdi; jeneratör hayat kurtardı!",
+                                 "codex_note":  "Otoklav döngüsü yarım kalırsa ısıya dirençli Bacillus endosporları canlı kalır ve ekşi çürüklük (sour rot) salgını başlatır."
+                             },
+                      "room_id":  "incubation_room"
+                  },
+                  {
+                      "id":  "cold_lime_barrel",
+                      "category":  "compost_steril",
+                      "unlock_facility_lv":  1,
+                      "cost_tl":  2800,
+                      "sim":  {
+                                  "batch_cost_tl":  42,
+                                  "base_mold_risk_pct":  19.0,
+                                  "mastered_mold_risk_pct":  7.0,
+                                  "fuel_cost":  0
+                              },
+                      "ui":  {
+                                 "name":  "Soğuk Kireç Banyosu Varili",
+                                 "benefit":  "Tüp veya elektrik yakmadan samanı kireçli suda temizler; hazır poşet masrafını yarıya indirir.",
+                                 "stars":  {
+                                               "efficiency":  3,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_doga":  "Sıfır yakıtla samanı tertemiz yaptık; sadece süzmesi biraz bilek istiyor!",
+                                 "codex_note":  "Hidratlı kireç (Ca(OH)2, \u003c%1 magnezyum) suyun pH değerini 11-13 aralığına çıkararak rakip küf sporlarını yakıtsız baskılar."
+                             },
+                      "room_id":  "compost_room"
+                  },
+                  {
+                      "id":  "steam_pasteurization_drum",
+                      "category":  "compost_steril",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  5500,
+                      "sim":  {
+                                  "batch_cost_tl":  36,
+                                  "base_mold_risk_pct":  14.0,
+                                  "mastered_mold_risk_pct":  5.0,
+                                  "temp_range_c":  [
+                                                       65,
+                                                       82
+                                                   ]
+                              },
+                      "ui":  {
+                                 "name":  "Sıcak Su \u0026 Buhar Varili",
+                                 "benefit":  "Samanı tam kıvamında haşlar; yararlı bekçi bakterileri koruyup küfleri temizler.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_raisa":  "Sakın kaynatmayın çocuklar! Kıvamında sıcak buhar samanın dost bakterilerini korur.",
+                                 "codex_note":  "65-82°C\u0027de 2-4 saat pastörizasyon: Faydalı termofilik mikroorganizmaları yaşatıp yeşil küf riskini düşürür."
+                             },
+                      "room_id":  "compost_room"
+                  },
+                  {
+                      "id":  "moisture_chopper_kit",
+                      "category":  "compost_steril",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  4200,
+                      "sim":  {
+                                  "be_bonus":  0.08,
+                                  "anaerobic_rot_reduction":  0.6
+                              },
+                      "ui":  {
+                                 "name":  "Saman Kıyıcı \u0026 Nem Ölçer",
+                                 "benefit":  "Harcı ne çamur gibi ıslak ne kuru bırakır; her poşetten +%8 daha bol mantar çıkar.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_raisa":  "Avucunda sıktığında parmak arandan sadece birkaç damla su geliyorsa kıvam tamamdır!",
+                                 "codex_note":  "Saman 2-5 cm boyunda kıyılır ve %60-70 tarla kapasitesi nemine ayarlanırsa poşet içinde hava boşluğu kalmaz, anaerobik kokuşma önlenir."
+                             },
+                      "room_id":  "compost_room"
+                  },
+                  {
+                      "id":  "home_pressure_cooker_15l",
+                      "category":  "compost_steril",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  9000,
+                      "sim":  {
+                                  "batch_cost_tl":  32,
+                                  "base_mold_risk_pct":  12.0,
+                                  "mastered_mold_risk_pct":  3.5,
+                                  "unlocks_hardwood":  true
+                              },
+                      "ui":  {
+                                 "name":  "15L Ev Tipi Düdüklü Kazan",
+                                 "benefit":  "Zengin meşe talaşı harçlarını basınçla temizler; Şitake yetiştirmenin kilidini açar.",
+                                 "stars":  {
+                                               "efficiency":  3,
+                                               "energy_saving":  3
+                                           },
+                                 "quote_dogac":  "Mutfağı buhar bastı ama ilk Şitake kavanozlarımız pırıl pırıl çıktı!"
+                             },
+                      "room_id":  "compost_room"
+                  },
+                  {
+                      "id":  "industrial_cooker_120l",
+                      "category":  "compost_steril",
+                      "unlock_facility_lv":  3,
+                      "cost_tl":  35000,
+                      "sim":  {
+                                  "batch_cost_tl":  24,
+                                  "base_mold_risk_pct":  7.0,
+                                  "mastered_mold_risk_pct":  2.0
+                              },
+                      "ui":  {
+                                 "name":  "120L Sanayi Düdüklüsü",
+                                 "benefit":  "Tek seferde düzinelerce filtreli poşet hazırlar; Kral İstiridye üretimine geçirir.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  3
+                                           },
+                                 "quote_doga":  "Tek tek tencere beklemek bitti, seri üretime geçtik!"
+                             },
+                      "room_id":  "compost_room"
+                  },
+                  {
+                      "id":  "autoclave_mixer_bagger",
+                      "category":  "compost_steril",
+                      "unlock_facility_lv":  4,
+                      "cost_tl":  160000,
+                      "sim":  {
+                                  "batch_cost_tl":  14,
+                                  "base_mold_risk_pct":  2.0,
+                                  "mastered_mold_risk_pct":  0.5,
+                                  "psi":  15,
+                                  "temp_c":  121,
+                                  "unlocks_masters_mix":  true
+                              },
+                      "ui":  {
+                                 "name":  "Buhar Otoklavı \u0026 Otomatik Poşetleme",
+                                 "benefit":  "Şefin Altın Harcı, Reishi ve Cordyceps için kusursuz sterilizasyon sağlar.",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_dogac":  "Tam basınçlı buhar gücü! Bu kazandan çıkan poşette tek bir yabancı spor yaşayamaz.",
+                                 "codex_note":  "Kepek ve soya kabuğu gibi azotça zengin harçlar pastörizasyonla kurtarılamaz; 121°C (15 PSI) altında 2.5-3.5 saat tam sterilizasyon şarttır."
+                             },
+                      "room_id":  "compost_room"
+                  },
+                  {
+                      "id":  "phase3_tunnel_and_cookout",
+                      "category":  "compost_steril",
+                      "unlock_facility_lv":  5,
+                      "cost_tl":  420000,
+                      "sim":  {
+                                  "batch_cost_tl":  7,
+                                  "base_mold_risk_pct":  0.3,
+                                  "unlocks_agaricus_casing":  true,
+                                  "room_cookout_sanitize":  true
+                              },
+                      "ui":  {
+                                 "name":  "Otomatik Harç Tüneli \u0026 Oda Buharlama",
+                                 "benefit":  "Kestane mantarı örtü toprağını hazırlar; hasat sonu odayı buharla yıkayıp sinek/küf bırakmaz.",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_doga":  "Parti bitti mi basıyoruz sıcak buharı, yeni partiye ameliyathane gibi oda kalıyor!",
+                                 "codex_note":  "60-71°C\u0027de 12 saat oda sonu buharlaması (cook-out), yorgun komposttaki mantar sineği larvalarını, nematodları ve küf sporlarını tamamen sıfırlar."
+                             },
+                      "room_id":  "compost_room"
+                  },
+                  {
+                      "id":  "flame_pinset_agar_kit",
+                      "category":  "mycology_lab",
+                      "unlock_facility_lv":  1,
+                      "cost_tl":  1900,
+                      "sim":  {
+                                  "mastery_gain_mult":  1.15,
+                                  "clone_best_cluster":  true
+                              },
+                      "ui":  {
+                                 "name":  "İspirto Ocağı \u0026 Steril Kültür Seti",
+                                 "benefit":  "En güzel büyüyen mantarın dokusunu steril şekilde klonlayıp ustalık hızını artırır.",
+                                 "stars":  {
+                                               "efficiency":  3,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_dogac":  "Alevde sterilize ettiğim cımbızla en güçlü mantarın dokusunu şıp diye agara alırım!"
+                             },
+                      "room_id":  "spawn_lab_room"
+                  },
+                  {
+                      "id":  "diy_still_air_box",
+                      "category":  "mycology_lab",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  6000,
+                      "sim":  {
+                                  "spawn_cost_reduction":  0.6,
+                                  "lab_mold_reduction":  0.25
+                              },
+                      "ui":  {
+                                 "name":  "Durgun Hava Kutusu",
+                                 "benefit":  "Durgun hava kutusunda kendi tahıl miselini çoğaltırsın; misel masrafı %60 düşer.",
+                                 "stars":  {
+                                               "efficiency":  3,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_dogac":  "Şeffaf kutuya iki kol deliği açtık ama dışarıya ödediğimiz misel parasını bıçak gibi kesti!"
+                             },
+                      "room_id":  "spawn_lab_room"
+                  },
+                  {
+                      "id":  "liquid_culture_stirrer",
+                      "category":  "mycology_lab",
+                      "unlock_facility_lv":  3,
+                      "cost_tl":  22000,
+                      "sim":  {
+                                  "growth_time_mult":  0.65,
+                                  "unlocks_lions_mane":  true
+                              },
+                      "ui":  {
+                                 "name":  "Manyetik Sıvı Kültür Kavanozu",
+                                 "benefit":  "Canlı sıvı misel şırıngalarıyla tüm raflarda kuluçka süresini %35 kısaltır; Aslan Yelesi açılır.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_dogac":  "Kavanozun içindeki beyaz buluta bak; sıktığımız poşeti üç günde bembeyaz sarıyor!"
+                             },
+                      "room_id":  "spawn_lab_room"
+                  },
+                  {
+                      "id":  "hepa_h14_laminar_flow",
+                      "category":  "mycology_lab",
+                      "unlock_facility_lv":  4,
+                      "cost_tl":  85000,
+                      "sim":  {
+                                  "lab_mold_reduction":  0.75,
+                                  "unlocks_reishi":  true
+                              },
+                      "ui":  {
+                                 "name":  "Steril Hava Perdesi",
+                                 "benefit":  "Yüzüne doğru esen tertemiz hava perdesiyle aşılama bulaşmasını %75 yok eder; Reishi kilidini açar.",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_raisa":  "İşte gerçek bir mikoloji laboratuvarı! Bu perdenin önünde küf sporu uçamaz.",
+                                 "codex_note":  "HEPA H14 filtre 0.3 mikron partikülleri %99.995 tutar ve 0.45 m/s laminer (çalkantısız) hava akışıyla steril çalışma alanı kurar."
+                             },
+                      "room_id":  "spawn_lab_room"
+                  },
+                  {
+                      "id":  "iso_cleanroom_cordyceps_led",
+                      "category":  "mycology_lab",
+                      "unlock_facility_lv":  5,
+                      "cost_tl":  280000,
+                      "sim":  {
+                                  "global_yield_mult":  1.5,
+                                  "unlocks_cordyceps":  true,
+                                  "unlocks_maitake":  true
+                              },
+                      "ui":  {
+                                 "name":  "Pozitif Basınçlı Temiz Oda \u0026 Pembe LED Rafı",
+                                 "benefit":  "Tüm türlerde bereketi +%50 uçurur; özel ışığıyla Altın Cordyceps ve Maitake üretir.",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  3
+                                           },
+                                 "quote_dogac":  "Kapıyı açtığında hava dışarı üflüyor, içeri toz bile giremiyor; Cordyceps\u0027ler altın gibi parladı!",
+                                 "codex_note":  "Cordyceps militaris 18±1°C sabit serinlikte Kırmızı+Mavi LED spektrumu altında yüksek kordisepin sentezler; MAT1-1 ve MAT1-2 suş eşleşmesiyle dejenerasyon önlenir."
+                             },
+                      "room_id":  "spawn_lab_room"
+                  },
+                  {
+                      "id":  "fed_batch_bioreactor_25d",
+                      "category":  "mycology_lab",
+                      "unlock_facility_lv":  6,
+                      "cost_tl":  1200000,
+                      "sim":  {
+                                  "global_yield_mult":  1.8,
+                                  "unlocks_truffle_isolate":  true,
+                                  "truffle_biomass_g_per_l":  50.15
+                              },
+                      "ui":  {
+                                 "name":  "Paslanmaz Biyoreaktör Tankı",
+                                 "benefit":  "Doğada 7 yıl süren Siyah Trüf aromasını ve Misel Deri özünü 25 günde tankta üretir!",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_raisa":  "Balkonda iki rafla başlayan öğrencilerin Beşiktaş\u0027ta biyoreaktör kurduğunu da gördüm ya, gözüm açık gitmez!",
+                                 "codex_note":  "Sıvı derin kültür (fed-batch) biyoreaktörleri 25 günlük kontrollü beslemeyle 50.15 g/L Tuber melanosporum miselyum biyokütlesi ve saf trüf uçucu aroması üretebilir."
+                             },
+                      "room_id":  "spawn_lab_room"
+                  },
+                  {
+                      "id":  "concrete_slab_rodent_mesh",
+                      "category":  "biosecurity",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  7500,
+                      "sim":  {
+                                  "prevents_rodent_invasion":  true,
+                                  "floor_hygiene_bonus":  0.15
+                              },
+                      "ui":  {
+                                 "name":  "Beton Zemin \u0026 Çelik Fare Teli",
+                                 "benefit":  "Çadıra ve depoya fare/kemirgen sızmasını kalıcı olarak engeller, poşetler delinmez.",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_doga":  "Toprak zemine çadır kurarsan tarla faresi tahıl kokusuna koşar; beton ve ince tel şart!",
+                                 "codex_note":  "10 cm beton taban, havalandırmalarda \u003c6 mm galvaniz çelik tel ve dış çevre kilitli istasyonlar (içeride açık zehir gıda güvenliği için yasaktır) kemirgen riskini sıfırlar."
+                             },
+                      "room_id":  "incubation_room"
+                  },
+                  {
+                      "id":  "sciarid_35mesh_sticky_traps",
+                      "category":  "biosecurity",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  3600,
+                      "sim":  {
+                                  "prevents_fly_outbreak":  true,
+                                  "mold_vector_reduction":  0.2
+                              },
+                      "ui":  {
+                                 "name":  "İnce Sineklik (35-Mesh) \u0026 Sarı Tuzaklar",
+                                 "benefit":  "Mantar sineklerini kapıda durdurur; sineklerin ayaklarıyla taşıdığı küf salgınını -%20 keser.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_can":  "Sinek dediğin uçar geçer sanıyordum, meğer ayaklarıyla raf raf küf taşıyormuş!"
+                             },
+                      "room_id":  "fruiting_room"
+                  },
+                  {
+                      "id":  "ffp3_spore_mask_locker",
+                      "category":  "biosecurity",
+                      "unlock_facility_lv":  3,
+                      "cost_tl":  2900,
+                      "sim":  {
+                                  "worker_health_protection":  true,
+                                  "safe_black_mold_cleanup":  true
+                              },
+                      "ui":  {
+                                 "name":  "Spor Maskesi \u0026 Temiz Önlük Dolabı",
+                                 "benefit":  "Yoğun istiridye sporlarından ve tehlikeli küf temizliğinden ekibi korur, iş gücü kaybını önler.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  5
+                                           },
+                                 "quote_sude":  "Önce ekibin sağlığı! Maskesiz yoğun sporlu odaya kimseyi sokmam."
+                             },
+                      "room_id":  "spawn_lab_room"
+                  },
+                  {
+                      "id":  "modular_cold_room_2c",
+                      "category":  "cold_chain_processing",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  19500,
+                      "sim":  {
+                                  "kw_draw":  0.85,
+                                  "temp_c":  3.0,
+                                  "shelf_life_mult":  3.5,
+                                  "prevents_damping_spoilage":  true
+                              },
+                      "ui":  {
+                                 "name":  "+2°C Soğuk Hava Dolabı",
+                                 "benefit":  "Hasat edilen taze mantarların ömrünü 3 kat uzatır; Hal\u0027e ucuza mal kaptırmaktan kurtarır!",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_sude":  "Soğuk dolap yokken akşamına çürüyordu, şimdi şef en iyi fiyatı verene kadar taptaze bekliyor!",
+                                 "codex_note":  "Hasattan sonraki ilk saatlerde +2/+4°C ön soğutma ve nefes alan mikro-perfore ambalaj solunum hızını keserek fireyi dramatik biçimde düşürür."
+                             },
+                      "room_id":  "packing_cold_room"
+                  },
+                  {
+                      "id":  "hot_air_dehydrator",
+                      "category":  "cold_chain_processing",
+                      "unlock_facility_lv":  3,
+                      "cost_tl":  55000,
+                      "sim":  {
+                                  "kw_draw":  1.4,
+                                  "price_mult":  1.9,
+                                  "infinite_shelf_life":  true
+                              },
+                      "ui":  {
+                                 "name":  "Mantar Kurutma Fırını",
+                                 "benefit":  "Fazla hasadı kıtır kuru gurme paketlere çevirir; bozulma sıfırlanır, gelir 1.9x katlanır.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  3
+                                           },
+                                 "quote_sude":  "Kurutulmuş Şitake ve Aslan Yelesi kavanozları Beşiktaş şarküterilerinde yok satıyor!"
+                             },
+                      "room_id":  "packing_cold_room"
+                  },
+                  {
+                      "id":  "freeze_dry_lyophilizer",
+                      "category":  "cold_chain_processing",
+                      "unlock_facility_lv":  5,
+                      "cost_tl":  210000,
+                      "sim":  {
+                                  "kw_draw":  2.8,
+                                  "price_mult":  2.85,
+                                  "reishi_lions_special_mult":  3.4
+                              },
+                      "ui":  {
+                                 "name":  "Dondurarak Kurutucu (Freeze-Dry)",
+                                 "benefit":  "Mantarın rengini, şeklini ve besinini hiç bozmadan kurutur; ihracat fiyatını ~3x uçurur!",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  3
+                                           },
+                                 "quote_can":  "Gece tarifesine bağladım, sabaha bembeyaz sünger gibi tam aromalı Aslan Yelesi çıkıyor!"
+                             },
+                      "room_id":  "packing_cold_room"
+                  },
+                  {
+                      "id":  "dual_extraction_and_mycoleather",
+                      "category":  "cold_chain_processing",
+                      "unlock_facility_lv":  5,
+                      "cost_tl":  380000,
+                      "sim":  {
+                                  "kw_draw":  1.8,
+                                  "medicinal_price_mult":  4.2,
+                                  "unlocks_vegan_leather_contracts":  true
+                              },
+                      "ui":  {
+                                 "name":  "Çift Özüt Şişeleme \u0026 Misel Deri Presi",
+                                 "benefit":  "Odunsu Reishi\u0027yi damlalıklı şifa özütüne, miseli ise Milano moda evleri için vegan deriye çevirir!",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_sude":  "Hal\u0027de kilosu 160 liradan mantar satmaya çalışırken şimdi Milano\u0027ya misel deri numunesi yolluyoruz!",
+                                 "codex_note":  "Çift yönlü ekstraksiyon (sıcak su ile beta-glukanlar + etanol ile triterpenler) odunsu tıbbi mantarları yüksek katma değerli damlalıklı ürünlere dönüştürür."
+                             },
+                      "room_id":  "packing_cold_room"
+                  },
+                  {
+                      "id":  "compost_mixer",
+                      "category":  "compost_steril",
+                      "room_id":  "compost_room",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  4800,
+                      "sim":  {
+                                  "batch_size_bonus":  2,
+                                  "batch_cost_discount":  0.2
+                              },
+                      "ui":  {
+                                 "name":  "Kompost Karıştırma Makinesi",
+                                 "benefit":  "Kendi kompost harcını homojen karıştırır; tek seferde +2 fazla poşet hazırlar, maliyeti %20 kırpar.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_doga":  "Kürek sallama devri bitti; makine beş dakikada kıvamlı harç çıkarıyor!"
+                             }
+                  },
+                  {
+                      "id":  "auto_bagger_machine",
+                      "category":  "compost_steril",
+                      "room_id":  "compost_room",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  8500,
+                      "sim":  {
+                                  "batch_size_bonus":  3,
+                                  "bag_yield_bonus":  0.08
+                              },
+                      "ui":  {
+                                 "name":  "Otomatik Poşetleme Makinesi",
+                                 "benefit":  "Harcı tam sıkılıkta poşetler; her partide +3 ek poşet ve +%8 daha dolgun hasat sağlar.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_dogac":  "Hava boşluğu kalmayınca misel poşeti ışık hızıyla bembeyaz sarıyor!"
+                             }
+                  },
+                  {
+                      "id":  "ulpa_u15_filter",
+                      "category":  "mycology_lab",
+                      "room_id":  "spawn_lab_room",
+                      "unlock_facility_lv":  4,
+                      "cost_tl":  145000,
+                      "sim":  {
+                                  "lab_mold_reduction":  0.92,
+                                  "global_yield_mult":  1.15
+                              },
+                      "ui":  {
+                                 "name":  "ULPA U15 Ultra-Steril Filtre",
+                                 "benefit":  "Misel laboratuvarında bulaşma riskini neredeyse sıfırlar; tüm türlerde bereketi +%15 artırır.",
+                                 "stars":  {
+                                               "efficiency":  5,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_raisa":  "Bu saflıkta bir laboratuvar havası üniversitelerde bile nadir bulunur çocuklar!",
+                                 "codex_note":  "ULPA U15 filtreler 0.12 mikron partikülleri %99.9995 oranında tutarak HEPA H14\u0027ün bir üst sınıfı steril çalışma alanı sunar."
+                             }
+                  },
+                  {
+                      "id":  "auto_packaging_line",
+                      "category":  "cold_chain_processing",
+                      "room_id":  "packing_cold_room",
+                      "unlock_facility_lv":  2,
+                      "cost_tl":  12500,
+                      "sim":  {
+                                  "packaging_price_mult":  1.18,
+                                  "shelf_life_bonus_days":  2
+                              },
+                      "ui":  {
+                                 "name":  "Otomatik Paketleme Makinesi",
+                                 "benefit":  "Nefes alan gurme paketlerle satış gelirini +%18 artırır ve mantar tazeliğini +2 gün uzatır.",
+                                 "stars":  {
+                                               "efficiency":  4,
+                                               "energy_saving":  4
+                                           },
+                                 "quote_sude":  "Kese kağıdından şık nefes alan paketlere geçince Akaretler şefleri kutuyu görür görmez alıyor!"
+                             }
+                  }
+              ]
+}

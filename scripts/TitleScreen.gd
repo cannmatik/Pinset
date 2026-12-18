@@ -1,0 +1,174 @@
+extends Control
+## PİNSET Açılış Ekranı (Başlık Menüsü): %100 piksel sanat, tüm çözünürlüklere ve gamepad'e uyumlu.
+
+const INTRO_SCENE := "res://scenes/IntroCutscene.tscn"
+const MAIN_SCENE := "res://scenes/Main.tscn"
+
+@onready var bg_image: TextureRect = $BgClip/BgImage
+@onready var safe_margin: MarginContainer = $SafeMargin
+@onready var main_frame: PanelContainer = $SafeMargin/CenterWrap/MainFrame
+@onready var title_label: Label = $SafeMargin/CenterWrap/MainFrame/VBox/TitleLabel
+@onready var subtitle_label: Label = $SafeMargin/CenterWrap/MainFrame/VBox/SubtitleLabel
+@onready var chibi_row: HBoxContainer = $SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow
+@onready var primary_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox/PrimaryBtn
+@onready var intro_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox/IntroBtn
+@onready var new_game_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox/NewGameBtn
+@onready var fade_rect: ColorRect = $FadeRect
+
+var _transitioning: bool = false
+var _bg_tween: Tween = null
+var _hop_tweens: Array[Tween] = []
+
+func _ready() -> void:
+	GameState.simulation_active = false
+	if get_tree().root.has_node("AudioManager"):
+		get_tree().root.get_node("AudioManager").play_bgm("bgm_title_theme", 0.5)
+
+	primary_btn.pressed.connect(_on_primary_pressed)
+	intro_btn.pressed.connect(_on_intro_pressed)
+	new_game_btn.pressed.connect(_on_new_game_pressed)
+
+	get_viewport().size_changed.connect(_apply_responsive)
+	_refresh_buttons()
+	_apply_responsive()
+	_start_animations()
+	call_deferred("_focus_default")
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--verify-intro-shots="):
+			_check_verify_intro_shots()
+			return
+	if not GameState.intro_seen:
+		call_deferred("_start_mandatory_intro")
+
+func _start_mandatory_intro() -> void:
+	if _transitioning:
+		return
+	_transitioning = true
+	get_tree().change_scene_to_file(INTRO_SCENE)
+
+func _refresh_buttons() -> void:
+	var has_save: bool = GameState.has_existing_save()
+	var seen: bool = GameState.intro_seen
+	if seen:
+		primary_btn.text = "Atölyeye Devam Et"
+	else:
+		primary_btn.text = "Oyuna Başla"
+	new_game_btn.visible = has_save
+
+	var visible_btns: Array[Button] = [primary_btn, intro_btn]
+	if new_game_btn.visible:
+		visible_btns.append(new_game_btn)
+	for i in range(visible_btns.size()):
+		var prev_b: Button = visible_btns[(i - 1 + visible_btns.size()) % visible_btns.size()]
+		var next_b: Button = visible_btns[(i + 1) % visible_btns.size()]
+		visible_btns[i].focus_neighbor_top = prev_b.get_path()
+		visible_btns[i].focus_neighbor_bottom = next_b.get_path()
+
+func _focus_default() -> void:
+	if is_instance_valid(primary_btn):
+		primary_btn.grab_focus()
+
+func _apply_responsive() -> void:
+	PlatformService.sync_responsive_viewport_scale(get_window())
+	var vp: Vector2 = get_viewport().get_visible_rect().size
+	if vp.x < 100.0 or vp.y < 100.0:
+		return
+	PlatformService.apply_safe_area_margins(safe_margin, 14)
+
+	var portrait: bool = PlatformService.is_portrait(vp)
+	var card_w: float = roundf(minf(vp.x - 32.0, 480.0 if portrait else 640.0))
+	main_frame.custom_minimum_size = Vector2(card_w, 0.0)
+	title_label.add_theme_font_size_override("font_size", 40 if portrait else 60)
+	subtitle_label.add_theme_font_size_override("font_size", 20 if portrait else 30)
+
+	var slot_sz: Vector2 = Vector2(48, 52) if portrait else Vector2(64, 68)
+	chibi_row.add_theme_constant_override("separation", 8 if portrait else 16)
+	for slot in chibi_row.get_children():
+		if slot is Control:
+			(slot as Control).custom_minimum_size = slot_sz
+
+	_reset_bg_pan(vp)
+
+func _reset_bg_pan(vp: Vector2) -> void:
+	if _bg_tween and _bg_tween.is_valid():
+		_bg_tween.kill()
+	bg_image.size = vp + Vector2(84.0, 60.0)
+	bg_image.position = Vector2(-12.0, -18.0)
+	_bg_tween = create_tween()
+	_bg_tween.set_loops()
+	_bg_tween.tween_property(bg_image, "position", Vector2(-68.0, -34.0), 18.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_bg_tween.tween_property(bg_image, "position", Vector2(-12.0, -18.0), 18.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func _start_animations() -> void:
+	for tw in _hop_tweens:
+		if tw and tw.is_valid():
+			tw.kill()
+	_hop_tweens.clear()
+
+	fade_rect.visible = true
+	fade_rect.modulate = Color(1, 1, 1, 1)
+	var ft := create_tween()
+	ft.tween_property(fade_rect, "modulate:a", 0.0, 0.35)
+	ft.tween_callback(func(): fade_rect.visible = false)
+
+	var idx: int = 0
+	for slot in chibi_row.get_children():
+		if slot.get_child_count() == 0:
+			continue
+		var sp := slot.get_child(0) as Control
+		if sp == null:
+			continue
+		sp.position.y = 0.0
+		var tw := create_tween()
+		tw.set_loops()
+		if idx > 0:
+			tw.tween_interval(0.14 * float(idx))
+		tw.tween_property(sp, "position:y", -5.0, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tw.tween_property(sp, "position:y", 0.0, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		tw.tween_interval(0.65)
+		_hop_tweens.append(tw)
+		idx += 1
+
+func _on_primary_pressed() -> void:
+	if GameState.intro_seen:
+		_change_scene(MAIN_SCENE)
+	else:
+		_change_scene(INTRO_SCENE)
+
+func _on_intro_pressed() -> void:
+	_change_scene(INTRO_SCENE)
+
+func _on_new_game_pressed() -> void:
+	GameState.reset_save_for_debug()
+	_change_scene(INTRO_SCENE)
+
+func _change_scene(target_path: String) -> void:
+	if _transitioning:
+		return
+	_transitioning = true
+	fade_rect.visible = true
+	fade_rect.modulate = Color(1, 1, 1, 0)
+	var tw := create_tween()
+	tw.tween_property(fade_rect, "modulate:a", 1.0, 0.35)
+	tw.tween_callback(func():
+		get_tree().change_scene_to_file(target_path)
+	)
+
+func _check_verify_intro_shots() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--verify-intro-shots="):
+			var out_dir: String = arg.substr("--verify-intro-shots=".length())
+			_capture_and_forward(out_dir)
+			return
+
+func _capture_and_forward(out_dir: String) -> void:
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var vp: Vector2i = DisplayServer.window_get_size()
+	var prefix := "9x16" if vp.x < 700 else ("16x10" if vp.y == 800 else "16x9")
+	for _i in range(18):
+		await get_tree().process_frame
+	fade_rect.visible = false
+	var img: Image = get_viewport().get_texture().get_image()
+	if img != null:
+		img.save_png(out_dir.path_join(prefix + "_title.png"))
+	get_tree().change_scene_to_file(INTRO_SCENE)

@@ -1,0 +1,378 @@
+[gd_resource type="Theme" load_steps=42 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/Jersey15-Regular.ttf" id="1_font_reg"]
+[ext_resource type="FontFile" path="res://assets/fonts/Jersey20-Regular.ttf" id="2_font_bold"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_wood_9slice.png" id="3_wood"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_parchment_9slice.png" id="4_parch"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_brass_normal.png" id="5_btn_n"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_brass_hover.png" id="6_btn_h"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_brass_pressed.png" id="7_btn_p"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_green_normal.png" id="8_grn_n"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_green_hover.png" id="9_grn_h"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_green_pressed.png" id="10_grn_p"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_wood_normal.png" id="11_wd_n"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_wood_hover.png" id="12_wd_h"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_wood_pressed.png" id="13_wd_p"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_brass_pill_9slice.png" id="14_brass_pill"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_bg_wood.png" id="15_bar_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_fill_brass.png" id="16_bar_brass"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_fill_red.png" id="17_bar_red"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_fill_green.png" id="18_bar_green"]
+[ext_resource type="Texture2D" path="res://assets/ui/scroll_track_wood.png" id="19_scr_trk"]
+[ext_resource type="Texture2D" path="res://assets/ui/scroll_grabber_brass.png" id="20_scr_grb"]
+[ext_resource type="Texture2D" path="res://assets/ui/scroll_grabber_brass_hover.png" id="21_scr_grbh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wood"]
+texture = ExtResource("3_wood")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_parchment"]
+texture = ExtResource("4_parch")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_brass_pill"]
+texture = ExtResource("14_brass_pill")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
+texture = ExtResource("5_btn_n")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_hover"]
+texture = ExtResource("6_btn_h")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_pressed"]
+texture = ExtResource("7_btn_p")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_green_normal"]
+texture = ExtResource("8_grn_n")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_green_hover"]
+texture = ExtResource("9_grn_h")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_green_pressed"]
+texture = ExtResource("10_grn_p")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wood_normal"]
+texture = ExtResource("11_wd_n")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wood_hover"]
+texture = ExtResource("12_wd_h")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wood_pressed"]
+texture = ExtResource("13_wd_p")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_disabled"]
+texture = ExtResource("13_wd_p")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 10.0
+content_margin_top = 7.0
+content_margin_right = 10.0
+content_margin_bottom = 7.0
+modulate_color = Color(0.82, 0.78, 0.72, 0.9)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_bg"]
+texture = ExtResource("15_bar_bg")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_brass"]
+texture = ExtResource("16_bar_brass")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_red"]
+texture = ExtResource("17_bar_red")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_green"]
+texture = ExtResource("18_bar_green")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_scroll_track"]
+texture = ExtResource("19_scr_trk")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 5.0
+content_margin_top = 4.0
+content_margin_right = 5.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_scroll_grab"]
+texture = ExtResource("20_scr_grb")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_scroll_grab_hover"]
+texture = ExtResource("21_scr_grbh")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[resource]
+default_font = ExtResource("2_font_bold")
+default_font_size = 20
+Button/colors/font_color = Color(0.141, 0.071, 0.031, 1)
+Button/colors/font_disabled_color = Color(0.92, 0.85, 0.72, 0.94)
+Button/colors/font_focus_color = Color(0.141, 0.071, 0.031, 1)
+Button/colors/font_hover_color = Color(0.141, 0.071, 0.031, 1)
+Button/colors/font_pressed_color = Color(0.141, 0.071, 0.031, 1)
+Button/fonts/font = ExtResource("2_font_bold")
+Button/font_sizes/font_size = 20
+Button/styles/disabled = SubResource("StyleBoxTexture_btn_disabled")
+Button/styles/focus = SubResource("StyleBoxTexture_btn_hover")
+Button/styles/hover = SubResource("StyleBoxTexture_btn_hover")
+Button/styles/normal = SubResource("StyleBoxTexture_btn_normal")
+Button/styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
+GreenButton/base_type = &"Button"
+GreenButton/colors/font_color = Color(1, 0.96, 0.86, 1)
+GreenButton/colors/font_disabled_color = Color(0.9, 0.86, 0.76, 0.9)
+GreenButton/colors/font_focus_color = Color(1, 0.98, 0.9, 1)
+GreenButton/colors/font_hover_color = Color(1, 0.98, 0.9, 1)
+GreenButton/colors/font_pressed_color = Color(1, 0.96, 0.86, 1)
+GreenButton/styles/disabled = SubResource("StyleBoxTexture_btn_disabled")
+GreenButton/styles/focus = SubResource("StyleBoxTexture_green_hover")
+GreenButton/styles/hover = SubResource("StyleBoxTexture_green_hover")
+GreenButton/styles/normal = SubResource("StyleBoxTexture_green_normal")
+GreenButton/styles/pressed = SubResource("StyleBoxTexture_green_pressed")
+WoodButton/base_type = &"Button"
+WoodButton/colors/font_color = Color(1, 0.957, 0.851, 1)
+WoodButton/colors/font_disabled_color = Color(0.88, 0.81, 0.68, 0.9)
+WoodButton/colors/font_focus_color = Color(1, 0.878, 0.49, 1)
+WoodButton/colors/font_hover_color = Color(1, 0.878, 0.49, 1)
+WoodButton/colors/font_pressed_color = Color(1, 0.957, 0.851, 1)
+WoodButton/styles/disabled = SubResource("StyleBoxTexture_btn_disabled")
+WoodButton/styles/focus = SubResource("StyleBoxTexture_wood_hover")
+WoodButton/styles/hover = SubResource("StyleBoxTexture_wood_hover")
+WoodButton/styles/normal = SubResource("StyleBoxTexture_wood_normal")
+WoodButton/styles/pressed = SubResource("StyleBoxTexture_wood_pressed")
+ActiveTabButton/base_type = &"Button"
+ActiveTabButton/colors/font_color = Color(0.141, 0.071, 0.031, 1)
+ActiveTabButton/colors/font_disabled_color = Color(0.92, 0.85, 0.72, 0.94)
+ActiveTabButton/colors/font_focus_color = Color(0.141, 0.071, 0.031, 1)
+ActiveTabButton/colors/font_hover_color = Color(0.141, 0.071, 0.031, 1)
+ActiveTabButton/colors/font_pressed_color = Color(0.141, 0.071, 0.031, 1)
+ActiveTabButton/styles/disabled = SubResource("StyleBoxTexture_btn_disabled")
+ActiveTabButton/styles/focus = SubResource("StyleBoxTexture_btn_hover")
+ActiveTabButton/styles/hover = SubResource("StyleBoxTexture_btn_hover")
+ActiveTabButton/styles/normal = SubResource("StyleBoxTexture_btn_hover")
+ActiveTabButton/styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
+Label/colors/font_color = Color(1, 0.957, 0.851, 1)
+Label/colors/font_shadow_color = Color(0.141, 0.071, 0.031, 1)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/fonts/font = ExtResource("2_font_bold")
+Label/font_sizes/font_size = 20
+InkLabel/base_type = &"Label"
+InkLabel/colors/font_color = Color(0.141, 0.071, 0.031, 1)
+InkLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+InkLabel/constants/shadow_offset_x = 0
+InkLabel/constants/shadow_offset_y = 0
+InkLabel/fonts/font = ExtResource("2_font_bold")
+InkLabel/font_sizes/font_size = 20
+InkMutedLabel/base_type = &"Label"
+InkMutedLabel/colors/font_color = Color(0.3, 0.15, 0.06, 1)
+InkMutedLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+InkMutedLabel/constants/shadow_offset_x = 0
+InkMutedLabel/constants/shadow_offset_y = 0
+InkMutedLabel/fonts/font = ExtResource("2_font_bold")
+InkMutedLabel/font_sizes/font_size = 20
+InkBoldLabel/base_type = &"Label"
+InkBoldLabel/colors/font_color = Color(0.141, 0.071, 0.031, 1)
+InkBoldLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+InkBoldLabel/constants/shadow_offset_x = 0
+InkBoldLabel/constants/shadow_offset_y = 0
+InkBoldLabel/fonts/font = ExtResource("2_font_bold")
+InkBoldLabel/font_sizes/font_size = 20
+InkTitleLabel/base_type = &"Label"
+InkTitleLabel/colors/font_color = Color(0.141, 0.071, 0.031, 1)
+InkTitleLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+InkTitleLabel/constants/shadow_offset_x = 0
+InkTitleLabel/constants/shadow_offset_y = 0
+InkTitleLabel/fonts/font = ExtResource("1_font_reg")
+InkTitleLabel/font_sizes/font_size = 30
+WoodTitleLabel/base_type = &"Label"
+WoodTitleLabel/colors/font_color = Color(1, 0.957, 0.851, 1)
+WoodTitleLabel/colors/font_shadow_color = Color(0.141, 0.071, 0.031, 1)
+WoodTitleLabel/constants/shadow_offset_x = 2
+WoodTitleLabel/constants/shadow_offset_y = 2
+WoodTitleLabel/fonts/font = ExtResource("1_font_reg")
+WoodTitleLabel/font_sizes/font_size = 30
+BigStatLabel/base_type = &"Label"
+BigStatLabel/colors/font_color = Color(1, 0.878, 0.49, 1)
+BigStatLabel/colors/font_shadow_color = Color(0.141, 0.071, 0.031, 1)
+BigStatLabel/constants/shadow_offset_x = 2
+BigStatLabel/constants/shadow_offset_y = 2
+BigStatLabel/fonts/font = ExtResource("2_font_bold")
+BigStatLabel/font_sizes/font_size = 40
+SuccessLabel/base_type = &"Label"
+SuccessLabel/colors/font_color = Color(0.08, 0.36, 0.06, 1)
+SuccessLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+SuccessLabel/constants/shadow_offset_x = 0
+SuccessLabel/constants/shadow_offset_y = 0
+SuccessLabel/fonts/font = ExtResource("2_font_bold")
+SuccessLabel/font_sizes/font_size = 20
+WoodSuccessLabel/base_type = &"Label"
+WoodSuccessLabel/colors/font_color = Color(0.62, 0.96, 0.48, 1)
+WoodSuccessLabel/colors/font_shadow_color = Color(0.141, 0.071, 0.031, 1)
+WoodSuccessLabel/constants/shadow_offset_x = 1
+WoodSuccessLabel/constants/shadow_offset_y = 1
+WoodSuccessLabel/fonts/font = ExtResource("2_font_bold")
+WoodSuccessLabel/font_sizes/font_size = 20
+DangerLabel/base_type = &"Label"
+DangerLabel/colors/font_color = Color(0.62, 0.09, 0.07, 1)
+DangerLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+DangerLabel/constants/shadow_offset_x = 0
+DangerLabel/constants/shadow_offset_y = 0
+DangerLabel/fonts/font = ExtResource("2_font_bold")
+DangerLabel/font_sizes/font_size = 20
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_wood")
+ParchmentCard/base_type = &"PanelContainer"
+ParchmentCard/styles/panel = SubResource("StyleBoxTexture_parchment")
+BrassPill/base_type = &"PanelContainer"
+BrassPill/styles/panel = SubResource("StyleBoxTexture_brass_pill")
+ProgressBar/colors/font_color = Color(1, 0.957, 0.851, 1)
+ProgressBar/colors/font_outline_color = Color(0.141, 0.071, 0.031, 1)
+ProgressBar/constants/outline_size = 2
+ProgressBar/fonts/font = ExtResource("2_font_bold")
+ProgressBar/font_sizes/font_size = 20
+ProgressBar/styles/background = SubResource("StyleBoxTexture_bar_bg")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_bar_brass")
+RedProgressBar/base_type = &"ProgressBar"
+RedProgressBar/styles/background = SubResource("StyleBoxTexture_bar_bg")
+RedProgressBar/styles/fill = SubResource("StyleBoxTexture_bar_red")
+GreenProgressBar/base_type = &"ProgressBar"
+GreenProgressBar/styles/background = SubResource("StyleBoxTexture_bar_bg")
+GreenProgressBar/styles/fill = SubResource("StyleBoxTexture_bar_green")
+HSlider/styles/slider = SubResource("StyleBoxTexture_bar_bg")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_bar_brass")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_bar_green")
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_scroll_track")
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_scroll_grab")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_scroll_grab_hover")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_scroll_grab_hover")
+HScrollBar/styles/scroll = SubResource("StyleBoxTexture_scroll_track")
+HScrollBar/styles/grabber = SubResource("StyleBoxTexture_scroll_grab")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_scroll_grab_hover")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_scroll_grab_hover")
+TooltipPanel/styles/panel = SubResource("StyleBoxTexture_wood")
+TooltipLabel/colors/font_color = Color(1, 0.957, 0.851, 1)
+TooltipLabel/colors/font_shadow_color = Color(0.141, 0.071, 0.031, 1)
+TooltipLabel/constants/shadow_offset_x = 1
+TooltipLabel/constants/shadow_offset_y = 1
+TooltipLabel/fonts/font = ExtResource("2_font_bold")
+TooltipLabel/font_sizes/font_size = 20

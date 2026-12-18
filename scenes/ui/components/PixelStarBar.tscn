@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/PixelStarBar.gd" id="1_script"]
+
+[node name="PixelStarBar" type="HBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("1_script")
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 2
+theme_type_variation = &"InkMutedLabel"
+text = "Verim"
+
+[node name="StarsRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2

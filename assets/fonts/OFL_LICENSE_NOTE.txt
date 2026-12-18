@@ -1,0 +1,3 @@
+PinsetPixel-Regular.ttf & PinsetPixel-Bold.ttf are static weight instances (400 & 700)
+derived from Pixelify Sans (SIL Open Font License 1.1, https://github.com/google/fonts/tree/main/ofl/pixelifysans),
+verified for full Turkish character coverage (ğ, Ğ, ü, Ü, ş, Ş, ı, İ, ö, Ö, ç, Ç).

@@ -1,0 +1,112 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/drawers/WorkshopDrawer.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="2_close"]
+
+[node name="WorkshopDrawer" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodTitleLabel"
+text = "Atölye, Mekan & Ekipmanlar"
+clip_text = true
+
+[node name="CountLabel" type="Label" parent="VBox/Header"]
+layout_mode = 2
+text = "1 / 32 Kurulu"
+
+[node name="CloseBtn" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+icon = ExtResource("2_close")
+icon_alignment = 1
+
+[node name="CategoryTabs" type="HFlowContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContent" type="VBoxContainer" parent="VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="FacilityCard" type="PanelContainer" parent="VBox/Scroll/ScrollContent"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ScrollContent/FacilityCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopRow" type="BoxContainer" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InfoVBox" type="VBoxContainer" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="FacilityTitle" type="Label" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox/TopRow/InfoVBox"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "Mekan Sv.1: Kendi Evimiz (Balkon) (2 Raf)"
+autowrap_mode = 3
+
+[node name="FacilityDesc" type="Label" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox/TopRow/InfoVBox"]
+layout_mode = 2
+theme_type_variation = &"InkMutedLabel"
+text = "Sonraki: Külüstür Kiralık Konteyner (4 Raf)"
+autowrap_mode = 3
+
+[node name="CompanyBtn" type="Button" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox/TopRow"]
+custom_minimum_size = Vector2(158, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Şirket: Sv.3"
+
+[node name="UpgradeBtn" type="Button" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox/TopRow"]
+custom_minimum_size = Vector2(168, 48)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "12.000 TL Büyüt"
+
+[node name="RoadmapTitle" type="Label" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "6 Aşamalı Mekan Yol Haritası"
+
+[node name="RoadmapGrid" type="GridContainer" parent="VBox/Scroll/ScrollContent/FacilityCard/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="ItemsGrid" type="GridContainer" parent="VBox/Scroll/ScrollContent"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 2

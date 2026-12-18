@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/PartnerActor.gd" id="1_script"]
+
+[node name="PartnerActor" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_script")
+
+[node name="SelectionRing" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, -2)
+
+[node name="Fill" type="Polygon2D" parent="SelectionRing"]
+color = Color(1, 0.85, 0.3, 0.28)
+polygon = PackedVector2Array(0, -10, 14, -8, 23, -4, 26, 0, 23, 4, 14, 8, 0, 10, -14, 8, -23, 4, -26, 0, -23, -4, -14, -8)
+
+[node name="OutlineDark" type="Line2D" parent="SelectionRing"]
+points = PackedVector2Array(0, -10, 14, -8, 23, -4, 26, 0, 23, 4, 14, 8, 0, 10, -14, 8, -23, 4, -26, 0, -23, -4, -14, -8)
+closed = true
+width = 5.0
+default_color = Color(0.141, 0.071, 0.031, 0.95)
+joint_mode = 2
+
+[node name="OutlineGold" type="Line2D" parent="SelectionRing"]
+points = PackedVector2Array(0, -10, 14, -8, 23, -4, 26, 0, 23, 4, 14, 8, 0, 10, -14, 8, -23, 4, -26, 0, -23, -4, -14, -8)
+closed = true
+width = 2.5
+default_color = Color(1, 0.855, 0.34, 1)
+joint_mode = 2
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -34)
+scale = Vector2(0.11, 0.11)
+
+[node name="TapArea" type="Button" parent="."]
+offset_left = -28.0
+offset_top = -74.0
+offset_right = 28.0
+offset_bottom = 6.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true

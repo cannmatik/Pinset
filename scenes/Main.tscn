@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="Texture2D" path="res://assets/nano_banana_3/ev_ve_balkon_izometrik_hd.png" id="2_home_bg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MainHUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/world/WorkshopCamera.gd" id="4_cam"]
+[ext_resource type="PackedScene" path="res://scenes/world/BesiktasMapLayer.tscn" id="5_bmap"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="WorldRoot" type="Node2D" parent="."]
+
+[node name="WorldTint" type="CanvasModulate" parent="WorldRoot"]
+
+[node name="IsometricBg" type="Sprite2D" parent="WorldRoot"]
+texture_filter = 1
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("2_home_bg")
+
+[node name="MoveTargetMarker" type="Node2D" parent="WorldRoot"]
+visible = false
+z_index = 2
+
+[node name="OutlineDark" type="Line2D" parent="WorldRoot/MoveTargetMarker"]
+points = PackedVector2Array(0, -8, 14, 0, 0, 8, -14, 0)
+closed = true
+width = 5.0
+default_color = Color(0.141, 0.071, 0.031, 0.95)
+joint_mode = 2
+
+[node name="OutlineGold" type="Line2D" parent="WorldRoot/MoveTargetMarker"]
+points = PackedVector2Array(0, -8, 14, 0, 0, 8, -14, 0)
+closed = true
+width = 2.5
+default_color = Color(1, 0.87, 0.36, 1)
+joint_mode = 2
+
+[node name="RacksLayer" type="Node2D" parent="WorldRoot"]
+y_sort_enabled = true
+
+[node name="RoomStationsLayer" type="Node2D" parent="WorldRoot"]
+
+[node name="WorkersLayer" type="Node2D" parent="WorldRoot"]
+y_sort_enabled = true
+
+[node name="ActorsYSort" type="Node2D" parent="WorldRoot"]
+y_sort_enabled = true
+
+[node name="BesiktasMapLayer" parent="WorldRoot" instance=ExtResource("5_bmap")]
+visible = false
+
+[node name="WorkshopCamera" type="Camera2D" parent="WorldRoot"]
+position_smoothing_enabled = true
+position_smoothing_speed = 9.0
+script = ExtResource("4_cam")
+
+[node name="WorldUI" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="WorkshopOverlay" type="Control" parent="WorldUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RoomStationsOverlay" type="Control" parent="WorldUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MapOverlay" type="Control" parent="WorldUI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainHUD" parent="." instance=ExtResource("3_hud")]

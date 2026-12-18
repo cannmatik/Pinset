@@ -1,0 +1,89 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — PİNSET Cloud Saves
+// ===============================================================
+//
+// Collection: /users/{uid}/saves/{saveId}
+// Document ID: "main" or up to 32-char slot matching ^[a-zA-Z0-9_-]{1,32}$
+// Ownership: Strictly private to the authenticated user matching {uid}
+//
+// Fields:
+//   - payload_json:   string (required, length 3..131072 bytes/chars, max 128 KB JSON)
+//   - updated_at:     int    (required, >= 0, epoch timestamp)
+//   - day:            int    (optional, 1..100000)
+//   - facility_level: int    (optional, 1..6)
+//   - version:        int    (optional, >= 1)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the path {uid}
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the save slot ID is "main" or a valid 1..32-char slot identifier
+    function isValidSaveId(saveId) {
+      return saveId == 'main' || saveId.matches('^[a-zA-Z0-9_-]{1,32}$');
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Validate save document schema, types, and resource bounds (used on create & update)
+    function isValidSave(data) {
+      return hasOnlyAllowedFields(data, ['payload_json', 'updated_at', 'day', 'facility_level', 'version']) &&
+             hasRequiredFields(data, ['payload_json', 'updated_at']) &&
+             data.payload_json is string &&
+             data.payload_json.size() > 2 &&
+             data.payload_json.size() <= 131072 &&
+             data.updated_at is int &&
+             data.updated_at >= 0 &&
+             (!('day' in data) || (data.day is int && data.day >= 1 && data.day <= 100000)) &&
+             (!('facility_level' in data) || (data.facility_level is int && data.facility_level >= 1 && data.facility_level <= 6)) &&
+             (!('version' in data) || (data.version is int && data.version >= 1));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{uid}/saves/{saveId} {
+      allow get: if isOwner(uid) && isValidSaveId(saveId);
+      // Note: `list` checks ownership without `saveId` regex so collection queries on
+      // `/users/{uid}/saves` succeed under Firestore's static query analyzer.
+      allow list: if isOwner(uid);
+      allow create: if isOwner(uid) && isValidSaveId(saveId) && isValidSave(request.resource.data);
+      allow update: if isOwner(uid) && isValidSaveId(saveId) && isValidSave(request.resource.data);
+      allow delete: if isOwner(uid) && isValidSaveId(saveId);
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

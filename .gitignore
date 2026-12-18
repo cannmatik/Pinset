@@ -1,0 +1,21 @@
+# Godot 4 cache & imports
+.godot/
+
+# Netlify local state & secrets
+.netlify/
+.env
+.env.*
+
+# Logs & temporary files
+*.log
+*.tmp
+*.translation
+.DS_Store
+Thumbs.db
+
+# Heavy native/mobile builds (Web build under builds/web/ stays tracked for Netlify CD)
+builds/steam_win/
+builds/steam_mac/
+builds/steam_linux/
+builds/android/
+builds/ios/

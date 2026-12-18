@@ -1,0 +1,232 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/TitleScreen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/nano_banana_3/besiktas_harita_izometrik_2k.jpg" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/nano_banana_3/can_chibi_sprite_hd.png" id="3_can"]
+[ext_resource type="Texture2D" path="res://assets/nano_banana_3/doga_chibi_sprite_hd.png" id="4_doga"]
+[ext_resource type="Texture2D" path="res://assets/nano_banana_3/dogac_chibi_sprite_hd.png" id="5_dogac"]
+[ext_resource type="Texture2D" path="res://assets/nano_banana_3/sude_chibi_sprite_hd.png" id="6_sude"]
+[ext_resource type="Texture2D" path="res://assets/nano_banana_3/raisa_hoca_chibi_sprite_hd.png" id="7_raisa"]
+
+[node name="TitleScreen" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BgClip" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BgImage" type="TextureRect" parent="BgClip"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1360.0
+offset_bottom = 780.0
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DarkOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.05, 0.03, 0.44)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="CenterWrap" type="CenterContainer" parent="SafeMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MainFrame" type="PanelContainer" parent="SafeMargin/CenterWrap"]
+texture_filter = 1
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/CenterWrap/MainFrame"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="SafeMargin/CenterWrap/MainFrame/VBox"]
+layout_mode = 2
+theme_type_variation = &"BigStatLabel"
+theme_override_font_sizes/font_size = 60
+text = "PİNSET"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="SafeMargin/CenterWrap/MainFrame/VBox"]
+layout_mode = 2
+theme_type_variation = &"WoodTitleLabel"
+theme_override_font_sizes/font_size = 24
+text = "Beşiktaş'tan Doğan Mantar Atölyesi"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ShowcaseCard" type="PanelContainer" parent="SafeMargin/CenterWrap/MainFrame/VBox"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ChibiRow" type="HBoxContainer" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="SlotCan" type="Control" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow"]
+custom_minimum_size = Vector2(64, 68)
+layout_mode = 2
+
+[node name="Sprite" type="TextureRect" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow/SlotCan"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_can")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotDoga" type="Control" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow"]
+custom_minimum_size = Vector2(64, 68)
+layout_mode = 2
+
+[node name="Sprite" type="TextureRect" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow/SlotDoga"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_doga")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotDogac" type="Control" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow"]
+custom_minimum_size = Vector2(64, 68)
+layout_mode = 2
+
+[node name="Sprite" type="TextureRect" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow/SlotDogac"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_dogac")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotSude" type="Control" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow"]
+custom_minimum_size = Vector2(64, 68)
+layout_mode = 2
+
+[node name="Sprite" type="TextureRect" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow/SlotSude"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_sude")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SlotRaisa" type="Control" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow"]
+custom_minimum_size = Vector2(64, 68)
+layout_mode = 2
+
+[node name="Sprite" type="TextureRect" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow/SlotRaisa"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_raisa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TaglineLabel" type="Label" parent="SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Kendi evimizdeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="SafeMargin/CenterWrap/MainFrame/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PrimaryBtn" type="Button" parent="SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "Oyuna Başla"
+
+[node name="IntroBtn" type="Button" parent="SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Hikayeyi İzle (İntro)"
+
+[node name="NewGameBtn" type="Button" parent="SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox"]
+visible = false
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Yeni Oyun"
+
+[node name="FooterLabel" type="Label" parent="SafeMargin/CenterWrap/MainFrame/VBox"]
+layout_mode = 2
+theme_type_variation = &"WoodSuccessLabel"
+theme_override_colors/font_color = Color(0.95, 0.89, 0.76, 0.9)
+text = "Fare / Dokunmatik / Gamepad Uyumlu • v1.0"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FadeRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.03, 0.02, 1)

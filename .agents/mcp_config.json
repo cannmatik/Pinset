@@ -1,0 +1,62 @@
+{
+  "mcpServers": {
+    "godot-ai": {
+      "command": "C:\\Users\\Matik\\.local\\bin\\godot-ai.exe",
+      "args": [
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "GODOT_PATH": "C:\\Users\\Matik\\Desktop\\Godot_v4.8-stable_win64.exe"
+      }
+    },
+    "context7": {
+      "serverUrl": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "YOUR_CONTEXT7_API_KEY_OPTIONAL"
+      }
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "pixellab": {
+      "serverUrl": "https://api.pixellab.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_PIXELLAB_API_TOKEN"
+      },
+      "timeoutSeconds": 300,
+      "disabled": true
+    },
+    "aseprite": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@pebbly/aseprite-ai-artist"
+      ],
+      "env": {
+        "ASEPRITE_PATH": "aseprite"
+      },
+      "disabled": true
+    },
+    "pixelbolt": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "pixelbolt"
+      ],
+      "disabled": true
+    },
+    "mobile-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mobilenext/mobile-mcp@latest"
+      ],
+      "disabled": true
+    }
+  }
+}

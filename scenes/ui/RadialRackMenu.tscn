@@ -1,0 +1,91 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/RadialRackMenu.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_act_seed.png" id="2_seed"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_act_spray.png" id="3_spray"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_act_harvest.png" id="4_harv"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_act_quarantine.png" id="5_quar"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="6_close"]
+
+[node name="RadialRackMenu" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+custom_minimum_size = Vector2(404, 204)
+size = Vector2(404, 204)
+script = ExtResource("1_script")
+
+[node name="HeaderPill" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 0.0
+offset_right = 398.0
+offset_bottom = 52.0
+
+[node name="HBox" type="HBoxContainer" parent="HeaderPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="HeaderPill/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Raf #1"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="CloseBtn" type="Button" parent="HeaderPill/HBox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+icon = ExtResource("6_close")
+icon_alignment = 1
+
+[node name="ArcContainer" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 56.0
+offset_right = 404.0
+offset_bottom = 208.0
+mouse_filter = 2
+
+[node name="PlantBtn" type="Button" parent="ArcContainer"]
+custom_minimum_size = Vector2(142, 52)
+layout_mode = 0
+offset_left = 0.0
+offset_top = 34.0
+offset_right = 142.0
+offset_bottom = 86.0
+text = "Misel Aşıla"
+icon = ExtResource("2_seed")
+
+[node name="SprayBtn" type="Button" parent="ArcContainer"]
+custom_minimum_size = Vector2(112, 52)
+layout_mode = 0
+offset_left = 146.0
+offset_top = 0.0
+offset_right = 258.0
+offset_bottom = 52.0
+text = "İklim"
+icon = ExtResource("3_spray")
+
+[node name="HarvestBtn" type="Button" parent="ArcContainer"]
+custom_minimum_size = Vector2(142, 52)
+layout_mode = 0
+offset_left = 262.0
+offset_top = 34.0
+offset_right = 404.0
+offset_bottom = 86.0
+theme_type_variation = &"GreenButton"
+text = "Hasat Et"
+icon = ExtResource("4_harv")
+
+[node name="QuarantineBtn" type="Button" parent="ArcContainer"]
+custom_minimum_size = Vector2(196, 48)
+layout_mode = 0
+offset_left = 104.0
+offset_top = 98.0
+offset_right = 300.0
+offset_bottom = 146.0
+theme_type_variation = &"WoodButton"
+text = "Evre / Karantina"
+icon = ExtResource("5_quar")

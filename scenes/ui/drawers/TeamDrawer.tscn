@@ -1,0 +1,270 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/drawers/TeamDrawer.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="2_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_rotate_left.png" id="3_rotl"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_rotate_right.png" id="4_rotr"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_heart_raisa.png" id="5_heart"]
+
+[node name="TeamDrawer" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodTitleLabel"
+text = "Ekip, İşçiler & Karakterler"
+clip_text = true
+
+[node name="SectionTabs" type="HBoxContainer" parent="VBox/Header"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TeamSecBtn" type="Button" parent="VBox/Header/SectionTabs"]
+custom_minimum_size = Vector2(88, 42)
+layout_mode = 2
+theme_type_variation = &"ActiveTabButton"
+text = "Ekip (4)"
+
+[node name="WorkersSecBtn" type="Button" parent="VBox/Header/SectionTabs"]
+custom_minimum_size = Vector2(104, 42)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "İşçiler (5)"
+
+[node name="NpcSecBtn" type="Button" parent="VBox/Header/SectionTabs"]
+custom_minimum_size = Vector2(132, 42)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Karakterler (2)"
+
+[node name="CloseBtn" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+icon = ExtResource("2_close")
+icon_alignment = 1
+
+[node name="CharTabs" type="HFlowContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ScrollRoot" type="VBoxContainer" parent="VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="BodySplit" type="BoxContainer" parent="VBox/Scroll/ScrollRoot"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="ShowcaseCard" type="PanelContainer" parent="VBox/Scroll/ScrollRoot/BodySplit"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.7
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/ShowcaseCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ModelPreview" type="TextureRect" parent="VBox/Scroll/ScrollRoot/BodySplit/ShowcaseCard/VBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(180, 160)
+layout_mode = 2
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AngleControls" type="HBoxContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/ShowcaseCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RotLeftBtn" type="Button" parent="VBox/Scroll/ScrollRoot/BodySplit/ShowcaseCard/VBox/AngleControls"]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+icon = ExtResource("3_rotl")
+icon_alignment = 1
+
+[node name="AngleLabel" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/ShowcaseCard/VBox/AngleControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkBoldLabel"
+text = "Ön Profil"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="RotRightBtn" type="Button" parent="VBox/Scroll/ScrollRoot/BodySplit/ShowcaseCard/VBox/AngleControls"]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+icon = ExtResource("4_rotr")
+icon_alignment = 1
+
+[node name="DetailCard" type="PanelContainer" parent="VBox/Scroll/ScrollRoot/BodySplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TopRow" type="HBoxContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/TopRow"]
+layout_mode = 2
+theme_type_variation = &"InkTitleLabel"
+text = "Can"
+
+[node name="RoleLabel" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkMutedLabel"
+text = "• Sistem & İklim Ustası"
+clip_text = true
+
+[node name="LevelLabel" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/TopRow"]
+layout_mode = 2
+theme_type_variation = &"SuccessLabel"
+text = "Sv.1 / 5"
+
+[node name="BackstoryLabel" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkLabel"
+text = "Arka plan"
+autowrap_mode = 3
+
+[node name="PerkLabel" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "Yetenek"
+autowrap_mode = 3
+
+[node name="SpecialLabel" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"SuccessLabel"
+text = "Özel Yetenek"
+autowrap_mode = 3
+
+[node name="QuoteBtn" type="Button" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "\"Alıntı\""
+autowrap_mode = 3
+
+[node name="PartnerSection" type="VBoxContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RoomHeader" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/PartnerSection"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "Görev Odası Ataması:"
+
+[node name="RoomGrid" type="HFlowContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/PartnerSection"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="UpgradePartnerBtn" type="Button" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/PartnerSection"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_type_variation = &"GreenButton"
+text = "Seviye Yükselt (1.200 TL)"
+
+[node name="RaisaSection" type="VBoxContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HeartRow" type="HBoxContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/RaisaSection"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HeartIco" type="TextureRect" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/RaisaSection/HeartRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+texture = ExtResource("5_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeartVal" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/RaisaSection/HeartRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkBoldLabel"
+text = "Gönül Puanı: 15 (Yeni Kursiyer)"
+
+[node name="TiersList" type="GridContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/RaisaSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 3
+columns = 1
+
+[node name="RifkiSection" type="VBoxContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DomRow" type="HBoxContainer" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/RifkiSection"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DomTitle" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/RifkiSection/DomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkBoldLabel"
+text = "Fulya Hal Pazar Hakimiyeti"
+
+[node name="DomPct" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/RifkiSection/DomRow"]
+layout_mode = 2
+theme_type_variation = &"DangerLabel"
+text = "%68"
+
+[node name="DomBar" type="ProgressBar" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/RifkiSection"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_type_variation = &"RedProgressBar"
+value = 68.0
+show_percentage = false
+
+[node name="DomHint" type="Label" parent="VBox/Scroll/ScrollRoot/BodySplit/DetailCard/VBox/RifkiSection"]
+layout_mode = 2
+theme_type_variation = &"InkMutedLabel"
+text = "Beşiktaş şeflerine doğrudan satış yaptıkça Kral Rıfkı'nın tekeli kırılır (%20 altı zafer!)."
+autowrap_mode = 3
+
+[node name="WorkersGrid" type="GridContainer" parent="VBox/Scroll/ScrollRoot"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 2

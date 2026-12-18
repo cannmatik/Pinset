@@ -1,0 +1,915 @@
+{
+  "meta": {
+    "voice_kvkk_note": "Gerçek kişi (Raisa Hoca vb.) ses klonlaması veya özel portre kullanımı ticari Steam/Mobil sürüm öncesi KVKK açık rıza beyanına tabidir; varsayılan olarak sentetik retro ses efektleri (AudioStreamRandomizer blip) kullanılır."
+  },
+  "characters": [
+    {
+      "id": "can",
+      "group": "team",
+      "name": "Can",
+      "role_badge": "Sistem & İklim Ustası",
+      "backstory_flavor": "Eski kurumsal yazılım danışmanı; balkondaki iki rafa bile akıllı otomasyon kurmadan rahat edemez.",
+      "default_room": "ev_odasi",
+      "assets": {
+        "portrait_2k": "res://assets/nano_banana_3/can_buyuk_model_2k.png",
+        "chibi_sprite": "res://assets/nano_banana_3/can_chibi_sprite_hd.png",
+        "turnaround_dir": "res://assets/nano_banana_3/3d-profiller/can_3d_"
+      },
+      "sim": {
+        "growth_speed_bonus_base": 0.12,
+        "electricity_discount_per_lv": 0.04,
+        "ac_repair_discount_lv3": 0.5
+      },
+      "ui": {
+        "perk_headline": "Bulunduğu odada iklimi dengeler, büyümeyi hızlandırır ve elektrik faturasını kırpar.",
+        "special_headline": "Akıllı Sensör Kalkanı (Sv.3): Yaz sıcağı ve klima arızalarını yarı fiyatına çözer.",
+        "cozy_quotes": [
+          "Gece 03:00'te telefonuma nem bildirimi gelmezse uyuyamıyorum, gidip balkona bakacağım!",
+          "Pano vidaları sıkı, sıcaklık ve nem sensörleri tıkır tıkır çalışıyor!",
+          "Doğa yerleşimi çizdi, ben de otomasyona bağladım; balkon değil uzay üssü maşallah!"
+        ]
+      }
+    },
+    {
+      "id": "doga",
+      "group": "team",
+      "name": "Doğa",
+      "role_badge": "Verim & Düzen Mimarı",
+      "backstory_flavor": "Endüstri mühendisi; kronometresiyle gereksiz her adımı kesip hasat bereketini katlar.",
+      "default_room": "ev_odasi",
+      "assets": {
+        "portrait_2k": "res://assets/nano_banana_3/doga_buyuk_model_2k.png",
+        "chibi_sprite": "res://assets/nano_banana_3/doga_chibi_sprite_hd.png",
+        "turnaround_dir": "res://assets/nano_banana_3/3d-profiller/doga_3d_"
+      },
+      "sim": {
+        "yield_bonus_per_lv": 0.04,
+        "batch_cost_discount_per_lv": 0.03,
+        "damping_spoilage_override_lv3": 0.0
+      },
+      "ui": {
+        "perk_headline": "Her raftan daha bol hasat çıkarır ve kompost masrafını düşürür.",
+        "special_headline": "Sıfır İsraf Düzeni (Sv.3): Pazar krizlerinde bekleyen taze mantarların bozulmasını önler.",
+        "cozy_quotes": [
+          "Balkon raflarının yerini iki karış kaydırdım, hava sirkülasyonu tam kıvamına oturdu!",
+          "Kronometre yalan söylemez gençler; sıfır israf, tam bereket!",
+          "Sude'nin Beşiktaş teslimat rotasını öyle bir çizdim ki mantarlar soğumadan şefin tavasında!"
+        ]
+      }
+    },
+    {
+      "id": "dogac",
+      "group": "team",
+      "name": "Doğaç",
+      "role_badge": "Steril Aşılama & Kültür Ustası",
+      "backstory_flavor": "Ağ güvenliği uzmanlığından mikolojiye geçti; steril çalışma disipliniyle küflere geçit vermez.",
+      "default_room": "ev_odasi",
+      "assets": {
+        "portrait_2k": "res://assets/nano_banana_3/dogac_buyuk_model_2k.png",
+        "chibi_sprite": "res://assets/nano_banana_3/dogac_chibi_sprite_hd.png",
+        "turnaround_dir": "res://assets/nano_banana_3/3d-profiller/dogac_3d_"
+      },
+      "sim": {
+        "mold_risk_reduction_per_lv": 0.03,
+        "mastery_gain_mult": 1.3,
+        "mold_half_rescue_lv3": true
+      },
+      "ui": {
+        "perk_headline": "Küf çıkma ihtimalini düşürür ve yeni mantar türlerinde çok hızlı ustalaştırır.",
+        "special_headline": "Steril İzolasyon Kurtarması (Sv.3): Küflenen bir rafın tamamını çöpe atmak yerine yarısını kurtarır.",
+        "cozy_quotes": [
+          "Steril çalışma disiplinimizle bu odaya tek bir yabancı küf sporu bile giremez!",
+          "Sude dışarıda şefleri bağlıyor, ben içeride en saf miselleri çoğaltıyorum!",
+          "Şu kavanozdaki bembeyaz gelişimi Raisa Hoca görse gözleri dolar!"
+        ]
+      }
+    },
+    {
+      "id": "sude",
+      "group": "team",
+      "name": "Sude",
+      "role_badge": "Beşiktaş Satış & Marka Lideri",
+      "backstory_flavor": "İspanyol dili mezunu eski İK'cı; sepeti koluna taktı mı Akaretler'de ikna edemeyeceği şef yoktur.",
+      "default_room": "pazar_satis",
+      "assets": {
+        "portrait_2k": "res://assets/nano_banana_3/sude_buyuk_model_2k.png",
+        "chibi_sprite": "res://assets/nano_banana_3/sude_chibi_sprite_hd.png",
+        "turnaround_dir": "res://assets/nano_banana_3/3d-profiller/sude_3d_"
+      },
+      "sim": {
+        "sell_price_bonus_per_lv": 0.05,
+        "daily_rep_gain": 0.5,
+        "baron_counter_price_bonus_lv3": 0.25
+      },
+      "ui": {
+        "perk_headline": "Tüm Beşiktaş satışlarında fiyatı artırır ve mahallede itibar kazandırır.",
+        "special_headline": "Marka Hikayesi (Sv.3): Kral Rıfkı fiyat kırdığında şefleri kaliteyle ikna edip +%25 primli satar.",
+        "cozy_quotes": [
+          "Akaretler'deki tapas şefine İspanyolca iki selam verdim, tüm sepeti kapattı!",
+          "Beşiktaş Cumartesi Pazarı'na nefes alan kese kağıtlarını dizince kuyruk sokağa taştı!",
+          "Doğaç düdüklü başında, ben Çarşı'da tadım turundayım; hem evlilik hem ortaklık tıkırında!"
+        ]
+      }
+    },
+    {
+      "id": "raisa_hoca",
+      "group": "npcs",
+      "name": "Raisa Hoca",
+      "role_badge": "Mikoloji Mentoru (Abbasağa Serası)",
+      "backstory_flavor": "Yüksek Ziraat Mühendisi; dört ortağı kursunda bir araya getiren bilge ve sıcakkanlı hoca.",
+      "default_room": "raisa_office",
+      "assets": {
+        "portrait_2k": "res://assets/nano_banana_3/raisa_hoca_buyuk_model_2k.png",
+        "stardew_portrait": "res://assets/nano_banana_3/raisa_hoca_stardew_portre_2k.jpg",
+        "chibi_sprite": "res://assets/nano_banana_3/raisa_hoca_chibi_sprite_hd.png",
+        "turnaround_dir": "res://assets/nano_banana_3/3d-profiller/raisa_hoca_3d_"
+      },
+      "ui": {
+        "perk_headline": "Gönül puanı arttıkça ücretsiz küf kurtarma, nadir mantar kültürleri ve kalite sertifikası verir.",
+        "cozy_quotes": [
+          "Temizlik bu işin kalbidir çocuklar! Aşılama ne kadar sterilse sepetiniz o kadar dolar.",
+          "Eşofmanla eski Hal kamyonunun başında bekleyen Kral Rıfkı sadece ucuz tonaja bakar; siz Beşiktaş şeflerine taze koku ve gerçek lezzet götürün!"
+        ]
+      }
+    },
+    {
+      "id": "kral_rifki",
+      "group": "npcs",
+      "name": "Kral Rıfkı",
+      "role_badge": "Fulya Hal Toptancı Baronu (Rakip)",
+      "backstory_flavor": "Siyah saçlı, kirli sakallı, siyah eşofmanı ve altın kolyesiyle külüstür mavi kamyonundan inmeyen Fulya Hal'in kurnaz patronu.",
+      "default_room": "fulya_hal",
+      "assets": {
+        "portrait_2k": "res://assets/ui/kral_rifki_portre_pixel.png",
+        "chibi_sprite": "res://assets/ui/icons/icon_crown_rifki.png",
+        "truck_sprite": "res://assets/ui/kral_rifki_truck_pixel.png"
+      },
+      "ui": {
+        "perk_headline": "Fulya Hal'de %12.6 kesintiyle piyasayı tutar; şef kontratlarıyla hakimiyetini kırdıkça panikler!",
+        "special_headline": "Zayıf Noktası: Soğuk dolapta taze bekleyen gurme mantarlara ve Akaretler şeflerine karşı çaresizdir.",
+        "cozy_quotes": [
+          "Siyah eşofmanım, altın kolyem ve eski Hal kamyonumla bu Hal'in kralı benim; bana rakip mi çıkacaksınız?!",
+          "Komisyonum %12.6, işine gelirse! Beşiktaş'ta kilosu iki yüzü aşan mantar satanı duymadım ben!",
+          "Yine mi Akaretler şefleri sizin sepeti kapatmış?! Kamyonun kontağını çevirip Fulya'ya ucuz mal yığacağım!"
+        ]
+      }
+    }
+  ],
+  "facility_tiers": [
+    {
+      "lv": 1,
+      "name": "Kendi Evimiz (Balkon)",
+      "short_name": "Evimiz (Balkon)",
+      "cost": 0,
+      "racks": 2,
+      "daily_bill": 25,
+      "ui_benefit": "2 raf ile samimi başlangıç. Sıcaklık ve nem dengesiyle ilk kompost partilerini büyütürsün."
+    },
+    {
+      "lv": 2,
+      "name": "Külüstür Kiralık Konteyner",
+      "short_name": "Kiralık Konteyner",
+      "cost": 12000,
+      "racks": 4,
+      "daily_bill": 135,
+      "ui_benefit": "4 raf • Kiralık ve masraflı ara durak, ama Pembe & Altın İstiridye kilidini açar."
+    },
+    {
+      "lv": 3,
+      "name": "Kendi Mantar Çadırımız",
+      "short_name": "Kendi Çadırımız",
+      "cost": 45000,
+      "racks": 8,
+      "daily_bill": 240,
+      "ui_benefit": "8 raf • Yalıtımlı kendi çadırımız; kira derdi biter, Şitake ve seri üretim açılır."
+    },
+    {
+      "lv": 4,
+      "name": "Çift Katlı Ranzalı Sera",
+      "short_name": "Ranzalı Sera",
+      "cost": 110000,
+      "racks": 14,
+      "daily_bill": 460,
+      "ui_benefit": "14 raf • Güçlü hava akışıyla tüm raflarda +%20 bereket."
+    },
+    {
+      "lv": 5,
+      "name": "Akıllı İzole Odalar",
+      "short_name": "İzole Odalar",
+      "cost": 320000,
+      "racks": 24,
+      "daily_bill": 820,
+      "ui_benefit": "24 raf • Yaz sıcağı krizlerinden etkilenmez, tam iklim kontrolü."
+    },
+    {
+      "lv": 6,
+      "name": "Beşiktaş Biyoteknoloji Üssü",
+      "short_name": "Biyoteknoloji Üssü",
+      "cost": 1500000,
+      "racks": 40,
+      "daily_bill": 2050,
+      "ui_benefit": "40 raf + Özel Biyoreaktör Katı ile küresel üretim merkezi."
+    }
+  ],
+  "besiktas_districts": [
+    {
+      "id": "ihlamurdere",
+      "index": 0,
+      "name": "Ihlamurdere & Abbasağa",
+      "unlock_cost_tl": 0,
+      "perk_ui": "Evimiz, Balkon Atölyesi ve Raisa Hoca'nın Serası",
+      "polygon_pct": [
+        [
+          0,
+          0
+        ],
+        [
+          47,
+          0
+        ],
+        [
+          43,
+          20
+        ],
+        [
+          18,
+          43
+        ],
+        [
+          0,
+          32
+        ]
+      ],
+      "label_pct": [
+        23,
+        15
+      ],
+      "building_id": "raisa_office",
+      "center_node": 4
+    },
+    {
+      "id": "koyici",
+      "index": 1,
+      "name": "Köyiçi & Balıkçılar Çarşısı",
+      "unlock_cost_tl": 1800,
+      "perk_ui": "Mahalle Pazarı açılır • Hızlı nakit satış (+%15 hız)",
+      "polygon_pct": [
+        [
+          43,
+          20
+        ],
+        [
+          57,
+          34
+        ],
+        [
+          68,
+          45
+        ],
+        [
+          53,
+          60
+        ],
+        [
+          40,
+          73
+        ],
+        [
+          18,
+          43
+        ]
+      ],
+      "label_pct": [
+        43,
+        47
+      ],
+      "building_id": "bazaar",
+      "center_node": 8
+    },
+    {
+      "id": "akaretler",
+      "index": 2,
+      "name": "Akaretler Sıraevler",
+      "unlock_cost_tl": 6500,
+      "min_rep": 15,
+      "perk_ui": "Gurme Şef Siparişleri açılır (+%18 restoran primi)",
+      "polygon_pct": [
+        [
+          0,
+          32
+        ],
+        [
+          18,
+          43
+        ],
+        [
+          40,
+          73
+        ],
+        [
+          38,
+          99
+        ],
+        [
+          0,
+          100
+        ]
+      ],
+      "label_pct": [
+        18,
+        74
+      ],
+      "building_id": "restaurants",
+      "center_node": 11
+    },
+    {
+      "id": "meydan_iskele",
+      "index": 3,
+      "name": "Beşiktaş Meydan & İskele",
+      "unlock_cost_tl": 15000,
+      "perk_ui": "Karşı Yakaya Vapur Sevkiyatı (+%12 tüm satış fiyatları)",
+      "polygon_pct": [
+        [
+          40,
+          73
+        ],
+        [
+          53,
+          60
+        ],
+        [
+          69,
+          46
+        ],
+        [
+          76,
+          58
+        ],
+        [
+          84,
+          88
+        ],
+        [
+          60,
+          100
+        ],
+        [
+          38,
+          99
+        ]
+      ],
+      "label_pct": [
+        60,
+        76
+      ],
+      "building_id": null,
+      "center_node": 14
+    },
+    {
+      "id": "fulya_hal",
+      "index": 4,
+      "name": "Fulya Hal & Tedarik Depoları",
+      "unlock_cost_tl": 35000,
+      "perk_ui": "Ekipman indirimi (-%15) & eşofmanlı Kral Rıfkı'nın eski Hal kamyonuyla yüzleşme",
+      "polygon_pct": [
+        [
+          47,
+          0
+        ],
+        [
+          83,
+          0
+        ],
+        [
+          81,
+          22
+        ],
+        [
+          69,
+          46
+        ],
+        [
+          57,
+          34
+        ],
+        [
+          43,
+          20
+        ]
+      ],
+      "label_pct": [
+        62,
+        21
+      ],
+      "building_id": "wholesale_hall",
+      "center_node": 16
+    },
+    {
+      "id": "ortakoy",
+      "index": 5,
+      "name": "Çırağan & Ortaköy Rıhtımı",
+      "unlock_cost_tl": 95000,
+      "perk_ui": "Kurutulmuş & Özüt ürünlerde Boğaz İhracatı (+%25 prim)",
+      "polygon_pct": [
+        [
+          83,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          86
+        ],
+        [
+          84,
+          88
+        ],
+        [
+          76,
+          58
+        ],
+        [
+          69,
+          46
+        ],
+        [
+          81,
+          22
+        ]
+      ],
+      "label_pct": [
+        86,
+        46
+      ],
+      "building_id": "export_port",
+      "center_node": 19
+    }
+  ],
+  "besiktas_street_network": {
+    "map_texture": "res://assets/nano_banana_3/besiktas_harita_izometrik_2k.jpg",
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Ihlamurdere Cd. (Evimiz & Balkon)",
+        "x_pct": 12.5,
+        "y_pct": 22.0,
+        "district": "ihlamurdere",
+        "is_home": true
+      },
+      {
+        "id": 1,
+        "name": "Ihlamurdere Batı Kavşağı",
+        "x_pct": 4.5,
+        "y_pct": 31.0,
+        "district": "ihlamurdere"
+      },
+      {
+        "id": 2,
+        "name": "Abbasağa Üst Sokak",
+        "x_pct": 27.5,
+        "y_pct": 6.8,
+        "district": "ihlamurdere"
+      },
+      {
+        "id": 3,
+        "name": "Maşuklar Yokuşu",
+        "x_pct": 17.8,
+        "y_pct": 42.2,
+        "district": "ihlamurdere"
+      },
+      {
+        "id": 4,
+        "name": "Abbasağa Parkı (Raisa Hoca Serası)",
+        "x_pct": 35.5,
+        "y_pct": 25.2,
+        "district": "ihlamurdere",
+        "building": "raisa_office"
+      },
+      {
+        "id": 5,
+        "name": "Şehit Asım Cd. Tedarikçi Köşesi",
+        "x_pct": 42.8,
+        "y_pct": 19.2,
+        "district": "ihlamurdere",
+        "building": "supplier"
+      },
+      {
+        "id": 6,
+        "name": "Sinanpaşa Köyiçi Girişi",
+        "x_pct": 28.2,
+        "y_pct": 56.2,
+        "district": "koyici"
+      },
+      {
+        "id": 7,
+        "name": "Balıkçılar Çarşısı Tezgahı",
+        "x_pct": 41.2,
+        "y_pct": 44.5,
+        "district": "koyici",
+        "building": "bazaar"
+      },
+      {
+        "id": 8,
+        "name": "BJK Çarşı & Kartal Heykeli",
+        "x_pct": 48.8,
+        "y_pct": 56.5,
+        "district": "koyici"
+      },
+      {
+        "id": 9,
+        "name": "Ortabahçe Cd. Kavşağı",
+        "x_pct": 40.0,
+        "y_pct": 73.2,
+        "district": "koyici"
+      },
+      {
+        "id": 10,
+        "name": "Şair Nedim Cd.",
+        "x_pct": 8.0,
+        "y_pct": 52.5,
+        "district": "akaretler"
+      },
+      {
+        "id": 11,
+        "name": "Süleyman Seba Cd. (Akaretler Bistroları)",
+        "x_pct": 25.0,
+        "y_pct": 84.5,
+        "district": "akaretler",
+        "building": "restaurants"
+      },
+      {
+        "id": 12,
+        "name": "Vişnezade Dönemeci",
+        "x_pct": 9.5,
+        "y_pct": 91.5,
+        "district": "akaretler"
+      },
+      {
+        "id": 13,
+        "name": "Barbaros Bulvarı Sahil",
+        "x_pct": 54.0,
+        "y_pct": 63.0,
+        "district": "meydan_iskele"
+      },
+      {
+        "id": 14,
+        "name": "Beşiktaş Vapur İskelesi",
+        "x_pct": 61.5,
+        "y_pct": 80.2,
+        "district": "meydan_iskele",
+        "building": "ferry_pier"
+      },
+      {
+        "id": 15,
+        "name": "Fulya Üst Yolu",
+        "x_pct": 61.5,
+        "y_pct": 4.2,
+        "district": "fulya_hal"
+      },
+      {
+        "id": 16,
+        "name": "Fulya Toptan Hal (Kral Rıfkı Meydanı)",
+        "x_pct": 56.5,
+        "y_pct": 31.5,
+        "district": "fulya_hal",
+        "building": "wholesale_hall"
+      },
+      {
+        "id": 17,
+        "name": "Barbaros Orta Kavşağı",
+        "x_pct": 69.2,
+        "y_pct": 45.5,
+        "district": "fulya_hal"
+      },
+      {
+        "id": 18,
+        "name": "Çırağan Cd. Boğaz Hattı",
+        "x_pct": 76.5,
+        "y_pct": 36.8,
+        "district": "ortakoy"
+      },
+      {
+        "id": 19,
+        "name": "Ortaköy Camii & İhracat Rıhtımı",
+        "x_pct": 80.2,
+        "y_pct": 57.5,
+        "district": "ortakoy",
+        "building": "export_port"
+      }
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        5,
+        16
+      ],
+      [
+        7,
+        16
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        8,
+        17
+      ],
+      [
+        13,
+        17
+      ],
+      [
+        15,
+        18
+      ],
+      [
+        17,
+        18
+      ],
+      [
+        17,
+        19
+      ],
+      [
+        18,
+        19
+      ]
+    ]
+  },
+  "raisa_friendship_tiers": [
+    {
+      "tier": 1,
+      "min_score": 0,
+      "title": "Yeni Kursiyer",
+      "perk_ui": "Başlangıç ipuçları ve yanlış alarm (metabolit/tüylü ayak) teşhisi."
+    },
+    {
+      "tier": 2,
+      "min_score": 20,
+      "title": "Gözde Öğrenci",
+      "perk_ui": "Tüm mantar ve harçlarda Ustalık +%15 daha hızlı artar."
+    },
+    {
+      "tier": 3,
+      "min_score": 40,
+      "title": "Saha Ortağı",
+      "perk_ui": "Ayda 1 ücretsiz Yeşil Küf kurtarma + 1 gün erken denetim haberi."
+    },
+    {
+      "tier": 4,
+      "min_score": 60,
+      "title": "Güvenilir Üretici",
+      "perk_ui": "Reishi & Cordyceps saf ana kültür hediyesi (+%20 bereket)."
+    },
+    {
+      "tier": 5,
+      "min_score": 80,
+      "title": "Akademik İttifak",
+      "perk_ui": "Kalite Sertifikası (+%35 fiyat kalkanı) & Biyoreaktör -%30 indirim."
+    }
+  ],
+  "raisa_quests": [
+    {
+      "id": "q_sample_oyster",
+      "title": "Hafta Sonu Kursuna Taze Numune",
+      "desc_ui": "Yeni öğrencilere göstermek için Abbasağa Serası'na 5 kg Yaprak İstiridye götür.",
+      "req_mushroom": "oyster",
+      "req_kg": 5.0,
+      "reward_heart": 10,
+      "reward_rd": 15
+    },
+    {
+      "id": "q_mold_microscope",
+      "title": "Mikroskop Dersi İçin Karantina Numunesi",
+      "desc_ui": "Küflenen bir poşeti açmadan laboratuvar dersine bağışla.",
+      "req_mold_sample": 1,
+      "reward_heart": 12,
+      "reward_rd": 22
+    },
+    {
+      "id": "q_autoclave_share",
+      "title": "Hoca'nın Petri Kavanozlarını Kaynat",
+      "desc_ui": "Raisa Hoca'nın besiyeri kavanozlarını kendi düdüklü kazanında temizle.",
+      "min_facility_lv": 2,
+      "cost_tl": 150,
+      "reward_heart": 15,
+      "reward_rd": 28
+    },
+    {
+      "id": "q_mastery_notes",
+      "title": "Beşiktaş İklim Defteri Paylaşımı",
+      "desc_ui": "Bir mantar türünde %80 ustalığa ulaşıp saha gözlemlerini Hoca'ya sun.",
+      "req_mastery": 80,
+      "reward_heart": 18,
+      "reward_rd": 45
+    }
+  ],
+  "b2b_contracts": [
+    {
+      "id": "c_karakoy",
+      "client": "Karaköy Lokantası",
+      "district": "koyici",
+      "mushroom": "oyster",
+      "kg": 9,
+      "price_mult": 1.45,
+      "rep_reward": 5
+    },
+    {
+      "id": "c_defne_vegan",
+      "client": "Şef Defne Vegan Bistro",
+      "district": "akaretler",
+      "mushroom": "pink_yellow_oyster",
+      "kg": 10,
+      "price_mult": 1.65,
+      "rep_reward": 8
+    },
+    {
+      "id": "c_akaretler_steak",
+      "client": "Akaretler Odun Ateşi",
+      "district": "akaretler",
+      "mushroom": "king_oyster",
+      "kg": 12,
+      "price_mult": 1.8,
+      "rep_reward": 10
+    },
+    {
+      "id": "c_umami_ramen",
+      "client": "Umami Ramen & Izakaya",
+      "district": "akaretler",
+      "mushroom": "shiitake",
+      "kg": 12,
+      "price_mult": 1.85,
+      "rep_reward": 12
+    },
+    {
+      "id": "c_nordic_bio",
+      "client": "Nordic BioHealth İhracat",
+      "district": "ortakoy",
+      "mushroom": "lions_mane",
+      "kg": 14,
+      "price_mult": 2.25,
+      "rep_reward": 16
+    },
+    {
+      "id": "c_kyoto_reishi",
+      "client": "Kyoto Longevity Labs",
+      "district": "ortakoy",
+      "mushroom": "reishi",
+      "kg": 12,
+      "price_mult": 2.6,
+      "rep_reward": 22
+    },
+    {
+      "id": "c_milano_leather",
+      "client": "Milano MycoLeather Moda Evi",
+      "district": "ortakoy",
+      "mushroom": "truffle_isolate",
+      "kg": 10,
+      "price_mult": 3.1,
+      "rep_reward": 35
+    }
+  ],
+  "hireable_workers": [
+    {
+      "id": "compost_master",
+      "name": "Kompost & Poşetleme Ustası",
+      "short_name": "Kompost Ustası",
+      "room_id": "compost_room",
+      "unlock_facility_lv": 2,
+      "hire_cost_tl": 3200,
+      "daily_wage_tl": 140,
+      "auto_desc": "Kompost odasında harcı otomatik karıştırıp poşet stoğu üretir."
+    },
+    {
+      "id": "packaging_clerk",
+      "name": "Paketleme & Depo Görevlisi",
+      "short_name": "Paketleme Görevlisi",
+      "room_id": "packing_cold_room",
+      "unlock_facility_lv": 2,
+      "hire_cost_tl": 2800,
+      "daily_wage_tl": 120,
+      "auto_desc": "Hasadı otomatik paketleyip soğuk korur; raf ömrü +2 gün ve satış +%18 artar."
+    },
+    {
+      "id": "lab_technician",
+      "name": "Lab Aşılama Teknisyeni",
+      "short_name": "Lab Teknisyeni",
+      "room_id": "spawn_lab_room",
+      "unlock_facility_lv": 3,
+      "hire_cost_tl": 5500,
+      "daily_wage_tl": 220,
+      "auto_desc": "Steril kabinde boş rafları hazır poşet veya harçla otomatik aşılar."
+    },
+    {
+      "id": "incubation_keeper",
+      "name": "Kuluçka & İklim Bakıcısı",
+      "short_name": "Kuluçka Bakıcısı",
+      "room_id": "incubation_room",
+      "unlock_facility_lv": 3,
+      "hire_cost_tl": 4200,
+      "daily_wage_tl": 180,
+      "auto_desc": "Kuluçkayı bitiren rafları otomatik çizip soğuk şoklayarak pinlemeyi başlatır."
+    },
+    {
+      "id": "harvest_worker",
+      "name": "Hasat İşçisi (Yevmiyeci)",
+      "short_name": "Hasat İşçisi",
+      "room_id": "fruiting_room",
+      "unlock_facility_lv": 2,
+      "hire_cost_tl": 3500,
+      "daily_wage_tl": 160,
+      "auto_desc": "Olgunlaşan rafları spor dökmeden otomatik hasat edip kasalara toplar."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/BottomDock.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_dock_workshop.png" id="2_work"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_dock_team.png" id="3_team"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_dock_market.png" id="4_mkt"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_dock_codex.png" id="5_cdx"]
+
+[node name="BottomDock" type="CenterContainer"]
+layout_mode = 2
+script = ExtResource("1_script")
+
+[node name="DockPanel" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="DockPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HintLB" type="Label" parent="DockPanel/HBox"]
+visible = false
+layout_mode = 2
+text = "[LB]"
+
+[node name="BtnWorkshop" type="Button" parent="DockPanel/HBox"]
+custom_minimum_size = Vector2(138, 52)
+layout_mode = 2
+text = "Atölye"
+icon = ExtResource("2_work")
+
+[node name="BtnTeam" type="Button" parent="DockPanel/HBox"]
+custom_minimum_size = Vector2(138, 52)
+layout_mode = 2
+text = "Ekip"
+icon = ExtResource("3_team")
+
+[node name="BtnMarket" type="Button" parent="DockPanel/HBox"]
+custom_minimum_size = Vector2(138, 52)
+layout_mode = 2
+text = "Pazar"
+icon = ExtResource("4_mkt")
+
+[node name="BtnCodex" type="Button" parent="DockPanel/HBox"]
+custom_minimum_size = Vector2(138, 52)
+layout_mode = 2
+text = "Defter"
+icon = ExtResource("5_cdx")
+
+[node name="HintRB" type="Label" parent="DockPanel/HBox"]
+visible = false
+layout_mode = 2
+text = "[RB]"
