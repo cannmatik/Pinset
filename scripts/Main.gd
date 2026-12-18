@@ -25,14 +25,14 @@ const COMPLEX_BG_SCALE := Vector2(0.66, 0.66)    # 2720x1530 -> 1795x1010
 const BACKDROP_SCALE := Vector2(1.6, 1.6)        # 1344x756 -> 2150x1210: tüm kamera sınırlarını kenarsız kaplar
 const BESIKTAS_MAP_SCALE := Vector2(0.66, 0.66)  # 2720x1530 -> 1795x1010
 
-const HOME_WALK_BOUNDS := Rect2(Vector2(-360.0, 0.0), Vector2(680.0, 235.0))
+const HOME_WALK_BOUNDS := Rect2(Vector2(-300.0, -4.0), Vector2(540.0, 178.0))
 const COMPLEX_WALK_BOUNDS := Rect2(Vector2(-560.0, -230.0), Vector2(1140.0, 540.0))
 
 const ROOM_PATROLS := {
-	"ev_odasi": [Vector2(-195, 118), Vector2(-65, 152), Vector2(45, 112), Vector2(185, 146)],
-	"lab_odasi": [Vector2(145, 92), Vector2(235, 128), Vector2(175, 162), Vector2(95, 134)],
-	"pazar_satis": [Vector2(-135, 154), Vector2(-15, 168), Vector2(125, 156), Vector2(-45, 122)],
-	"soguk_depo": [Vector2(-245, 132), Vector2(-150, 162), Vector2(-75, 128), Vector2(-190, 96)]
+	"ev_odasi": [Vector2(-175, 96), Vector2(-55, 126), Vector2(45, 92), Vector2(155, 118)],
+	"lab_odasi": [Vector2(125, 76), Vector2(205, 108), Vector2(155, 134), Vector2(85, 112)],
+	"pazar_satis": [Vector2(-120, 124), Vector2(-15, 136), Vector2(110, 124), Vector2(-45, 100)],
+	"soguk_depo": [Vector2(-215, 106), Vector2(-135, 130), Vector2(-65, 106), Vector2(-165, 80)]
 }
 
 const HOME_RACK_SLOTS := [

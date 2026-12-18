@@ -27,6 +27,7 @@ var _active_room: String = "fruiting_room"
 var _fade_tween: Tween = null
 var _stream_cache: Dictionary = {}
 var _last_vol_key: String = ""
+var _bg_muted: bool = false
 
 func _ready() -> void:
 	_player_a = AudioStreamPlayer.new()
@@ -49,6 +50,27 @@ func _ready() -> void:
 	_connect_signals()
 	sync_volumes()
 	play_bgm("bgm_workshop_cozy", 0.6)
+
+func _notification(what: int) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+			if not _bg_muted:
+				_bg_muted = true
+				AudioServer.set_bus_mute(0, true)
+				if _player_a != null:
+					_player_a.stream_paused = true
+				if _player_b != null:
+					_player_b.stream_paused = true
+		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_WM_WINDOW_FOCUS_IN:
+			if _bg_muted:
+				_bg_muted = false
+				AudioServer.set_bus_mute(0, false)
+				if _player_a != null:
+					_player_a.stream_paused = false
+				if _player_b != null:
+					_player_b.stream_paused = false
 
 func _process(_delta: float) -> void:
 	# SettingsModal slider'ları GameState.settings değiştirdiğinde anında senkronize et

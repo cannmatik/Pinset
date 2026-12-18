@@ -177,8 +177,8 @@ func _process(delta: float) -> void:
 
 	_pulse_t += delta
 	var vp: Vector2 = get_viewport_rect().size
-	_layout_card(vp)
 	_layout_pointer(vp)
+	_layout_card(vp)
 	pointer_layer.queue_redraw()
 
 func _layout_card(vp: Vector2) -> void:
@@ -199,13 +199,20 @@ func _layout_card(vp: Vector2) -> void:
 		var rb: Control = _hud.get("room_bar_center")
 		if rb != null and rb.visible:
 			base_y = maxf(base_y, rb.global_position.y + rb.size.y)
-		y = base_y + 6.0
+		var arrow_below_top: bool = arrow.visible and arrow.rotation_degrees > 90.0
+		y = base_y + (54.0 if arrow_below_top else 6.0)
 	else:
 		x = maxf(12.0, top_bar.global_position.x)
 		y = top_bar.global_position.y + top_bar.size.y + 8.0
 	card.position = Vector2(roundf(x), roundf(y))
 
 func _layout_pointer(vp: Vector2) -> void:
+	var radial: Control = _hud.get("radial_menu") if _hud != null else null
+	if radial != null and radial.visible:
+		arrow.visible = false
+		_frame_visible = false
+		return
+
 	var target: Control = _resolve_target(GameState.guide_step)
 	if target == null or not target.is_visible_in_tree():
 		arrow.visible = false
@@ -222,15 +229,20 @@ func _layout_pointer(vp: Vector2) -> void:
 	_frame_visible = true
 
 	arrow.visible = true
-	var ax: float = clampf(fr.position.x + fr.size.x * 0.5 - 16.0, 4.0, maxf(4.0, vp.x - 36.0))
-	var below: bool = fr.position.y < 180.0 and fr.end.y + 44.0 < vp.y
+	var arrow_sz: Vector2 = arrow.size
+	if arrow_sz.x < 2.0 or arrow_sz.y < 2.0:
+		arrow_sz = Vector2(32.0, 40.0)
+	arrow.pivot_offset = arrow_sz * 0.5
+
+	var ax: float = clampf(r.position.x + (r.size.x - arrow_sz.x) * 0.5, 4.0, maxf(4.0, vp.x - arrow_sz.x - 4.0))
+	var below: bool = r.position.y < 140.0 and (r.end.y + arrow_sz.y + 16.0) < vp.y
 	var bounce_px: float = roundf(_bounce)
 	if below:
 		arrow.rotation_degrees = 180.0
-		arrow.position = Vector2(roundf(ax), roundf(fr.end.y + 4.0 - bounce_px))
+		arrow.position = Vector2(roundf(ax), roundf(r.end.y + 8.0 + bounce_px))
 	else:
 		arrow.rotation_degrees = 0.0
-		arrow.position = Vector2(roundf(ax), roundf(fr.position.y - 44.0 + bounce_px))
+		arrow.position = Vector2(roundf(ax), roundf(r.position.y - arrow_sz.y - 8.0 - bounce_px))
 
 func _on_pointer_draw() -> void:
 	if not _frame_visible:

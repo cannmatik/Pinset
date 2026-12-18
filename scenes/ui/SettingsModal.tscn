@@ -11,7 +11,7 @@ script = ExtResource("1_script")
 
 [node name="VBox" type="VBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 6
 
 [node name="Header" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
@@ -96,6 +96,58 @@ size_flags_horizontal = 3
 max_value = 1.0
 step = 0.05
 value = 0.7
+
+[node name="AccountCard" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+theme_type_variation = &"ParchmentCard"
+
+[node name="VBox" type="VBoxContainer" parent="VBox/AccountCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TopRow" type="HBoxContainer" parent="VBox/AccountCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox/AccountCard/VBox/TopRow"]
+layout_mode = 2
+theme_type_variation = &"InkBoldLabel"
+text = "Bulut Hesap"
+
+[node name="StatusLabel" type="Label" parent="VBox/AccountCard/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkMutedLabel"
+text = "Misafir (Yerel + Bulut Yedek)"
+horizontal_alignment = 2
+text_overrun_behavior = 3
+
+[node name="BtnRow" type="HBoxContainer" parent="VBox/AccountCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SignInBtn" type="Button" parent="VBox/AccountCard/VBox/BtnRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"GreenButton"
+text = "Google ile Giriş Yap"
+
+[node name="PullBtn" type="Button" parent="VBox/AccountCard/VBox/BtnRow"]
+visible = false
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodButton"
+text = "Buluttan Yükle"
+
+[node name="SignOutBtn" type="Button" parent="VBox/AccountCard/VBox/BtnRow"]
+visible = false
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WoodButton"
+text = "Çıkış Yap"
 
 [node name="ControlsCard" type="PanelContainer" parent="VBox"]
 layout_mode = 2

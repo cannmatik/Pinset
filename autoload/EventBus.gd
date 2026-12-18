@@ -41,6 +41,8 @@ signal crisis_card_triggered(event_payload: Dictionary)
 signal crisis_resolved(crisis_id: String, choice_id: String)
 signal toast_requested(message: String, tone: String)
 signal guide_step_changed(step: int)
+signal cloud_auth_changed(user_info: Dictionary)
+signal cloud_save_loaded(source: String)
 
 func _ready() -> void:
 	climate_popup_requested.connect(func(): climate_controls_requested.emit())

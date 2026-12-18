@@ -11,81 +11,86 @@
 visible = false
 layout_mode = 3
 anchors_preset = 0
-custom_minimum_size = Vector2(404, 204)
-size = Vector2(404, 204)
+custom_minimum_size = Vector2(360, 0)
+size = Vector2(460, 196)
 script = ExtResource("1_script")
 
-[node name="HeaderPill" type="PanelContainer" parent="."]
-layout_mode = 0
-offset_left = 6.0
-offset_top = 0.0
-offset_right = 398.0
-offset_bottom = 52.0
+[node name="MainVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+grow_vertical = 1
+theme_override_constants/separation = 10
 
-[node name="HBox" type="HBoxContainer" parent="HeaderPill"]
-layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="TitleLabel" type="Label" parent="HeaderPill/HBox"]
+[node name="HeaderPill" type="PanelContainer" parent="MainVBox"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Raf #1"
-horizontal_alignment = 1
-clip_text = true
 
-[node name="CloseBtn" type="Button" parent="HeaderPill/HBox"]
+[node name="HBox" type="HBoxContainer" parent="MainVBox/HeaderPill"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="MainVBox/HeaderPill/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Raf #1"
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CloseBtn" type="Button" parent="MainVBox/HeaderPill/HBox"]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
+size_flags_vertical = 4
 theme_type_variation = &"WoodButton"
 icon = ExtResource("6_close")
 icon_alignment = 1
 
-[node name="ArcContainer" type="Control" parent="."]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 56.0
-offset_right = 404.0
-offset_bottom = 208.0
+[node name="ArcContainer" type="VBoxContainer" parent="MainVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
+theme_override_constants/separation = 8
 
-[node name="PlantBtn" type="Button" parent="ArcContainer"]
-custom_minimum_size = Vector2(142, 52)
-layout_mode = 0
-offset_left = 0.0
-offset_top = 34.0
-offset_right = 142.0
-offset_bottom = 86.0
+[node name="TopActions" type="HBoxContainer" parent="MainVBox/ArcContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PlantBtn" type="Button" parent="MainVBox/ArcContainer/TopActions"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Misel Aşıla"
 icon = ExtResource("2_seed")
 
-[node name="SprayBtn" type="Button" parent="ArcContainer"]
-custom_minimum_size = Vector2(112, 52)
-layout_mode = 0
-offset_left = 146.0
-offset_top = 0.0
-offset_right = 258.0
-offset_bottom = 52.0
+[node name="SprayBtn" type="Button" parent="MainVBox/ArcContainer/TopActions"]
+custom_minimum_size = Vector2(108, 52)
+layout_mode = 2
 text = "İklim"
 icon = ExtResource("3_spray")
 
-[node name="HarvestBtn" type="Button" parent="ArcContainer"]
-custom_minimum_size = Vector2(142, 52)
-layout_mode = 0
-offset_left = 262.0
-offset_top = 34.0
-offset_right = 404.0
-offset_bottom = 86.0
+[node name="HarvestBtn" type="Button" parent="MainVBox/ArcContainer/TopActions"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"GreenButton"
 text = "Hasat Et"
 icon = ExtResource("4_harv")
 
-[node name="QuarantineBtn" type="Button" parent="ArcContainer"]
-custom_minimum_size = Vector2(196, 48)
-layout_mode = 0
-offset_left = 104.0
-offset_top = 98.0
-offset_right = 300.0
-offset_bottom = 146.0
+[node name="BottomActions" type="HBoxContainer" parent="MainVBox/ArcContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 1
+
+[node name="QuarantineBtn" type="Button" parent="MainVBox/ArcContainer/BottomActions"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
 theme_type_variation = &"WoodButton"
 text = "Evre / Karantina"
 icon = ExtResource("5_quar")

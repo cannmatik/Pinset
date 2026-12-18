@@ -6,6 +6,10 @@ signal close_requested
 @onready var master_slider: HSlider = $VBox/AudioCard/VBox/MasterRow/Slider
 @onready var sfx_slider: HSlider = $VBox/AudioCard/VBox/SfxRow/Slider
 @onready var music_slider: HSlider = $VBox/AudioCard/VBox/MusicRow/Slider
+@onready var account_status_lbl: Label = $VBox/AccountCard/VBox/TopRow/StatusLabel
+@onready var sign_in_btn: Button = $VBox/AccountCard/VBox/BtnRow/SignInBtn
+@onready var pull_btn: Button = $VBox/AccountCard/VBox/BtnRow/PullBtn
+@onready var sign_out_btn: Button = $VBox/AccountCard/VBox/BtnRow/SignOutBtn
 @onready var replay_intro_btn: Button = $VBox/ActionRow/ReplayIntroBtn
 @onready var guide_btn: Button = $VBox/GuideBtn
 @onready var save_btn: Button = $VBox/ActionRow/SaveBtn
@@ -33,6 +37,23 @@ func _ready() -> void:
 		close_requested.emit()
 		EventBus.toast_requested.emit("Raisa Hoca rehberi yeniden başladı!", "info")
 	)
+	sign_in_btn.pressed.connect(func():
+		var cs := _get_cloud_service()
+		if cs != null and cs.has_method("sign_in_with_google"):
+			cs.call("sign_in_with_google")
+	)
+	pull_btn.pressed.connect(func():
+		var cs := _get_cloud_service()
+		if cs != null and cs.has_method("pull_cloud_save"):
+			cs.call("pull_cloud_save", true)
+	)
+	sign_out_btn.pressed.connect(func():
+		var cs := _get_cloud_service()
+		if cs != null and cs.has_method("sign_out"):
+			cs.call("sign_out")
+	)
+	if EventBus.has_signal("cloud_auth_changed"):
+		EventBus.connect("cloud_auth_changed", func(_info): refresh())
 	save_btn.pressed.connect(func():
 		GameState.save_game()
 		EventBus.toast_requested.emit("Oyun başarıyla kaydedildi!", "success")
@@ -54,7 +75,36 @@ func _ready() -> void:
 	close_btn.focus_neighbor_bottom = master_slider.get_path()
 	refresh()
 
+func _get_cloud_service() -> Node:
+	if get_tree() != null and get_tree().root != null:
+		return get_tree().root.get_node_or_null("CloudSaveService")
+	return null
+
 func refresh() -> void:
 	master_slider.set_value_no_signal(float(GameState.settings.get("master_vol", 0.85)))
 	sfx_slider.set_value_no_signal(float(GameState.settings.get("sfx_vol", 0.85)))
 	music_slider.set_value_no_signal(float(GameState.settings.get("music_vol", 0.70)))
+	var cs: Node = _get_cloud_service()
+	var info: Dictionary = {}
+	if cs != null and cs.has_method("get_user_info"):
+		var raw: Variant = cs.call("get_user_info")
+		if typeof(raw) == TYPE_DICTIONARY:
+			info = raw
+	var is_google: bool = bool(info.get("is_google", false))
+	var busy: bool = bool(info.get("busy", false))
+	var dname: String = String(info.get("display_name", ""))
+	var email: String = String(info.get("email", ""))
+	if is_google:
+		account_status_lbl.text = (dname + " (" + email + ")") if (dname != "" and email != "") else (dname if dname != "" else email)
+		sign_in_btn.visible = false
+		pull_btn.visible = true
+		sign_out_btn.visible = true
+		pull_btn.disabled = busy
+		sign_out_btn.disabled = busy
+	else:
+		account_status_lbl.text = "Misafir (Yerel + Bulut Yedek)"
+		sign_in_btn.visible = true
+		sign_in_btn.text = "Bağlanıyor..." if busy else "Google ile Giriş Yap"
+		sign_in_btn.disabled = busy
+		pull_btn.visible = false
+		sign_out_btn.visible = false

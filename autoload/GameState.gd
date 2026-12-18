@@ -4,6 +4,8 @@ extends Node
 
 const SAVE_PATH := "user://pinset_save.json"
 const SECONDS_PER_GAME_DAY := 120.0
+const GROWTH_INCUBATION_SEC_PER_DAY := 10.0 # Yaprak İstiridye (2.5g): 0->55% ~25 sn (1x)
+const GROWTH_FRUITING_SEC_PER_DAY := 16.0   # Yaprak İstiridye (1.5g): 55->100% ~24 sn (1x)
 const COMPANY_FOUND_COST_TL := 6500
 
 const SEASONS := ["spring", "summer", "autumn", "winter"]
@@ -72,6 +74,7 @@ var intro_seen: bool = false
 var guide_step: int = 0
 var guide_dismissed: bool = false
 var simulation_active: bool = true
+var last_saved_at: int = 0
 
 var unlocked_districts: Array[String] = ["ihlamurdere"]
 var inventory_kg: Dictionary = {}
@@ -632,15 +635,18 @@ func _step_racks(dt: float) -> void:
 		var prev_p: float = cur_prog
 		var prev_stage: String = String(r.get("stage", st_id))
 		var speed_mult: float = lc_mult * hum_mult * can_bonus * climate_mult * koyici_mult
+		if opened and facility_level == 1 and guide_step < 4 and i == 0:
+			# İlk Hasat Rehber Desteği: Şoklamadan ~8-10 sn sonra hasat hazır olsun
+			speed_mult *= 3.0
 		var next_p: float = cur_prog
 		if not opened:
 			if inc_days <= 0.01:
 				next_p = 55.0
 			else:
-				var inc_sec: float = maxf(10.0, inc_days * SECONDS_PER_GAME_DAY)
+				var inc_sec: float = maxf(6.0, inc_days * GROWTH_INCUBATION_SEC_PER_DAY)
 				next_p = minf(55.0, cur_prog + (55.0 / inc_sec) * dt * speed_mult)
 		else:
-			var fruit_sec: float = maxf(10.0, fruit_days * SECONDS_PER_GAME_DAY)
+			var fruit_sec: float = maxf(6.0, fruit_days * GROWTH_FRUITING_SEC_PER_DAY)
 			next_p = minf(100.0, cur_prog + (45.0 / fruit_sec) * dt * speed_mult)
 
 		r["progress"] = next_p
@@ -1582,8 +1588,9 @@ func _apply_daily_spoilage() -> void:
 		EventBus.market_updated.emit()
 		EventBus.toast_requested.emit(last_spoiled_name + " tazeliğini yitiriyor; soğuk depo veya hızlı satış şart!", "warning")
 
-func save_game() -> void:
-	var payload := {
+func export_save_dict() -> Dictionary:
+	return {
+		"updated_at": last_saved_at,
 		"cash": cash,
 		"rd_points": rd_points,
 		"reputation": reputation,
@@ -1618,18 +1625,21 @@ func save_game() -> void:
 		"donated_mold_samples": donated_mold_samples,
 		"settings": settings
 	}
+
+func save_game(skip_cloud_queue: bool = false) -> void:
+	if not skip_cloud_queue or last_saved_at <= 0:
+		last_saved_at = int(Time.get_unix_time_from_system())
+	var payload: Dictionary = export_save_dict()
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(payload))
-	if get_tree() != null and get_tree().root != null and get_tree().root.has_node("CloudSaveService"):
+	if not skip_cloud_queue and get_tree() != null and get_tree().root != null and get_tree().root.has_node("CloudSaveService"):
 		get_tree().root.get_node("CloudSaveService").queue_cloud_save(payload)
 
-func load_game() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
-		return
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if typeof(parsed) != TYPE_DICTIONARY:
-		return
+func apply_save_dict(parsed: Dictionary, emit_refresh: bool = true) -> bool:
+	if typeof(parsed) != TYPE_DICTIONARY or parsed.is_empty():
+		return false
+	last_saved_at = int(parsed.get("updated_at", last_saved_at))
 	cash = int(parsed.get("cash", cash))
 	rd_points = int(parsed.get("rd_points", rd_points))
 	reputation = int(parsed.get("reputation", reputation))
@@ -1696,6 +1706,36 @@ func load_game() -> void:
 					racks[i]["own_compost"] = false
 				racks[i]["stage"] = String(SimTranslator.get_rack_stage(racks[i]).get("id", "empty"))
 
+	# Yerel dosyayı bulut döngüsüne girmeden güncelle
+	save_game(true)
+
+	if emit_refresh:
+		apply_audio_settings()
+		EventBus.cash_changed.emit(cash, 0, Vector2.ZERO)
+		EventBus.reputation_changed.emit(reputation)
+		EventBus.rd_points_changed.emit(rd_points)
+		EventBus.raisa_score_changed.emit(raisa_score)
+		EventBus.facility_upgraded.emit(facility_level)
+		EventBus.room_changed.emit(active_room)
+		EventBus.company_founded_changed.emit(company_founded)
+		EventBus.inventory_changed.emit()
+		EventBus.team_updated.emit()
+		EventBus.market_updated.emit()
+		EventBus.guide_step_changed.emit(guide_step)
+		EventBus.day_progressed.emit(day, get_season_id(), day_progress / 100.0)
+		var active_cap: int = mini(get_active_rack_count(), racks.size())
+		for i in range(active_cap):
+			EventBus.rack_state_updated.emit(i + 1)
+	return true
+
+func load_game() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return
+	apply_save_dict(parsed, false)
+
 func reset_save_for_debug() -> void:
 	if FileAccess.file_exists(SAVE_PATH):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
@@ -1722,6 +1762,7 @@ func reset_save_for_debug() -> void:
 	intro_seen = false
 	guide_step = 0
 	guide_dismissed = false
+	last_saved_at = 0
 	unlocked_districts = ["ihlamurdere"]
 	inventory_kg = {"oyster": 2.5}
 	inventory_age_days = {"oyster": 0.0}

@@ -13,7 +13,13 @@ const MAIN_SCENE := "res://scenes/Main.tscn"
 @onready var primary_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox/PrimaryBtn
 @onready var intro_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox/IntroBtn
 @onready var new_game_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox/NewGameBtn
+@onready var account_row: BoxContainer = $SafeMargin/CenterWrap/MainFrame/VBox/AccountBox/AccountRow
+@onready var account_name_lbl: Label = $SafeMargin/CenterWrap/MainFrame/VBox/AccountBox/AccountRow/InfoCol/NameLabel
+@onready var account_email_lbl: Label = $SafeMargin/CenterWrap/MainFrame/VBox/AccountBox/AccountRow/InfoCol/EmailLabel
+@onready var auth_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/AccountBox/AccountRow/AuthBtn
 @onready var fade_rect: ColorRect = $FadeRect
+
+var _is_google_signed_in: bool = false
 
 var _transitioning: bool = false
 var _bg_tween: Tween = null
@@ -27,8 +33,14 @@ func _ready() -> void:
 	primary_btn.pressed.connect(_on_primary_pressed)
 	intro_btn.pressed.connect(_on_intro_pressed)
 	new_game_btn.pressed.connect(_on_new_game_pressed)
+	auth_btn.pressed.connect(_on_auth_pressed)
+	if EventBus.has_signal("cloud_auth_changed"):
+		EventBus.connect("cloud_auth_changed", func(_info): _refresh_account_box())
+	if EventBus.has_signal("cloud_save_loaded"):
+		EventBus.connect("cloud_save_loaded", func(_src): _refresh_buttons())
 
 	get_viewport().size_changed.connect(_apply_responsive)
+	_refresh_account_box()
 	_refresh_buttons()
 	_apply_responsive()
 	_start_animations()
@@ -58,11 +70,59 @@ func _refresh_buttons() -> void:
 	var visible_btns: Array[Button] = [primary_btn, intro_btn]
 	if new_game_btn.visible:
 		visible_btns.append(new_game_btn)
+	if is_instance_valid(auth_btn) and auth_btn.visible:
+		visible_btns.append(auth_btn)
 	for i in range(visible_btns.size()):
 		var prev_b: Button = visible_btns[(i - 1 + visible_btns.size()) % visible_btns.size()]
 		var next_b: Button = visible_btns[(i + 1) % visible_btns.size()]
 		visible_btns[i].focus_neighbor_top = prev_b.get_path()
 		visible_btns[i].focus_neighbor_bottom = next_b.get_path()
+
+func _get_cloud_service() -> Node:
+	if get_tree() != null and get_tree().root != null:
+		return get_tree().root.get_node_or_null("CloudSaveService")
+	return null
+
+func _refresh_account_box() -> void:
+	var cs: Node = _get_cloud_service()
+	var info: Dictionary = {}
+	if cs != null and cs.has_method("get_user_info"):
+		var raw: Variant = cs.call("get_user_info")
+		if typeof(raw) == TYPE_DICTIONARY:
+			info = raw
+	var is_google: bool = bool(info.get("is_google", false))
+	var busy: bool = bool(info.get("busy", false))
+	var dname: String = String(info.get("display_name", ""))
+	var email: String = String(info.get("email", ""))
+	_is_google_signed_in = is_google
+
+	if is_google:
+		account_name_lbl.theme_type_variation = &"InkBoldLabel"
+		account_name_lbl.text = dname if dname != "" else "Google Hesabı"
+		account_email_lbl.text = email
+		account_email_lbl.visible = email != ""
+		auth_btn.custom_minimum_size = Vector2(96, 44)
+		auth_btn.text = "Bekle..." if busy else "Çıkış Yap"
+		auth_btn.disabled = busy
+	else:
+		account_name_lbl.theme_type_variation = &"InkMutedLabel"
+		account_name_lbl.text = "Misafir Hesap"
+		account_email_lbl.visible = false
+		auth_btn.custom_minimum_size = Vector2(180, 44)
+		auth_btn.text = "Bağlanıyor..." if busy else "Google ile Giriş Yap"
+		auth_btn.disabled = busy
+
+func _on_auth_pressed() -> void:
+	var cs: Node = _get_cloud_service()
+	if cs == null:
+		EventBus.toast_requested.emit("Bulut hesap servisi henüz hazır değil.", "info")
+		return
+	if _is_google_signed_in:
+		if cs.has_method("sign_out"):
+			cs.call("sign_out")
+	else:
+		if cs.has_method("sign_in_with_google"):
+			cs.call("sign_in_with_google")
 
 func _focus_default() -> void:
 	if is_instance_valid(primary_btn):
@@ -76,6 +136,7 @@ func _apply_responsive() -> void:
 	PlatformService.apply_safe_area_margins(safe_margin, 14)
 
 	var portrait: bool = PlatformService.is_portrait(vp)
+	account_row.vertical = portrait
 	var card_w: float = roundf(minf(vp.x - 32.0, 480.0 if portrait else 640.0))
 	main_frame.custom_minimum_size = Vector2(card_w, 0.0)
 	title_label.add_theme_font_size_override("font_size", 40 if portrait else 60)

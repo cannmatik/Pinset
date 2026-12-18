@@ -173,9 +173,366 @@ body {
 			<div id="status-footer">Pinset by Can Matik v1.0.0</div>
 		</div>
 
+		<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+		<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+		<script>
+(function () {
+	const state = {
+		ready: false,
+		signedIn: false,
+		isGoogle: false,
+		isAnonymous: true,
+		uid: '',
+		displayName: '',
+		email: '',
+		idToken: '',
+		busy: false,
+		error: '',
+		stateVersion: 0,
+		justSignedInGoogle: false,
+	};
+
+	let auth = null;
+	let initialized = false;
+	let retriedInit = false;
+
+	function bump() {
+		state.stateVersion += 1;
+	}
+
+	async function syncUser(user, forceRefresh) {
+		if (!user) {
+			return;
+		}
+		try {
+			const tok = await user.getIdToken(!!forceRefresh);
+			state.ready = true;
+			state.signedIn = true;
+			state.isAnonymous = !!user.isAnonymous;
+			state.isGoogle = !user.isAnonymous && (user.providerData || []).some(function (p) {
+				return p && p.providerId === 'google.com';
+			});
+			state.uid = user.uid || '';
+			state.displayName = user.displayName || '';
+			state.email = user.email || '';
+			state.idToken = tok || '';
+			state.busy = false;
+			state.error = '';
+			bump();
+		} catch (err) {
+			state.ready = true;
+			state.busy = false;
+			state.error = err && err.message ? err.message : String(err);
+			bump();
+		}
+	}
+
+	function isPopupCancel(code) {
+		return code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request';
+	}
+
+	function isPopupBlocked(code) {
+		return code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment';
+	}
+
+	function init(configJson) {
+		if (initialized) {
+			return;
+		}
+		if (typeof firebase === 'undefined' || !firebase.auth) {
+			if (!retriedInit) {
+				retriedInit = true;
+				setTimeout(function () {
+					init(configJson);
+				}, 150);
+			} else {
+				state.ready = true;
+				state.error = 'Firebase SDK yuklenemedi.';
+				bump();
+			}
+			return;
+		}
+		try {
+			const cfg = typeof configJson === 'string' ? JSON.parse(configJson) : (configJson || {});
+			if (!firebase.apps || firebase.apps.length === 0) {
+				firebase.initializeApp({
+					apiKey: cfg.api_key,
+					authDomain: cfg.auth_domain,
+					projectId: cfg.project_id,
+					appId: cfg.app_id,
+				});
+			}
+			initialized = true;
+			auth = firebase.auth();
+			auth.useDeviceLanguage();
+
+			auth.getRedirectResult().then(function (res) {
+				if (res && res.user) {
+					state.justSignedInGoogle = true;
+					bump();
+				}
+			}).catch(function (err) {
+				state.error = err && err.message ? err.message : String(err);
+				state.busy = false;
+				bump();
+			});
+
+			auth.onAuthStateChanged(async function (user) {
+				if (user) {
+					await syncUser(user, false);
+				} else {
+					auth.signInAnonymously().catch(function (err) {
+						state.ready = true;
+						state.signedIn = false;
+						state.isAnonymous = true;
+						state.isGoogle = false;
+						state.uid = '';
+						state.displayName = '';
+						state.email = '';
+						state.idToken = '';
+						state.busy = false;
+						state.error = err && err.message ? err.message : String(err);
+						bump();
+					});
+				}
+			});
+		} catch (err) {
+			state.ready = true;
+			state.busy = false;
+			state.error = err && err.message ? err.message : String(err);
+			bump();
+		}
+	}
+
+	async function signInWithGoogle() {
+		if (!auth) {
+			state.error = 'Auth hazir degil.';
+			bump();
+			return;
+		}
+		state.busy = true;
+		state.error = '';
+		bump();
+		const provider = new firebase.auth.GoogleAuthProvider();
+		provider.setCustomParameters({ prompt: 'select_account' });
+
+		if (auth.currentUser && auth.currentUser.isAnonymous) {
+			try {
+				const res = await auth.currentUser.linkWithPopup(provider);
+				state.justSignedInGoogle = true;
+				if (res && res.user) {
+					await syncUser(res.user, true);
+				} else {
+					state.busy = false;
+					bump();
+				}
+			} catch (err) {
+				const code = err && err.code ? err.code : '';
+				if (code === 'auth/credential-already-in-use') {
+					try {
+						const res2 = err.credential
+							? await auth.signInWithCredential(err.credential)
+							: await auth.signInWithPopup(provider);
+						state.justSignedInGoogle = true;
+						if (res2 && res2.user) {
+							await syncUser(res2.user, true);
+						} else {
+							state.busy = false;
+							bump();
+						}
+					} catch (err2) {
+						const code2 = err2 && err2.code ? err2.code : '';
+						if (isPopupBlocked(code2)) {
+							auth.signInWithRedirect(provider).catch(function (e) {
+								state.error = e && e.message ? e.message : String(e);
+								state.busy = false;
+								bump();
+							});
+						} else if (isPopupCancel(code2)) {
+							state.busy = false;
+							bump();
+						} else {
+							state.error = err2 && err2.message ? err2.message : String(err2);
+							state.busy = false;
+							bump();
+						}
+					}
+				} else if (isPopupBlocked(code)) {
+					auth.signInWithRedirect(provider).catch(function (e) {
+						state.error = e && e.message ? e.message : String(e);
+						state.busy = false;
+						bump();
+					});
+				} else if (isPopupCancel(code)) {
+					state.busy = false;
+					bump();
+				} else {
+					state.error = err && err.message ? err.message : String(err);
+					state.busy = false;
+					bump();
+				}
+			}
+		} else {
+			try {
+				const res = await auth.signInWithPopup(provider);
+				state.justSignedInGoogle = true;
+				if (res && res.user) {
+					await syncUser(res.user, true);
+				} else {
+					state.busy = false;
+					bump();
+				}
+			} catch (err) {
+				const code = err && err.code ? err.code : '';
+				if (isPopupBlocked(code)) {
+					auth.signInWithRedirect(provider).catch(function (e) {
+						state.error = e && e.message ? e.message : String(e);
+						state.busy = false;
+						bump();
+					});
+				} else if (isPopupCancel(code)) {
+					state.busy = false;
+					bump();
+				} else {
+					state.error = err && err.message ? err.message : String(err);
+					state.busy = false;
+					bump();
+				}
+			}
+		}
+	}
+
+	async function signOut() {
+		if (!auth) {
+			return;
+		}
+		state.busy = true;
+		state.justSignedInGoogle = false;
+		state.error = '';
+		bump();
+		try {
+			await auth.signOut();
+		} catch (err) {
+			state.busy = false;
+			state.error = err && err.message ? err.message : String(err);
+			bump();
+		}
+	}
+
+	async function refreshToken() {
+		if (auth && auth.currentUser) {
+			try {
+				state.idToken = await auth.currentUser.getIdToken(true);
+				bump();
+			} catch (err) {
+				state.error = err && err.message ? err.message : String(err);
+				bump();
+			}
+		}
+	}
+
+	function consumeJustSignedInGoogle() {
+		const v = state.justSignedInGoogle;
+		state.justSignedInGoogle = false;
+		return v;
+	}
+
+	function getStateJson() {
+		return JSON.stringify(state);
+	}
+
+	window.pinsetAuth = {
+		init: init,
+		signInWithGoogle: signInWithGoogle,
+		signOut: signOut,
+		refreshToken: refreshToken,
+		consumeJustSignedInGoogle: consumeJustSignedInGoogle,
+		getStateJson: getStateJson,
+	};
+}());
+
+(function () {
+	const contexts = [];
+	let pausedByBg = false;
+
+	function wrapAudioContext(name) {
+		const NativeCtx = window[name];
+		if (typeof NativeCtx !== 'function' || NativeCtx.__pinsetWrapped) {
+			return;
+		}
+		function TrackedAudioContext() {
+			const ctx = Reflect.construct(NativeCtx, arguments, NativeCtx);
+			contexts.push(ctx);
+			return ctx;
+		}
+		TrackedAudioContext.prototype = NativeCtx.prototype;
+		Object.setPrototypeOf(TrackedAudioContext, NativeCtx);
+		TrackedAudioContext.__pinsetWrapped = true;
+		window[name] = TrackedAudioContext;
+	}
+
+	wrapAudioContext('AudioContext');
+	wrapAudioContext('webkitAudioContext');
+
+	function suspendAll() {
+		pausedByBg = true;
+		for (let i = contexts.length - 1; i >= 0; i -= 1) {
+			const ctx = contexts[i];
+			if (!ctx || ctx.state === 'closed') {
+				contexts.splice(i, 1);
+				continue;
+			}
+			if (ctx.state === 'running' && typeof ctx.suspend === 'function') {
+				ctx.suspend().catch(function () {});
+			}
+		}
+	}
+
+	function resumeAll() {
+		if (document.hidden) {
+			return;
+		}
+		pausedByBg = false;
+		for (let i = contexts.length - 1; i >= 0; i -= 1) {
+			const ctx = contexts[i];
+			if (!ctx || ctx.state === 'closed') {
+				contexts.splice(i, 1);
+				continue;
+			}
+			if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+				ctx.resume().catch(function () {});
+			}
+		}
+	}
+
+	document.addEventListener('visibilitychange', function () {
+		if (document.hidden) {
+			suspendAll();
+		} else {
+			resumeAll();
+		}
+	});
+	window.addEventListener('pagehide', suspendAll);
+	window.addEventListener('pageshow', resumeAll);
+	window.addEventListener('blur', function () {
+		if (document.hidden) {
+			suspendAll();
+		}
+	});
+	window.addEventListener('focus', resumeAll);
+	function resumeOnGesture() {
+		if (pausedByBg && !document.hidden) {
+			resumeAll();
+		}
+	}
+	window.addEventListener('pointerdown', resumeOnGesture, { passive: true });
+	window.addEventListener('touchstart', resumeOnGesture, { passive: true });
+	window.addEventListener('keydown', resumeOnGesture, { passive: true });
+}());
+		</script>
 		<script src="index.js"></script>
 		<script>
-const PINSET_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":71359684,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const PINSET_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":71381524,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const PINSET_THREADS = false;
 const engine = new Engine(PINSET_CONFIG);
 

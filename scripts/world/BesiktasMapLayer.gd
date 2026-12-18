@@ -30,6 +30,37 @@ const ROUTE_ACTIVE_GOLD := Color(1.0, 0.86, 0.24, 0.98)
 const ROUTE_ACTIVE_NIGHT := Color(1.0, 0.94, 0.40, 1.0)
 const ROUTE_RETURN_GOLD := Color(0.98, 0.82, 0.38, 0.78)
 const RIFKI_TRUCK_TARGET_WIDTH := 80.0
+const SUDE_SALES_LINES := {
+	"ihlamurdere": [
+		"Ihlamurdere yokuşunu bu sepetle çıktım abi, bir çay + iki kilo anlaşalım!",
+		"Abla taptaze sabah kesimi, halin buzhanede beklemiş mantarına benzemez!",
+	],
+	"koyici": [
+		"Abi bu istiridyeyi tereyağında çevir, bütün Çarşı kokusuna gelir!",
+		"Köyiçi esnafı kıymet bilir; bugün 2 kilo bırakıyorum, yarın 5 kilo yaz!",
+		"Abi 'düşünelim' deme, iki sokak ötedeki lokanta hepsini kapatıyor!",
+	],
+	"akaretler": [
+		"Şefim tadımlık şapka getirdim, menüye koymazsan yarın yine kapındayım!",
+		"Akaretler'de gurme tabak bizden sorulur, bu kasayı kaçırma şefim!",
+	],
+	"meydan_iskele": [
+		"Vapur düdüğü çalmadan kasaları teslim etmem lazım, sıcak sıcak taze hasat!",
+		"İskele önü kalabalık, akşama kadar bir tek şapka kalmaz tezgahta!",
+	],
+	"ortakoy": [
+		"Ortaköy sahilde kumpirin yanına gurme mantar yakışır, dene de gör!",
+	],
+	"fulya_hal": [
+		"Kral Rıfkı kamyonu çekmeden taze kasayı içeri alalım, şefler bekliyor!",
+		"Sude geldi, kasa geldi! Beşiktaş'ın en taze şapkaları kapında!",
+	],
+}
+const SUDE_GENERAL_LINES: Array[String] = [
+	"Kral Rıfkı kamyonu çekmeden taze kasayı içeri alalım, şefler bekliyor!",
+	"Sude geldi, kasa geldi! Beşiktaş'ın en taze şapkaları kapında!",
+	"Sabah kesimi şapkalar sepetimde; bir kilo deneyen ertesi gün beş istiyor!",
+]
 
 @onready var fog_root: Node2D = $FogPolygons
 @onready var roads_root: Node2D = $RoadsLayer
@@ -48,6 +79,7 @@ var astar_full := AStar2D.new()
 var _map_size: Vector2 = DEFAULT_MAP_SIZE
 var _node_positions: Dictionary = {} # node_id: int -> Vector2
 var _node_districts: Dictionary = {} # node_id: int -> String
+var _node_buildings: Dictionary = {} # node_id: int -> String
 var _node_markers: Dictionary = {} # node_id: int -> Polygon2D
 var _edges_data: Array = []
 var _edge_lines: Array[Dictionary] = []
@@ -80,9 +112,16 @@ var _courier_delivering: bool = false
 var _courier_target_district: String = ""
 var _courier_target_payout: int = 0
 var _courier_label_text: String = ""
-var _courier_idle_wait: float = 2.0
+var _courier_idle_wait: float = 1.0
+var _courier_tour_target_node: int = -1
 var _courier_tag_panel: PanelContainer = null
 var _courier_tag_label: Label = null
+var _sude_bubble_panel: PanelContainer = null
+var _sude_bubble_label: Label = null
+var _sude_hit_btn: Button = null
+var _sude_bubble_timer: float = 0.0
+var _sude_bubble_tween: Tween = null
+var _last_sude_line: String = ""
 var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
@@ -98,6 +137,8 @@ func _ready() -> void:
 	EventBus.district_unlocked.connect(_on_district_unlocked)
 	EventBus.courier_dispatched.connect(_on_courier_dispatched)
 	EventBus.time_period_changed.connect(_on_time_period_changed)
+	if EventBus.has_signal("world_view_toggled"):
+		EventBus.world_view_toggled.connect(_on_world_view_toggled)
 	if EventBus.has_signal("company_founded_changed"):
 		EventBus.company_founded_changed.connect(_on_company_founded_changed)
 
@@ -119,6 +160,14 @@ func _on_time_period_changed(period_id: String, _label_tr: String) -> void:
 			active_route_line.default_color = ROUTE_ACTIVE_NIGHT if _is_night_period() else ROUTE_ACTIVE_GOLD
 		elif _courier_returning:
 			active_route_line.default_color = ROUTE_RETURN_GOLD
+
+func _on_world_view_toggled(is_besiktas_map: bool) -> void:
+	if not is_besiktas_map:
+		_hide_sude_sales_bubble(true)
+		if is_instance_valid(_courier_tag_panel):
+			_courier_tag_panel.visible = false
+		if is_instance_valid(_sude_hit_btn):
+			_sude_hit_btn.visible = false
 
 func _on_company_founded_changed(_is_founded: bool) -> void:
 	_sync_rifki_truck_mode()
@@ -184,6 +233,16 @@ func _clear_overlay_ui() -> void:
 		_courier_tag_panel.queue_free()
 	_courier_tag_panel = null
 	_courier_tag_label = null
+	if _sude_bubble_tween != null and _sude_bubble_tween.is_valid():
+		_sude_bubble_tween.kill()
+	_sude_bubble_tween = null
+	if is_instance_valid(_sude_bubble_panel):
+		_sude_bubble_panel.queue_free()
+	_sude_bubble_panel = null
+	_sude_bubble_label = null
+	if is_instance_valid(_sude_hit_btn):
+		_sude_hit_btn.queue_free()
+	_sude_hit_btn = null
 
 func _build_map() -> void:
 	for tw in _district_tweens.values():
@@ -205,6 +264,7 @@ func _build_map() -> void:
 	_district_label_pct.clear()
 	_node_positions.clear()
 	_node_districts.clear()
+	_node_buildings.clear()
 	_node_markers.clear()
 	_edge_lines.clear()
 	astar.clear()
@@ -269,8 +329,10 @@ func _build_map() -> void:
 		var nid: int = int(n.get("id", 0))
 		var npos: Vector2 = _pct_to_world(float(n.get("x_pct", 50.0)), float(n.get("y_pct", 50.0)))
 		var ndist: String = String(n.get("district", "ihlamurdere"))
+		var nbuilding: String = String(n.get("building", ""))
 		_node_positions[nid] = npos
 		_node_districts[nid] = ndist
+		_node_buildings[nid] = nbuilding
 		astar.add_point(nid, npos)
 		astar_full.add_point(nid, npos)
 
@@ -310,7 +372,7 @@ func _build_map() -> void:
 	# 3. Kral Rıfkı Eski Hal Kamyonu (Node 16 Fulya Toptan Hal civarı)
 	_setup_rifki_truck_patrol()
 
-	# 4. Sude Kurye Ekran-Uzayı Etiketi (1.0x CanvasLayer, sıfır bulanıklık)
+	# 4. Sude Kurye Ekran-Uzayı Etiketi & Satış Konuşma Balonu (1.0x CanvasLayer, sıfır bulanıklık)
 	if _ui_parent != null:
 		_courier_tag_panel = PanelContainer.new()
 		_courier_tag_panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -323,6 +385,30 @@ func _build_map() -> void:
 		_courier_tag_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_courier_tag_panel.add_child(_courier_tag_label)
 		_ui_parent.add_child(_courier_tag_panel)
+
+		_sude_bubble_panel = PanelContainer.new()
+		_sude_bubble_panel.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_sude_bubble_panel.theme_type_variation = &"ParchmentCard"
+		_sude_bubble_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_sude_bubble_panel.custom_minimum_size = Vector2(220.0, 0.0)
+		_sude_bubble_panel.visible = false
+		_sude_bubble_label = Label.new()
+		_sude_bubble_label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_sude_bubble_label.theme_type_variation = &"InkBoldLabel"
+		_sude_bubble_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_sude_bubble_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_sude_bubble_label.custom_minimum_size = Vector2(204.0, 0.0)
+		_sude_bubble_panel.add_child(_sude_bubble_label)
+		_ui_parent.add_child(_sude_bubble_panel)
+
+		_sude_hit_btn = Button.new()
+		_sude_hit_btn.flat = true
+		_sude_hit_btn.focus_mode = Control.FOCUS_NONE
+		_sude_hit_btn.mouse_filter = Control.MOUSE_FILTER_STOP
+		_sude_hit_btn.custom_minimum_size = Vector2(56.0, 64.0)
+		_sude_hit_btn.tooltip_text = "Sude ile konuş"
+		_sude_hit_btn.pressed.connect(_on_sude_clicked)
+		_ui_parent.add_child(_sude_hit_btn)
 
 	# Sude'yi Evimiz (node 0) noktasına yerleştir
 	_courier_node_id = 0
@@ -531,6 +617,8 @@ func dispatch_courier_to_district(dist_id: String, label_tr: String = "", payout
 	_courier_idx = 0
 	_courier_delivering = true
 	_courier_returning = false
+	_courier_tour_target_node = -1
+	_hide_sude_sales_bubble(true)
 	_courier_target_district = dist_id
 	_courier_target_payout = payout_tl
 	var d_short: String = _short_district_name(dist_id, dist_id)
@@ -569,6 +657,14 @@ func _find_nearest_unlocked_node(pos: Vector2) -> int:
 
 func _process(delta: float) -> void:
 	_sync_overlay_positions()
+	if not is_visible_in_tree():
+		if _sude_bubble_timer > 0.0 or (is_instance_valid(_sude_bubble_panel) and _sude_bubble_panel.visible):
+			_hide_sude_sales_bubble(true)
+		return
+	if _sude_bubble_timer > 0.0:
+		_sude_bubble_timer -= delta
+		if _sude_bubble_timer <= 0.0:
+			_hide_sude_sales_bubble(false)
 	var dt: float = delta * maxf(0.5, GameState.game_speed)
 	_step_rifki_truck(dt)
 
@@ -669,26 +765,104 @@ func _finish_courier_leg() -> void:
 			_courier_tag_panel.visible = false
 		_courier_idle_wait = 3.0
 	else:
-		_courier_idle_wait = _rng.randf_range(2.2, 4.5)
+		_courier_idle_wait = 3.5
+		var arrived_nid: int = _courier_tour_target_node if _courier_tour_target_node >= 0 else _find_nearest_unlocked_node(courier_root.position)
+		_courier_node_id = arrived_nid
+		_courier_tour_target_node = -1
+		var dist_id: String = String(_node_districts.get(arrived_nid, "ihlamurdere"))
+		_show_sude_sales_bubble(dist_id)
 
 func _pick_idle_street_stroll() -> void:
-	var open_nodes: Array[int] = []
+	var from_id: int = _find_nearest_unlocked_node(courier_root.position)
+	var shop_nodes: Array[int] = []
+	var fallback_nodes: Array[int] = []
 	for nid in _node_positions.keys():
-		if not astar.is_point_disabled(nid):
-			open_nodes.append(nid)
-	if open_nodes.size() < 2:
+		if astar.is_point_disabled(nid) or nid == from_id:
+			continue
+		fallback_nodes.append(nid)
+		var bldg: String = String(_node_buildings.get(nid, ""))
+		if bldg != "" or nid == 3 or nid == 8:
+			shop_nodes.append(nid)
+	var pool: Array[int] = shop_nodes if not shop_nodes.is_empty() else fallback_nodes
+	if pool.is_empty():
 		_courier_idle_wait = 3.0
 		return
-	var from_id: int = _find_nearest_unlocked_node(courier_root.position)
-	var to_id: int = open_nodes[_rng.randi_range(0, open_nodes.size() - 1)]
-	if to_id == from_id:
+	var to_id: int = pool[_rng.randi_range(0, pool.size() - 1)]
+	var pts: PackedVector2Array = astar.get_point_path(from_id, to_id)
+	if pts.size() < 2:
 		_courier_idle_wait = 2.0
 		return
-	var pts: PackedVector2Array = astar.get_point_path(from_id, to_id)
+	_courier_tour_target_node = to_id
 	_courier_path.clear()
 	for p in pts:
 		_courier_path.append(p)
 	_courier_idx = 0
+	courier_basket.visible = true
+	_hide_sude_sales_bubble(false)
+
+func _on_sude_clicked() -> void:
+	if _drag_guard.is_valid() and bool(_drag_guard.call()):
+		return
+	if _courier_delivering or _courier_returning:
+		return
+	var nid: int = _find_nearest_unlocked_node(courier_root.position)
+	var dist_id: String = String(_node_districts.get(nid, "ihlamurdere"))
+	_show_sude_sales_bubble(dist_id)
+
+func _pick_sales_line(dist_id: String) -> String:
+	var pool: Array[String] = []
+	for s in SUDE_SALES_LINES.get(dist_id, []):
+		pool.append(String(s))
+	if pool.is_empty():
+		pool = SUDE_GENERAL_LINES.duplicate()
+	else:
+		# Arada genel komik esnaf replikleriyle çeşitlendir
+		for g in SUDE_GENERAL_LINES:
+			if _rng.randf() < 0.35:
+				pool.append(g)
+	if pool.size() > 1 and _last_sude_line != "":
+		pool.erase(_last_sude_line)
+	var chosen: String = pool[_rng.randi_range(0, pool.size() - 1)]
+	_last_sude_line = chosen
+	return chosen
+
+func _show_sude_sales_bubble(dist_id: String) -> void:
+	if not is_visible_in_tree() or _courier_delivering or _courier_returning:
+		return
+	if not is_instance_valid(_sude_bubble_panel) or not is_instance_valid(_sude_bubble_label):
+		return
+	if _sude_bubble_tween != null and _sude_bubble_tween.is_valid():
+		_sude_bubble_tween.kill()
+	_sude_bubble_label.text = _pick_sales_line(dist_id)
+	var vp_x: float = get_viewport_rect().size.x
+	var max_lbl_w: float = clampf(vp_x - 48.0, 180.0, 264.0)
+	_sude_bubble_label.custom_minimum_size = Vector2(max_lbl_w, 0.0)
+	_sude_bubble_panel.custom_minimum_size = Vector2(max_lbl_w + 16.0, 0.0)
+	_sude_bubble_panel.reset_size()
+	_sude_bubble_panel.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	_sude_bubble_panel.visible = true
+	_sude_bubble_timer = 3.4
+	_sync_overlay_positions()
+
+func _hide_sude_sales_bubble(immediate: bool = false) -> void:
+	_sude_bubble_timer = 0.0
+	if _sude_bubble_tween != null and _sude_bubble_tween.is_valid():
+		_sude_bubble_tween.kill()
+		_sude_bubble_tween = null
+	if not is_instance_valid(_sude_bubble_panel):
+		return
+	if immediate or not _sude_bubble_panel.visible:
+		_sude_bubble_panel.visible = false
+		_sude_bubble_panel.modulate = Color.WHITE
+		return
+	_sude_bubble_tween = create_tween()
+	_sude_bubble_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_sude_bubble_tween.tween_property(_sude_bubble_panel, "modulate:a", 0.0, 0.25)
+	_sude_bubble_tween.tween_callback(func():
+		if is_instance_valid(_sude_bubble_panel):
+			_sude_bubble_panel.visible = false
+			_sude_bubble_panel.modulate = Color.WHITE
+	)
 
 func _sync_overlay_positions() -> void:
 	var vis: bool = is_visible_in_tree()
@@ -740,6 +914,36 @@ func _sync_overlay_positions() -> void:
 						ty = pr.position.y - tsz.y - 8.0
 					tag_rect = Rect2(Vector2(tx, ty), tsz)
 			_courier_tag_panel.position = Vector2(roundf(tx), roundf(ty))
+
+	if is_instance_valid(_sude_hit_btn):
+		var show_hit: bool = vis and not (_courier_delivering or _courier_returning)
+		_sude_hit_btn.visible = show_hit
+		if show_hit:
+			var cspos2: Vector2 = xf * courier_root.global_position
+			_sude_hit_btn.position = Vector2(roundf(cspos2.x - 28.0), roundf(cspos2.y - 54.0))
+
+	if is_instance_valid(_sude_bubble_panel):
+		var show_bubble: bool = vis and _sude_bubble_panel.visible and not (_courier_delivering or _courier_returning)
+		if not show_bubble:
+			if not vis or _courier_delivering or _courier_returning:
+				_sude_bubble_panel.visible = false
+		else:
+			var cspos3: Vector2 = xf * courier_root.global_position
+			var bsz: Vector2 = _sude_bubble_panel.get_combined_minimum_size()
+			bsz.x = maxf(bsz.x, _sude_bubble_panel.size.x)
+			bsz.y = maxf(bsz.y, _sude_bubble_panel.size.y)
+			var bx: float = clampf(cspos3.x - bsz.x * 0.5, 8.0, maxf(8.0, vp.x - bsz.x - 8.0))
+			var by: float = clampf(cspos3.y - bsz.y - 58.0, top_safe, maxf(top_safe, vp.y - bsz.y - bottom_safe))
+			var b_rect := Rect2(Vector2(bx, by), bsz)
+			for pr in pin_rects:
+				if b_rect.intersects(pr.grow(4.0)):
+					var below_y2: float = pr.end.y + 8.0
+					if below_y2 + bsz.y <= vp.y - bottom_safe:
+						by = below_y2
+					elif pr.position.y - bsz.y - 8.0 >= top_safe:
+						by = pr.position.y - bsz.y - 8.0
+					b_rect = Rect2(Vector2(bx, by), bsz)
+			_sude_bubble_panel.position = Vector2(roundf(bx), roundf(by))
 
 func _short_district_name(did: String, full_name: String) -> String:
 	match did:

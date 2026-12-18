@@ -102,7 +102,7 @@ func _ready() -> void:
 	EventBus.world_view_toggled.connect(func(is_map: bool):
 		_is_map_view = is_map
 		if is_instance_valid(room_bar_center):
-			room_bar_center.visible = not is_map
+			room_bar_center.visible = false
 		hide_partner_bubble()
 		close_all_modals()
 	)
@@ -118,21 +118,12 @@ func _ready() -> void:
 		_spawn_web_test_pill()
 
 func _build_room_bar() -> void:
-	for c in room_bar_hbox.get_children():
-		c.queue_free()
+	if is_instance_valid(room_bar_hbox):
+		for c in room_bar_hbox.get_children():
+			c.queue_free()
 	_room_buttons.clear()
-	var btns: Array[Button] = []
-	for rd in ROOM_STRIP_DEFS:
-		var rid: String = String(rd["id"])
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(96.0, 38.0)
-		b.pressed.connect(func(): _on_room_btn_pressed(rid))
-		room_bar_hbox.add_child(b)
-		_room_buttons[rid] = b
-		btns.append(b)
-	for i in range(btns.size()):
-		btns[i].focus_neighbor_left = btns[(i - 1 + btns.size()) % btns.size()].get_path()
-		btns[i].focus_neighbor_right = btns[(i + 1) % btns.size()].get_path()
+	if is_instance_valid(room_bar_center):
+		room_bar_center.visible = false
 	refresh_room_bar()
 
 func _on_room_changed(room_id: String) -> void:
