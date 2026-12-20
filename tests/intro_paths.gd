@@ -25,11 +25,28 @@ func run():
 	await scene_changed
 	check(current_scene.scene_file_path == INTRO,"direct_launch")
 	var intro = current_scene
+	check(intro.explore_world_btn!=null and intro.explore_world_btn.is_visible_in_tree(),"intro_explore_visible")
+	intro.explore_world_btn.pressed.emit()
+	await process_frame
+	await process_frame
+	var tour = intro._tour_overlay
+	var vp = root.get_visible_rect().size
+	check(tour!=null and tour.is_open and tour.current_stop==0,"tour_open_from_intro")
+	check(tour.size.x>=vp.x-2.0 and tour.size.y>=vp.y-2.0 and tour.global_position.length()<=2.0,"tour_fullscreen")
+	check(not tour._auto_play,"tour_auto_off_in_test")
+	tour.go_to_stop(1)
+	check(tour.current_stop==1,"tour_advance")
+	tour.go_to_stop(7)
+	check(tour.current_stop==7,"tour_last_stop")
+	tour.close_tour()
+	check(not tour.is_open and intro._scene_idx==0,"tour_close_preserves_intro")
 	intro.skip_btn.pressed.emit()
 	check(not intro._transitioning,"mandatory_no_skip")
 	intro.next_btn.pressed.emit()
 	intro.next_btn.pressed.emit()
 	check(intro._scene_idx==0 and intro.dialogue_text.visible_ratio==1.0,"double_press")
+	check(intro._speaking_bars!=null and intro._speaking_bars.get_child_count()==3,"speaking_bars_sibling")
+	check(intro.hint_label.text=="Devam etmek için dokun","hint_after_finish")
 	while Time.get_ticks_msec()-intro._last_press<260:
 		await process_frame
 	intro.next_btn.pressed.emit()
@@ -82,7 +99,20 @@ func run():
 	await scene_changed
 	for i in 3: await process_frame
 	check(current_scene.scene_file_path==TITLE and not gs.needs_intro(),"once")
+	check(current_scene.explore_world_btn!=null and current_scene.explore_world_btn.is_visible_in_tree(),"title_explore_visible")
+	current_scene.explore_world_btn.pressed.emit()
+	await process_frame
+	await process_frame
+	var title_tour = current_scene._tour_overlay
+	var tvp = root.get_visible_rect().size
+	check(title_tour.is_open and title_tour.current_stop==0,"title_tour_open")
+	check(title_tour.size.x>=tvp.x-2.0 and title_tour.size.y>=tvp.y-2.0 and title_tour.global_position.length()<=2.0,"title_tour_fullscreen")
+	title_tour.go_to_stop(1)
+	check(title_tour.current_stop==1,"title_tour_next")
+	title_tour.close_tour()
+	check(not title_tour.is_open,"title_tour_close")
 	current_scene.new_game_btn.pressed.emit()
+	check(not current_scene.explore_world_btn.visible,"title_explore_hidden_on_reset")
 	current_scene.new_game_btn.pressed.emit()
 	check(gs.cash==3827,"prevent_accidental_reset")
 	current_scene.intro_btn.pressed.emit()
@@ -93,8 +123,9 @@ func run():
 	change_scene_to_file(TITLE)
 	await scene_changed
 	current_scene.new_game_btn.pressed.emit()
-	await create_timer(0.65).timeout
-	current_scene.new_game_btn.pressed.emit()
+	await create_timer(5.0).timeout
+	check(current_scene._reset_armed,"confirmation_stays_visible")
+	current_scene.intro_btn.pressed.emit()
 	await scene_changed
 	check(current_scene.scene_file_path==INTRO and current_scene._scene_idx==0 and not current_scene.skip_btn.visible,"new_game")
 	print("CHECK_END ",failures)

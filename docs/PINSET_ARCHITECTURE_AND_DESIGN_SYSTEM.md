@@ -1,6 +1,6 @@
 # PİNSET: Mushroom Empire — Mimari, Piksel Tema & Tasarım Sistemi Kılavuzu
 
-[Devir dizini](README.md) · [Oyun rehberi](PINSET_V1_5.md) · [Test ve yayın](TEST_VE_YAYIN.md)
+[Devir dizini](README.md) · [Oyun rehberi](PINSET_V1_5.md) · [Test ve yayın](TEST_VE_YAYIN.md) · [Web+Mobil UX Standardı](PINSET_WEB_MOBIL_UX_STANDARDI.md) · [Hosting & Benchmark](SWARM_ARASTIRMA_VE_HOSTING.md)
 
 Bu kılavuz v1.5 çalışma kopyasında doğrulanan davranışlarla tasarım hedeflerini ayırır. Eski kural metinlerindeki “Ekip” oyuncuya “Karakterler” olarak görünür. Kodda kimliği `team` olarak kalır. Raflara ana erişim sahnedeki tek Raflar düğmesidir. Yeni bir bileşen yazmadan önce tema ve mevcut çekmeceleri kontrol et.
 
@@ -11,7 +11,7 @@ Bu kılavuz v1.5 çalışma kopyasında doğrulanan davranışlarla tasarım hed
 | Öğe | Gerçek Yol / Değer | Açıklama |
 | :--- | :--- | :--- |
 | **Oyun Adı & Alt Başlık** | `PINSET — Mushroom Empire` | Başlık ekranı (`scenes/TitleScreen.tscn`) ve Web `<title>` |
-| **İmza / Sürüm** | `Pinset by Can Matik v1.5.0` | `TitleScreen`, `SettingsModal` ve `web/pinset_shell.html` alt bilgisi |
+| **İmza / Sürüm** | `Pinset by Can Matik v1.5.3` | `project.godot`, `TitleScreen`, `SettingsModal` ve `web/pinset_shell.html` alt bilgisi |
 | **Uygulama İkonu** | `icon.png` (512×512 RGBA) | Saf mantar temalı şeffaf köşeli piksel ikon (`project.godot` -> `config/icon`) |
 | **Açılış Splash Görseli** | `assets/ui/pinset_boot_splash.png` (800×600) | `#24170E` zeminli (`Color(0.141176, 0.090196, 0.054902, 1)`) piksel açılış ekranı |
 | **Sosyal Medya / OG Kapak** | `assets/ui/pinset_thumbnail_og.png` (1200×630) | Web export sırasında `og-image.png` olarak kopyalanır |
@@ -159,3 +159,37 @@ Yerel dosya `user://pinset_save.json`. `GameState.export_save_dict` ile `apply_s
 [Test ve yayın adımları](TEST_VE_YAYIN.md) · [Medya](MEDYA.md) · [Bilinen açıklar](DURUM.md)
 
 Web sürümü doğrulandı. Windows, macOS, Linux/SteamOS, Android ve iOS için dışa aktarma önayarları var. Her biri ayrı çalıştırma, giriş, kayıt ve cihaz testi ister. Steam başarım çağrısı için çalışma anında Steam desteği gerekir. Geliştirici araçları yalnızca hata ayıklama sürümünde F12 ile erişilebilir olmalı.
+
+---
+
+## 8. Güncel UX, Analitik, Sosyal Medya & Referans Dokümanları
+
+Bu bölüm, 2026-12-19 itibarıyla doğrulanan Faz 2 genişletmelerini ve çapraz doküman bağlantılarını özetler.
+
+| Alan | Dosya / Yol | Sözleşme & Özet |
+| :--- | :--- | :--- |
+| **Oyun İçi Analitik Köprüsü** | `scripts/AnalyticsBridge.gd` | `MainHUD` altında node olarak çalışır (`project.godot` değişmez); yalnızca `OS.has_feature("web")` altında `window.pinsetAnalytics.track(name, params)` çağırır (`game_session_start`, `tutorial_step`, `first_shock`, `first_harvest`, `first_sale`, `map_toggle`, `drawer_open`, `facility_upgrade`, `district_unlock`, `company_founded`, `google_signin`). |
+| **Ekran & Oda Geçişleri** | `scripts/Main.gd`, `scripts/world/NeighborhoodView.gd`, `scripts/ui/MainHUD.gd` | Atölye↔Harita (`0.28s` sıcak koyu-ahşap perde + zoom devri), Oda↔Oda (`0.24s`), modal/çekmece (`0.16s`, sıfır blur). `headless` veya `--isolated-test` altında **`0.0s`**. `_refresh_world_visuals()` önce, `atlas.apply_map_view(is_map)` sonra çalışır (`_pending_area` + `play_pixel_transition` kamera takip koruması). |
+| **Sude Harita Dönüş & Sv.2 Oda Öğretimi** | `OnboardingGuide.gd`, `TutorialDirector.gd`, `MainHUD.gd`, `Main.gd` | `EventBus.sude_tour_finished` ve `sude_tour_active` kapanışı (`sude_research` dahil) haritada kalıcı `GoalPill` dönüş şeridi + `MapFloatBtn` (`Atölyeye Dön`, `GreenButton`) vurgusu yakar (`_pending_map_return`). `sude_active` koruması, karanlık katmansız (`alpha = 0.0`) tek seferlik (`4.5s`) dönüş vurgusu, ilk satış tebriği/Sv.1 tekrar döngüsü ve Sv.2 6 adımlık oda öğretimi (`sv2_rooms`, `"Odalar • Tanı"`). `PRACTICE_LIMITS = 1`. |
+| **Kapatma, Fiyat & Dar Mobil** | `Cashbook.gd`, `MarketDrawer.gd`, `SeedWheelPopup.gd`, `WorkshopDrawer.gd`, `BottomDock.gd` | 14 modal/çekmecede tek `>= 48x48` `[×] Kapat` (`tooltip_text = "Kapat (Esc)"`); `MarketDrawer` Sude net TL tahmini; `SeedWheelPopup` buton içi maliyet; `WorkshopDrawer` 3 maddelik taşınma özeti; `BottomDock` `360x740` taşmasız genişlik. |
+| **Web/PWA Kabuğu & UTM** | `web/pinset_shell.html`, `web/loader.js`, `web/sw.js`, `web/manifest.webmanifest`, `scripts/render_site_og.cjs` | `pinset.attribution.v1`, UTM koruyucu kopyalama/`intent://`, 14 gün ertelemeli bloke etmeyen in-app şeridi, SVG görsel A2HS rehberi (iOS `<26`/`26+`, Android `⋮`), `window.pinsetAnalytics` (`G-0SJPHFD1Z8`), `sw.js` `cdn.pinsetmantar.com` allowlist'i (`*.r2.dev` yasak), kurumsal vs `/game/` OG ve mobil paylaşım ikonları `v4` (`6b270d1699d64a2bd085b9da`), sıfır görünür `"Godot"`. |
+| **Site, Social Studio MUI v9 & Backend** | `site/`, `web/admin/`, `web/admin/social-studio/`, `docker/postiz/`, `scripts/social-cli.mjs`, `scripts/upload_social_r2.mjs`, `netlify/functions/` (`pinset-social`, `pinset-social-oauth`, `pinset-open`, `pinset-feed`), `_lib/social.mjs`, `netlify/database/migrations/202612190005_social/migration.sql` | React 19 + Vite 8 + MUI v9 (`@mui/material` `^9.6.0`, `@mui/x-data-grid` `^9.20.0`) tabanlı **Social Studio** (`web/admin/studio-app.js`/`studio-app.css` ve `builds/web/publish/admin/`), `web/admin/panel.js` (`Persistence.LOCAL`), doğrudan OAuth (IG/YT/TikTok), Postiz köprüsü (`docker/postiz/`), akıllı dedupe/merge + çift yayın koruması (`skipped_all` / `force_republish`), IG insights (`instagram_manage_insights`), API öncelikli YouTube markalama (`setup_youtube_branding`) ve R2 katalog eşitlemesi. `pinset-open` `<= 512B`, `'site'` + opsiyonel `campaign`/`medium`. |
+| **Samimi Sosyal Avatar & Canlı Yayın Parity** | `brand/02-sosyal-medya-logo/`, [DURUM.md](DURUM.md) | Ultra-HD 4K marka kiti (`brand/README.md`: `01-kurumsal-logo`, `02-sosyal-medya-logo`, `03-oyun-logo`, `04-karakter-varyantlari`). **Onaylı `@pinset.mantar` sosyal medya logosu: `Aday 02 — Balkon Tabela` (`pinset-sosyal-rozet.{svg,png,webp}` / `pinset-sosyal-profil-1024.png`).** Gerçek hesaplar: [Instagram](https://www.instagram.com/pinset.mantar/), [TikTok](https://www.tiktok.com/@pinset.mantar), [YouTube](https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg). 20 Aralık 2026 itibarıyla **7/7 Instagram Reels ↔ YouTube Shorts** canlı eşitliği aktif (`ns06-viral-pov-besiktas` hazır/yayımlanmadı). TikTok Sandbox (`non_sandbox_target` + alan adı doğrulama) bekliyor; Meta Ads durumu [DURUM.md](DURUM.md) içinde. |
+
+### Gerçek Hayat Durumu ve Oyun Videosu Kadro Kuralı
+
+- **Gerçek durum:** Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu, **Raisa Kalkay** (Yüksek Ziraat Mühendisi, [eğitmen profili](https://www.anadoluegitimakademisi.com/egitmen/raisa-kalkay)) ile 1 yıllık mantar yetiştiriciliği eğitimini tamamladı ve Beşiktaş çevresinde tesis için yer bakıyor. Henüz misel denemesi, raf veya hasat yoktur; site, sosyal içerik ve video metinlerinde kendi üretimi varmış gibi iddia kurulmaz.
+- **Oyun videosu kuralı:** Oyunla ilgili tüm videolarda (`AD01`, `NS01–NS06`, `REK01`, `REK02`) daima "4 arkadaş" (Can, Doğa, Doğaç, Sude) + Raisa Hoca denir; Doğa Arda mevcut piksel varyantlarıyla doğal ekip üyesidir. Gerçek dünya kesitleri yalnızca eğitim, tesis arayışı ve Beşiktaş sokaklarıdır.
+- **Tek kaynak rehberler:** [Karakter Profil & Ses Rehberi](KARAKTER_PROFIL_VE_SES_REHBERI.md), [Instagram Mini Dizi Senaryoları](INSTAGRAM_MINI_DIZI_SENARYOLARI.md), [YouTube Birlikte Geliştirme Formatı](YOUTUBE_BIRLIKTE_GELISTIRME_FORMATI.md), [Video Tutma Analizi](VIDEO_TUTMA_ANALIZI_VE_NETSHORT_REHBERI.md).
+
+### Referans Raporları (`docs/`)
+- [Güncel Sürüm Durumu, Canlı Yayınlar & 7/7 Kanal Eşitliği](DURUM.md) · [Belge Dizini](README.md)
+- [Web + Mobil Oynanış, Fiyatlandırma & Menü Standardı](PINSET_WEB_MOBIL_UX_STANDARDI.md)
+- [Sosyal Medya Bağlantı Rehberi (OAuth, Postiz, R2)](SOSYAL_MEDYA_BAGLANTI_REHBERI.md)
+- [Referans Repo Benchmark & Godot 4 Web Hosting (R2 Hibrit Plan)](SWARM_ARASTIRMA_VE_HOSTING.md)
+- [Video Fabrikası Mimarisi & Kısa Video Trendleri](PINSET_VIDEO_FABRIKASI_VE_TRENDLER.md)
+- [Samimi Sosyal Medya Logo & Avatar Rehberi](SOSYAL_LOGO_REHBERI.md)
+- [Sosyal Medya İçerik Paketi (4 Hafta / 28 Gönderi)](SOSYAL_MEDYA_ICERIK_PAKETI.md) · `data/social_content_seed.json`
+- [NetShort Tarzı Viral Hook & Reklam Bankası (52 Kanca / 12 Senaryo)](NETSHORT_TARZI_VIRAL_HOOK_VE_REKLAM_BANKASI.md) · `data/netshort_hooks_seed.json`
+- [UI Testi v1.5.3](UI_TESTI_1_5_3.md) · [Pinset Mantar Web](PINSET_MANTAR_WEB.md)
+

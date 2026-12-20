@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /game/aktar/
+
+Sitemap: https://pinsetmantar.com/sitemap.xml

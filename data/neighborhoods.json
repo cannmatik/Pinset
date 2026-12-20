@@ -1,4 +1,10 @@
 {
+  "barbaros": {
+    "title": "Barbaros Bulvarı", "district": "ihlamurdere", "texture": "barbaros.png",
+    "road": [[0,255],[100,210],[221,135],[340,85],[480,24]],
+    "stop": {}, "adeks_door": [221,132],
+    "links": ["meydan_iskele","ihlamurdere","dikilitas"]
+  },
   "atolye_yokusu": {
     "title": "Doğaç & Sude’nin Evi", "district": "ihlamurdere", "texture": "atolye_yokusu.webp",
     "road": [[8,115],[58,139],[117,112],[168,89],[202,124],[268,176],[303,197],[365,166],[436,119],[478,132]],
@@ -9,13 +15,13 @@
     "title": "Can & Doğa’nın Evi", "district": "ihlamurdere", "texture": "dikilitas.webp",
     "road": [[0,106],[55,120],[125,140],[198,182],[250,200],[299,173],[348,116],[405,44],[455,4]],
     "stop": {"1":3.5,"2":1,"6":6,"30":2.2},
-    "links": ["fulya_hal","gayrettepe","ihlamurdere"]
+    "links": ["barbaros","fulya_hal","gayrettepe","ihlamurdere"]
   },
   "ihlamurdere": {
     "title": "Ihlamurdere", "district": "ihlamurdere", "texture": "ihlamurdere.webp",
     "road": [[45,269],[154,223],[217,208],[316,164],[347,138],[354,120],[288,96],[222,59],[182,25]],
     "stop": {"3":1,"31":2.6,"32":4.8,"4":6.8,"34":7.8,"35":7.9,"36":8},
-    "links": ["dikilitas","atolye_yokusu","koyici"]
+    "links": ["barbaros","dikilitas","atolye_yokusu","koyici"]
   },
   "koyici": {
     "title": "Köyiçi • Çarşı", "district": "koyici", "texture": "koyici.png",
@@ -33,7 +39,7 @@
     "title": "Meydan • İskele", "district": "meydan_iskele", "texture": "meydan_iskele.webp",
     "road": [[4,193],[89,191],[134,174],[177,140],[239,118],[317,125],[352,150],[418,132],[474,115]],
     "stop": {"53":1,"54":3,"55":5,"14":7,"56":8},
-    "links": ["akaretler","ciragan"]
+    "links": ["barbaros","akaretler","ciragan"]
   },
   "fulya_hal": {
     "title": "Fulya Hal", "district": "fulya_hal", "texture": "fulya_hal.webp",

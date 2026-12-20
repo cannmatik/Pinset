@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.1.0",
+  "pack": "netshort_viral_hooks_and_ads",
+  "brand": "Pinset Mantar",
+  "tone_note": "4 arkadaş sıfırdan başlıyoruz — kurumsal işletme değil, samimi gerçek hikâye. Sosyal logo (02-sosyal-medya-logo) ile kurumsal (01-kurumsal-logo) ve oyun logosu (03-oyun-logo) ayrıdır; 01-kurumsal-logo yalnızca web başlığı, B2B/fatura/koli için ayrılmıştır.",
+  "profiles_real": [
+    { "platform": "instagram", "handle": "@pinset.mantar", "url": "https://www.instagram.com/pinset.mantar/", "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png" },
+    { "platform": "tiktok", "handle": "@pinset.mantar", "url": "https://www.tiktok.com/@pinset.mantar", "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png" },
+    { "platform": "youtube", "handle": "Pinset Mantar", "url": "https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg", "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png" }
+  ],
+  "game_logo_assets": [
+    "brand/03-oyun-logo/pinset-oyun-ikon.png",
+    "brand/03-oyun-logo/pinset-oyun-salkim-logo.png"
+  ],
+  "site_url": "https://pinsetmantar.com",
+  "game_url": "https://pinsetmantar.com/game/",
+  "updated_at": "2026-12-19",
+  "cast_lock": [
+    "can",
+    "doga",
+    "dogac",
+    "sude",
+    "raisa_hoca",
+    "kral_rifki"
+  ],
+  "methodology": "NetShort / ReelShort / DramaBox dikey çatışma ve cliffhanger yapısı + Meta Reels 3-Hook x 1-Body kreatif testi",
+  "kpi_benchmarks": {
+    "thumbstop_target_pct": 35,
+    "hold_rate_target_pct": 15,
+    "link_ctr_target_pct": 2.0,
+    "play_start_target_pct": 40
+  },
+  "hooks_bank": {
+    "underdog_power_flip": [
+      { "id": "U01", "speaker": "kral_rifki", "text": "İki rafla bana kafa mı tutuyorsunuz? Benim kamyonun mazotu sizin cironuz!" },
+      { "id": "U02", "speaker": "kral_rifki", "text": "Akaretler'de şefler telefonumu açmıyor sanma. Sude, o sepeti yere bırak." },
+      { "id": "U03", "speaker": "kral_rifki", "text": "Sektörün yüzde doksan beşi benim. Beşi de iki balkonlu meraklıya kalsın." },
+      { "id": "U04", "speaker": "doga", "text": "Balkon dar dediler, sığmaz dediler. İki rafı kaydırdık, ilk hafta kasa doldu." },
+      { "id": "U05", "speaker": "sude", "text": "Haldeki komisyoncu güldü, bu küçük kasayla şefe gidilmez dedi. İki saat sonra geri aradı." },
+      { "id": "U06", "speaker": "can", "text": "Kurumsalı bırakıp mantar rafına geçince herkes delirdiğimizi sandı." },
+      { "id": "U07", "speaker": "kral_rifki", "text": "Ben fiyatı kağıda yazmam evladım. Söylerim, pazar ona göre uyanır." },
+      { "id": "U08", "speaker": "raisa_hoca", "text": "Dört öğrenci, kırık bir balkon, sıfır toptancı desteği. İlk hasatta hepsi sustu." },
+      { "id": "U09", "speaker": "sude", "text": "Kral Rıfkı fiyatı kırdığı gün, biz Akaretler şefinin kapısını taze hasatla çaldık." },
+      { "id": "U10", "speaker": "dogac", "text": "Büyük kamyonlar kolay. Asıl mesele tek bir kavanozu tertemiz büyütmek." },
+      { "id": "U11", "speaker": "doga", "text": "İlk hasadımızı tarttığımızda bize gülen toptancının yüzünü görmeliydin." },
+      { "id": "U12", "speaker": "kral_rifki", "text": "Bu mahallede benim iznim olmadan tek bir istiridye bile satılmaz!" }
+    ],
+    "cliffhanger_mystery": [
+      { "id": "M01", "speaker": "sude", "text": "Fulya Hal'den gelen 13. kasanın kapağını açınca hepimiz donup kaldık." },
+      { "id": "M02", "speaker": "can", "text": "Gece 03:12'de odanın kapısı açılmadan nem uyarısı düştü. Kim içeri girdi?" },
+      { "id": "M03", "speaker": "dogac", "text": "Beş kavanoz bembeyazdı. Altıncı kavanozun altında kimin notu vardı?" },
+      { "id": "M04", "speaker": "doga", "text": "Sabah sayımında bir kasa eksik çıktı. Kasayı Kral Rıfkı'nın şoförü mü aldı?" },
+      { "id": "M05", "speaker": "raisa_hoca", "text": "Defterin son sayfası yırtılmış. İlk hasadın sırrı orada yazıyordu." },
+      { "id": "M06", "speaker": "can", "text": "Klima tam şefin siparişi öncesi durdu. Bu arıza tesadüf mü?" },
+      { "id": "M07", "speaker": "sude", "text": "Sepetin dibine bırakılan sarı zarfta tek bir cümle vardı: Bu fiyatı düşürün." },
+      { "id": "M08", "speaker": "dogac", "text": "Beyazlığı gören herkes misel sandı. Raisa Hoca büyüteci koyunca gerçek ortaya çıktı." },
+      { "id": "M09", "speaker": "doga", "text": "Hasat defterinde silinmiş bir satır buldum. Dün gece buradan biri satış yapmış." },
+      { "id": "M10", "speaker": "can", "text": "Pano kapağı aralık, fan kapalı, oda bunalmış. Gece en son kim çıktı?" }
+    ],
+    "ticking_clock_stakes": [
+      { "id": "T01", "speaker": "kral_rifki", "text": "Akşama kadar 3.500 TL ciro yapın, bu mahalleden kamyonumu çekeyim." },
+      { "id": "T02", "speaker": "sude", "text": "Şef saat 18:00'de taze istiridye bekliyor. Elimizde sadece 20 dakika ve tek sepet var!" },
+      { "id": "T03", "speaker": "doga", "text": "Sıcak bastı! İki saat içinde hasadı kesmezsek tüm raf çöpe gidecek." },
+      { "id": "T04", "speaker": "can", "text": "Klima tamirine paramız yetmiyor. Tek umut, bu akşamki pazar satışı." },
+      { "id": "T05", "speaker": "dogac", "text": "Küf sol rafa sıçramadan 10 saniyen var. Hangisini karantinaya alırsın?" },
+      { "id": "T06", "speaker": "raisa_hoca", "text": "İlk pinler bugün açılmazsa kira günü geliyor. Karar senin." },
+      { "id": "T07", "speaker": "sude", "text": "Cumartesi pazarı kapanmasına son 15 dakika. Kasada hala üç kilo mantar var." },
+      { "id": "T08", "speaker": "doga", "text": "Bütçe sıfıra iniyor! Hızlı satışla mı kapatırsın, Sude'yi şefe mi yollarsın?" },
+      { "id": "T09", "speaker": "kral_rifki", "text": "Süreniz doldu gençler. Ya fiyatı kırın ya kepengi indirin." },
+      { "id": "T10", "speaker": "can", "text": "Bu partiden 3.500 TL çıkmazsa balkonu kapatıp geri dönüyoruz." }
+    ],
+    "reality_reveal": [
+      { "id": "R01", "speaker": "can", "text": "Bu gördüğün bir oyun ekranı gibi duruyor ama sol taraftaki gerçek Beşiktaş balkonumuz." },
+      { "id": "R02", "speaker": "dogac", "text": "Yarısı küflenen ilk gerçek kavanozumuzu utanmadık, direkt oyuna da koyduk." },
+      { "id": "R03", "speaker": "can", "text": "Gerçekte nem cihazının fişini ters taktık. Oyunda aynı hatayı sen de yapabilirsin." },
+      { "id": "R04", "speaker": "sude", "text": "Bu sarı ve pembe istiridyeler gerçekte Beşiktaş'taki şeflere gidiyor. Oyununda sen satıyorsun." },
+      { "id": "R05", "speaker": "doga", "text": "Gerçek atölyede raf sığmayınca ölçüyü üç kez küçülttük; oyundaki her adım gerçek deneyim." },
+      { "id": "R06", "speaker": "raisa_hoca", "text": "Ekranda yaylanan bu minik başlar gerçekte 48 saat içinde böyle büyüyor." },
+      { "id": "R07", "speaker": "sude", "text": "İkisi de aynı Beşiktaş pazarı. Biri bizim gerçek tezgahımız, biri senin yöneteceğin oyun." },
+      { "id": "R08", "speaker": "dogac", "text": "Bıçakla kestiğimiz şu gerçek hasadı iki saniye sonra piksel kasaya düşürdük." },
+      { "id": "R09", "speaker": "can", "text": "Büyük bir işletme değiliz: 4 arkadaş sıfırdan gerçek mantar yolculuğuna çıktık, oyununu da yaptık." },
+      { "id": "R10", "speaker": "doga", "text": "İndirme yok, kurulum yok: gerçek bir girişimin hikayesini telefonundan yönet." }
+    ],
+    "cast_comedy_pov": [
+      { "id": "C01", "speaker": "can", "text": "POV: Balkona sensör kurdun ama Doğa rafın yerini yine değiştirdi." },
+      { "id": "C02", "speaker": "dogac", "text": "Ev arkadaşın kavanoza bir bakabilir miyim dediğinde yüzünün aldığı şekil." },
+      { "id": "C03", "speaker": "sude", "text": "Doğaç içeride küf kovalıyor, ben dışarıda İspanyolca selamla şef bağlıyorum!" },
+      { "id": "C04", "speaker": "raisa_hoca", "text": "Raisa Hoca balkona girip tek bir cümle söyledi: Taze hava nerede çocuklar?" },
+      { "id": "C05", "speaker": "can", "text": "Gece 03:00. Partnerin uyuyor. Sen telefonda nem grafiği izliyorsun." },
+      { "id": "C06", "speaker": "doga", "text": "Kronometre elimde! Sepeti taşımak için 12 adım attın, 6 adıma indiriyoruz." },
+      { "id": "C07", "speaker": "sude", "text": "Kral Rıfkı fiyatı ben belirlerim deyince Akaretler şefinin Sude'ye attığı bakış." },
+      { "id": "C08", "speaker": "dogac", "text": "Beş dakika sabır dedim, yine sabırsızlıkla kapağı araladın değil mi?" },
+      { "id": "C09", "speaker": "can", "text": "Benim akıllı sensörüm varken senin külüstür mavi kamyonuna ihtiyacımız yok Rıfkı Bey!" },
+      { "id": "C10", "speaker": "can", "text": "Kurumsal şirket değiliz: 4 arkadaş sıfırdan mantar yetiştirmeye çalışırsak ne olur? 1. Gün özeti." }
+    ]
+  },
+  "posts": [
+    {
+      "id": "ns-01-rifki-meydan-okuma",
+      "platform": "instagram_reels",
+      "pillar": "Karakter Skeçi",
+      "title": "İki Rafla Bana Kafa Mı Tutuyorsunuz? (NS01)",
+      "hook": "İki rafla bana kafa mı tutuyorsunuz? Benim kamyonun mazotu sizin cironuz!",
+      "hook_variants": {
+        "a": "İki rafla bana kafa mı tutuyorsunuz? Benim kamyonun mazotu sizin cironuz!",
+        "b": "Haldeki komisyoncu bu küçük kasayla şefe gidilmez diye güldü.",
+        "c": "Bu mahallede benim iznim olmadan tek bir istiridye bile satılmaz!"
+      },
+      "visual_brief": "9:16 1080x1920, 30fps, güvenli alan y:220..1420 sağ 180px boş. Kral Rıfkı mavi kamyon + Sude sepet + gerçek istiridye + oyun içi Beşiktaş satışı.",
+      "script": "[0-2s] Hook (A/B/C varyant) + Balkondaki 2 raf vs Fulya Hal baronu.\n[2-6s] Kral Rıfkı kamyonu geçer; Sude: Tazelikte yarışalım Rıfkı Bey.\n[6-15s] Gerçek pembe/sarı istiridye + oyunda Ek, Fısfısla, Hasat Et + Sude teslimat rotası.\n[15-22s] Şef tezgahında altın sikke yağmuru + Kral Rıfkı panik tepkisi.\n[22-24s] 04-cift-kimlik-karakter.png + Ücretsiz Oyna, Rıfkı'yı Geç!",
+      "caption": "Fulya Hal'den Beşiktaş'a iki rafla meydan okuduk. Kamyonu büyük olan mı kazanır, hasadı taze olan mı? Ücretsiz tarayıcıda oyna, bağlantı profilde.",
+      "hashtags": ["#pinsetmantar", "#besiktas", "#indieoyun", "#turkceoyun", "#oyunreklami", "#mantaruretimi"],
+      "campaign_slug": "ns-01-rifki-meydan-okuma",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-01-rifki-meydan-okuma&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 24,
+      "characters": ["kral_rifki", "sude"]
+    },
+    {
+      "id": "ns-02-onucuncu-kasa",
+      "platform": "instagram_reels",
+      "pillar": "Karakter Skeçi",
+      "title": "13. Kasanın Kapağını Açınca Donup Kaldık (NS02)",
+      "hook": "Fulya Hal'den gelen 13. kasanın kapağını açınca hepimiz donup kaldık.",
+      "hook_variants": {
+        "a": "Fulya Hal'den gelen 13. kasanın kapağını açınca hepimiz donup kaldık.",
+        "b": "Sepetin dibine bırakılan sarı zarfta tek bir cümle vardı.",
+        "c": "Sabah sayımında bir kasa eksik çıktı!"
+      },
+      "visual_brief": "9:16 1080x1920, kasa açılma yakın çekim + sarı zarf + Doğaç beyaz misel + Can oda kontrol + Sude şef telefonu.",
+      "script": "[0-2s] Hook (A/B/C) + 13. KASA GİZEMİ üst bandı.\n[2-6s] Zarf açılır: Fiyatı düşürmezseniz şef siparişleri iptal.\n[6-15s] Doğaç temiz miseli gösterir, Can odayı dengeler, gerçek hasat kesiti + oyunda Marka Hikayesi kartı.\n[15-22s] Sude telefonu kapatır: Şef fiyatı sormadı bile, iki kasa daha istedi!\n[22-25s] Sonraki Kasayı Sen Aç · Ücretsiz Oyna.",
+      "caption": "13. kasadan çıkan not bütün planı bozacaktı. Gerçekte de yaşadığımız krizlerden ilham alan oyunumuzu telefonunda ücretsiz aç.",
+      "hashtags": ["#pinsetmantar", "#besiktas", "#hikayelioyun", "#indieoyun", "#turkceoyun"],
+      "campaign_slug": "ns-02-onucuncu-kasa",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-02-onucuncu-kasa&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 25,
+      "characters": ["sude", "dogac", "can", "kral_rifki"]
+    },
+    {
+      "id": "ns-03-3500-tl-iddiasi",
+      "platform": "instagram_reels",
+      "pillar": "Karakter Skeçi",
+      "title": "Akşama Kadar 3.500 TL İddiası (NS03)",
+      "hook": "Akşama kadar 3.500 TL ciro yapın, bu mahalleden kamyonumu çekeyim.",
+      "hook_variants": {
+        "a": "Akşama kadar 3.500 TL ciro yapın, bu mahalleden kamyonumu çekeyim.",
+        "b": "Şef 18:00'de taze istiridye bekliyor! 20 dakikamız kaldı!",
+        "c": "Bu partiden 3.500 TL çıkmazsa balkonu kapatıyoruz."
+      },
+      "visual_brief": "9:16 1080x1920, üstte piksel geri sayım saati + tartım gerçek çekim + Hızlı Satış vs Sude +%25 prim seçim ekranı.",
+      "script": "[0-2s] Hook (A/B/C) + geri sayım tik-tak sesi.\n[2-6s] Doğa kronometreyi açar: Hızlı satış mı, Sude'yi şefe mi yolluyoruz?\n[6-15s] Gerçek tartım/paketleme + oyunda Hızlı Satış vs Sude prim seçimi.\n[15-22s] Kasa 3.420 TL'de takılır, son müşteri kapıya vurur.\n[22-24s] 3.500 TL'yi Tamamla · Ücretsiz Oyna.",
+      "caption": "Süren doluyor, kasa 3.420 TL'de takıldı. Son 80 TL'yi nasıl çıkarırdın? Tarayıcıda ücretsiz dene.",
+      "hashtags": ["#pinsetmantar", "#tycoonoyun", "#besiktas", "#indieoyun", "#turkceoyun"],
+      "campaign_slug": "ns-03-3500-tl-iddiasi",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-03-3500-tl-iddiasi&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 24,
+      "characters": ["kral_rifki", "sude", "doga", "can"]
+    },
+    {
+      "id": "ns-04-gercek-vs-oyun",
+      "platform": "instagram_reels",
+      "pillar": "Oyun vs Gerçek",
+      "title": "Soldaki Gerçek Beşiktaş, Sağdaki Oyun (NS04)",
+      "hook": "Bu oyun ekranı gibi duruyor ama üstteki gerçek Beşiktaş balkonumuz.",
+      "hook_variants": {
+        "a": "Bu oyun ekranı gibi duruyor ama üstteki gerçek Beşiktaş balkonumuz.",
+        "b": "Oyun yapmak için çiftlik kurmadık. Gerçek çiftlik kurarken oyununu da yaptık.",
+        "c": "Gerçekte nem cihazının fişini ters taktık. Oyuna da aynı hatayı koyduk."
+      },
+      "visual_brief": "9:16 split-50-50, üst yarı gerçek Beşiktaş fısfıs/hasat, alt yarı Pinset piksel raf, ortada 8px #5A341C ahşap çizgi.",
+      "script": "[0-2s] Hook (A/B/C) + su fısfısı sesi.\n[2-6s] Can portre balonu: Oda bunalınca gerçekte koşturduk, oyunda tek dokunuşla çözülüyor.\n[6-14s] Gerçek raf ve hasat kesiti ile yaylanan piksel mantarlar paralel akar.\n[14-16.5s] Kese kağıdında taze mantar + oyunda uçan sikkeler.\n[16.5-18s] 04-cift-kimlik-karakter.png + Tarayıcıda Ücretsiz Aç.",
+      "caption": "Gerçek mantar çiftliği kurarken yaptığımız tüm hataları kendi piksel oyunumuza koyduk. İndirme yok, tarayıcıda ücretsiz aç.",
+      "hashtags": ["#pinsetmantar", "#oyunvsgercek", "#besiktas", "#indieoyun", "#mantaruretimi"],
+      "campaign_slug": "ns-04-gercek-vs-oyun",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-04-gercek-vs-oyun&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 18,
+      "characters": ["can"]
+    },
+    {
+      "id": "ns-05-gece-03-gizem",
+      "platform": "instagram_reels",
+      "pillar": "Karakter Skeçi",
+      "title": "Gece 03:12: Kapı Açılmadan Oda Bunaldı (NS05)",
+      "hook": "Gece 03:12'de odanın kapısı açılmadan nem uyarısı düştü. Kim içeri girdi?",
+      "hook_variants": {
+        "a": "Gece 03:12'de odanın kapısı açılmadan nem uyarısı düştü. Kim içeri girdi?",
+        "b": "Gece 03:00. Ev uyuyor. Sen telefonda nem kovalıyorsun.",
+        "c": "Pano kapağı aralık, fan kapalı! Gece en son kim çıktı?"
+      },
+      "visual_brief": "9:16 koyu mavi gece ışığı + Can portresi + kırmızı Oda Bunaldı uyarısı + sabah buhar ve ilk pinler.",
+      "script": "[0-2s] Hook (A/B/C) + telefon titreşimi.\n[2-6s] Can: Doğa, fanı yine kıstın mı? Doğa: Ben elimi sürmedim!\n[6-15s] Oyunda Oda Bunaldı uyarısına müdahale + gerçek atölyede buhar görüntüsü.\n[15-20s] Sabah güneşinde bembeyaz ilk pinler ve balkonda tek bir ayak izi.\n[20-22s] Balkonunu Kurtar · Ücretsiz Oyna.",
+      "caption": "Gece 03:12'de odaya kim girdi? Küçük atölye krizlerini yönetip ilk hasadını almak için bağlantı profilde.",
+      "hashtags": ["#pinsetmantar", "#besiktas", "#gecemesaisi", "#indieoyun", "#turkceoyun"],
+      "campaign_slug": "ns-05-gece-03-gizem",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-05-gece-03-gizem&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 22,
+      "characters": ["can", "doga"]
+    },
+    {
+      "id": "ns-06-kuf-on-saniye",
+      "platform": "youtube_shorts",
+      "pillar": "Mantar Bilimi",
+      "title": "Küf Sıçramadan 10 Saniyen Var! (NS06)",
+      "hook": "Küf sol rafa sıçramadan 10 saniyen var. Hangisini karantinaya alırsın?",
+      "hook_variants": {
+        "a": "Küf sol rafa sıçramadan 10 saniyen var. Hangisini karantinaya alırsın?",
+        "b": "Yarısı küflenen ilk gerçek kavanozumuzu direkt oyuna koyduk.",
+        "c": "Beyazlığı herkes misel sandı. Raisa Hoca büyüteci koyunca gerçek ortaya çıktı."
+      },
+      "visual_brief": "9:16 iki kavanoz karşılaştırması + Doğaç + Raisa Hoca + oyunda Karantina dairesel menüsü.",
+      "script": "[0-2s] Hook (A/B/C) + kırmızı uyarı çizgisi.\n[2-6s] Doğaç: Küfün erişim izni yok! Kapağı açmadan ayırıyoruz.\n[6-14s] Oyunda Karantina menüsü + Raisa Hoca: Beş dakika sabır, iki haftayı kurtarır.\n[14-17.5s] Kalan tertemiz kavanozdan dev altın istiridye salkımı çıkar.\n[17.5-19s] Doğru Rafı Seç · Ücretsiz Oyna.",
+      "caption": "Beyaz misel ile küfü ayırt etmek üretimde her şeyi kurtarır. Gerçek deneyimi oyunda yaşa, indirme yok.",
+      "hashtags": ["#pinsetmantar", "#mantaruretimi", "#misel", "#indieoyun", "#turkceoyun"],
+      "campaign_slug": "ns-06-kuf-on-saniye",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-06-kuf-on-saniye&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 19,
+      "characters": ["dogac", "raisa_hoca"]
+    },
+    {
+      "id": "ns-07-sude-akaretler",
+      "platform": "instagram_reels",
+      "pillar": "Karakter Skeçi",
+      "title": "Kral Rıfkı Fiyatı Kırdı, Sude Cevabı Verdi (NS07)",
+      "hook": "Kral Rıfkı fiyatı kırdığı gün, Sude Akaretler şefinin kapısını çaldı.",
+      "hook_variants": {
+        "a": "Kral Rıfkı fiyatı kırdığı gün, Sude Akaretler şefinin kapısını çaldı.",
+        "b": "Kral Rıfkı fiyatı ben belirlerim deyince şefin attığı bakış.",
+        "c": "Sude, o sepeti yere bırak!"
+      },
+      "visual_brief": "9:16 Sude vs Kral Rıfkı çift portre + gerçek şef sepeti + Beşiktaş harita yürüyüşü.",
+      "script": "[0-2s] Hook (A/B/C) + telefon çalma.\n[2-6s] Hal kesintisine karşı Sude taze pembe istiridye sepetini çıkarır.\n[6-15s] Oyunda Marka Hikayesi (+%25 prim) + Beşiktaş harita yürüyüşü.\n[15-21s] Şef tüm sepeti kapatır, Rıfkı'nın telefonu susar.\n[21-23s] Pazarı Kazan · Ücretsiz Oyna.",
+      "caption": "Fiyat kırmak kolay, tazelik ve hikayeyle şefi ikna etmek başka. Beşiktaş pazarında kendi ekibini yönet.",
+      "hashtags": ["#pinsetmantar", "#besiktas", "#akaretler", "#indieoyun", "#turkceoyun"],
+      "campaign_slug": "ns-07-sude-akaretler",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-07-sude-akaretler&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 23,
+      "characters": ["sude", "kral_rifki"]
+    },
+    {
+      "id": "ns-08-raisa-hoca-ders",
+      "platform": "instagram_reels",
+      "pillar": "Mantar Bilimi",
+      "title": "Raisa Hoca Tek Cümleyle Herkesi Susturdu (NS08)",
+      "hook": "Raisa Hoca balkona girip tek cümle söyledi: Taze hava nerede çocuklar?",
+      "hook_variants": {
+        "a": "Raisa Hoca balkona girip tek cümle söyledi: Taze hava nerede çocuklar?",
+        "b": "Dört öğrenci, kırık bir balkon, sıfır toptancı desteği. İlk hasatta hepsi sustu.",
+        "c": "Ekranda yaylanan bu minik başlar gerçekte 48 saat içinde böyle büyüyor."
+      },
+      "visual_brief": "9:16 Raisa Hoca + dört ortak portresi + 48 saatlik gerçek mantar büyüme time-lapse + 01-samimi-piksel-maskot.png.",
+      "script": "[0-2s] Hook (A/B/C) + kapı tıkırtısı.\n[2-6s] Can, Doğa, Doğaç telaşlanır; Raisa Hoca: Önce mantarı dinleyin.\n[6-14s] Gerçek 48 saatlik hızlandırılmış açılım ile oyunda Keyifler Yerinde tepkisi.\n[14-19s] İlk pin patlaması + sıcak tebessüm.\n[19-21s] 01-samimi-piksel-maskot.png + İlk Hasadını Al · Ücretsiz Oyna.",
+      "caption": "Yüksek ziraat mühendisi Raisa Hoca'nın ilk kuralı: en pahalı ekipman bile taze havanın yerini tutmaz.",
+      "hashtags": ["#pinsetmantar", "#mantaruretimi", "#besiktas", "#indieoyun", "#egiticioyun"],
+      "campaign_slug": "ns-08-raisa-hoca-ders",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-08-raisa-hoca-ders&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 21,
+      "characters": ["raisa_hoca", "can", "doga", "dogac"]
+    },
+    {
+      "id": "ns-09-can-doga-raf",
+      "platform": "tiktok",
+      "pillar": "Karakter Skeçi",
+      "title": "Balkonda Rafı Kaydırdık, Kavga Çıktı (NS09)",
+      "hook": "POV: Balkona sensör kurdun ama Doğa rafın yerini yine değiştirdi.",
+      "hook_variants": {
+        "a": "POV: Balkona sensör kurdun ama Doğa rafın yerini yine değiştirdi.",
+        "b": "Kronometre elimde! Sepeti taşımak için 12 adım attın, 6 adıma indiriyoruz.",
+        "c": "Gerçek atölyede raf sığmayınca ölçüyü üç kez küçülttük."
+      },
+      "visual_brief": "9:16 Can ve Doğa diyalogu + gerçek kasa taşıma kesiti + oyunda raf taşıma ve hızlanan hasat.",
+      "script": "[0-2s] Hook (A/B/C) + kronometre klik.\n[2-5.5s] Doğa: İki karış sola! Can: Kablo kopacak!\n[5.5-12.5s] Gerçek atölye taşıma kesiti + oyunda yerleşim düzenleme.\n[12.5-15.5s] Can: Tamam, bu sefer haklısın...\n[15.5-17s] Atölyeni Düzenle · Ücretsiz Oyna.",
+      "caption": "Küçük alanda doğru düzen günü kurtarır. Balkondan atölyeye giden ekibin başına geç, ücretsiz oyna.",
+      "hashtags": ["#pinsetmantar", "#besiktas", "#pov", "#indieoyun", "#turkceoyun"],
+      "campaign_slug": "ns-09-can-doga-raf",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-09-can-doga-raf&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 17,
+      "characters": ["can", "doga"]
+    },
+    {
+      "id": "ns-10-defter-sirri",
+      "platform": "instagram_reels",
+      "pillar": "Mantar Bilimi",
+      "title": "Defterin Son Sayfası Neden Yırtık? (NS10)",
+      "hook": "Defterin son sayfası yırtılmış. İlk hasadın sırrı orada yazıyordu.",
+      "hook_variants": {
+        "a": "Defterin son sayfası yırtılmış. İlk hasadın sırrı orada yazıyordu.",
+        "b": "Beş kavanoz bembeyazdı. Altıncı kavanozun altında kimin notu vardı?",
+        "c": "Hasat defterinde silinmiş bir satır buldum. Dün gece biri satış yapmış."
+      },
+      "visual_brief": "9:16 Mikoloji Defteri sayfa çevirme + Doğaç ve Raisa Hoca + gerçek lamel yakın çekim + Kral Rıfkı damgası.",
+      "script": "[0-2s] Hook (A/B/C) + sayfa çevirme sesi.\n[2-7s] Doğaç notu çıkarır, Raisa Hoca: Bu eski bir Abbasağa tarifi...\n[7-17s] Oyunda Defter açılır, tür kartları ve gerçek lamel yakın çekimi.\n[17-24s] Yırtık köşede Kral Rıfkı'nın damgası görünür!\n[24-26s] Sırrı Defterde Çöz · Ücretsiz Oyna.",
+      "caption": "Defterin son sayfasını kim yırttı? Oyna, türleri keşfet ve sırrı açığa çıkar.",
+      "hashtags": ["#pinsetmantar", "#mikoloji", "#besiktas", "#indieoyun", "#turkceoyun"],
+      "campaign_slug": "ns-10-defter-sirri",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-10-defter-sirri&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 26,
+      "characters": ["dogac", "raisa_hoca", "kral_rifki"]
+    },
+    {
+      "id": "ns-11-cumartesi-pazari",
+      "platform": "tiktok",
+      "pillar": "Gerçek Tesis",
+      "title": "Cumartesi Pazarı Kapanmasına 15 Dakika (NS11)",
+      "hook": "Cumartesi pazarı kapanmasına son 15 dakika. Kasada hala üç kilo mantar var.",
+      "hook_variants": {
+        "a": "Cumartesi pazarı kapanmasına son 15 dakika. Kasada hala üç kilo mantar var.",
+        "b": "Bütçe sıfıra iniyor! Hızlı satış mı, şef teslimatı mı?",
+        "c": "Sıcak bastı! İki saat içinde hasadı kesmezsek tüm raf çöpe gidecek."
+      },
+      "visual_brief": "9:16 pazar geri sayım + gerçek kese kağıdı paketleme + Beşiktaş Cumartesi Pazarı oyun kesiti.",
+      "script": "[0-2s] Hook (A/B/C) + pazar uğultusu.\n[2-6s] Doğa: Soğuk dolap dolu! Sude: Nefes alan kese kağıtlarını öne çıkar!\n[6-14s] Gerçek paketleme + oyunda Cumartesi Pazarı satışı ve uçan sikkeler.\n[14-18s] Son kasa kapanır, kuyruk sokağa taşar.\n[18-20s] Cumartesi Pazarını Yönet · Ücretsiz Oyna.",
+      "caption": "Beşiktaş Cumartesi Pazarı'nda son 15 dakika! Taze hasadı soğumadan elden çıkarabilir misin?",
+      "hashtags": ["#pinsetmantar", "#besiktas", "#cumartesipazari", "#indieoyun", "#turkceoyun"],
+      "campaign_slug": "ns-11-cumartesi-pazari",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-11-cumartesi-pazari&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 20,
+      "characters": ["sude", "doga"]
+    },
+    {
+      "id": "ns-12-asmr-hasat-kesit",
+      "platform": "instagram_reels",
+      "pillar": "Oyun vs Gerçek",
+      "title": "Bıçakla Kestiğim Gerçek Hasat Piksel Kasaya Düştü (NS12)",
+      "hook": "Bıçakla kestiğimiz şu gerçek hasadı iki saniye sonra piksel kasaya düşürdük.",
+      "hook_variants": {
+        "a": "Bıçakla kestiğimiz şu gerçek hasadı iki saniye sonra piksel kasaya düşürdük.",
+        "b": "Bu sarı ve pembe istiridyeler gerçekte Beşiktaş'taki şeflere gidiyor. Oyununda sen satıyorsun.",
+        "c": "İndirme yok, kurulum yok: gerçek bir girişimin oyununu telefonundan yönet."
+      },
+      "visual_brief": "9:16 makro ASMR hasat çıtırtısı + ahşap dikey silme + piksel salkım + 03-besiktas-salkim-damga.png ve 04-cift-kimlik-karakter.png.",
+      "script": "[0-2s] Hook (A/B/C) + keskin bıçak çıtırtısı.\n[2-5s] Kesim anında ahşap geçişle gerçek mantar piksel salkıma dönüşür.\n[5-11.5s] Hızlı oyun içi hasat zinciri + Sude: Taze taze yola çıktı!\n[11.5-14s] Salkım Damga ile Çift Kimlik rozeti hızlı geçişi.\n[14-16s] Şimdi Ücretsiz Oyna (ilk kareye kusursuz döngü).",
+      "caption": "Sesi aç. Beşiktaş'taki gerçek hasattan tek dokunuşla kendi piksel imparatorluğuna. Ücretsiz oyna, bağlantı profilde.",
+      "hashtags": ["#pinsetmantar", "#asmr", "#oyunvsgercek", "#mantaruretimi", "#indieoyun"],
+      "campaign_slug": "ns-12-asmr-hasat-kesit",
+      "utm_url": "https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_reels&utm_campaign=ns-12-asmr-hasat-kesit&utm_content=hook-a",
+      "status": "taslak",
+      "featured_on_site": false,
+      "duration_sec": 16,
+      "characters": ["sude", "dogac"]
+    }
+  ]
+}

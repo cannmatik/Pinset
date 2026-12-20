@@ -9,7 +9,7 @@
                                     },
                                     {
                                         "id":  "compost_steril",
-                                        "name_ui":  "Harç \u0026 Temizlik Mutfağı (Doğaç \u0026 Doğa)",
+                                        "name_ui":  "Kompost \u0026 Temizlik Mutfağı (Doğaç \u0026 Doğa)",
                                         "icon":  "res://assets/ui/icons/icon_dock_workshop.png"
                                     },
                                     {
@@ -263,7 +263,7 @@
                               },
                       "ui":  {
                                  "name":  "Saman Kıyıcı \u0026 Nem Ölçer",
-                                 "benefit":  "Harcı ne çamur gibi ıslak ne kuru bırakır; her poşetten +%8 daha bol mantar çıkar.",
+                                 "benefit":  "Kompostu ne çamur gibi ıslak ne kuru bırakır; her poşetten +%8 daha bol mantar çıkar.",
                                  "stars":  {
                                                "efficiency":  4,
                                                "energy_saving":  4
@@ -286,7 +286,7 @@
                               },
                       "ui":  {
                                  "name":  "15L Ev Tipi Düdüklü Kazan",
-                                 "benefit":  "Zengin meşe talaşı harçlarını basınçla temizler; Şitake yetiştirmenin kilidini açar.",
+                                 "benefit":  "Zengin meşe talaşı kompostlarını basınçla temizler; Şitake yetiştirmenin kilidini açar.",
                                  "stars":  {
                                                "efficiency":  3,
                                                "energy_saving":  3
@@ -331,13 +331,13 @@
                               },
                       "ui":  {
                                  "name":  "Buhar Otoklavı \u0026 Otomatik Poşetleme",
-                                 "benefit":  "Şefin Altın Harcı, Reishi ve Cordyceps için kusursuz sterilizasyon sağlar.",
+                                 "benefit":  "Şefin Altın Kompostu, Reishi ve Cordyceps için kusursuz sterilizasyon sağlar.",
                                  "stars":  {
                                                "efficiency":  5,
                                                "energy_saving":  4
                                            },
                                  "quote_dogac":  "Tam basınçlı buhar gücü! Bu kazandan çıkan poşette tek bir yabancı spor yaşayamaz.",
-                                 "codex_note":  "Kepek ve soya kabuğu gibi azotça zengin harçlar pastörizasyonla kurtarılamaz; 121°C (15 PSI) altında 2.5-3.5 saat tam sterilizasyon şarttır."
+                                 "codex_note":  "Kepek ve soya kabuğu gibi azotça zengin kompostlar pastörizasyonla kurtarılamaz; 121°C (15 PSI) altında 2.5-3.5 saat tam sterilizasyon şarttır."
                              },
                       "room_id":  "compost_room"
                   },
@@ -353,7 +353,7 @@
                                   "room_cookout_sanitize":  true
                               },
                       "ui":  {
-                                 "name":  "Otomatik Harç Tüneli \u0026 Oda Buharlama",
+                                 "name":  "Otomatik Kompost Tüneli \u0026 Oda Buharlama",
                                  "benefit":  "Kestane mantarı örtü toprağını hazırlar; hasat sonu odayı buharla yıkayıp sinek/küf bırakmaz.",
                                  "stars":  {
                                                "efficiency":  5,
@@ -649,12 +649,12 @@
                               },
                       "ui":  {
                                  "name":  "Kompost Karıştırma Makinesi",
-                                 "benefit":  "Kendi kompost harcını homojen karıştırır; tek seferde +2 fazla poşet hazırlar, maliyeti %20 kırpar.",
+                                 "benefit":  "Kendi kompostunu homojen karıştırır; tek seferde +2 fazla poşet hazırlar, maliyeti %20 kırpar.",
                                  "stars":  {
                                                "efficiency":  4,
                                                "energy_saving":  4
                                            },
-                                 "quote_doga":  "Kürek sallama devri bitti; makine beş dakikada kıvamlı harç çıkarıyor!"
+                                 "quote_doga":  "Kürek sallama devri bitti; makine beş dakikada kıvamlı kompost çıkarıyor!"
                              }
                   },
                   {
@@ -669,7 +669,7 @@
                               },
                       "ui":  {
                                  "name":  "Otomatik Poşetleme Makinesi",
-                                 "benefit":  "Harcı tam sıkılıkta poşetler; her partide +3 ek poşet ve +%8 daha dolgun hasat sağlar.",
+                                 "benefit":  "Kompostu tam sıkılıkta poşetler; her partide +3 ek poşet ve +%8 daha dolgun hasat sağlar.",
                                  "stars":  {
                                                "efficiency":  4,
                                                "energy_saving":  4

@@ -10,6 +10,7 @@ func check():
 	gs.mark_intro_seen()
 	gs.facility_level=2
 	gs.guide_step=8
+	gs.guide_dismissed=true # Isolate character speech from the next navigation hint.
 	change_scene_to_file("res://scenes/Main.tscn")
 	await scene_changed
 	for n in 10: await process_frame

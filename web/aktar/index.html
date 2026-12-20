@@ -1,0 +1,18 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>PİNSET · Kayıt aktar</title><link rel="stylesheet" href="/admin/panel.css">
+<style>main{max-width:620px}a{color:#ffdb84;display:inline-block;min-height:48px}input{width:100%;margin-bottom:12px}output{display:block;overflow-wrap:anywhere;color:#ffda8a}button{margin:6px 0}section a{color:#56290e}#code{font:26px monospace}</style>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="transfer.js"></script></head>
+<body><main><a href="/game/">← Oyuna dön</a><h1>Kayıt aktar</h1>
+<p>Diğer oyun sekmelerini kapat. Eski kaydın orada kalır. Kopyalar daha sonra ayrı ilerler.</p>
+<section><h2>Google hesabın varsa</h2>Eski oyunda Google ile giriş yapıp yedekle. Yeni oyunda aynı hesabı aç ve Ayarlar’dan bulut kaydını yükle.</section>
+<section><h2>1. Eski tarayıcıda</h2><p>Oyunda misafir kaydını eşitle. Kod son bulut kopyanı taşır. Gününü kontrol et ve kodu kimseyle paylaşma.</p>
+<button id="issue" disabled>Aktarım kodu oluştur</button><div id="code"></div></section>
+<section><h2>2. Yeni tarayıcıda</h2><label>Tek kullanımlık kod<input id="input" autocomplete="off" maxlength="24" autocapitalize="characters" placeholder="XXXX XXXX XXXX XXXX"></label>
+<button disabled id="check">Kayıtları karşılaştır</button>
+<div id="compare" hidden><p id="choice"></p><button id="take">Gelen kaydı kullan</button> <button id="cancel">Buradaki kaydı koru</button></div></section>
+<output role="status" id="result">Misafir hesabı kontrol ediliyor…</output>
+<p><a href="https://pinset.netlify.app/game/aktar/">Eski adres</a> · <a href="https://pinsetmantar.com/game/aktar/">Yeni adres</a></p>
+</main></body></html>

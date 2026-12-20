@@ -1,8 +1,8 @@
 param(
     [string]$Engine = "$HOME/Desktop/Godot_v4.8-stable_win64.exe",
     [string[]]$Sizes = @("390x844","844x390","1280x720","1920x1080"),
-    [ValidateSet("first","reload","direct","double","hold","seed","anchor","layout","soak","cycles","campaign")]
-    [string[]]$Phases = @("first","reload","direct","double","hold","seed","anchor","layout","soak","cycles"),
+    [ValidateSet("first","reload","direct","double","hold","seed","anchor","layout","soak","cycles","campaign","swipe","lesson","starter")]
+    [string[]]$Phases = @("first","reload","direct","double","hold","seed","anchor","layout","swipe","lesson","starter","soak","cycles"),
     [switch]$Screenshots,
     [switch]$ProbeDelay,
     [switch]$ReopenBoard
@@ -28,6 +28,7 @@ try {
             $opts = @('--path','.', '--log-file',('"' + $log + '"'),'--audio-driver','Dummy','--resolution',$size,'--fixed-fps','60')
             if (!$Screenshots -or $phase -eq "soak") { $opts += '--headless' }
             $opts += @('--script',"res://tests/$script.gd",'--','--isolated-test',"--phase=$phase","--size=$size",'--trace-clicks')
+            if ($size -in @("320x568","360x740","390x844","430x932","844x390","768x1024","1024x768")) { $opts += '--touch-ui' }
             if ($ProbeDelay) { $opts += '--probe-delay' }
             if ($ReopenBoard) { $opts += '--reopen-board' }
             $proc = Start-Process -WindowStyle Hidden -FilePath $Engine -ArgumentList $opts -PassThru

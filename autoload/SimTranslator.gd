@@ -43,7 +43,7 @@ func get_growth_stage(progress: float, fruiting_opened: bool = false) -> Diction
 		"id": "compost",
 		"name": "Kompost & Aşılama",
 		"short": "Kompost",
-		"hint": "Aşılanan misel harca tutunuyor; aşırı ısı ve ıslaklıktan koru."
+		"hint": "Aşılanan misel komposta tutunuyor; aşırı ısı ve ıslaklıktan koru."
 	}
 
 func get_rack_stage(rack: Dictionary) -> Dictionary:
@@ -59,7 +59,7 @@ func get_rack_stage(rack: Dictionary) -> Dictionary:
 			"id": "empty",
 			"name": "Boş Raf",
 			"short": "Boş • Aşıla",
-			"hint": "Steril ve boş; yeni kompost harcı ve misel kültürü aşılamaya hazır."
+			"hint": "Steril ve boş; yeni kompost ve misel kültürü aşılamaya hazır."
 		}
 	return get_growth_stage(float(rack.get("progress", 0.0)), bool(rack.get("fruiting_opened", false)))
 
@@ -219,3 +219,17 @@ func be_to_stars(be_multiplier: float) -> int:
 	elif be_multiplier >= 0.85:
 		return 2
 	return 1
+
+func fmt_num(amount: int) -> String:
+	var s := str(abs(amount))
+	var out := ""
+	var cnt := 0
+	for i in range(s.length() - 1, -1, -1):
+		if cnt > 0 and cnt % 3 == 0:
+			out = "." + out
+		out = s[i] + out
+		cnt += 1
+	return ("-" if amount < 0 else "") + out
+
+func fmt_tl(amount: int) -> String:
+	return fmt_num(amount) + " TL"

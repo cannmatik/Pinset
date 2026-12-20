@@ -259,6 +259,12 @@ var _courier_idle_wait: float = 1.0
 var _courier_tag_panel: PanelContainer = null
 var _courier_tag_label: Label = null
 var street_courier: Node2D
+var mehmet := Node2D.new()
+var helper := Sprite2D.new()
+var helper_path := PackedVector2Array()
+var helper_idx := 0
+var helper_start := 0
+var helper_end := -1
 var _sude_bubble_panel: PanelContainer = null
 var _sude_bubble_label: Label = null
 var _sude_hit_btn: Button = null
@@ -272,6 +278,16 @@ func _ready() -> void:
 	_rng.randomize()
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_current_period = GameState.street_period()
+	mehmet.name = "Mehmet"
+	add_child(mehmet)
+	mehmet.hide()
+	helper.name = "SalesHelper"
+	helper.texture = load("res://assets/workers/sales_helper.png")
+	helper.scale = Vector2.ONE * 0.4375
+	helper.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	mehmet.add_child(helper)
+	add_mehmet_voice(mehmet)
+	helper.position.y = FOOT_OFFSET
 	courier_sprite.texture = TEX_SUDE
 	courier_sprite.scale = Vector2.ONE * WALKER_SCALE
 	courier_sprite.position.y = FOOT_OFFSET
@@ -753,7 +769,7 @@ func _show_roamer_bubble(idx: int) -> void:
 	var line: String = String(quotes[_rng.randi_range(0, quotes.size() - 1)])
 	if GameState.errands.has(rm.id):
 		var job: Dictionary = GameState.errands[rm.id]
-		line = str(GameData.equipment_by_id[job.item].ui.name) + (" hazır, dönüyorum!" if job.returning else " almaya gidiyorum.")
+		line = GameState.errand_title(job) + (" hazır, dönüyorum!" if job.returning else " almaya gidiyorum.")
 	bl.text = line
 	var vp_x: float = get_viewport_rect().size.x
 	var max_panel_w: float = clampf(vp_x - 36.0, 180.0, 235.0)
@@ -1186,16 +1202,24 @@ func _set_active_route(_pts: PackedVector2Array, _col: Color, _show_route: bool)
 		active_route_outline.visible = false
 
 func _on_courier_dispatched(dist_id: String, target_node: int, label_tr: String, payout_tl: int) -> void:
+	# A manually addressed order takes priority over a routine delivery.
+	if target_node >= 0 and target_node == GameState.auto_destination():
+		var alternate := GameState._auto_shop(target_node)
+		if alternate >= 0:
+			GameState.mehmet_trip.shop = alternate
+			GameState.last_auto_shop = alternate
+			GameState.mehmet_trip.elapsed = 0.0
 	dispatch_courier_to_district(dist_id, label_tr, payout_tl, target_node)
 
 func _process(delta: float) -> void:
-	if GameState.lesson_paused: return
+	if GameState.lesson_paused or GameState.adeks.visiting: return
 	if _node_positions.is_empty():
 		return
 	var dt := delta * GameState.game_speed if GameState.simulation_active else 0.0
 	if dt > 0.0:
 		_step_team(delta, dt)
 		_step_courier(dt)
+		_step_mehmet(dt)
 		if is_visible_in_tree():
 			_step_rifki_truck(delta)
 			_step_vapur(delta)
@@ -1205,6 +1229,53 @@ func _process(delta: float) -> void:
 			if _sude_bubble_timer <= 0.0:
 				_hide_sude_sales_bubble(false)
 		_sync_overlay_positions()
+
+func add_mehmet_voice(root: Node2D) -> void:
+	var b := root.get_node_or_null("Listen") as Button
+	if not b:
+		b = Button.new()
+		root.add_child(b)
+		b.name = "Listen"
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.size = Vector2(48,58)
+		b.position = Vector2(-24,-58)
+	b.pressed.connect(func():
+		if not _drag_guard.is_valid() or not _drag_guard.call(): AudioManager.worker_line("sales_helper"))
+
+func _step_mehmet(dt: float) -> void:
+	var trip := GameState.mehmet_trip
+	mehmet.visible = not trip.is_empty()
+	if trip.is_empty():
+		helper_end = -1
+		return
+	var origin := int(trip.shop) if trip.returning else 0
+	var destination := 0 if trip.returning else int(trip.shop)
+	if origin != helper_start or destination != helper_end:
+		helper_start = origin
+		helper_end = destination
+		helper_path = _street_path(origin,destination)
+	if helper_path.size()<2: return
+	# Reconstruct the position from saved game time on the same weighted roads.
+	trip.elapsed += dt
+	var remaining := float(trip.elapsed)*_courier_speed*GameState.get_courier_speed_mult()
+	for i in range(1,helper_path.size()):
+		var a := helper_path[i-1]
+		var b := helper_path[i]
+		var distance := a.distance_to(b)*_walk_weight(a,b)
+		if remaining < distance:
+			helper_idx = i
+			mehmet.position = a.lerp(b,remaining/distance)
+			helper.flip_h = b.x < a.x
+			helper.position.y = FOOT_OFFSET-roundf(absf(sin(trip.elapsed*11.0)))
+			return
+		remaining -= distance
+	mehmet.position = helper_path[-1]
+	helper_idx = helper_path.size()
+	helper_start = destination
+	helper_end = -1
+	GameState.finish_auto_leg(destination)
+	mehmet.visible = not GameState.mehmet_trip.is_empty()
 
 func _step_courier(dt: float) -> void:
 	# Spend the whole movement budget, including frames that cross a waypoint.
@@ -1319,6 +1390,7 @@ func _reset_courier() -> void:
 		return
 	_courier_path.clear()
 	_courier_idx = 0
+	_courier_idle_wait = 0.0
 	_courier_delivering = false
 	_courier_returning = false
 	_sude_returning_home = false
@@ -1335,6 +1407,7 @@ func _reset_courier() -> void:
 func _on_sude_tour_started(_total_kg: float, _expected_tl: int) -> void:
 	var done := GameState.sude_tour_stops_done
 	var stops := GameState._sude_stop_ids
+	_courier_idle_wait = 0.0
 	_courier_node_id = 0 if done == 0 else stops[done - 1]
 	courier_root.position = _node_positions[_courier_node_id]
 	courier_root.show()
@@ -1359,7 +1432,17 @@ func _continue_tour() -> void:
 		_show_sude_custom_bubble(SUDE_RETURN_HILL_LINES[_rng.randi_range(0, SUDE_RETURN_HILL_LINES.size() - 1)])
 	else:
 		_hide_sude_sales_bubble(false)
-	_courier_path.assign(_street_path(_courier_node_id, destination))
+	var next_path := _street_path(_courier_node_id, destination)
+	if next_path.is_empty():
+		if _courier_node_id != 0:
+			_sude_returning_home = true
+			courier_basket.visible = false
+			GameState.set_partner_place("sude", "returning")
+			next_path = _street_path(_courier_node_id, 0)
+		if next_path.is_empty():
+			_reset_courier()
+			return
+	_courier_path.assign(next_path)
 	_courier_idx = 0
 
 func _finish_courier_leg() -> void:
@@ -1391,11 +1474,37 @@ func _finish_courier_leg() -> void:
 		_reset_courier()
 	elif GameState.sude_tour_active:
 		var asking := GameState.sude_research
+		var before_done := GameState.sude_tour_stops_done
 		var earned := GameState.complete_sude_tour_stop(_courier_node_id)
-		if asking: _show_sude_custom_bubble("İsteklerini defterime yazdım!")
-		if earned > 0:
-			_show_sude_sales_bubble(_node_districts[_courier_node_id], earned)
-		_courier_idle_wait = SHOP_WAIT
+		var completed_stop := GameState.sude_tour_stops_done > before_done or (asking and not GameState.sude_tour_active)
+		if completed_stop:
+			if asking:
+				_show_sude_custom_bubble("İsteklerini defterime yazdım!")
+			if earned > 0:
+				_show_sude_sales_bubble(_node_districts[_courier_node_id], earned)
+			_courier_idle_wait = SHOP_WAIT
+		elif GameState.sude_tour_active:
+			_courier_idle_wait = 0.0
+			# If a scheduled stop became ineligible mid-tour, keep walking nearby streets instead of stalling forever.
+			if _courier_node_id == GameState.next_sude_stop():
+				var next_walk := _courier_node_id
+				for cand in _node_positions.keys():
+					var cid := int(cand)
+					if cid != _courier_node_id and astar.has_point(cid) and not astar.is_point_disabled(cid):
+						next_walk = cid
+						break
+				var patrol_path := _street_path(_courier_node_id, next_walk)
+				if patrol_path.size() > 1:
+					_courier_path.assign(patrol_path)
+					_courier_idx = 0
+				else:
+					_sude_returning_home = true
+					courier_basket.visible = false
+					GameState.set_partner_place("sude", "returning")
+					_courier_path.assign(_street_path(_courier_node_id, 0))
+					_courier_idx = 0
+					if _courier_path.is_empty():
+						_reset_courier()
 
 func _on_sude_clicked() -> void:
 	if _drag_guard.is_valid() and bool(_drag_guard.call()):
@@ -1483,7 +1592,7 @@ func _sync_overlay_positions() -> void:
 	var vp: Vector2 = get_viewport_rect().size
 	var portrait: bool = vp.y > vp.x
 	var top_safe: float = 64.0
-	var bottom_safe: float = 148.0 if portrait else 84.0
+	var bottom_safe: float = 156.0
 	var pin_rects: Array[Rect2] = []
 
 	for did in _district_pins.keys():
@@ -1596,7 +1705,7 @@ func sync_delivery_ui(actor: Node2D, pin_rects: Array[Rect2]) -> void:
 	var xf := get_viewport().get_canvas_transform()
 	var vp := get_viewport_rect().size
 	var top_safe := 64.0
-	var bottom_safe := 148.0 if vp.y > vp.x else 84.0
+	var bottom_safe := 156.0
 	if is_instance_valid(_courier_tag_panel):
 		var show_tag: bool = vis and (_courier_delivering or _courier_returning)
 		_courier_tag_panel.visible = show_tag

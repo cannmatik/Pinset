@@ -194,15 +194,16 @@ func _run_all() -> void:
 
 	# 4. İŞÇİ ALIMI & OTOMASYON + ŞİRKET KURULUŞU & KRAL RIFKI EŞİĞİ
 	var workers_list: Array = gd.besiktas_db.get("hireable_workers", [])
-	_assert_true(workers_list.size() == 5, "Exactly 5 hireable workers defined")
+	_assert_true(workers_list.size() == 6, "Exactly 6 hireable workers defined")
 	_assert_true(not gs.can_found_company().get("ok"), "Cannot found company at Lv.2")
 	_assert_true(not gs._get_eligible_crisis_pool("cozy").has("baron_rifki_dumping"), "Kral Rifki does NOT intervene before company_founded")
 	_assert_true(not gs._get_eligible_crisis_pool("cozy").has("official_hygiene_inspection"), "Official inspections do NOT fire before company_founded")
 
 	_assert_true(gs.hire_worker("harvest_worker"), "Hire harvest_worker succeeds at Lv.2")
 	_assert_true(gs.is_worker_hired("harvest_worker"), "harvest_worker marked hired")
-	_assert_true(not gs.toggle_worker_auto("harvest_worker"), "toggle_worker_auto turns auto off")
-	_assert_true(gs.toggle_worker_auto("harvest_worker"), "toggle_worker_auto turns auto back on")
+	gs.set_rack_cycle(false)
+	_assert_true(gs._is_worker_auto("harvest_worker") and gs.cycle_count()==1, "Hired workers stay active")
+	_assert_true(not gs.hire_worker("harvest_worker"), "No duplicate hire")
 
 	# Sv.3 Mantar Çadırı + Şirket Kuruluşu (Koşullar: 25.000 TL, 18 İtibar, Köyiçi açık)
 	gs.reputation = 18
@@ -389,8 +390,10 @@ func _run_all() -> void:
 		add_child(ws)
 		await get_tree().process_frame
 		_assert_true(String(ws.get("_selected_category")) == "current_room", "WorkshopDrawer defaults to current_room instead of Tümü")
-		_assert_true(ws._tab_ids.size()==2 and ws._tab_ids[1]=="storage","Workshop separates room items from stored machines")
-		_assert_true(not ws.roadmap_grid.visible and not ws._tab_ids.has("all"),"No catalog or full roadmap on first page")
+		_assert_true(ws._tab_ids.has("current_room") and ws._tab_ids.has("storage"),"Workshop separates room items from stored machines")
+		_assert_true(not ws.roadmap_grid.visible and ws._tab_ids.has("all"),"All rooms available without the roadmap")
+		for category in gd.equipment_db.meta.categories:
+			_assert_true(ws._tab_ids.has(category.id),"Equipment filter "+str(category.id))
 		ws.queue_free()
 
 	gs.apply_showcase_tier(3)
@@ -442,7 +445,7 @@ func _scan_ui_strings(node: Variant, path: String, forbidden_all: Array, forbidd
 func _check_business_rules(gs) -> void:
 	gs.reset_save_for_debug()
 	gs.guide_dismissed = true
-	_assert_true(not gs.progression.allows("market") and not gs.progression.allows("codex"),"Dismissal does not grant features")
+	_assert_true(not gs.progression.allows("market") and not gs.progression.allows("workshop"),"Dismissal does not grant features")
 	gs.cash = 0
 	gs.inventory_kg.clear()
 	gs.prepared_bags = 0

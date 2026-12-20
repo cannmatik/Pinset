@@ -25,17 +25,19 @@ size_flags_horizontal = 3
 theme_type_variation = &"WoodTitleLabel"
 text = "Atölye"
 clip_text = true
+text_overrun_behavior = 3
 
 [node name="CountLabel" type="Label" parent="VBox/Header"]
 layout_mode = 2
 text = ""
 
 [node name="CloseBtn" type="Button" parent="VBox/Header"]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(92, 48)
 layout_mode = 2
+tooltip_text = "Kapat (Esc)"
 theme_type_variation = &"WoodButton"
+text = "Kapat"
 icon = ExtResource("2_close")
-icon_alignment = 1
 
 [node name="MainTabs" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
@@ -183,7 +185,7 @@ theme_override_constants/separation = 6
 [node name="Title" type="Label" parent="VBox/Scroll/ScrollContent/AutomationView/BatchCard/VBox"]
 layout_mode = 2
 theme_type_variation = &"InkBoldLabel"
-text = "1 Tıkla Toplu İşlem"
+text = "Toplu işlem"
 
 [node name="BtnFlow" type="HFlowContainer" parent="VBox/Scroll/ScrollContent/AutomationView/BatchCard/VBox"]
 layout_mode = 2
@@ -231,35 +233,6 @@ size_flags_horizontal = 3
 theme_type_variation = &"InkMutedLabel"
 text = "Oyun ilerlerken açık işler sırayla tekrarlanır. Düşük ustalıkta ürün kaybı olabilir."
 autowrap_mode = 3
-
-[node name="BtnFlow" type="HFlowContainer" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox"]
-layout_mode = 2
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
-
-[node name="AutoInocBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox/BtnFlow"]
-custom_minimum_size = Vector2(138, 48)
-layout_mode = 2
-theme_type_variation = &"WoodButton"
-text = "Oto Aşıla: Kapalı"
-
-[node name="AutoShockBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox/BtnFlow"]
-custom_minimum_size = Vector2(138, 48)
-layout_mode = 2
-theme_type_variation = &"WoodButton"
-text = "Oto Şokla: Kapalı"
-
-[node name="AutoHarvestBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox/BtnFlow"]
-custom_minimum_size = Vector2(138, 48)
-layout_mode = 2
-theme_type_variation = &"WoodButton"
-text = "Oto Hasat: Kapalı"
-
-[node name="AutoClimateBtn" type="Button" parent="VBox/Scroll/ScrollContent/AutomationView/AutoPanel/VBox/BtnFlow"]
-custom_minimum_size = Vector2(138, 48)
-layout_mode = 2
-theme_type_variation = &"WoodButton"
-text = "Oto İklim: Kapalı"
 
 [node name="EventsPanel" type="PanelContainer" parent="VBox/Scroll/ScrollContent/AutomationView"]
 layout_mode = 2

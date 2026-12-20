@@ -19,13 +19,18 @@ const SUDE_FALLBACK_PORTRAIT_PATH := "res://assets/nano_banana_3/sude_buyuk_mode
 @onready var action_row: BoxContainer = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/ActionRow
 @onready var sude_tour_btn: Button = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/ActionRow/SudeTourBtn
 @onready var sell_all_btn: Button = $VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/ActionRow/SellAllBtn
-@onready var crates_title: Label = $VBox/Scroll/MainSplit/LeftCol/CratesTitle
-@onready var crates_grid: GridContainer = $VBox/Scroll/MainSplit/LeftCol/CratesGrid
+@onready var crates_title: Label = $VBox/Scroll/MainSplit/Stock/CratesTitle
+@onready var crates_grid: GridContainer = $VBox/Scroll/MainSplit/Stock/CratesGrid
 @onready var company_lock_banner: PanelContainer = $VBox/Scroll/MainSplit/LeftCol/CompanyLockBanner
 @onready var contracts_grid: GridContainer = $VBox/Scroll/MainSplit/RightCol/ContractsGrid
 
 var _focusable_buttons: Array[Button] = []
 var research := Button.new()
+var delegate := Button.new()
+var phone := Button.new()
+var helper := Button.new()
+var auto_sale := Button.new()
+var sales_row := HBoxContainer.new()
 var _compact: bool = false
 var _wide: bool = false
 var _tour_tick_acc: float = 0.0
@@ -34,6 +39,8 @@ var section := "market"
 var contract_target := ""
 var show_locked := false
 var more_contracts := Button.new()
+var missing_contracts := Button.new()
+var show_missing := false
 var tabs := HBoxContainer.new()
 var offers := VBoxContainer.new()
 var last_day := -1
@@ -43,9 +50,10 @@ func lesson_topic() -> String:
 
 func _select(id: String) -> void:
 	contract_target = ""
+	show_missing = false
 	show_locked = false
 	section = id
-	$VBox/Scroll.scroll_vertical = 0
+	TouchScrollHelper.attach($VBox/Scroll).reset()
 	refresh()
 	EventBus.lesson_requested.emit(id)
 
@@ -122,10 +130,16 @@ func _ready() -> void:
 		else:
 			show_locked = not show_locked
 			refresh())
+	missing_contracts.theme_type_variation = &"WoodButton"
+	missing_contracts.pressed.connect(func():
+		show_missing = not show_missing
+		refresh())
+	contracts_grid.get_parent().add_child(missing_contracts)
 	contracts_grid.get_parent().add_child(more_contracts)
 	visibility_changed.connect(func():
 		if not visible:
 			section = "market"
+			show_missing = false
 			show_locked = false
 			contract_target = "")
 	EventBus.day_progressed.connect(func(day,_s,_p):
@@ -143,6 +157,24 @@ func _ready() -> void:
 			_select("orders")
 		elif not GameState.start_sude_sales_tour(true).ok:
 			EventBus.toast_requested.emit("Bugün araştırılacak üç açık dükkân kalmadı.", "info"))
+	helper.custom_minimum_size.y = 48
+	helper.theme_type_variation = &"WoodButton"
+	helper.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	helper.pressed.connect(func(): EventBus.workshop_tab_requested.emit("sales_helper"))
+	for b in [delegate,phone]:
+		b.custom_minimum_size.y = 48
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.theme_type_variation = &"WoodButton"
+		action_row.get_parent().add_child(b)
+	delegate.pressed.connect(func(): GameState.story.toggle_deals())
+	phone.pressed.connect(func(): GameState.story.answer_deals())
+	action_row.get_parent().add_child(sales_row)
+	for button in [auto_sale,helper]:
+		button.custom_minimum_size.y = 48
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.size_flags_horizontal = SIZE_EXPAND_FILL
+		sales_row.add_child(button)
+	auto_sale.pressed.connect(GameState.toggle_auto_sales)
 	action_row.add_child(research)
 	action_row.move_child(research,1)
 	sell_all_btn.pressed.connect(_on_sell_all_pressed)
@@ -160,6 +192,8 @@ func _ready() -> void:
 		EventBus.connect("sude_tour_progress", func(_d, _t, _p, _s): if visible: refresh())
 	if EventBus.has_signal("sude_tour_finished"):
 		EventBus.connect("sude_tour_finished", func(_tl): if visible: refresh())
+	rifki_portrait.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	rifki_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	rifki_portrait.mouse_filter = Control.MOUSE_FILTER_STOP
 	rifki_portrait.gui_input.connect(func(ev: InputEvent):
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
@@ -167,7 +201,7 @@ func _ready() -> void:
 				_play_rifki_taunt()
 	)
 	visibility_changed.connect(func():
-		if visible and GameState.company_founded:
+		if visible and GameState.company_founded and not GameState.story.state.deal_call:
 			_play_rifki_taunt()
 	)
 	refresh()
@@ -195,9 +229,11 @@ func apply_responsive(viewport_size: Vector2) -> void:
 		return
 	title_label.text = "Pazar"
 	main_split.vertical = not _wide
+	main_split.add_theme_constant_override("separation",16 if _wide else 10)
+	crates_grid.add_theme_constant_override("v_separation",10)
 	action_row.vertical = true
 	if _wide:
-		crates_grid.columns = 2
+		crates_grid.columns = 1
 		contracts_grid.columns = 2
 		rifki_portrait.custom_minimum_size = Vector2(96, 96)
 		sude_tour_btn.custom_minimum_size = Vector2(0, 48)
@@ -247,16 +283,17 @@ func refresh() -> void:
 		sude_tour_btn.disabled = false
 		sude_tour_btn.text = "Sude yolda • Haritada İzle"
 	else:
+		var est_sude := _estimate_sude_net_tl()
 		sude_tour_btn.theme_type_variation = &"GreenButton"
 		sude_tour_btn.disabled = total_kg <= 0.05 or not GameState.sales_ready()
-		sude_tour_btn.text = "Satış turu   •   " + kg_str if total_kg > 0.05 else "Satış için stok yok"
+		sude_tour_btn.text = "Sude ile sat +%%25 • ~%s TL (%s)" % [_fmt_tl_num(est_sude), kg_str] if total_kg > 0.05 else "Satış için stok yok"
 		if not GameState.sales_ready():
 			sude_tour_btn.text = "İlk hasadı bekliyor"
 
 	sell_all_btn.theme_type_variation = &"WoodButton"
 	sell_all_btn.visible = total_kg > 0.05
 	sell_all_btn.disabled = total_kg <= 0.05 or not GameState.sales_ready()
-	sell_all_btn.text = "Hızlı Satış   •   Anında +%d TL" % GameState.pickup_net()
+	sell_all_btn.text = "Hızlı Satış • %s TL şimdi" % _fmt_tl_num(GameState.pickup_net())
 
 	if not is_company:
 		baron_title_label.text = "Sude  •  Mahalle satışı"
@@ -277,6 +314,25 @@ func refresh() -> void:
 	research.text = "Pazar araştırması" if GameState.story.state.research_day != GameState.day else "Bulunan siparişler"
 	if research.visible:
 		baron_hint_label.text = "Satış turu tüm stoğu %25 primle satar. Araştırma ürün harcamadan teklif toplar."
+	var hired := GameState.is_worker_hired("sales_helper")
+	sales_row.visible = GameState.progression.allows("workers") or hired
+	helper.visible = sales_row.visible
+	auto_sale.visible = hired
+	auto_sale.text = "Oto satış  •  " + ("Açık" if GameState.auto_sales else "Kapalı")
+	auto_sale.theme_type_variation = &"GreenButton" if GameState.auto_sales else &"WoodButton"
+	helper.text = "Mehmet  •  " + GameState.auto_sales_status() if hired else "Sude’ye yardımcı al"
+	if hired and not tour_active and GameState.partner_is_inside("sude"):
+		baron_hint_label.text = "Hızlı satışa göre Sude +%25, Mehmet -%10.\nMehmet 2 kg’dan itibaren stoğun yarısını alır."
+	delegate.visible = GameState.story.can_delegate()
+	phone.visible = delegate.visible and not GameState.story.state.deal_shops.is_empty()
+	if delegate.visible:
+		var enabled := bool(GameState.story.state.auto_deals)
+		delegate.text = "Sude  •  Oto anlaşma  •  " + ("Açık  (-%10)" if enabled else "Kapalı")
+		delegate.theme_type_variation = &"GreenButton" if enabled else &"WoodButton"
+		phone.text = ("Sude arıyor  •  Yanıtla" if GameState.story.state.deal_call else "Sude’yi dinle") + "\n" + GameState.story.deal_summary()
+		phone.theme_type_variation = &"ActiveTabButton" if GameState.story.state.deal_call else &"WoodButton"
+		if enabled and GameState.partner_is_inside("sude"):
+			baron_hint_label.text = "Sude boşta olduğunda hazır sipariş ve kontratları %10 indirimle teslim eder."
 	_focusable_buttons.clear()
 	_focusable_buttons.append(close_btn)
 	for tab in tabs.get_children():
@@ -285,7 +341,12 @@ func refresh() -> void:
 		if not sude_tour_btn.disabled: _focusable_buttons.append(sude_tour_btn)
 		if research.visible: _focusable_buttons.append(research)
 		if sell_all_btn.visible: _focusable_buttons.append(sell_all_btn)
+		if delegate.visible: _focusable_buttons.append(delegate)
+		if phone.visible: _focusable_buttons.append(phone)
+		if auto_sale.visible: _focusable_buttons.append(auto_sale)
+		if helper.visible: _focusable_buttons.append(helper)
 
+	main_split.get_node("Stock").visible = section == "market" and total_kg>0.05
 	crates_title.visible = total_kg>0.05
 	if section == "market":
 		_rebuild_crates()
@@ -296,12 +357,28 @@ func refresh() -> void:
 		_wire_focus_chain()
 	elif section == "contracts": _rebuild_contracts()
 
+var all_crates := false
+
+func _toggle_crates() -> void:
+	all_crates = not all_crates
+	refresh()
+	if InputHelper.is_gamepad():
+		crates_grid.get_child(-1).grab_focus.call_deferred()
+
 func _rebuild_crates() -> void:
 	for c in crates_grid.get_children():
+		crates_grid.remove_child(c)
 		c.queue_free()
 
 	const btn_h := 48.0
-	var list: Array = GameData.mushrooms_db.get("list", [])
+	var list: Array = GameData.mushrooms_db.list.filter(func(m): return snappedf(GameState.inventory_kg.get(m.id,0.0),0.1)>0.05)
+	var remaining := func(m): return GameState.storehouse.shelf_days(m.id)-int(GameState.inventory_age_days.get(m.id,0))
+	list.sort_custom(func(a,b):return remaining.call(a)<remaining.call(b))
+	var limit := 2 if _wide else 3
+	var folded := list.size()>limit
+	if folded and not all_crates:
+		list = list.slice(0,limit)
+		crates_title.text = "Önce satılacak kasalar"
 	for m in list:
 		var mid: String = String(m.get("id", ""))
 		var stock_kg: float = snappedf(float(GameState.inventory_kg.get(mid, 0.0)), 0.1)
@@ -334,14 +411,12 @@ func _rebuild_crates() -> void:
 		name_lbl.theme_type_variation = &"InkBoldLabel"
 		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		name_lbl.text = String(m.get("ui", {}).get("name", mid))
-		name_lbl.clip_text = _wide
-		if not _wide:
-			name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		top_row.add_child(name_lbl)
 
 		var stock_lbl := Label.new()
 		stock_lbl.theme_type_variation = &"SuccessLabel" if stock_kg > 0.05 else &"InkMutedLabel"
-		stock_lbl.text = (str(stock_kg) + " kg") if stock_kg > 0.05 else "Stok Yok"
+		stock_lbl.text = ("%.1f kg" % stock_kg).replace(".",",")
 		top_row.add_child(stock_lbl)
 
 		var hal_price: int = GameState.get_mushroom_unit_price(mid, "hal")
@@ -352,9 +427,9 @@ func _rebuild_crates() -> void:
 		info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if stock_kg > 0.05:
 			var basket_val: int = int(round(stock_kg * float(b2b_price)))
-			info_lbl.text = "%d TL/kg   •   Sepet %d TL\n%s" % [b2b_price,basket_val,GameState.storehouse.freshness(mid)]
+			info_lbl.text = "%s TL/kg • Sepet %s TL\n%s" % [SimTranslator.fmt_num(b2b_price), SimTranslator.fmt_num(basket_val), GameState.storehouse.freshness(mid)]
 		else:
-			info_lbl.text = "Birim: " + str(b2b_price) + " TL/kg"
+			info_lbl.text = "Birim: " + SimTranslator.fmt_num(b2b_price) + " TL/kg"
 		vbox.add_child(info_lbl)
 
 		if GameState.company_founded:
@@ -365,19 +440,29 @@ func _rebuild_crates() -> void:
 			var hal_btn := Button.new()
 			hal_btn.custom_minimum_size = Vector2(0, btn_h)
 			hal_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			hal_btn.text = "Toptan Hal (-%12.6): " + str(hal_price) + " TL"
+			var hal_net := GameState.ledger.net_for(int(round(stock_kg * float(hal_price))))
+			hal_btn.text = "Toptan Hal (-%%12,6): %s TL (%s TL/kg)" % [SimTranslator.fmt_num(hal_net), SimTranslator.fmt_num(hal_price)]
 			hal_btn.disabled = stock_kg <= 0.05 or not GameState.is_district_unlocked("fulya_hal")
 			if not GameState.is_district_unlocked("fulya_hal"):
 				hal_btn.text = "Fulya Hal kilitli"
 			hal_btn.pressed.connect(func():
 				if GameState.sell_mushroom(mid, "hal") > 0:
+					close_requested.emit()
 					EventBus.follow_sude_requested.emit()
+					return
 				refresh()
 			)
 			btn_row.add_child(hal_btn)
 			_focusable_buttons.append(hal_btn)
 
 		crates_grid.add_child(card)
+	if folded:
+		var toggle := Button.new()
+		toggle.text = "Öncelikli kasalara dön" if all_crates else "Tüm kasaları göster"
+		toggle.theme_type_variation = &"WoodButton"
+		toggle.pressed.connect(_toggle_crates)
+		crates_grid.add_child(toggle)
+		_focusable_buttons.append(toggle)
 
 func _rebuild_contracts() -> void:
 	# Preserve delivery buttons and focus while time, cash or inventory changes.
@@ -399,7 +484,10 @@ func _rebuild_contracts() -> void:
 	more_contracts.visible = filtered or not groups[2].is_empty()
 	more_contracts.text = "Tüm kontratlar" if filtered else ("Kilitlileri gizle" if show_locked else "Kilitli kontratlar (%d)" % groups[2].size())
 	contracts_grid.get_node("../ContractsTitle").text = "Görev kontratı" if filtered else ("Teslime hazır   •   %d" % groups[0].size() if groups[0].size()>0 else "Önce ürün hazırla" if not groups[1].is_empty() else "Önce bölgeyi aç")
-	var displayed: Array = groups[0]+groups[1]
+	missing_contracts.visible = not filtered and not groups[0].is_empty() and not groups[1].is_empty()
+	missing_contracts.text = "Eksikleri gizle" if show_missing else "Ürün bekleyenler (%d)" % groups[1].size()
+	var displayed: Array = groups[0].duplicate()
+	if filtered or groups[0].is_empty() or show_missing: displayed.append_array(groups[1])
 	if filtered or show_locked: displayed.append_array(groups[2])
 	var visible_ids := displayed.map(func(item): return str(item.id))
 	for child in contracts_grid.get_children(): child.visible = str(child.name) in visible_ids
@@ -479,6 +567,7 @@ func _rebuild_contracts() -> void:
 		contracts_grid.add_child(card)
 		contracts_grid.move_child(card,visible_ids.find(ct_id))
 		_update_delivery(deliv_btn,ct,have_kg)
+	if missing_contracts.visible: _focusable_buttons.append(missing_contracts)
 	if more_contracts.visible: _focusable_buttons.append(more_contracts)
 	_wire_focus_chain()
 
@@ -488,9 +577,12 @@ func _contract_action(ct: Dictionary) -> void:
 	elif ct.id == "c_saray" and GameState.story.visits(18)<3:
 		EventBus.story_requested.emit(18)
 	elif float(GameState.inventory_kg.get(ct.mushroom,0)) < float(ct.kg):
-		if GameState.is_mushroom_unlocked(ct.mushroom): EventBus.racks_modal_requested.emit("all")
+		if ct.has("target_node") and GameState.is_mushroom_unlocked(ct.mushroom):
+			EventBus.story_requested.emit(int(ct.target_node))
+		elif GameState.is_mushroom_unlocked(ct.mushroom): EventBus.racks_modal_requested.emit("all")
 		else: EventBus.workshop_tab_requested.emit("mushrooms")
 	elif GameState.deliver_contract(ct.id):
+		close_requested.emit()
 		EventBus.follow_sude_requested.emit()
 
 func _update_delivery(button: Button, ct: Dictionary, stock: float) -> void:
@@ -501,7 +593,7 @@ func _update_delivery(button: Button, ct: Dictionary, stock: float) -> void:
 	elif ct.id == "c_saray" and GameState.story.visits(18) < 3:
 		button.text = "Şef Selin’e git   •   %d/3 teslimat" % GameState.story.visits(18)
 	elif stock < float(ct.kg):
-		var next := "Raflara git" if GameState.is_mushroom_unlocked(ct.mushroom) else "Türü aç"
+		var next := ("Siparişi aç" if ct.has("target_node") else "Raflara git") if GameState.is_mushroom_unlocked(ct.mushroom) else "Türü aç"
 		button.text = GameState.missing_kg(ct.kg-stock) + "   •   " + next
 	elif not GameState.partner_is_inside("sude") or GameState.sude_tour_active:
 		button.disabled = true
@@ -565,6 +657,7 @@ func _on_sude_tour_pressed() -> void:
 	if GameState.has_method("start_sude_sales_tour"):
 		var res: Dictionary = GameState.call("start_sude_sales_tour")
 		if bool(res.get("ok", false)):
+			close_requested.emit()
 			refresh()
 	else:
 		_on_sell_all_pressed()
@@ -572,6 +665,20 @@ func _on_sude_tour_pressed() -> void:
 func _on_sell_all_pressed() -> void:
 	GameState.sell_all_direct_besiktas()
 	refresh()
+
+func _estimate_sude_net_tl() -> int:
+	var target_dist := GameState.get_best_direct_district()
+	var gross := 0
+	for m_id in GameState.inventory_kg.keys():
+		var kg := float(GameState.inventory_kg[m_id])
+		if kg <= 0.05:
+			continue
+		var unit_p := float(GameState.get_mushroom_unit_price(m_id, "b2b", target_dist))
+		gross += int(round(kg * unit_p * GameState.SUDE_RATE))
+	return GameState.ledger.net_for(gross)
+
+func _fmt_tl_num(val: int) -> String:
+	return SimTranslator.fmt_num(val)
 
 func _wire_focus_chain() -> void:
 	var n := _focusable_buttons.size()

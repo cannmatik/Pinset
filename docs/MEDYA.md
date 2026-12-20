@@ -64,3 +64,30 @@ ffmpeg -i .godot/reel/part0.mp4 -i .godot/reel/assets/sound.wav -c:v copy -c:a a
 Yakalama Chrome ile GSAP zaman çizgisini kare kare ilerletir. Yayındaki son çağrı 3084. kareden itibaren ayrıca işlendi. Yeniden oluşturulan dosyanın özeti farklı olabilir. Kapak, son çağrı, siyah silüet ve ses geçişini yan yana karşılaştır.
 
 İntro için projenin ayrı bir çalışma kopyasında `node tools/intro_titles.mjs .godot/reel/assets/gsap.min.js` ile `.godot/film-logo` ve `.godot/film-turn` üret. Hyperframes CLI `render` komutuyla 24 kare/sn hızında sırasıyla `.godot/logo.mp4` ve `.godot/countdown.mp4` oluştur. `.godot/record_intro.gd` kayıt sıfırladığı için **yalıtılmış APPDATA** kullan. Godot parametreleri `--resolution 1920x1080 --fixed-fps 24 --write-movie .godot/newintro.avi --script res://.godot/record_intro.gd`. Çıktı dizini hazır olduğunda `node tools/intro_film.mjs .godot/newintro.avi <çıktı-dizini>` çalıştır. Önceki dosyaların üzerine yazmamak için yeni bir hedef seç.
+
+## Güncel Sosyal Video Çıktıları, R2 CDN ve Studio Hub (20 Aralık 2026)
+
+Yukarıdaki üç çıktı önceki devir teslim arşivine aittir. Güncel kısa video üretimi ayrı kardeş depoda (`C:\Users\Matik\Documents\GitHub\pinset-video-factory\`) yürütülmektedir (`11` adet `1080×1920`, `30 fps`, `h264+aac` MP4). Aktif medya dağıtımı yalnızca **`https://cdn.pinsetmantar.com`** üzerinden yapılır; `*.r2.dev` Türkiye ISP engeli nedeniyle canlıda yasaktır.
+
+### 7/7 Instagram Reels <-> YouTube Shorts Canlı Eşleşme
+
+*(Not: `data/social_live_inventory.json` içindeki `2026-12-19T21:36:12.659Z` tarihli kayıt daha erken bir anlık görüntüdür; aşağıdaki tablo 20 Aralık 2026 doğrulanan canlı durumu yansıtır.)*
+
+| # | Video ID & Başlık | Dosya (`renders/`) | Boyut (Bayt) | Süre | Instagram Reels | YouTube Shorts | R2 CDN (`cdn.pinsetmantar.com/social/...`) | Meta Ads Durumu |
+| :-: | :--- | :--- | ---: | :---: | :--- | :--- | :--- | :--- |
+| 1 | `ns05-viral-efsane` — **3 Mantar Efsanesi vs Gerçek** | `kisa-filmler/ns05-viral-efsane.mp4` | `57,541,975` | `42.4s` | `DhJXpulBngb` | [mXDdhKQZ-kw](https://youtube.com/shorts/mXDdhKQZ-kw) | `ns05-viral-efsane.mp4` | `NS05` — **İşlem Sürüyor** |
+| 2 | `ns03-viral-uyarlama` — **Sarı Damlalar: Çöpe mi Atıyoruz?** | `kisa-filmler/ns03-viral-uyarlama.mp4` | `59,961,569` | `44.8s` | `DhJXjw0Bica` | [7ACIOFJ6y0I](https://youtube.com/shorts/7ACIOFJ6y0I) (`132` izl., `1` beğ.) | `ns03-viral-uyarlama.mp4` | `NS03` — **Taslak halinde** |
+| 3 | `ad01-oyun-ici-tanitim` — **Oyun İçi Tanıtım (Balkondan Tesise)** | `tanitim/AD01-oyun-ici-tanitim-9x16.mp4` | `62,789,189` | `46.3s` | `DhIX5IYoYQk` | [ouyuMWvQsaE](https://youtube.com/shorts/ouyuMWvQsaE) | `ad01-oyun-ici-tanitim.mp4` | — |
+| 4 | `ns01-bolum1-iki-raf` — **Bölüm 1 — İki Rafla mı?** | `kisa-filmler/NS01-bolum1-iki-raf-9x16.mp4` | `63,982,941` | `43.0s` | `DhJFBA2Iztp` | [6PlWL-lBFoM](https://youtube.com/shorts/6PlWL-lBFoM) | `ns01-bolum1-iki-raf.mp4` | — |
+| 5 | `ns02-bolum2-yari-fiyat` — **Bölüm 2 — Yarı Fiyatına Sabotaj** | `kisa-filmler/NS02-bolum2-yari-fiyat-9x16.mp4` | `56,572,352` | `39.4s` | `DhJFn65ovoY` | [8TqlojiWBOM](https://youtube.com/shorts/8TqlojiWBOM) | `ns02-bolum2-yari-fiyat.mp4` | — |
+| 6 | `rek01-iki-raf-reklam` — **Link Bioda** | `reklamlar/REK01-iki-raf-reklam-9x16.mp4` | `90,604,196` | `45.8s` | `DhJFJt1oju8` | [iA6ZHlEEknI](https://youtube.com/shorts/iA6ZHlEEknI) | `rek01-iki-raf-reklam.mp4` | — |
+| 7 | `rek02-rifki-gizli-gorev` — **Rıfkı'nın Gizli Görevi: On Üçüncü Kasa** | `reklamlar/rek02-rifki-gizli-gorev.mp4` | `67,876,999` | `52.0s` | [DhJhuU-Mekq](https://www.instagram.com/reel/DhJhuU-Mekq/) | [nWqRMV0Vpro](https://youtube.com/shorts/nWqRMV0Vpro) | `rek02-rifki-gizli-gorev.mp4` | Taslak `120252559777430189` (hazırlıkta) |
+
+- **Render edildi ve R2'de hazır, henüz yayınlanmadı:** `ns06-viral-pov-besiktas` — **POV: Beşiktaş'ta 4 Arkadaşın Sabah 06:00 Rotası** (`kisa-filmler/ns06-viral-pov-besiktas.mp4`, `52,073,191` B, `38.2s`, `100/100`, R2 `https://cdn.pinsetmantar.com/social/ns06-viral-pov-besiktas.mp4`).
+- **Diskte render edilmiş diğer 3 video:** `NS03-bolum3-gece-kuf-sabotaji-9x16.mp4` (`72,695,916` B, `53.28s`), `NS04-bolum4-rifkinin-imparatorlugu-9x16.mp4` (`75,270,264` B, `52.82s`), `AD02-besiktas-tanitim-9x16.mp4` (`70,070,032` B, `62.0s`).
+
+### Yerel Önizleme Merkezi (`studio-hub.html`)
+
+Render edilen tüm videoları, doğrulama/virallik raporlarını ve HyperFrames önizleme bağlantılarını tek ekranda incelemek için `pinset-video-factory/studio-hub.html` (`42,730` bayt) kullanılır. Statik snapshot `node scripts/build-studio-hub.mjs` ile güncellenir; canlı yerel sunucu **`node scripts/studio-hub-server.mjs`** (`http://127.0.0.1:4190/`, sıfır harici bağımlılık, `.env`/API anahtarı okumaz/yazmaz).
+
+Detaylı üretim kuralları ve tersine mühendislik araç zinciri için [PINSET_VIDEO_FABRIKASI_VE_TRENDLER.md](PINSET_VIDEO_FABRIKASI_VE_TRENDLER.md), [POPULER_KANAL_REVERSE_ENGINEERING.md](POPULER_KANAL_REVERSE_ENGINEERING.md) ve [SAKLISANSIM_TARZI_REVERSE_ENGINEERING_SERI.md](SAKLISANSIM_TARZI_REVERSE_ENGINEERING_SERI.md) belgelerine bak.

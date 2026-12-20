@@ -1,6 +1,7 @@
 {
   "meta": {
-    "voice_kvkk_note": "Gerçek kişi (Raisa Hoca vb.) ses klonlaması veya özel portre kullanımı ticari Steam/Mobil sürüm öncesi KVKK açık rıza beyanına tabidir; varsayılan olarak sentetik retro ses efektleri (AudioStreamRandomizer blip) kullanılır."
+    "voice_kvkk_note": "Gerçek kişi (Raisa Hoca vb.) ses klonlaması veya özel portre kullanımı ticari Steam/Mobil sürüm öncesi KVKK açık rıza beyanına tabidir; varsayılan olarak sentetik retro ses efektleri (AudioStreamRandomizer blip) kullanılır.",
+    "real_facility_note": "Oyun içi ortakların mevsimlik ve atölye günlüğü replikleri, 1 yıllık mantar yetiştiriciliği eğitimimizde öğrendiklerimizi ve Beşiktaş'ta kurmayı planladığımız tesis için yaptığımız hazırlıkları yansıtır."
   },
   "characters": [
     {
@@ -27,7 +28,19 @@
           "Gece 03:00'te telefonuma nem bildirimi gelmezse uyuyamıyorum, gidip balkona bakacağım!",
           "Pano vidaları sıkı, sıcaklık ve nem sensörleri tıkır tıkır çalışıyor!",
           "Doğa yerleşimi çizdi, ben de otomasyona bağladım; balkon değil uzay üssü maşallah!"
-        ]
+        ],
+        "seasonal_quotes": {
+          "ilkbahar": "Bahar rüzgârı balkona vurunca nem bir anda kaçıyor; kapı kenarındaki şeridi yenilemenin tam zamanı.",
+          "yaz": "Beşiktaş'ta Temmuz akşamı bile sıcak; serinlik için fanları akşam serinliğinde daha erken açıyorum.",
+          "sonbahar": "Ekim geldi, mantarın en sevdiği hava! Pano neredeyse hiç yorulmadan kendi dengesini buluyor.",
+          "kis": "Kışın sabah sisi Boğaz'dan yukarı tırmanırken raflar mis gibi taze hava doluyor, ufak bir ısı desteği yetiyor."
+        },
+        "facility_journal_lines": [
+          "Eğitimde ilk öğrendiğimiz kural basitti: nem cihazını doğru prize ve doğru yere koymazsan bütün plan aksar; uyarı görürsen hemen kontrol et.",
+          "Oyunda balkondaki iki rafla başlıyoruz ama eğitimdeki asıl ders şuydu: temiz hava gelmeden en pahalı sensör bile mantarı mutlu etmiyor.",
+          "Tesis planımızda ilk pinleme gecesi için ışığı, defteri ve nöbet listesini şimdiden hazırladık; bakalım oyunda ilk beyaz başları kim görecek."
+        ],
+        "community_hook": "Senin odanda en çok sıcaklık mı kaçıyor yoksa nem mi? Yorumda yaz, bir sonraki ayar notumuzu ona göre çıkaralım."
       }
     },
     {
@@ -54,7 +67,19 @@
           "Balkon raflarının yerini iki karış kaydırdım, hava sirkülasyonu tam kıvamına oturdu!",
           "Kronometre yalan söylemez gençler; sıfır israf, tam bereket!",
           "Sude'nin Beşiktaş teslimat rotasını öyle bir çizdim ki mantarlar soğumadan şefin tavasında!"
-        ]
+        ],
+        "seasonal_quotes": {
+          "ilkbahar": "Baharda yeni kompost denemelerini küçük partilerde tutuyoruz; boşa giden tek kilo saman bile içimi yakar.",
+          "yaz": "Sıcak havalarda hasadı sabah güneş doğmadan kesmek raf ömrünü gerçekten uzatıyor; kasaları gölgede dizin.",
+          "sonbahar": "Düğün ve davet mevsimi bitiyor ama lokantaların menüsü ısınıyor; hafta sonu için bir kasa fazla ayırıyorum.",
+          "kis": "Kışın gün ışığı kısa, iş sırasını erkene çekip soğuk dolapta kapı açma sayısını azaltıyoruz."
+        },
+        "facility_journal_lines": [
+          "Tesis yer planlarını çizerken önce dev raflar hayal ettik, sonra elde kasa ile koridor dönüşünü hesaplayıp ölçüyü üç kez küçülttük.",
+          "Planlamada en çok zamanı kasa taşımak yiyor; doğru yerleştirilen tek bir hazırlık tezgâhı bütün günü kurtarıyor.",
+          "Oyun içi hasat defterimize her küçük fireyi yazıyoruz; bugün görmezden gelinen ayrıntı yarınki partide yine karşımıza çıkıyor."
+        ],
+        "community_hook": "Küçük bir alanda çalışırken seni en çok ne yavaşlatıyor? Kendi düzen tüyonu paylaş, deftere ekleyelim."
       }
     },
     {
@@ -62,7 +87,7 @@
       "group": "team",
       "name": "Doğaç",
       "role_badge": "Steril Aşılama & Kültür Ustası",
-      "backstory_flavor": "Cisco’da kapalı devre iletişim sistemleri kuran Doğaç, ağ güvenliğini mantar ağına da taşıdı. Küfün erişim izni yok.",
+      "backstory_flavor": "Küresel bir ağ şirketinde kapalı devre iletişim sistemleri kuran Doğaç, ağ güvenliğini mantar ağına da taşıdı. Küfün erişim izni yok.",
       "default_room": "ev_odasi",
       "assets": {
         "portrait_2k": "res://assets/nano_banana_3/dogac_buyuk_model_2k.png",
@@ -81,7 +106,19 @@
           "Steril çalışma disiplinimizle bu odaya tek bir yabancı küf sporu bile giremez!",
           "Sude dışarıda şefleri bağlıyor, ben içeride en saf miselleri çoğaltıyorum!",
           "Şu kavanozdaki bembeyaz gelişimi Raisa Hoca görse gözleri dolar!"
-        ]
+        ],
+        "seasonal_quotes": {
+          "ilkbahar": "Bahar polenleri uçuşurken çalışma masasını iki kat daha dikkatli siliyoruz; temizlik aceleye gelmez.",
+          "yaz": "Yazın nem yüksek olunca küf fırsatı kollar, kuluçka poşetlerini her gün kenardan göz ucuyla yoklayın.",
+          "sonbahar": "Sonbaharda misel sarımı o kadar dengeli gidiyor ki kavanozların başında çay içip izliyorum.",
+          "kis": "Kışın düdüklü kazan buharı camları sis yapıyor ama içeride tertemiz bir kompost bekliyor."
+        },
+        "facility_journal_lines": [
+          "Eğitim notlarımızın ilk sayfasında şu yazıyor: yeşil küf görürsen panikleme, kapağı açmadan sebebini tek tek incele.",
+          "Kuracağımız tesisin prosedürüne şimdiden yazdık: aşılama öncesi beş dakikalık sabır, iki haftalık emeği kurtarıyor.",
+          "Oyunda kompost poşetleri bembeyaz sarmaya başladığında o taze orman kokusunu hayal etmek bile bütün yorgunluğu alıyor."
+        ],
+        "community_hook": "Kavanozda gördüğün beyazlık mı yoksa küf mü emin olamadın mı? Tarifini yaz, Raisa Hoca'nın defteriyle birlikte inceleyelim."
       }
     },
     {
@@ -108,7 +145,19 @@
           "Akaretler'deki tapas şefine İspanyolca iki selam verdim, tüm sepeti kapattı!",
           "Beşiktaş Cumartesi Pazarı'na nefes alan kese kağıtlarını dizince kuyruk sokağa taştı!",
           "Doğaç düdüklü başında, ben Çarşı'da tadım turundayım; hem evlilik hem ortaklık tıkırında!"
-        ]
+        ],
+        "seasonal_quotes": {
+          "ilkbahar": "Baharda semt sofraları tazeleniyor; pembe ve sarı istiridyeyi gören her esnaf önce fotoğrafını çekiyor.",
+          "yaz": "Yaz sıcağında taze mantar bekletilmez; sabah kesip öğlene kalmadan Beşiktaş esnafına yetiştiriyorum.",
+          "sonbahar": "Sonbaharda şefler çorbalık ve ızgaralık etli mantar arıyor; kral istiridye sepetleri daha kapıdan girmeden bitiyor.",
+          "kis": "Kış akşamlarında sıcak güveç için herkes kalın yapraklı taze hasat soruyor; komşu sohbeti de cabası."
+        },
+        "facility_journal_lines": [
+          "Beşiktaş esnafı ve şefleriyle şimdiden konuşup hangi taze türleri aradıklarını not alıyoruz; tesis yeri netleşince ilk rota hazır.",
+          "Eğitimde anlatıldığı gibi kese kağıdına nefes deliği açılmazsa taze mantar terler; ambalaj listemizin en üstüne yazdık.",
+          "Beşiktaş'ta bildiğin, sevdiğin esnaf varsa adını yaz; hem tesis rota planımıza hem oyundaki sokağa bakalım."
+        ],
+        "community_hook": "Beşiktaş'ta hangi mahalle esnafını veya şefi oyunun haritasında görmek istersin? Yorumlarda buluşalım."
       }
     },
     {
@@ -135,7 +184,19 @@
           "raisa_intro",
           "raisa_note",
           "raisa_first"
-        ]
+        ],
+        "seasonal_quotes": {
+          "ilkbahar": "Bahar toprağı uyanırken misel de canlanır evlatlar; yeni bir türü denerken not tutmayı ihmal etmeyin.",
+          "yaz": "Yazın balkonda sıcak basarsa korkmayın, sıcağı seven pembe ve sarı istiridye tam o günlerin dostudur.",
+          "sonbahar": "Mantarın bayramı sonbahardır; nem ve serinlik buluşunca doğa size nasıl çalıştığını gösterir.",
+          "kis": "Kışın yavaşlayan oda size kusur değil sabır öğretir; aceleci el kuluçkayı bozar, sakin el bereket toplar."
+        },
+        "facility_journal_lines": [
+          "Önce iki rafı anlamadan yirmi raf kurmaya kalkan herkes aynı dersi alır; balkondaki sabır tesisin temelidir.",
+          "Gördüğün sarı damlacıklar çoğu zaman küf değildir, mantarın yorgunluk teridir. Paniklemeden kokla ve gözlemle.",
+          "İlk pinleme anında poşete yaklaşıp bakınca doğanın ne kadar düzenli çalıştığını bir kez daha görürsünüz."
+        ],
+        "community_hook": "Mantar dünyasında en çok şaşırdığın an neydi? Sorunu defterime not edeyim."
       }
     },
     {
@@ -151,7 +212,7 @@
         "truck_sprite": "res://assets/ui/kral_rifki_truck_pixel.png"
       },
       "ui": {
-        "perk_headline": "Fulya Hal'de %12.6 kesintiyle piyasayı tutar; şef kontratlarıyla hakimiyetini kırdıkça panikler!",
+        "perk_headline": "Fulya Hal'de %12,6 kesintiyle piyasayı tutar; şef kontratlarıyla hakimiyetini kırdıkça panikler!",
         "special_headline": "Zayıf Noktası: Soğuk dolapta taze bekleyen gurme mantarlara ve Akaretler şeflerine karşı çaresizdir.",
         "cozy_quotes": [
           "Sektörün yüzde doksan beşi benim. Beşi de rekabet olsun diye duruyor.",
@@ -160,7 +221,18 @@
           "Benim kamyonun mazotu sizin cironuz. O da rölantide.",
           "Şef seni mi aradı? Vah vah… Demek bana ulaşamamış.",
           "İki rafla bana kafa mı tutuyorsunuz? Benim şoförün torpidosunda üç raf var!"
-        ]
+        ],
+        "seasonal_quotes": {
+          "ilkbahar": "Baharda herkes iki poşet açar, heveslenir. Kamyonun mazotunu ödeyin de sonra konuşalım!",
+          "yaz": "Yazın sıcak vurunca balkoncular erir, benim Fulya'daki soğuk oda tıkır tıkır döner!",
+          "sonbahar": "Sonbaharda şeflerin dili uzadı, illa taze yerel hasat diyorlar. Ben hal kasasını yıktım mı görürsünüz.",
+          "kis": "Kışın yağmurda çarşıya kim iner? Tabii ki Kral Rıfkı'nın mavi kamyonu!"
+        },
+        "facility_journal_lines": [
+          "Siz sosyal medyada tesis yeri ararken ben üç semtin fiyat listesini cepte taşıyorum.",
+          "Oyun içindeki iki raflık balkonu bile ciddiye alıyorlarmış. Aman ha, yanlışlıkla benim mavi kamyon kadraja girmesin!"
+        ],
+        "community_hook": "Mahalle esnafına doğrudan taze mantar ulaştırıp benim tekelimi kıranlara da helal olsun demem, ama fena sayılmaz."
       }
     }
   ],
@@ -1184,7 +1256,7 @@
       "tier": 2,
       "min_score": 20,
       "title": "Gözde Öğrenci",
-      "perk_ui": "Tüm mantar ve harçlarda Ustalık +%15 daha hızlı artar."
+      "perk_ui": "Tüm mantar ve kompostlarda Ustalık +%15 daha hızlı artar."
     },
     {
       "tier": 3,
@@ -1369,16 +1441,18 @@
   "hireable_workers": [
     {
       "id": "compost_master",
+      "first_name": "Mustafa",
       "name": "Kompost & Poşetleme Ustası",
       "short_name": "Kompost Ustası",
       "room_id": "compost_room",
       "unlock_facility_lv": 2,
       "hire_cost_tl": 3200,
       "daily_wage_tl": 140,
-      "auto_desc": "Kompost odasında harcı otomatik karıştırıp poşet stoğu üretir."
+      "auto_desc": "Kompost odasında kompostu otomatik karıştırıp poşet stoğu üretir."
     },
     {
       "id": "packaging_clerk",
+      "first_name": "Yusuf",
       "name": "Paketleme & Depo Görevlisi",
       "short_name": "Paketleme Görevlisi",
       "room_id": "packing_cold_room",
@@ -1389,16 +1463,18 @@
     },
     {
       "id": "lab_technician",
+      "first_name": "Ahmet",
       "name": "Lab Aşılama Teknisyeni",
       "short_name": "Lab Teknisyeni",
       "room_id": "spawn_lab_room",
       "unlock_facility_lv": 3,
       "hire_cost_tl": 5500,
       "daily_wage_tl": 220,
-      "auto_desc": "Steril kabinde boş rafları hazır poşet veya harçla otomatik aşılar."
+      "auto_desc": "Steril kabinde boş rafları hazır poşet veya kompostla otomatik aşılar."
     },
     {
       "id": "incubation_keeper",
+      "first_name": "Ali",
       "name": "Kuluçka & İklim Bakıcısı",
       "short_name": "Kuluçka Bakıcısı",
       "room_id": "incubation_room",
@@ -1409,6 +1485,7 @@
     },
     {
       "id": "harvest_worker",
+      "first_name": "Hüseyin",
       "name": "Hasat İşçisi (Yevmiyeci)",
       "short_name": "Hasat İşçisi",
       "room_id": "fruiting_room",
@@ -1416,6 +1493,17 @@
       "hire_cost_tl": 3500,
       "daily_wage_tl": 160,
       "auto_desc": "Olgunlaşan rafları spor dökmeden otomatik hasat edip kasalara toplar."
+    },
+    {
+      "id": "sales_helper",
+      "first_name": "Mehmet",
+      "name": "Sude’nin Satış Yardımcısı",
+      "short_name": "Satış Yardımcısı",
+      "room_id": "pazar_satis",
+      "unlock_facility_lv": 2,
+      "hire_cost_tl": 3000,
+      "daily_wage_tl": 140,
+      "auto_desc": "Depo 2 kg olunca yarısını ayrı bir dükkâna götürür. Normal fiyatın %90’ına satar."
     }
   ]
 }

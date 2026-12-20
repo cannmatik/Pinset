@@ -15,18 +15,18 @@ var _selected := 0
 @onready var previous: Button = $VBox/Species/Previous
 @onready var following: Button = $VBox/Species/Next
 
+var mentor_active := false
+var sow_action: Button
 var bulk := false
 var listing := false
-var page := 0
 var base := ""
 var toggle := Button.new()
 var cards := []
-var footer := HBoxContainer.new()
-var page_no := Label.new()
-var back_page := Button.new()
-var next_page := Button.new()
+var list_scroll := ScrollContainer.new()
 
 func _ready() -> void:
+	visibility_changed.connect(func():
+		if not visible: _stop_mentor())
 	previous.pressed.connect(_cycle_type.bind(-1))
 	following.pressed.connect(_cycle_type.bind(1))
 	get_viewport().size_changed.connect(_resize)
@@ -38,19 +38,14 @@ func _ready() -> void:
 	$VBox/Header.add_child(toggle)
 	$VBox/Header.move_child(toggle,1)
 	toggle.pressed.connect(_toggle_list)
-	$VBox.add_child(footer)
-	footer.add_child(back_page)
-	footer.add_child(page_no)
-	footer.add_child(next_page)
-	page_no.size_flags_horizontal = SIZE_EXPAND_FILL
-	page_no.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	for b in [toggle,back_page,next_page]:
-		b.theme_type_variation = &"WoodButton"
-		b.custom_minimum_size = Vector2(92,48)
-	back_page.text = "Önceki"
-	next_page.text = "Sonraki"
-	back_page.pressed.connect(_turn.bind(-1))
-	next_page.pressed.connect(_turn.bind(1))
+	toggle.theme_type_variation = &"WoodButton"
+	toggle.custom_minimum_size = Vector2(92,48)
+	list_scroll.size_flags_horizontal = SIZE_EXPAND_FILL
+	list_scroll.size_flags_vertical = SIZE_EXPAND_FILL
+	$VBox/Species.add_child(list_scroll)
+	$VBox/Species.move_child(list_scroll,1)
+	wheel_grid.reparent(list_scroll,false)
+	TouchScrollHelper.attach(list_scroll)
 
 func open_for_rack(rack_id: int, _center_pos: Vector2) -> void:
 	_rack_id = rack_id
@@ -63,9 +58,9 @@ func open_for_rack(rack_id: int, _center_pos: Vector2) -> void:
 	cards = _species.duplicate()
 	cards.append_array(locked)
 	_selected = maxi(0,_species.find(GameState.selected_seed))
-	base = GameState.base_for(_species[_selected])
+	if GameState.ledger.move_bags>0 and GameState.cash<GameState.get_bag_cost_tl() and GameState.available_bags(_species[_selected])==0: _selected = _species.find("oyster")
+	_prepare(_species[_selected])
 	listing = false
-	page = 0
 	show()
 	_rebuild_grid()
 
@@ -81,33 +76,36 @@ func _fit() -> void:
 	size.y = get_combined_minimum_size().y
 	position = ((vp-size)*0.5).round()
 
+func _stop_mentor() -> void:
+	if AudioManager._current_voice in ["raisa_oyster","raisa_pink_yellow_oyster","raisa_king_oyster"]:
+		AudioManager.stop_voice()
+
+func _prepare(mid: String) -> void:
+	_stop_mentor()
+	mentor_active = not bulk and GameState.supplies.mentor_available(mid,false) and GameState.available_bags(mid)==0
+	base = GameState.supplies.mentor_base(mid) if mentor_active else GameState.base_for(mid)
+
 func _cycle_type(step: int) -> void:
 	_choose(_species[posmod(_selected+step,_species.size())])
 
 func _choose(mid: String) -> void:
 	if not _species.has(mid): return
 	_selected = _species.find(mid)
-	base = GameState.base_for(mid)
+	_prepare(mid)
 	listing = false
 	_rebuild_grid()
 
-func _per_page() -> int:
-	var vp := get_viewport_rect().size
-	return (2 if vp.x>=940 else 1)*(3 if vp.y>=800 else 2)
-
 func _toggle_list() -> void:
+	_stop_mentor()
 	listing = not listing
-	page = floori(_selected/float(_per_page()))
-	_rebuild_grid()
-
-func _turn(step: int) -> void:
-	page += step
 	_rebuild_grid()
 
 func close_popup() -> void:
 	hide()
 
 func _cycle_substrate(step: int) -> void:
+	mentor_active = false
+	_stop_mentor()
 	var ids := GameState.supplies.MATERIALS.keys().filter(func(id):return GameState.base_allowed(_species[_selected],id))
 	base = ids[posmod(ids.find(base)+step,ids.size())]
 	_rebuild_grid()
@@ -131,39 +129,49 @@ func _note(box: Control, text: String, style := &"InkLabel") -> Label:
 
 func _confirm(quote: Dictionary) -> void:
 	if GameState.confirm_sowing(quote,_rack_id):
+		if quote.mid in GameState.supplies.INTRO_TYPES:
+			GameState.progression.lessons["bag_"+quote.mid] = true
+			GameState.save_game()
 		close_popup()
 	else:
 		_rebuild_grid()
 		EventBus.toast_requested.emit("Stok veya raf değişti. Yeni tutarı kontrol et.","info")
 
+func _fmt_tl(val: int) -> String:
+	var s := str(abs(val))
+	var out := ""
+	var cnt := 0
+	for i in range(s.length() - 1, -1, -1):
+		if cnt > 0 and cnt % 3 == 0:
+			out = "." + out
+		out = s[i] + out
+		cnt += 1
+	return (("-" + out) if val < 0 else out) + " TL"
+
 func _rebuild_grid() -> void:
+	sow_action = null
 	for c in wheel_grid.get_children():
 		wheel_grid.remove_child(c)
 		c.queue_free()
 	var mid := _species[_selected]
 	var quote := GameState.sow_quote(mid,_rack_id,base)
 	toggle.text = "Karta dön" if listing else "Liste"
-	footer.visible = listing
+	list_scroll.scroll_vertical = 0
+	TouchScrollHelper.attach(list_scroll).set_enabled(listing)
+	list_scroll.custom_minimum_size.y = minf(600,get_viewport_rect().size.y-170) if listing else 0
 	previous.visible = not listing and _species.size()>1
 	following.visible = previous.visible
 	title_label.text = "Mantar listesi" if listing else ("Toplu ekim" if bulk else "Raf %d   •   Ekim" % _rack_id)
 	$VBox/SubBar.visible = not listing and GameState.facility_level>=2 and not quote.is_empty() and quote.free<quote.ids.size()
 	if $VBox/SubBar.visible:
-		sub_label.text = "Harç   •   "+GameState.supplies.MATERIALS[base]
+		sub_label.text = "Kompost   •   "+GameState.supplies.MATERIALS[base]
 		var path := "res://assets/ui/substrates/"+base+".png"
 		sub_icon.texture = load(path) if ResourceLoader.exists(path) else null
 	var controls: Array[Button] = [toggle,close_btn]
 	if $VBox/SubBar.visible: controls.append_array([prev_sub_btn,next_sub_btn])
 	if previous.visible: controls.append(previous)
 	wheel_grid.columns = 2 if listing and get_viewport_rect().size.x>=940 else 1
-	var current := [mid]
-	if listing:
-		var pages := ceili(cards.size()/float(_per_page()))
-		page = clampi(page,0,pages-1)
-		page_no.text = "%d / %d" % [page+1,pages]
-		back_page.disabled = page==0
-		next_page.disabled = page+1>=pages
-		current = cards.slice(page*_per_page(),(page+1)*_per_page())
+	var current := cards if listing else [mid]
 	var primary: Button
 	for id in current:
 		var card := PanelContainer.new()
@@ -185,7 +193,17 @@ func _rebuild_grid() -> void:
 		var name_text := str(GameData.mushroom_by_id[id].ui.name)
 		var label := _note(row,("Kilitli   •   " if locked else "")+name_text,&"DangerLabel" if locked else &"InkBoldLabel")
 		label.size_flags_horizontal = SIZE_EXPAND_FILL
-		_note(box,_benefit(id))
+		if not listing and mentor_active and quote.get("count",0)>0 and quote.get("free",0)==0:
+			_note(box,"Raisa Hoca   •   "+GameState.supplies.MATERIALS[base],&"SuccessLabel")
+			_note(box,{"oyster":"Kompost, poşetin içindeki karışım. İlkini ben seçtim.",
+				"pink_yellow_oyster":"Her türün poşeti ayrı. Varsa önce depodan alırız.",
+				"king_oyster":"Kompostu seçtim. Yeni poşetin fiyatına bakıp karar ver."}[id])
+			var cue := "raisa_"+str(id)
+			if not GameState.progression.seen.has(cue):
+				GameState.progression.seen[cue] = true
+				AudioManager.play_voice(cue)
+		else:
+			_note(box,_benefit(id))
 		if locked:
 			var req := GameState.get_mushroom_requirements(id)
 			var need := PackedStringArray()
@@ -199,7 +217,7 @@ func _rebuild_grid() -> void:
 		b.theme_type_variation = &"WoodButton" if listing else &"GreenButton"
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if listing:
-			b.text = "Seç   •   %d hazır poşet" % GameState.supplies.count(id)
+			b.text = "Seç   •   %d hazır poşet" % GameState.available_bags(id)
 			b.pressed.connect(_choose.bind(id))
 		elif quote.is_empty() or quote.ids.is_empty():
 			b.text = "Boş raf yok"
@@ -215,16 +233,15 @@ func _rebuild_grid() -> void:
 				b.text = "Kasayı aç"
 				b.pressed.connect(func(): close_popup(); EventBus.cashbook_requested.emit(false))
 			else:
-				b.text = "Seçili türü ek   •   %d TL" % quote.cost if bulk else "Aşıla"
+				var cost_str := _fmt_tl(int(quote.cost))
+				b.text = ("Seçili türü ek • %s" % cost_str) if bulk else (("Aşıla • Depodan (0 TL)" if quote.free > 0 else "Aşıla • %s" % cost_str))
+				if not bulk: sow_action = b
 				b.pressed.connect(_confirm.bind(quote))
 		box.add_child(b)
 		if not b.disabled:
 			controls.append(b)
 			if not primary: primary=b
 	if following.visible: controls.append(following)
-	if listing:
-		for nav in [back_page,next_page]:
-			if not nav.disabled: controls.append(nav)
 	for i in controls.size():
 		var b := controls[i]
 		b.focus_neighbor_top = controls[i-1].get_path()

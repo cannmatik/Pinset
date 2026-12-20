@@ -225,12 +225,12 @@ texture_margin_bottom = 4.0
 
 [sub_resource type="FontVariation" id="FontVariation_reg"]
 base_font = ExtResource("1_font_reg")
-spacing_space = 4
+spacing_space = 2
 spacing_bottom = 1
 
 [sub_resource type="FontVariation" id="FontVariation_bold"]
 base_font = ExtResource("2_font_bold")
-spacing_space = 4
+spacing_space = 2
 spacing_bottom = 1
 
 [resource]
@@ -343,6 +343,20 @@ WoodSuccessLabel/constants/shadow_offset_x = 1
 WoodSuccessLabel/constants/shadow_offset_y = 1
 WoodSuccessLabel/fonts/font = SubResource("FontVariation_bold")
 WoodSuccessLabel/font_sizes/font_size = 20
+WoodDangerLabel/base_type = &"Label"
+WoodDangerLabel/colors/font_color = Color(1, 0.66, 0.56, 1)
+WoodDangerLabel/colors/font_shadow_color = Color(0.141, 0.071, 0.031, 1)
+WoodDangerLabel/constants/shadow_offset_x = 1
+WoodDangerLabel/constants/shadow_offset_y = 1
+WoodDangerLabel/fonts/font = SubResource("FontVariation_bold")
+WoodDangerLabel/font_sizes/font_size = 20
+WoodMutedLabel/base_type = &"Label"
+WoodMutedLabel/colors/font_color = Color(0.95, 0.86, 0.68, 1)
+WoodMutedLabel/colors/font_shadow_color = Color(0.141, 0.071, 0.031, 1)
+WoodMutedLabel/constants/shadow_offset_x = 1
+WoodMutedLabel/constants/shadow_offset_y = 1
+WoodMutedLabel/fonts/font = SubResource("FontVariation_bold")
+WoodMutedLabel/font_sizes/font_size = 20
 DangerLabel/base_type = &"Label"
 DangerLabel/colors/font_color = Color(0.62, 0.09, 0.07, 1)
 DangerLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
@@ -368,6 +382,9 @@ RedProgressBar/styles/fill = SubResource("StyleBoxTexture_bar_red")
 GreenProgressBar/base_type = &"ProgressBar"
 GreenProgressBar/styles/background = SubResource("StyleBoxTexture_bar_bg")
 GreenProgressBar/styles/fill = SubResource("StyleBoxTexture_bar_green")
+HSlider/icons/grabber = ExtResource("20_scr_grb")
+HSlider/icons/grabber_disabled = ExtResource("20_scr_grb")
+HSlider/icons/grabber_highlight = ExtResource("21_scr_grbh")
 HSlider/styles/slider = SubResource("StyleBoxTexture_bar_bg")
 HSlider/styles/grabber_area = SubResource("StyleBoxTexture_bar_brass")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_bar_green")

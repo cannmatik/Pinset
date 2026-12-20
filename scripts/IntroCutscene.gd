@@ -11,6 +11,8 @@ var _opening: Tween
 const TEX_RAISA := preload("res://assets/nano_banana_3/raisa_hoca_stardew_portre_2k.jpg")
 const TEX_RIFKI := preload("res://assets/ui/kral_rifki_portre_pixel.png")
 const TEX_TRUCK := preload("res://assets/ui/kral_rifki_truck_pixel.png")
+const TEX_MAP_ICON := preload("res://assets/ui/icons/icon_map_besiktas.png")
+const WORLD_TOUR_SCRIPT := preload("res://scripts/ui/WorldTourOverlay.gd")
 
 const FOUNDERS := [
 	{"id": "can", "name": "Can", "role": "İklim & Sistem", "portrait": preload("res://assets/nano_banana_3/can_buyuk_model_2k.png"), "chibi": preload("res://assets/nano_banana_3/can_chibi_sprite_hd.png")},
@@ -81,8 +83,18 @@ var _mandatory_first_run: bool = false
 var _transitioning: bool = false
 var _type_tween: Tween = null
 var _bg_tween: Tween = null
+var _bg_fade_tween: Tween = null
+var _card_tween: Tween = null
 var _stage_tweens: Array[Tween] = []
 var _truck_sprite: Sprite2D
+var _bg_prev: TextureRect = null
+var _speaking_bars: HBoxContainer = null
+var _speaking_t: float = 0.0
+var explore_world_btn: Button = null
+var _tour_overlay: Control = null
+
+func _instant_transitions() -> bool:
+	return DisplayServer.get_name() == "headless" or ("--isolated-test" in OS.get_cmdline_user_args()) or ("--isolated-test" in OS.get_cmdline_args())
 
 func _ready() -> void:
 	GameState.simulation_active = false
@@ -91,6 +103,8 @@ func _ready() -> void:
 	skip_btn.pressed.connect(func():
 		if not _mandatory_first_run: _finish_intro())
 	next_btn.pressed.connect(_on_advance_pressed)
+	_setup_bg_prev_and_speaking_bars()
+	_setup_world_tour()
 
 	replay.text = "Tekrar dinle"
 	replay.theme_type_variation = &"WoodButton"
@@ -111,14 +125,84 @@ func _ready() -> void:
 	_apply_responsive_layout()
 
 	fade_rect.visible = true
-	fade_rect.modulate = Color(1, 1, 1, 1)
-	_opening = create_tween()
-	_opening.tween_property(fade_rect, "modulate:a", 0.0, 0.35)
-	_opening.tween_callback(func(): fade_rect.visible = false)
+	if _instant_transitions():
+		fade_rect.modulate = Color(1, 1, 1, 0)
+		fade_rect.visible = false
+	else:
+		fade_rect.modulate = Color(1, 1, 1, 1)
+		_opening = create_tween()
+		_opening.tween_property(fade_rect, "modulate:a", 0.0, 0.35)
+		_opening.tween_callback(func(): fade_rect.visible = false)
 
 	_show_scene(GameState.intro_checkpoint if _mandatory_first_run else 0, false)
 	call_deferred("_focus_next")
 	_check_verify_intro_shots()
+
+func _setup_world_tour() -> void:
+	var top_bar := $SafeMargin/LayoutVBox/TopBar
+	explore_world_btn = Button.new()
+	explore_world_btn.name = "ExploreWorldBtn"
+	explore_world_btn.text = "Pinset Dünyasını Keşfet"
+	explore_world_btn.icon = TEX_MAP_ICON
+	explore_world_btn.theme_type_variation = &"WoodButton"
+	explore_world_btn.custom_minimum_size = Vector2(48, 48)
+	explore_world_btn.pressed.connect(func():
+		if _tour_overlay != null and not _transitioning:
+			_tour_overlay.open_tour(0))
+	top_bar.add_child(explore_world_btn)
+	top_bar.move_child(explore_world_btn, 1)
+	_tour_overlay = WORLD_TOUR_SCRIPT.new()
+	_tour_overlay.name = "WorldTourOverlay"
+	add_child(_tour_overlay)
+
+func _setup_bg_prev_and_speaking_bars() -> void:
+	_bg_prev = TextureRect.new()
+	_bg_prev.name = "BgPrev"
+	_bg_prev.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_bg_prev.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bg_prev.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_bg_prev.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bg_prev.visible = false
+	$BgClip.add_child(_bg_prev)
+	$BgClip.move_child(_bg_prev, 0)
+
+	var hdr := $SafeMargin/LayoutVBox/DialogueCenter/DialogueCard/VBox/HeaderRow
+	_speaking_bars = HBoxContainer.new()
+	_speaking_bars.name = "SpeakingBars"
+	_speaking_bars.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_speaking_bars.alignment = BoxContainer.ALIGNMENT_CENTER
+	_speaking_bars.add_theme_constant_override("separation", 3)
+	_speaking_bars.custom_minimum_size = Vector2(20, 18)
+	_speaking_bars.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for i in 3:
+		var bar := ColorRect.new()
+		bar.custom_minimum_size = Vector2(4, 6 + i * 2)
+		bar.size_flags_vertical = Control.SIZE_SHRINK_END
+		bar.color = Color(0.24, 0.52, 0.16, 1.0)
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_speaking_bars.add_child(bar)
+	hdr.add_child(_speaking_bars)
+	hdr.move_child(_speaking_bars, 1)
+
+func _sync_hint_label() -> void:
+	if dialogue_text.visible_ratio < 0.99:
+		hint_label.text = "Hızlandırmak için dokun"
+	elif _scene_idx == SCENES.size() - 1:
+		hint_label.text = "Atölyeye girmek için dokun"
+	else:
+		hint_label.text = "Devam etmek için dokun"
+
+func _process(delta: float) -> void:
+	if _speaking_bars == null:
+		return
+	var playing := AudioManager._voice_player != null and AudioManager._voice_player.playing
+	_speaking_bars.modulate.a = 1.0 if playing else 0.25
+	if playing and not _instant_transitions():
+		_speaking_t += delta * 10.0
+		for i in _speaking_bars.get_child_count():
+			var bar := _speaking_bars.get_child(i) as ColorRect
+			if bar != null:
+				bar.custom_minimum_size.y = roundf(6.0 + 10.0 * absf(sin(_speaking_t + float(i) * 1.15)))
 
 func _caption() -> String:
 	var text := String(SCENES[_scene_idx].text)
@@ -133,24 +217,29 @@ func _replay_scene() -> void:
 	AudioManager.play_voice(voice_id)
 	dialogue_text.text = _caption()
 	dialogue_text.visible_ratio = 1.0
+	_sync_hint_label()
 
 func _on_voice_finished(id: String) -> void:
 	if _transitioning or not is_inside_tree() or id != "narrator_1" or voice_id != id: return
 	speaker_label.text = "Raisa Hoca"
 	dialogue_text.text = "“" + String(SCENES[_scene_idx].text).get_slice("“",1)
 	dialogue_text.visible_ratio = 1.0
+	_sync_hint_label()
 	AudioManager.play_voice("raisa_intro")
 
 func _focus_next() -> void:
-	if is_instance_valid(next_btn):
+	if is_instance_valid(next_btn) and next_btn.is_inside_tree():
 		next_btn.grab_focus()
 
 func _build_dots() -> void:
+	dots_row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	for c in dots_row.get_children():
+		dots_row.remove_child(c)
 		c.queue_free()
 	for i in range(SCENES.size()):
 		var dot := ColorRect.new()
 		dot.custom_minimum_size = Vector2(10, 10)
+		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		dots_row.add_child(dot)
 
@@ -184,9 +273,17 @@ func _apply_responsive_layout() -> void:
 	var portrait: bool = PlatformService.is_portrait(vp)
 	var card_w := minf(vp.x - 48.0,940.0)
 	step_label.clip_text = true
-	step_label.custom_minimum_size.x = minf(400.0,vp.x-200.0)
+	step_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var step_pill := $SafeMargin/LayoutVBox/TopBar/StepPill
+	step_pill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	$SafeMargin/LayoutVBox/TopBar/Spacer.visible = false
+	if explore_world_btn != null:
+		explore_world_btn.text = "Keşfet" if portrait else "Pinset Dünyasını Keşfet"
+		step_label.custom_minimum_size.x = 0.0 if portrait else clampf(vp.x - 470.0, 140.0, 380.0)
+	else:
+		step_label.custom_minimum_size.x = minf(400.0,vp.x-200.0)
 	dialogue_card.custom_minimum_size = Vector2(card_w, 0.0)
-	hint_label.text = ""
+	_sync_hint_label()
 
 func _show_scene(idx: int, instant_text: bool) -> void:
 	_scene_idx = clampi(idx, 0, SCENES.size() - 1)
@@ -198,7 +295,26 @@ func _show_scene(idx: int, instant_text: bool) -> void:
 	next_btn.text = "Atölyeye Gir!" if _scene_idx == SCENES.size() - 1 else "Devam Et >"
 	_update_dots()
 
-	bg_image.texture = load("res://assets/map/" + BACKDROPS[_scene_idx])
+	var new_tex := load("res://assets/map/" + BACKDROPS[_scene_idx]) as Texture2D
+	if _bg_fade_tween and _bg_fade_tween.is_valid():
+		_bg_fade_tween.kill()
+	if _bg_prev != null and bg_image.texture != null and bg_image.texture != new_tex and not instant_text and not _instant_transitions():
+		_bg_prev.texture = bg_image.texture
+		_bg_prev.position = bg_image.position
+		_bg_prev.size = bg_image.size
+		_bg_prev.modulate.a = 1.0
+		_bg_prev.visible = true
+		$BgClip.move_child(_bg_prev, 1)
+		_bg_fade_tween = create_tween()
+		_bg_fade_tween.tween_property(_bg_prev, "modulate:a", 0.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		_bg_fade_tween.tween_callback(func():
+			if is_instance_valid(_bg_prev):
+				_bg_prev.visible = false
+				$BgClip.move_child(_bg_prev, 0))
+	elif _bg_prev != null:
+		_bg_prev.visible = false
+		$BgClip.move_child(_bg_prev, 0)
+	bg_image.texture = new_tex
 	if _mandatory_first_run and not instant_text and GameState.intro_checkpoint != _scene_idx:
 		GameState.intro_checkpoint = _scene_idx
 		GameState.intro_version = GameState.INTRO_VERSION
@@ -213,21 +329,35 @@ func _show_scene(idx: int, instant_text: bool) -> void:
 		am.stop_voice()
 		am.play_voice(voice_id)
 
-	_rebuild_showcase(not instant_text)
+	_rebuild_showcase(not instant_text and not _instant_transitions())
+
+	if _card_tween and _card_tween.is_valid():
+		_card_tween.kill()
+	if not instant_text and not _instant_transitions():
+		dialogue_card.modulate.a = 0.0
+		_card_tween = create_tween()
+		_card_tween.tween_property(dialogue_card, "modulate:a", 1.0, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	else:
+		dialogue_card.modulate.a = 1.0
 
 	if _type_tween and _type_tween.is_valid():
 		_type_tween.kill()
 	dialogue_text.text = _caption()
 	if instant_text:
 		dialogue_text.visible_ratio = 1.0
+		_sync_hint_label()
 	else:
 		dialogue_text.visible_ratio = 0.0
+		_sync_hint_label()
 		_type_tween = create_tween()
 		_type_tween.tween_property(dialogue_text, "visible_ratio", 1.0, 1.55)
+		_type_tween.tween_callback(_sync_hint_label)
 
 func _start_bg_motion(idx: int) -> void:
 	if _bg_tween and _bg_tween.is_valid():
 		_bg_tween.kill()
+	if _instant_transitions():
+		return
 	var vp: Vector2 = get_viewport().get_visible_rect().size
 	if vp.x < 100.0:
 		vp = Vector2(1280, 720)
@@ -376,7 +506,8 @@ func _rebuild_showcase(animate: bool) -> void:
 			stage_showcase.add_child(frame)
 
 func _show_hal_truck(vp: Vector2, portrait: bool, animate: bool) -> void:
-
+	if bg_image.texture == null:
+		return
 	var size_px := bg_image.texture.get_size()
 	var zoom := maxf(vp.x / size_px.x, vp.y / size_px.y) * (1.04 if portrait else 1.16)
 	bg_image.size = (size_px * zoom).ceil()
@@ -434,7 +565,7 @@ func _make_portrait_card(tex: Texture2D, title_txt: String, sub_txt: String, img
 	return card
 
 func _gui_input(event: InputEvent) -> void:
-	if _transitioning:
+	if _transitioning or (_tour_overlay != null and _tour_overlay.is_open):
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_on_advance_pressed()
@@ -444,7 +575,7 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _transitioning:
+	if _transitioning or (_tour_overlay != null and _tour_overlay.is_open):
 		return
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_close_modal"):
 		if not _mandatory_first_run:
@@ -465,6 +596,7 @@ func _on_advance_pressed() -> void:
 		if _type_tween and _type_tween.is_valid():
 			_type_tween.kill()
 		dialogue_text.visible_ratio = 1.0
+		_sync_hint_label()
 		return
 	if _scene_idx < SCENES.size() - 1:
 		_show_scene(_scene_idx + 1, false)
@@ -475,13 +607,18 @@ func _finish_intro() -> void:
 	if _transitioning:
 		return
 	_transitioning = true
-	_opening.kill()
+	if _opening and _opening.is_valid():
+		_opening.kill()
 	next_btn.disabled = true
 	skip_btn.disabled = true
 	if get_tree().root.has_node("AudioManager"):
 		var am = get_tree().root.get_node("AudioManager")
 		if am.has_method("stop_voice"):
 			am.stop_voice()
+	if _instant_transitions():
+		GameState.mark_intro_seen()
+		get_tree().change_scene_to_file(MAIN_SCENE)
+		return
 	fade_rect.visible = true
 	fade_rect.modulate = Color(1, 1, 1, 0)
 	var tw := create_tween()

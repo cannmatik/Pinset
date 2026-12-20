@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/CloudBackupNudgeModal.gd" id="1_script"]
 [ext_resource type="Theme" path="res://ui/themes/pinset_pixel_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" path="res://assets/nano_banana_3/raisa_hoca_portre.png" id="3_raisa"]
+[ext_resource type="Texture2D" path="res://assets/nano_banana_3/raisa_hoca_stardew_portre_2k.jpg" id="3_raisa"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="4_close"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/icon_heart_raisa.png" id="5_heart"]
 
@@ -67,11 +67,12 @@ text = "Raisa Hoca Atölyeye Uğradı!"
 autowrap_mode = 3
 
 [node name="CloseBtn" type="Button" parent="Root/Center/Card/VBox/Header"]
-custom_minimum_size = Vector2(44, 44)
+custom_minimum_size = Vector2(92, 48)
 layout_mode = 2
+tooltip_text = "Kapat (Esc)"
 theme_type_variation = &"WoodButton"
+text = "Kapat"
 icon = ExtResource("4_close")
-icon_alignment = 1
 
 [node name="BodyCard" type="PanelContainer" parent="Root/Center/Card/VBox"]
 layout_mode = 2

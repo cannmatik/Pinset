@@ -16,6 +16,25 @@ signal close_requested
 @onready var save_btn: Button = $VBox/ActionRow/SaveBtn
 
 func _ready() -> void:
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = SIZE_EXPAND_FILL
+	var content := VBoxContainer.new()
+	content.size_flags_horizontal = SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation",6)
+	var parts := $VBox.get_children()
+	$VBox.add_child(scroll)
+	scroll.add_child(content)
+	for part in parts:
+		if part.name!="Header": part.reparent(content,false)
+	preload("res://scripts/ui/components/TouchScrollHelper.gd").attach(scroll)
+	const TEX_GRAB := preload("res://assets/ui/scroll_grabber_brass.png")
+	const TEX_GRAB_HI := preload("res://assets/ui/scroll_grabber_brass_hover.png")
+	for sl in [master_slider, sfx_slider, music_slider]:
+		sl.custom_minimum_size.y = maxf(sl.custom_minimum_size.y, 48.0)
+		sl.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sl.add_theme_icon_override("grabber", TEX_GRAB)
+		sl.add_theme_icon_override("grabber_highlight", TEX_GRAB_HI)
+		sl.add_theme_icon_override("grabber_disabled", TEX_GRAB)
 	close_btn.pressed.connect(func(): close_requested.emit())
 	master_slider.value_changed.connect(func(v: float):
 		GameState.settings["master_vol"] = v
@@ -38,7 +57,7 @@ func _ready() -> void:
 		GameState.save_game()
 		EventBus.guide_step_changed.emit(GameState.guide_step)
 		refresh()
-		EventBus.toast_requested.emit("Rehber & görevler gizlendi." if GameState.guide_dismissed else "Rehber & görevler açıldı!", "info")
+		EventBus.toast_requested.emit("Raisa rehberi gizlendi." if GameState.guide_dismissed else "Raisa rehberi açıldı!", "info")
 	)
 	guide_reset_btn.pressed.connect(func():
 		GameState.show_guide_again()
@@ -118,5 +137,5 @@ func refresh() -> void:
 		pull_btn.visible = false
 		sign_out_btn.visible = false
 	var guide_on: bool = not bool(GameState.guide_dismissed)
-	guide_btn.text = "Rehber & Görevler: Açık" if guide_on else "Rehber & Görevler: Kapalı"
+	guide_btn.text = "Raisa rehberi • Açık" if guide_on else "Raisa rehberi • Kapalı"
 	guide_btn.theme_type_variation = &"GreenButton" if guide_on else &"WoodButton"

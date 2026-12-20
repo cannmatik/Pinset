@@ -18,14 +18,53 @@ signal close_requested
 @onready var hum_btn: Button = $VBox/Scroll/Body/HumCard/VBox/ScaleRow/HumBtn
 @onready var air_val: Label = $VBox/Scroll/Body/AirCard/Row/Info/AirVal
 @onready var air_btn: Button = $VBox/Scroll/Body/AirCard/Row/AirBtn
+@onready var auto_climate_card: PanelContainer = $VBox/Scroll/Body/AutoClimateCard
+@onready var auto_climate_note: Label = $VBox/Scroll/Body/AutoClimateCard/Row/AutoClimateNote
 @onready var auto_climate_btn: Button = $VBox/Scroll/Body/AutoClimateCard/Row/AutoClimateBtn
 
+const ICON_HOME := preload("res://assets/ui/icons/icon_workshop_home.png")
 var _temp_norm: float = 0.5
 var _hum_norm: float = 0.5
+var _completing_climate := false
+var _was_visible_for_climate := false
+var exit_btn := Button.new()
+var _scroll_wrap: VBoxContainer = null
+var _body_grid: GridContainer = null
 
 func _ready() -> void:
 	TouchScrollHelper.attach($VBox/Scroll)
-	close_btn.pressed.connect(func(): close_requested.emit())
+	_body_grid = $VBox/Scroll/Body
+	_scroll_wrap = VBoxContainer.new()
+	_scroll_wrap.size_flags_horizontal = SIZE_EXPAND_FILL
+	_scroll_wrap.add_theme_constant_override("separation", 6)
+	$VBox/Scroll.add_child(_scroll_wrap)
+	_body_grid.reparent(_scroll_wrap, false)
+	for card in _body_grid.get_children():
+		card.size_flags_horizontal = SIZE_EXPAND_FILL
+	exit_btn.name = "ExitGuidanceBtn"
+	exit_btn.text = "Atölyeye Dön"
+	exit_btn.icon = ICON_HOME
+	exit_btn.theme_type_variation = &"GreenButton"
+	exit_btn.custom_minimum_size = Vector2(0, 48)
+	exit_btn.visible = false
+	exit_btn.pressed.connect(func():
+		_complete_climate_if_due()
+		close_requested.emit())
+	$VBox.add_child(exit_btn)
+	visibility_changed.connect(func():
+		if visible:
+			if GameState.climate_lesson_due():
+				_was_visible_for_climate = true
+				if not exit_btn.visible:
+					show_exit_cta("Denge İyi • Devam Et")
+		else:
+			if _was_visible_for_climate:
+				_was_visible_for_climate = false
+				_complete_climate_if_due()
+			_reset_exit_guidance())
+	close_btn.pressed.connect(func():
+		_complete_climate_if_due()
+		close_requested.emit())
 	cool_btn.pressed.connect(func(): GameState.adjust_room_temp(-1); refresh())
 	heat_btn.pressed.connect(func(): GameState.adjust_room_temp(1); refresh())
 	dry_btn.pressed.connect(func(): GameState.adjust_room_rh(-1); refresh())
@@ -37,6 +76,11 @@ func _ready() -> void:
 		refresh()
 	)
 
+	for button in [cool_btn,heat_btn,dry_btn,hum_btn,air_btn]:
+		button.pressed.connect(func():
+			EventBus.lesson_action.emit("climate")
+			if not GameState.guide_dismissed and GameState.guide_step in [3, 4]:
+				show_exit_cta("Kapat ve Devam Et"))
 	temp_zone_bar.resized.connect(_position_markers)
 	hum_zone_bar.resized.connect(_position_markers)
 
@@ -67,11 +111,63 @@ func _ready() -> void:
 	close_btn.focus_neighbor_top = auto_climate_btn.get_path()
 	refresh()
 
+func _complete_climate_if_due() -> void:
+	if _completing_climate:
+		return
+	if GameState.climate_lesson_due():
+		_completing_climate = true
+		GameState.progression.record("climate")
+		GameState.progression.deferred_lessons.erase("climate")
+		GameState.progression.lessons["climate"] = true
+		EventBus.lesson_action.emit("climate")
+		EventBus.lesson_action.emit("climate_reviewed")
+		_completing_climate = false
+
+func _reset_exit_guidance() -> void:
+	exit_btn.visible = false
+	close_btn.theme_type_variation = &"WoodButton"
+	close_btn.tooltip_text = "Kapat (Esc)"
+
+func show_exit_cta(label_text := "Atölyeye Dön") -> void:
+	exit_btn.text = label_text
+	exit_btn.visible = true
+	close_btn.theme_type_variation = &"GreenButton"
+	close_btn.tooltip_text = "Kapat ve Devam Et (Esc)"
+
+func apply_layout(width: float, height: float) -> void:
+	var body := _body_grid if _body_grid != null else ($VBox/Scroll/Body as GridContainer)
+	var wide := width>=900
+	body.columns = 2 if wide else 1
+	var air := body.get_node_or_null("AirCard")
+	if air != null:
+		var index := 1 if wide else 3
+		if air.get_index()!=index: body.move_child(air,index)
+	if is_instance_valid(auto_climate_card) and is_instance_valid(_scroll_wrap):
+		var target_parent: Control = _scroll_wrap if wide else body
+		if auto_climate_card.get_parent() != target_parent:
+			auto_climate_card.reparent(target_parent, false)
+			auto_climate_card.size_flags_horizontal = SIZE_EXPAND_FILL
+			if is_instance_valid(auto_climate_btn) and auto_climate_btn.is_inside_tree():
+				var unlocked := GameState.progression.allows("automation")
+				close_btn.focus_neighbor_bottom = auto_climate_btn.get_path() if unlocked else cool_btn.get_path()
+				cool_btn.focus_neighbor_top = auto_climate_btn.get_path() if unlocked else close_btn.get_path()
+				heat_btn.focus_neighbor_top = cool_btn.focus_neighbor_top
+		auto_climate_card.size_flags_horizontal = SIZE_EXPAND_FILL
+	stage_hint_label.visible = height>=550
+	for card in [body.get_node_or_null("TempCard"), body.get_node_or_null("HumCard")]:
+		if card != null:
+			card.get_node("VBox").get_child(-1).visible = height>=550
+
 func refresh() -> void:
 	var unlocked := GameState.progression.allows("automation")
-	$VBox/Scroll/Body/AutoClimateCard.visible = unlocked
-	air_btn.focus_neighbor_bottom = auto_climate_btn.get_path() if unlocked else close_btn.get_path()
-	close_btn.focus_neighbor_top = auto_climate_btn.get_path() if unlocked else air_btn.get_path()
+	auto_climate_card.visible = unlocked
+	air_btn.focus_neighbor_bottom = close_btn.get_path()
+	close_btn.focus_neighbor_top = air_btn.get_path()
+	auto_climate_btn.focus_neighbor_top = close_btn.get_path()
+	auto_climate_btn.focus_neighbor_bottom = cool_btn.get_path()
+	close_btn.focus_neighbor_bottom = auto_climate_btn.get_path() if unlocked else cool_btn.get_path()
+	cool_btn.focus_neighbor_top = auto_climate_btn.get_path() if unlocked else close_btn.get_path()
+	heat_btn.focus_neighbor_top = cool_btn.focus_neighbor_top
 	var clim: Dictionary = GameState.get_current_room_climate()
 	var t_c: float = float(clim.get("temp_c", 18.0))
 	var rh: float = float(clim.get("rh_pct", 85.0))
@@ -107,11 +203,27 @@ func refresh() -> void:
 	var raw_auto = GameState.get("auto_settings")
 	var auto_d: Dictionary = raw_auto if raw_auto is Dictionary else {}
 	var auto_clim_on: bool = bool(auto_d.get("climate", false))
-	auto_climate_btn.text = "Oto İklim: Açık" if auto_clim_on else "Oto İklim: Kapalı"
+	auto_climate_btn.text = "Can yönetiyor" if auto_clim_on else "Can halletsin"
+	var note := "Can tüm raflara göre ısıyı ve nemi ayarlar."
+	if auto_clim_on:
+		note = "Oto iklim açık. Elle ayarlamak için Can’a dokun."
+	if t_c > 22.0 and GameState.climate_temp_trim <= -3 and not GameState.is_equipment_active("commercial_split_chiller"):
+		var cooler := "commercial_split_chiller" if GameState.facility_level >= 3 else "evaporative_pet_panel"
+		var action := "Depodan kur" if GameState.owned_equipment.get(cooler,false) else "Atölyeden al"
+		note = "Daha serin olsun istersen  •  " + action + "  •  " + str(GameData.equipment_by_id[cooler].ui.name)
+	auto_climate_note.text = note
+	auto_climate_btn.focus_neighbor_bottom = air_btn.get_path() if auto_clim_on else cool_btn.get_path()
+	air_btn.focus_neighbor_top = auto_climate_btn.get_path() if auto_clim_on else hum_btn.get_path()
+	for button in [cool_btn,heat_btn,dry_btn,hum_btn]:
+		if auto_clim_on: button.disabled = true
 	auto_climate_btn.theme_type_variation = &"GreenButton" if auto_clim_on else &"WoodButton"
 
 	_position_markers()
 	call_deferred("_position_markers")
+	if not _completing_climate and visible and GameState.climate_lesson_due():
+		_was_visible_for_climate = true
+		if not exit_btn.visible:
+			show_exit_cta("Denge İyi • Devam Et")
 
 func _position_markers() -> void:
 	if is_instance_valid(temp_zone_bar) and is_instance_valid(temp_marker):

@@ -139,7 +139,14 @@ func upgrade():
 	var d=h._drawers.workshop
 	if d.tab_facility_btn.is_visible_in_tree():await click(d.tab_facility_btn)
 	await click(d.upgrade_btn)
+	if d.cancel_move.visible: await click(d.upgrade_btn)
 	if d.visible:await close()
+	# Bu tur tek tek elle teslimatları sınar. Otomatik anlaşmalar dispatch_paths içinde.
+	if g.story.can_delegate() and g.story.state.auto_deals:
+		await click(h.bottom_dock.btn_market)
+		await click(h._drawers.market.delegate)
+		if g.story.state.auto_deals: stop("manual sales mode")
+		await close()
 	print("LEVEL ",g.facility_level," ",g.cash," rep ",g.reputation)
 
 func needs_attention():
@@ -213,6 +220,8 @@ func shop(id):
 	await click(h.bottom_dock.btn_codex)
 	if find("+   Dostlar"):await click("+   Dostlar")
 	await click("Mahalle esnafı")
+	await click("+   "+g.story.NAMES[s.district])
+	await frames(6) # Wait for new cards and drawer height before revealing the shop.
 	await click(s.owner+"  •  "+s.shop)
 	await deliver()
 
@@ -256,7 +265,15 @@ func choose_kind(id):
 	await click(h.bottom_dock.btn_workshop)
 	var d=h._drawers.workshop
 	await click(d.tab_mushrooms_btn)
-	await click(row_button(d.items_grid,root.get_node("GameData").mushroom_by_id[id].ui.name))
+	var select_button
+	for button in d.items_grid.find_children("*","Button",true,false):
+		if button.get_meta("species","")==id:
+			select_button=button
+			break
+	if not select_button:
+		stop("missing species "+id)
+		return
+	await click(select_button)
 	await close()
 	if g.selected_seed!=id:stop("selection "+id)
 
@@ -443,11 +460,11 @@ func run():
 		await click("Üretimi başlat")
 	if g.story.state.own!=3 or not find("Görevi tamamla"):stop("batch completion")
 	await click("Hikâyeler")
-	await click("Dinle")
-	await click("Sonraki")
-	await click("+   Fulya")
-	await click("Önceki bölüm")
-	await click("Sonraki bölüm")
+	await click("Mühür")
+	await click("Telefon")
+	await click("Fulya   •")
+	await click("4   •")
+	await click("5   •")
 	await click("Hikâyelere dön")
 	await click("Görevler")
 	await close()
@@ -492,7 +509,6 @@ func extras():
 	await close()
 	await click(h.bottom_dock.btn_workshop)
 	await click(h._drawers.workshop.tab_automation_btn)
-	await click("Raf ayarları ve bakım")
 	await click("Oto Aşıla")
 	await click("Oto Aşıla")
 	await close()

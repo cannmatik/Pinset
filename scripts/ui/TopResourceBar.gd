@@ -12,7 +12,7 @@ const COMFORT_TEX := {
 	"too_hot": preload("res://assets/ui/icons/icon_comfort_hot.png"),
 	"too_cold": preload("res://assets/ui/icons/icon_comfort_cold.png"),
 	"dry": preload("res://assets/ui/icons/icon_comfort_dry.png"),
-	"too_humid": preload("res://assets/ui/icons/icon_comfort_cold.png"),
+	"too_humid": preload("res://assets/ui/icons/icon_act_spray.png"),
 	"stuffy": preload("res://assets/ui/icons/icon_comfort_hot.png")
 }
 
@@ -69,6 +69,7 @@ func _ready() -> void:
 	cash_pill.gui_input.connect(func(event):
 		if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed) or event.is_action_pressed("ui_accept"):
 			cash_pill.accept_event()
+			AudioManager.play_sfx("click")
 			EventBus.cashbook_requested.emit(false)
 	)
 	comfort_pill.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -107,25 +108,34 @@ func apply_responsive(viewport_size: Vector2) -> void:
 	add_theme_constant_override("separation", sep)
 	left_pills.add_theme_constant_override("separation", sep)
 	right_btns.add_theme_constant_override("separation", sep)
-	var pill_h: float = 44.0 if _tier == 0 else 48.0
+	var pill_h := PlatformService.touch_minimum()
 	for p in [cash_pill, day_pill, comfort_pill, rep_pill]:
 		p.custom_minimum_size = Vector2(0, pill_h)
+	cash_pill.custom_minimum_size.x = pill_h
 	right_btns.alignment = BoxContainer.ALIGNMENT_END
 
 	# Harita düğmesi mobilde başparmak bölgesine taşınır (alt dock yanı); düğüm node olarak kalır.
 
+	day_ico.visible = _tier!=0 or pill_h<76
 	time_ico.visible = _tier == 2
-	comfort_val.visible = _tier == 2
+	comfort_val.visible = _tier >= 1
+	var comfort_hbox := comfort_pill.get_node_or_null("HBox") as HBoxContainer
+	if comfort_hbox != null:
+		comfort_hbox.alignment = BoxContainer.ALIGNMENT_CENTER if _tier == 0 else BoxContainer.ALIGNMENT_BEGIN
+		comfort_hbox.add_theme_constant_override("separation", 0 if _tier == 0 else 6)
 	if _tier == 0:
-		comfort_pill.custom_minimum_size = Vector2(44, pill_h)
-		scene_switch_btn.custom_minimum_size = Vector2(124, 44)
-		speed_btn.custom_minimum_size = Vector2(58, 44)
-		settings_btn.custom_minimum_size = Vector2(44, 44)
+		comfort_pill.custom_minimum_size = Vector2(pill_h, pill_h)
+		day_val.add_theme_font_size_override("font_size", 20)
+		scene_switch_btn.custom_minimum_size = Vector2(124, 48)
+		speed_btn.custom_minimum_size = Vector2(58, 48)
+		settings_btn.custom_minimum_size = Vector2(48, 48)
 	elif _tier == 1:
+		comfort_pill.custom_minimum_size = Vector2(0, pill_h)
 		scene_switch_btn.custom_minimum_size = Vector2(124, 48)
 		speed_btn.custom_minimum_size = Vector2(82, 48)
 		settings_btn.custom_minimum_size = Vector2(48, 48)
 	else:
+		comfort_pill.custom_minimum_size = Vector2(0, pill_h)
 		scene_switch_btn.custom_minimum_size = Vector2(184, 48)
 		speed_btn.custom_minimum_size = Vector2(82, 48)
 		settings_btn.custom_minimum_size = Vector2(48, 48)
@@ -151,7 +161,7 @@ func refresh_day_and_comfort() -> void:
 	elif _tier == 1:
 		day_val.text = "Gün " + str(GameState.day) + " • " + clock_str
 	else:
-		day_val.text = "G" + str(GameState.day) + " " + clock_str
+		day_val.text = "G" + str(GameState.day) + (" " + clock_str if day_ico.visible and GameState.day<100 else "")
 	day_pill.tooltip_text = GameState.get_season_name_tr() + " • " + GameState.get_time_period_name_tr()
 	var clim: Dictionary = GameState.get_current_room_climate()
 	var mood: Dictionary = SimTranslator.evaluate_room_comfort(
@@ -161,7 +171,15 @@ func refresh_day_and_comfort() -> void:
 	)
 	var mid: String = String(mood.get("id", "cozy"))
 	comfort_ico.texture = COMFORT_TEX.get(mid, COMFORT_TEX["cozy"])
-	comfort_val.text = String(mood.get("badge", "Denge İdeal"))
+	var short_badges := {
+		"cozy": "İdeal",
+		"too_hot": "Sıcak",
+		"too_cold": "Soğuk",
+		"dry": "Kuru",
+		"too_humid": "Nemli",
+		"stuffy": "Havasız"
+	}
+	comfort_val.text = String(short_badges.get(mid, "İdeal")) if _tier == 1 else String(mood.get("badge", "Denge İdeal"))
 	comfort_pill.tooltip_text = String(mood.get("hint", "")) + " (İklimi ayarlamak için tıkla)"
 
 func _get_calm_clock_text() -> String:
@@ -176,10 +194,13 @@ func _get_calm_clock_text() -> String:
 
 func _on_comfort_pill_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		AudioManager.play_sfx("click")
 		EventBus.climate_popup_requested.emit()
 	elif event is InputEventScreenTouch and event.pressed:
+		AudioManager.play_sfx("click")
 		EventBus.climate_popup_requested.emit()
 	elif event.is_action_pressed("ui_accept"):
+		AudioManager.play_sfx("click")
 		EventBus.climate_popup_requested.emit()
 
 func refresh_speed() -> void:
@@ -198,7 +219,7 @@ func refresh_speed() -> void:
 		speed_btn.text = "3x"
 
 func _refresh_scene_switch_label() -> void:
-	scene_switch_btn.visible = _tier != 0 and (_is_map_view or GameState.progression.allows("map"))
+	scene_switch_btn.visible = false # MainHUD owns the lower-right map toggle at every width.
 	if _is_map_view:
 		scene_switch_btn.icon = TEX_HOME
 		scene_switch_btn.text = "Atölye" if _compact_mode else "Atölyeye Dön"
@@ -223,6 +244,7 @@ func _on_speed_pressed() -> void:
 	GameState.set_game_speed(next_spd)
 
 func _format_tl(val: int, short_form: bool = false) -> String:
+	if short_form and val>=1000000: return ("%.1f Mn" % (val/1000000.0)).replace(".",",")
 	var s := str(abs(val))
 	var out := ""
 	var cnt := 0

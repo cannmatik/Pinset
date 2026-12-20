@@ -3,22 +3,23 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
-		<title>PINSET — Mushroom Empire</title>
+		<title>PİNSET — Mushroom Empire</title>
 		<meta name="description" content="Kendi evindeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine! 2.5D piksel sanatlı cozy mantar yetiştiriciliği ve mahalle ticareti oyunu.">
 		<meta name="theme-color" content="#24170E">
 		<meta name="color-scheme" content="dark">
 		<meta name="apple-mobile-web-app-capable" content="yes">
 		<meta name="mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-title" content="PİNSET">
-		<link rel="manifest" href="/manifest.webmanifest">
-		<link rel="canonical" href="https://pinset.netlify.app/">
+		<link rel="manifest" href="/game/manifest.webmanifest">
+		<link rel="canonical" href="https://pinsetmantar.com/game/">
 
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="PİNSET">
-		<meta property="og:url" content="https://pinset.netlify.app/">
-		<meta property="og:title" content="PINSET — Mushroom Empire">
+		<meta property="og:url" content="https://pinsetmantar.com/game/">
+		<meta property="og:title" content="PİNSET — Mushroom Empire">
 		<meta property="og:description" content="Kendi evindeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine! 2.5D piksel sanatlı cozy mantar yetiştiriciliği ve mahalle ticareti oyunu.">
-		<meta property="og:image" content="https://pinset.netlify.app/og-image.png">
+		<meta property="og:image" content="https://pinsetmantar.com/game/og-image.png?v=4">
+		<meta property="og:image:secure_url" content="https://pinsetmantar.com/game/og-image.png?v=4">
 		<meta property="og:image:type" content="image/png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -26,16 +27,34 @@
 		<meta property="og:locale" content="tr_TR">
 
 		<meta name="twitter:card" content="summary_large_image">
-		<meta name="twitter:title" content="PINSET — Mushroom Empire">
+		<meta name="twitter:title" content="PİNSET — Mushroom Empire">
 		<meta name="twitter:description" content="Kendi evindeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine! 2.5D piksel sanatlı cozy mantar yetiştiriciliği ve mahalle ticareti oyunu.">
-		<meta name="twitter:image" content="https://pinset.netlify.app/og-image.png">
+		<meta name="twitter:image" content="https://pinsetmantar.com/game/og-image.png?v=4">
 		<meta name="twitter:image:alt" content="PİNSET — Beşiktaş Mantar Atölyesi piksel sanatı kapak görseli">
+
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-0SJPHFD1Z8"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0SJPHFD1Z8');</script>
 
 		<style>
 @font-face {
 	font-family: 'PinsetPixel';
 	src: url('pinset-font.ttf') format('truetype');
 	font-display: swap;
+}
+
+:root {
+	--tex-wood-panel: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAo0lEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRloZDgMsMEaapQzVDN144RnDy+//UC1gYGBgKJ0ayRDrN50iwxdvymTYaN0L58ODKM1ShuHS4w8M999+o8gCRWEuhvtvv2H3AbIicgA2xzGRZRIJYNSCUQtGLRi1YDBYgLU0pbTIxmnB4k2ZVKlwbLBVOOKc1A0tjAoHJkBtwHTn3Q9GmpjMAGm2AAD5bTa0DdUd+QAAAABJRU5ErkJggg==');
+	--tex-brass-pill: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAmUlEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRpjht8+VUtVwVaNuMA22AGT452tbqWrB4UOPGPJnfWFgQRbk1fJmiPWbTpHBizdlMmybgTCDCVmSUsOxmYFiAS0A06gFhMBoEBEEo0FEEIwG0UgLosWbMik2cDGaGSg1GqgmivSizIJtSLUZCMAr/YlpPJSZjAZA9THYAhBBy2YLAH3JKruXcAwMAAAAAElFTkSuQmCC');
+	--tex-btn-wood: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAbklEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRloZDgMsMMa5JVpUNdgo5hqqBQwMDAwzpn6iqiUMDAwMTFQ3cdSCUQtGLRi1YNSCoWgBvMoU56SuXS+//2NgYKCDD+BVJsxGagOmO+9+MNLEZAZIswUA1AoXMcRU2aIAAAAASUVORK5CYII=');
+	--tex-btn-wood-hover: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAdElEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRloZDgMsMMbtc6VUNVjVqBvVAgYGBobu7OVUMbx0aiSczUQVE/GAUQtGLRi1YNSCUQuoAVDqA+RynFoAXmWKc1LXMy+//2NgYKBnEMFspDZguvPuByNNTGaANFsAHNQZd6uzoBMAAAAASUVORK5CYII=');
+	--tex-btn-green: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAaklEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRloZDgMsMIbLMjWqGrwn6haqBQwMDAzXLj6jqiUMDAwMTFQ3cdSCUQtGLRi1YNSCoWgBvMr870Rduxj3/WNgYKCnD2gFmO68+8FIK8PvvPvBCABCcBX7E+DylQAAAABJRU5ErkJggg==');
+	--tex-btn-brass-hover: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAb0lEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRloZDgMsMMbtc6VUNVjVqBvVAgYGBobP17ZSxXBeLW84m4kqJuIBoxaMWjBqwagFoxZQA6DUB8jlONUt2DZjOtUNZ2CgQxDRvNJnuvPuByOtDL/z7gcjAAOyFJ2Z7S0tAAAAAElFTkSuQmCC');
+	--cursor-pinset-arrow: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABNUlEQVR4AcSSuw7CMAxFTReYEI8BCSZgZ+PD+AC+kI2JBZjKxkNMdCq6g9sqxXKTOgXpKmoe9skhyXzYz6uhjn9Jx/1q7QqA9LQjhG3UdkaaKAAi1VfL1gDS54OQrkzUAFRk4w0iACwgsU2IAMYXFcuVALM9EeJsvVwPhMQyUQI4jbv6VAH6ozUhsIBYm1ABYpvwBoAFxMqEN4C1kWAAWEDamggGsDLRGgAWkFATrQHamjADgAWETfCoAZoBaI2k9WCA1XJLvyI1kuaDAaSCvvMqQPY6E8KF+da3d9ZrEj4njSqAdNBqXgRYjCeEDKabHsI3x0tHPvdjjjR97RKwCCAdsJ4vAHDbavj/1RrCBhJqogDQGsVaT/im7ug25HV+C+566Pf/DfiSuybYCM/71otuQAP6AgAA//8LNGjTAAAABklEQVQDANJttPk++GMLAAAAAElFTkSuQmCC') 2 2, auto;
+	--cursor-pinset-pointer: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABd0lEQVR4AdSTIU4DURBApxXgSKiAhCqKQeFIwCG4BafAU4fnFNwCgQONwoAhIBAIHKr0kbzmZ8rSNnRht8nL7Pz9+zvzdra7tbY6+omo+det+fyZx08KeL4/jRKfzHZcX1acFLCsAxc9Z7qAzWHEmNIG1x68bCPTBfhPfxS7L+8fHejvXsQX673oj8ECPK0MA24f36LE+n5r5P8N2AkWwBwLYL7ReYiS0gbX7lvUSHMM2EFVfB3tBAy29wMOBr0ArWChxHM0Yp5j8wwwB5ArrcqxAZowlja4rjLRPAO5U94zuH5+eR1gji3AQokm3IcFyCaaa4CuwA6Mx4d7AeZG9oK5NsyrYnMN5IqZA3CdOYD8TrEA7uMZuLq5C3Dd2HwDdANWbGQOwDxHngHXz06OAsyNzTdgpUbeJ5gzB5BnwftY+A7vt8eAXVi5kTkA80VjewzkzpgD4NuGfH/evH0G8izwbcO8Hed97TNgB5rI0fvzxtoNzCrkEwAA///EDRLFAAAABklEQVQDAOG4BlAu3RTpAAAAAElFTkSuQmCC') 2 2, pointer;
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
 }
 
 html, body, #canvas {
@@ -59,23 +78,44 @@ body {
 	outline: none;
 }
 
+@media (pointer: fine) {
+	body, #canvas {
+		cursor: var(--cursor-pinset-arrow);
+	}
+	#status button,
+	#chrome-open,
+	#safari-open,
+	#strip-open,
+	a {
+		cursor: var(--cursor-pinset-pointer);
+	}
+}
+
 #status {
-	position: absolute;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
+	position: fixed;
+	inset: 0;
 	background-color: #24170E;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
+	justify-content: safe center;
 	align-items: center;
-	gap: 22px;
+	padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) calc(44px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+	overflow-x: hidden;
+	overflow-y: auto;
 	visibility: hidden;
 	opacity: 1;
 	transition: opacity 0.6s ease;
 	font-family: 'PinsetPixel', 'Courier New', monospace;
+	-webkit-font-smoothing: none;
 	z-index: 10;
+}
+
+#status.has-ios-cue {
+	padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+}
+
+#status.has-ios-cue #status-footer {
+	display: none;
 }
 
 #status.fade-out {
@@ -83,40 +123,415 @@ body {
 	pointer-events: none;
 }
 
-#status button, #chrome-open {
-	font: 27px PinsetPixel, monospace;
-	color: #24170e;
-	background: transparent;
-	border: 10px solid transparent;
-	border-image: url('pinset-button.png') 8 fill / 12px stretch;
-	min-height: 56px;
-	padding: 2px 18px;
-	image-rendering: pixelated;
-	cursor: pointer;
+@media (pointer: coarse) {
+	#status {
+		scrollbar-width: none;
+		touch-action: pan-y;
+	}
+	#status::-webkit-scrollbar {
+		display: none;
+	}
 }
-#browser-guide:not([hidden]) { display:grid;justify-items:center;gap:8px;max-width:min(420px,94vw);text-align:center }
-#browser-guide strong {color:#ffc344;font-size:27px}
-#browser-guide #copy-link,#browser-guide #stay {font-size:20px;min-height:48px}
-#browser-guide #stay {border:0;background:none;color:#f6e7c1;text-decoration:underline}
-#chrome-open {box-sizing:border-box;text-decoration:none}
-#link-value {font:20px PinsetPixel,monospace;max-width:88vw}
-#status p {max-width:min(390px,94vw)}
-#status button:focus-visible {outline: 3px solid #ffdf86}
-#status button:active {transform:translateY(2px)}
-#status p, #previous { margin: 0; max-width: 94vw; font-size: 20px; text-align:center; color:#f6e7c1 }
-#status #install { font-size:20px; min-height:48px }
-#status {gap: 12px; padding: env(safe-area-inset-top) 0 calc(36px + env(safe-area-inset-bottom)); overflow:auto;}
-#status-splash { min-height: 0; flex-shrink: 1; }
-@media (max-height:480px){#status{gap:5px} #status-footer{display:none}}
+
+.shell-stack {
+	width: 100%;
+	max-width: 440px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.hero {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
 
 #status-splash {
 	display: block;
-	width: min(460px, 82vw);
+	width: min(360px, 78vw);
 	height: auto;
-	max-height: 56vh;
+	max-height: 25vh;
 	object-fit: contain;
 	image-rendering: pixelated;
 	image-rendering: crisp-edges;
+}
+
+#hero-tagline {
+	margin: 0;
+	max-width: min(380px, 92vw);
+	font-size: 18px;
+	line-height: 1.28;
+	text-align: center;
+	color: #f6e7c1;
+	text-shadow: 2px 2px 0 #1a0e07;
+}
+
+.pix-icon {
+	display: block;
+	width: 20px;
+	height: 20px;
+	flex: 0 0 auto;
+	image-rendering: pixelated;
+	shape-rendering: crispEdges;
+}
+
+/* Pixel 9-slice buttons */
+#status button,
+#chrome-open,
+#safari-open,
+#strip-open {
+	font-family: 'PinsetPixel', 'Courier New', monospace;
+	image-rendering: pixelated;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	background: transparent;
+	border-style: solid;
+	line-height: 1.15;
+}
+
+#status button:focus-visible,
+#status a:focus-visible,
+#link-value:focus-visible {
+	outline: 3px solid #ffdf86;
+	outline-offset: 2px;
+}
+
+#status button:active,
+#chrome-open:active,
+#safari-open:active,
+#strip-open:active {
+	transform: translateY(2px);
+}
+
+.btn-brass,
+#download,
+#sound-start {
+	color: #24170e;
+	font-size: 24px;
+	min-height: 58px;
+	width: 100%;
+	max-width: 390px;
+	padding: 2px 10px;
+	border-width: 10px;
+	border-color: transparent;
+	border-image: url('pinset-button.png') 8 fill / 12px stretch;
+}
+
+.btn-brass:hover,
+#download:hover,
+#sound-start:hover {
+	border-image-source: var(--tex-btn-brass-hover);
+}
+
+.btn-green,
+#install,
+#chrome-open,
+#safari-open {
+	color: #fff6de;
+	font-size: 20px;
+	min-height: 50px;
+	width: 100%;
+	max-width: 390px;
+	padding: 0 10px;
+	border-width: 8px;
+	border-color: transparent;
+	border-image: var(--tex-btn-green) 6 fill / 10px stretch;
+	text-shadow: 0 2px 0 #1a0e07;
+}
+
+.btn-green:hover,
+#install:hover,
+#chrome-open:hover,
+#safari-open:hover {
+	filter: brightness(1.08);
+}
+
+#install.is-desktop-pill {
+	width: auto;
+	max-width: 320px;
+	font-size: 18px;
+	min-height: 48px;
+	padding: 0 12px;
+}
+
+.btn-wood,
+#copy-link {
+	color: #f6e7c1;
+	font-size: 18px;
+	min-height: 48px;
+	padding: 0 10px;
+	border-width: 8px;
+	border-color: transparent;
+	border-image: var(--tex-btn-wood) 6 fill / 10px stretch;
+	text-shadow: 0 2px 0 #1a0e07;
+}
+
+.btn-wood:hover,
+#copy-link:hover {
+	border-image-source: var(--tex-btn-wood-hover);
+}
+
+#status #copy-link.is-copied,
+#status #strip-copy.is-copied {
+	border-image-source: var(--tex-btn-green);
+	color: #fff6de;
+}
+
+#status .btn-chip {
+	font-size: 16px;
+	min-height: 48px;
+	min-width: 72px;
+	padding: 0 6px;
+	color: #ffdf86;
+	border-width: 6px;
+	border-color: transparent;
+	border-image: var(--tex-brass-pill) 6 fill / 8px stretch;
+	white-space: nowrap;
+	flex: 0 0 auto;
+}
+
+#status .btn-stay {
+	width: 100%;
+	min-height: 48px;
+	font-size: 20px;
+	color: #f6e7c1;
+	background: #2b1a0f;
+	border: 2px solid #7a5326;
+	padding: 4px 14px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+#status .btn-stay:hover {
+	background: #3a2415;
+	border-color: #ffc344;
+	color: #ffdf86;
+}
+
+.size-badge {
+	display: inline-flex;
+	align-items: center;
+	font-size: 16px;
+	color: #ffdf86;
+	padding: 0 6px;
+	border: 5px solid transparent;
+	border-image: var(--tex-brass-pill) 6 fill / 6px stretch;
+	image-rendering: pixelated;
+	white-space: nowrap;
+	flex: 0 0 auto;
+}
+
+/* Non-blocking returning in-app browser strip */
+#browser-strip {
+	width: 100%;
+	max-width: 420px;
+	padding: 4px 8px;
+	border: 8px solid transparent;
+	border-image: var(--tex-wood-panel) 6 fill / 10px stretch;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	font-size: 16px;
+	color: #f6e7c1;
+}
+
+#browser-strip-text {
+	flex: 1 1 150px;
+	min-width: 0;
+	line-height: 1.2;
+}
+
+.strip-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+#strip-open,
+#strip-copy {
+	font-size: 16px;
+	min-height: 48px;
+	padding: 0 8px;
+	color: #fff6de;
+	border-width: 6px;
+	border-color: transparent;
+	text-shadow: 0 2px 0 #1a0e07;
+	white-space: nowrap;
+}
+
+#strip-open {
+	border-image: var(--tex-btn-green) 6 fill / 8px stretch;
+}
+
+#strip-copy {
+	border-image: var(--tex-btn-wood) 6 fill / 8px stretch;
+}
+
+.cta-block {
+	width: 100%;
+	max-width: 390px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.meta-note {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.25;
+	text-align: center;
+	color: #d9c398;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+.wood-card {
+	width: 100%;
+	max-width: 420px;
+	padding: 6px 8px 8px;
+	border: 10px solid transparent;
+	border-image: var(--tex-wood-panel) 6 fill / 12px stretch;
+	image-rendering: pixelated;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	color: #f6e7c1;
+}
+
+.card-head {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	text-align: center;
+}
+
+.card-kicker {
+	font-size: 16px;
+	letter-spacing: 1px;
+	color: #cbb282;
+}
+
+#browser-guide strong,
+#ios-title {
+	color: #ffc344;
+	font-size: 18px;
+	line-height: 1.18;
+	text-shadow: 2px 2px 0 #1a0e07;
+}
+
+#browser-guide strong {
+	font-size: 24px;
+}
+
+#browser-tip,
+.install-lead {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.25;
+	text-align: center;
+	color: #f6e7c1;
+}
+
+.install-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+#ios-body {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.step-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.step-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 8px;
+	background: #24170E;
+	border: 2px solid #5a3a1e;
+}
+
+.step-icon {
+	width: 38px;
+	height: 38px;
+	flex: 0 0 38px;
+	display: grid;
+	place-items: center;
+	position: relative;
+	border: 5px solid transparent;
+	border-image: var(--tex-brass-pill) 6 fill / 6px stretch;
+	color: #ffdf86;
+}
+
+.step-num {
+	position: absolute;
+	top: -8px;
+	left: -8px;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 2px;
+	background: #e2a832;
+	color: #1a0e07;
+	border: 1px solid #1a0e07;
+	font-size: 16px;
+	line-height: 16px;
+	text-align: center;
+}
+
+.step-text {
+	font-size: 16px;
+	line-height: 1.22;
+	color: #f6e7c1;
+	text-align: left;
+}
+
+.step-text b {
+	color: #ffc344;
+	font-weight: normal;
+}
+
+.action-row {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+#link-value {
+	font: 16px 'PinsetPixel', 'Courier New', monospace;
+	width: 100%;
+	min-height: 44px;
+	padding: 6px 8px;
+	background: #1a0e07;
+	color: #ffdf86;
+	border: 2px solid #7a5326;
 }
 
 #status-bar-wrap {
@@ -124,17 +539,16 @@ body {
 	flex-direction: column;
 	align-items: center;
 	gap: 10px;
-	width: min(420px, 78vw);
+	width: min(420px, 86vw);
 }
 
 #status-bar {
-	box-sizing: border-box;
 	width: 100%;
 	height: 26px;
 	padding: 3px;
 	background: #3a2415;
 	border: 3px solid #1a0e07;
-	box-shadow: 0 0 0 2px #7a5326;
+	outline: 2px solid #7a5326;
 }
 
 #status-bar-fill {
@@ -148,36 +562,219 @@ body {
 	font-size: 20px;
 	letter-spacing: 1px;
 	color: #f6e7c1;
+	text-align: center;
 	text-shadow: 2px 2px 0 #1a0e07;
 }
 
 #status-notice {
 	display: none;
-	box-sizing: border-box;
-	max-width: min(440px, 86vw);
-	padding: 14px 18px;
-	background: #3a2415;
-	border: 3px solid #7a5326;
+	width: 100%;
+	max-width: 420px;
+	padding: 10px 14px;
+	border: 10px solid transparent;
+	border-image: var(--tex-wood-panel) 6 fill / 12px stretch;
 	color: #f6e7c1;
-	font-size: 19px;
-	line-height: 1.35;
+	font-size: 18px;
+	line-height: 1.3;
 	text-align: center;
 }
 
+.shell-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 4px 16px;
+}
+
+.text-link,
+#previous {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 48px;
+	padding: 0 4px;
+	font-size: 18px;
+	color: #ffda8a;
+	text-align: center;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.text-link:hover,
+#previous:hover {
+	color: #fff2c4;
+}
+
+#site-link {
+	color: #d9c398;
+}
+
 #status-footer {
-	position: absolute;
+	position: fixed;
 	left: 0;
 	right: 0;
-	bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+	bottom: calc(10px + env(safe-area-inset-bottom, 0px));
 	text-align: center;
-	font-size: 20px;
+	font-size: 18px;
 	letter-spacing: 1px;
 	color: #a98757;
+	pointer-events: none;
+}
+
+/* iOS Safari bottom Share cue */
+#ios-share-cue {
+	position: fixed;
+	left: 50%;
+	bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+	transform: translateX(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	color: #ffc344;
+	font-size: 16px;
+	text-shadow: 2px 2px 0 #1a0e07;
+	pointer-events: none;
+	z-index: 12;
+	animation: pinset-bounce 1.2s steps(4, end) infinite;
+}
+
+#ios-share-cue .pix-icon {
+	width: 24px;
+	height: 24px;
+}
+
+@keyframes pinset-bounce {
+	0%, 100% { transform: translate(-50%, 0); }
+	50% { transform: translate(-50%, 6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#ios-share-cue {
+		animation: none;
+	}
+	#status {
+		transition: none;
+	}
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* Short landscape phones (e.g. 844x390, 740x360) */
+@media (max-height: 500px) {
+	#status {
+		padding: max(6px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+	}
+	#status.has-ios-cue {
+		padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+	}
+	.shell-stack {
+		max-width: min(680px, 96vw);
+		gap: 6px;
+	}
+	#status-splash {
+		max-height: 82px;
+		width: auto;
+	}
+	#hero-tagline {
+		font-size: 16px;
+		max-width: 92vw;
+	}
+	.wood-card {
+		max-width: min(660px, 96vw);
+		padding: 4px 6px 6px;
+		border-width: 8px;
+		gap: 5px;
+	}
+	.btn-brass,
+	#download,
+	#sound-start {
+		min-height: 50px;
+		font-size: 20px;
+		border-width: 8px;
+	}
+	#status.is-embedded #status-splash {
+		max-height: 54px;
+	}
+	#status.is-embedded #hero-tagline,
+	#status.is-embedded .shell-links,
+	#status.is-embedded #browser-tip,
+	#status.is-embedded .card-kicker {
+		display: none;
+	}
+	#status.is-embedded .step-list {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+	}
+	#status.is-embedded .step-item {
+		padding: 4px 6px;
+		gap: 6px;
+	}
+	#status.is-embedded .step-icon {
+		width: 30px;
+		height: 30px;
+		flex-basis: 30px;
+	}
+	#status.is-embedded .action-row {
+		flex-direction: row;
+	}
+	#status.is-embedded .action-row > * {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+	#status.is-embedded #browser-guide strong {
+		font-size: 20px;
+	}
+	#status-footer,
+	#ios-share-cue {
+		display: none !important;
+	}
+	.text-link {
+		min-height: 48px;
+		font-size: 16px;
+	}
+}
+
+/* Desktop width polish */
+@media (min-width: 720px) and (min-height: 560px) {
+	.shell-stack {
+		max-width: 520px;
+		gap: 14px;
+	}
+	#status-splash {
+		width: min(400px, 82vw);
+		max-height: 290px;
+	}
+	#hero-tagline {
+		max-width: 500px;
+		font-size: 20px;
+	}
+	.btn-brass,
+	#download,
+	#sound-start {
+		font-size: 27px;
+		min-height: 62px;
+	}
+}
+
+@media (max-width: 380px) {
+	.btn-brass,
+	#download,
+	#sound-start {
+		font-size: 20px;
+	}
+	#status-splash {
+		max-height: 22vh;
+	}
 }
 		</style>
 		$GODOT_HEAD_INCLUDE
-		<link rel="icon" type="image/png" href="favicon.png">
-		<link rel="apple-touch-icon" href="apple-touch-icon.png">
+		<link rel="icon" type="image/png" href="/game/favicon.png?v=4">
+		<link rel="apple-touch-icon" href="/game/apple-touch-icon.png?v=4">
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -189,30 +786,247 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" src="pinset-splash.png" alt="PİNSET — Beşiktaş Mantar Atölyesi" width="800" height="600" fetchpriority="high">
-			<div id="status-bar-wrap">
-				<div id="status-bar"><div id="status-bar-fill"></div></div>
-				<div id="status-label">PİNSET hazırlanıyor... %0</div>
+			<div class="shell-stack">
+				<header class="hero">
+					<img id="status-splash" src="pinset-splash.png" alt="PİNSET — Beşiktaş Mantar Atölyesi" width="800" height="600" fetchpriority="high">
+					<p id="hero-tagline">Beşiktaş'ta kuracağımız mantar tesisinin yolculuğundan ilham alan atölye oyunu</p>
+				</header>
+
+				<div id="status-bar-wrap">
+					<div id="status-bar"><div id="status-bar-fill"></div></div>
+					<div id="status-label">PİNSET hazırlanıyor... %0</div>
+				</div>
+
+				<div id="status-notice" role="alert"></div>
+
+				<div id="browser-strip" hidden>
+					<span id="browser-strip-text">Tam ekran ve uygulama için tarayıcıda aç.</span>
+					<div class="strip-actions">
+						<a id="strip-open" hidden>Chrome'da aç</a>
+						<button type="button" id="strip-copy">Kopyala</button>
+					</div>
+				</div>
+
+				<section id="browser-guide" class="wood-card" aria-labelledby="browser-title" hidden>
+					<div class="card-head">
+						<span class="card-kicker" id="browser-kicker">UYGULAMA İÇİ TARAYICI</span>
+						<strong id="browser-title"></strong>
+					</div>
+					<p id="browser-tip"></p>
+					<ol class="step-list" id="browser-steps"></ol>
+					<div class="action-row">
+						<a id="chrome-open" class="btn-green" hidden>
+							<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="4" width="2" height="10" fill="currentColor"/><rect x="2" y="12" width="10" height="2" fill="currentColor"/><rect x="10" y="8" width="2" height="5" fill="currentColor"/><rect x="2" y="4" width="5" height="2" fill="currentColor"/><rect x="9" y="1" width="6" height="2" fill="currentColor"/><rect x="13" y="1" width="2" height="6" fill="currentColor"/><rect x="11" y="3" width="2" height="2" fill="currentColor"/><rect x="9" y="5" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/></svg>
+							<span>Chrome'da aç</span>
+						</a>
+						<a id="safari-open" class="btn-green" hidden>
+							<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="4" width="2" height="10" fill="currentColor"/><rect x="2" y="12" width="10" height="2" fill="currentColor"/><rect x="10" y="8" width="2" height="5" fill="currentColor"/><rect x="2" y="4" width="5" height="2" fill="currentColor"/><rect x="9" y="1" width="6" height="2" fill="currentColor"/><rect x="13" y="1" width="2" height="6" fill="currentColor"/><rect x="11" y="3" width="2" height="2" fill="currentColor"/><rect x="9" y="5" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/></svg>
+							<span>Safari'de aç</span>
+						</a>
+						<button type="button" id="copy-link" class="btn-wood">
+							<svg class="pix-icon" id="copy-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="1" width="8" height="2" fill="currentColor"/><rect x="1" y="2" width="2" height="9" fill="currentColor"/><rect x="2" y="10" width="3" height="2" fill="currentColor"/><rect x="9" y="2" width="2" height="3" fill="currentColor"/><rect x="5" y="4" width="9" height="2" fill="currentColor"/><rect x="5" y="5" width="2" height="10" fill="currentColor"/><rect x="12" y="5" width="2" height="10" fill="currentColor"/><rect x="5" y="13" width="9" height="2" fill="currentColor"/></svg>
+							<span id="copy-label">Bağlantıyı kopyala</span>
+						</button>
+					</div>
+					<input id="link-value" aria-label="Oyun bağlantısı" readonly hidden>
+					<button type="button" id="stay" class="btn-stay">Şimdi Burada Oyna</button>
+				</section>
+
+				<div id="cta-block" class="cta-block" hidden>
+					<button type="button" id="download" class="btn-brass" hidden>
+						<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="2" height="12" fill="currentColor"/><rect x="5" y="3" width="2" height="10" fill="currentColor"/><rect x="7" y="4" width="2" height="8" fill="currentColor"/><rect x="9" y="5" width="2" height="6" fill="currentColor"/><rect x="11" y="6" width="2" height="4" fill="currentColor"/></svg>
+						<span id="download-label">Oyunu indir ve oyna</span>
+						<span id="download-size" class="size-badge" hidden></span>
+					</button>
+					<p id="download-info" class="meta-note" hidden></p>
+					<a id="previous" href="/game/?offline=1" hidden>Önceki sürümü aç</a>
+				</div>
+
+				<button type="button" id="sound-start" class="btn-brass" hidden>
+					<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="2" height="12" fill="currentColor"/><rect x="5" y="3" width="2" height="10" fill="currentColor"/><rect x="7" y="4" width="2" height="8" fill="currentColor"/><rect x="9" y="5" width="2" height="6" fill="currentColor"/><rect x="11" y="6" width="2" height="4" fill="currentColor"/></svg>
+					<span>Oyuna başla</span>
+				</button>
+
+				<button type="button" id="install" class="btn-green" hidden>
+					<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="8" fill="currentColor"/><rect x="4" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="8" width="4" height="2" fill="currentColor"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/><rect x="2" y="12" width="12" height="2" fill="currentColor"/><rect x="2" y="10" width="2" height="3" fill="currentColor"/><rect x="12" y="10" width="2" height="3" fill="currentColor"/></svg>
+					<span id="install-label">Ana Ekrana Ekle (Uygulama)</span>
+				</button>
+
+				<section id="ios" class="wood-card" aria-labelledby="ios-title" hidden>
+					<div class="install-head">
+						<strong id="ios-title">Telefonuna Uygulama Gibi Ekle</strong>
+						<button type="button" id="ios-toggle" class="btn-chip" aria-expanded="true" aria-controls="ios-body">Gizle</button>
+					</div>
+					<div id="ios-body">
+						<p id="ios-lead" class="install-lead" hidden></p>
+						<ol id="ios-steps" class="step-list"></ol>
+					</div>
+				</section>
+
+				<nav class="shell-links" aria-label="Ek bağlantılar">
+					<a href="/game/aktar/" id="migration" class="text-link">Kayıt aktar · Google veya misafir</a>
+					<a href="https://pinsetmantar.com/" id="site-link" class="text-link" target="_blank" rel="noopener">
+						<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="2" fill="#c9653c"/><rect x="3" y="3" width="10" height="2" fill="#c9653c"/><rect x="2" y="5" width="12" height="3" fill="#b4502b"/><rect x="5" y="3" width="2" height="2" fill="#f6e7c1"/><rect x="9" y="5" width="2" height="2" fill="#f6e7c1"/><rect x="3" y="8" width="10" height="1" fill="#7a321a"/><rect x="6" y="9" width="4" height="5" fill="#f6e7c1"/><rect x="5" y="13" width="6" height="2" fill="#d9c398"/></svg>
+						<span>Tesis Kurulum Günlüğü</span>
+					</a>
+				</nav>
 			</div>
-			<div id="status-notice" role="alert"></div>
-			<section id="browser-guide" hidden>
-				<strong id="browser-title"></strong>
-				<p id="browser-tip"></p>
-				<a id="chrome-open" hidden>Chrome’da aç</a>
-				<button type="button" id="copy-link">Bağlantıyı kopyala</button>
-				<input id="link-value" aria-label="Oyun bağlantısı" readonly hidden>
-				<button type="button" id="stay">Burada devam et</button>
-			</section>
-			<button type="button" id="install" hidden>Ana ekrana ekle</button>
-			<p id="ios" hidden>Paylaş → Ana Ekrana Ekle. Ardından PİNSET simgesinden indir.</p>
-			<button type="button" id="download" hidden>Oyunu indir ve oyna</button>
-			<p id="download-info" hidden></p>
-			<a id="previous" href="/?offline=1" hidden>Önceki sürümü aç</a>
-			<button type="button" id="sound-start" hidden>Oyuna başla</button>
-			<div id="status-footer">Pinset by Can Matik v1.5.1</div>
+
+			<div id="ios-share-cue" aria-hidden="true" hidden>
+				<span>Paylaş</span>
+				<svg class="pix-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="10" fill="currentColor"/><rect x="3" y="8" width="2" height="2" fill="currentColor"/><rect x="5" y="10" width="2" height="2" fill="currentColor"/><rect x="7" y="12" width="2" height="2" fill="currentColor"/><rect x="9" y="10" width="2" height="2" fill="currentColor"/><rect x="11" y="8" width="2" height="2" fill="currentColor"/></svg>
+			</div>
+
+			<div id="status-footer">Pinset by Can Matik v1.5.3</div>
 		</div>
 
 		<script>
+(function () {
+	const ATTR_KEY = 'pinset.attribution.v1';
+	const GA_ID = 'G-0SJPHFD1Z8';
+	const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+	const CLICK_KEYS = ['fbclid', 'ttclid', 'gclid'];
+	const debugMode = new URLSearchParams(location.search).get('debug_analytics') === '1';
+	let firebaseAnalytics = null;
+	let firebaseMeasurementId = '';
+	let analyticsLoading = null;
+
+	function clean(val, max) {
+		if (val === undefined || val === null) return '';
+		return String(val).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max || 64);
+	}
+
+	function readStored() {
+		try {
+			const raw = localStorage.getItem(ATTR_KEY);
+			return raw ? JSON.parse(raw) : null;
+		} catch {
+			return null;
+		}
+	}
+
+	function writeStored(data) {
+		try { localStorage.setItem(ATTR_KEY, JSON.stringify(data)); } catch {}
+	}
+
+	function collectCurrentTouch() {
+		const params = new URLSearchParams(location.search);
+		const touch = {};
+		for (const k of UTM_KEYS) {
+			const v = clean(params.get(k), 64);
+			if (v) touch[k] = v;
+		}
+		for (const k of CLICK_KEYS) {
+			const v = clean(params.get(k), 128);
+			if (v) touch[k] = v;
+		}
+		try {
+			const host = document.referrer ? clean(new URL(document.referrer).hostname.toLowerCase(), 80) : '';
+			if (host && host !== location.hostname.toLowerCase()) touch.referrer_host = host;
+		} catch {}
+		touch.updated_at = new Date().toISOString();
+		return touch;
+	}
+
+	function hasSignal(touch) {
+		return UTM_KEYS.some(k => !!touch[k]) || CLICK_KEYS.some(k => !!touch[k]) || !!touch.referrer_host;
+	}
+
+	const stored = readStored() || {};
+	const currentTouch = collectCurrentTouch();
+	let firstTouch = stored.first_touch && typeof stored.first_touch === 'object' ? {...stored.first_touch} : {...currentTouch};
+	let lastTouch = stored.last_touch && typeof stored.last_touch === 'object' ? {...stored.last_touch} : {...currentTouch};
+	if (hasSignal(currentTouch)) {
+		lastTouch = {...lastTouch, ...currentTouch};
+		if (!hasSignal(firstTouch)) firstTouch = {...currentTouch};
+	}
+	const attrState = { first_touch: firstTouch, last_touch: lastTouch };
+	writeStored(attrState);
+
+	function flatAttribution() {
+		const l = attrState.last_touch || {};
+		const f = attrState.first_touch || {};
+		const out = {};
+		for (const k of [...UTM_KEYS, ...CLICK_KEYS, 'referrer_host', 'source', 'browser_mode']) {
+			if (l[k]) out[k] = clean(l[k], 128);
+		}
+		if (f.utm_source || f.source) out.first_source = clean(f.utm_source || f.source, 64);
+		if (f.utm_campaign) out.first_campaign = clean(f.utm_campaign, 64);
+		return out;
+	}
+
+	function sanitizeParams(params) {
+		const merged = {...flatAttribution()};
+		if (params && typeof params === 'object') {
+			for (const [k, v] of Object.entries(params)) {
+				const key = clean(k, 40).toLowerCase().replace(/[^a-z0-9_]/g, '_');
+				if (!key || v === undefined || v === null || v === '') continue;
+				if (typeof v === 'boolean') merged[key] = v ? 1 : 0;
+				else if (typeof v === 'number') { if (Number.isFinite(v)) merged[key] = v; }
+				else merged[key] = clean(v, 100);
+			}
+		}
+		return merged;
+	}
+
+	function loadAnalyticsSdk() {
+		return new Promise((resolve, reject) => {
+			const tag = document.createElement('script');
+			tag.src = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js';
+			tag.onload = resolve;
+			tag.onerror = reject;
+			document.head.appendChild(tag);
+		});
+	}
+
+	function enableFirebase(measurementId) {
+		const id = clean(measurementId, 32);
+		if (!id || firebaseAnalytics || analyticsLoading || !navigator.onLine) return;
+		firebaseMeasurementId = id;
+		analyticsLoading = (window.firebase?.analytics ? Promise.resolve() : loadAnalyticsSdk())
+			.then(() => {
+				if (window.firebase?.apps?.length && window.firebase?.analytics) {
+					firebaseAnalytics = window.firebase.analytics();
+				}
+			})
+			.catch(() => { analyticsLoading = null; });
+	}
+
+	function setAttribution(meta) {
+		if (!meta || typeof meta !== 'object') return;
+		const src = clean(meta.source, 32);
+		const mode = clean(meta.browser_mode, 32);
+		if (src) attrState.last_touch.source = src;
+		if (mode) attrState.last_touch.browser_mode = mode;
+		if (src && !attrState.first_touch.source) attrState.first_touch.source = src;
+		if (mode && !attrState.first_touch.browser_mode) attrState.first_touch.browser_mode = mode;
+		writeStored(attrState);
+	}
+
+	function track(eventName, params) {
+		const name = clean(eventName, 40).toLowerCase().replace(/[^a-z0-9_]/g, '_');
+		if (!name) return;
+		const enriched = sanitizeParams(params);
+		if (debugMode) console.info('[pinset-analytics]', name, enriched);
+		try {
+			if (typeof window.gtag === 'function') {
+				window.gtag('event', name, enriched);
+			}
+			// Avoid double-dispatch when firebase.analytics() points to the same GA4 stream.
+			if (firebaseAnalytics && (typeof window.gtag !== 'function' || (firebaseMeasurementId && firebaseMeasurementId !== GA_ID))) {
+				firebaseAnalytics.logEvent(name, enriched);
+			}
+		} catch {}
+	}
+
+	window.pinsetAnalytics = {
+		getAttribution: flatAttribution,
+		setAttribution: setAttribution,
+		enableFirebase: enableFirebase,
+		track: track,
+	};
+}());
+
 (function () {
 	const state = {
 		ready: false,
@@ -311,12 +1125,17 @@ body {
 		try {
 			const cfg = typeof configJson === 'string' ? JSON.parse(configJson) : (configJson || {});
 			if (!firebase.apps || firebase.apps.length === 0) {
-				firebase.initializeApp({
+				const appConfig = {
 					apiKey: cfg.api_key,
 					authDomain: cfg.auth_domain,
 					projectId: cfg.project_id,
 					appId: cfg.app_id,
-				});
+				};
+				if (cfg.measurement_id) appConfig.measurementId = cfg.measurement_id;
+				firebase.initializeApp(appConfig);
+			}
+			if (cfg.measurement_id) {
+				window.pinsetAnalytics?.enableFirebase(cfg.measurement_id);
 			}
 			initialized = true;
 			auth = firebase.auth();

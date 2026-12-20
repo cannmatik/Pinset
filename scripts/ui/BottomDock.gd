@@ -54,12 +54,13 @@ func set_active_tab(tab_id: String) -> void:
 
 func apply_responsive(viewport_size: Vector2) -> void:
 	var w: float = viewport_size.x
+	var bh: float = maxf(50.0, float(PlatformService.touch_minimum()))
 	if w < 620.0:
 		hbox.add_theme_constant_override("separation", 4)
-		var bw: float = clampf((w - 64.0) / 4.0, 92.0, 126.0)
+		var bw: float = clampf(floorf((w - 48.0) / 4.0), 72.0, 126.0)
 		for b in _buttons.values():
-			b.custom_minimum_size = Vector2(bw, 50)
+			b.custom_minimum_size = Vector2(bw, bh)
 	else:
 		hbox.add_theme_constant_override("separation", 8)
 		for b in _buttons.values():
-			b.custom_minimum_size = Vector2(138, 52)
+			b.custom_minimum_size = Vector2(138, maxf(52.0, bh))

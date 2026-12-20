@@ -33,7 +33,7 @@
       },
       "ui": {
         "name": "Temiz Pamuk Kapçığı & Saman (%60/%40)",
-        "tagline": "Saman lifleri sayesinde nefes alan, istiridye için bereketli ve güvenli harç.",
+        "tagline": "Saman lifleri sayesinde nefes alan, istiridye için bereketli ve güvenli kompost.",
         "stars": {
           "cheapness": 4,
           "yield": 3,
@@ -93,7 +93,7 @@
         "requires_15psi_autoclave": true
       },
       "ui": {
-        "name": "Şefin Altın Harcı",
+        "name": "Şefin Altın Kompostu",
         "tagline": "Yarı soya kabuğu yarı meşe talaşı! Otoklavda pişer, hasat bereketini +%38 uçurur.",
         "stars": {
           "cheapness": 2,
@@ -144,6 +144,78 @@
           "cheapness": 1,
           "yield": 5,
           "cleanliness": 5
+        }
+      }
+    },
+    {
+      "id": "tea_leaf",
+      "min_compost_lv": 2,
+      "offer_season": 0,
+      "sim": {
+        "cost_per_bag_tl": 54
+      },
+      "ui": {
+        "name": "Çay posası",
+        "tagline": "Rize kooperatifi ilkbaharda nakliyeyi üstlenir.",
+        "codex_note": "Rize kooperatifi ilkbaharda nakliyeyi üstlenir. Bu tedarik hikâyesi ve fiyatlar oyuna özgüdür.",
+        "stars": {
+          "cheapness": 4,
+          "cleanliness": 3,
+          "yield": 3
+        }
+      }
+    },
+    {
+      "id": "grape_pomace",
+      "min_compost_lv": 3,
+      "offer_season": 2,
+      "sim": {
+        "cost_per_bag_tl": 70
+      },
+      "ui": {
+        "name": "Üzüm posası",
+        "tagline": "Trakya bağlarında sonbahar sevkiyatı indirimli.",
+        "codex_note": "Trakya bağlarında sonbahar sevkiyatı indirimli. Bu tedarik hikâyesi ve fiyatlar oyuna özgüdür.",
+        "stars": {
+          "cheapness": 3,
+          "cleanliness": 3,
+          "yield": 3
+        }
+      }
+    },
+    {
+      "id": "olive_pomace",
+      "min_compost_lv": 4,
+      "offer_season": 3,
+      "sim": {
+        "cost_per_bag_tl": 74
+      },
+      "ui": {
+        "name": "Zeytin pirinası",
+        "tagline": "Ayvalık yağhanesi kışa özel teklif verir.",
+        "codex_note": "Ayvalık yağhanesi kışa özel teklif verir. Bu tedarik hikâyesi ve fiyatlar oyuna özgüdür.",
+        "stars": {
+          "cheapness": 3,
+          "cleanliness": 3,
+          "yield": 3
+        }
+      }
+    },
+    {
+      "id": "corn_cob",
+      "min_compost_lv": 2,
+      "offer_season": 1,
+      "sim": {
+        "cost_per_bag_tl": 60
+      },
+      "ui": {
+        "name": "Mısır koçanı",
+        "tagline": "Adapazarı pazarında yazın kasalar ucuzlar.",
+        "codex_note": "Adapazarı pazarında yazın kasalar ucuzlar. Bu tedarik hikâyesi ve fiyatlar oyuna özgüdür.",
+        "stars": {
+          "cheapness": 4,
+          "cleanliness": 3,
+          "yield": 3
         }
       }
     }
@@ -344,7 +416,7 @@
           "ease": 2
         },
         "unlock_req_ui": "Sıvı Kültür Kavanozu + Ranzalı Sera",
-        "codex_note": "Hericium erinaceus: Master's Mix harcında harikalar yaratır. CO2 1000 ppm üstüne çıkarsa top yerine mercan/boynuz gibi dallanır; kurutulmuşu ~8.250 TL/kg değerindedir."
+        "codex_note": "Hericium erinaceus: Master's Mix kompostunda harikalar yaratır. CO2 1000 ppm üstüne çıkarsa top yerine mercan/boynuz gibi dallanır; kurutulmuşu ~8.250 TL/kg değerindedir."
       }
     },
     {
@@ -382,7 +454,7 @@
           "speed": 4,
           "ease": 3
         },
-        "unlock_req_ui": "Harç Tüneli & Örtü Toprağı",
+        "unlock_req_ui": "Kompost Tüneli & Örtü Toprağı",
         "codex_note": "Agaricus bisporus (Kahverengi Kestane): Işığa ihtiyaç duymaz (0 lux), yalnızca Faz II/III kompost ve torf örtü toprağı üzerinde meyve bağlar."
       }
     },

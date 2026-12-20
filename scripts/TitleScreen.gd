@@ -3,6 +3,7 @@ extends Control
 
 const INTRO_SCENE := "res://scenes/IntroCutscene.tscn"
 const MAIN_SCENE := "res://scenes/Main.tscn"
+const WORLD_TOUR_SCRIPT := preload("res://scripts/ui/WorldTourOverlay.gd")
 
 @onready var bg_image: TextureRect = $BgClip/BgImage
 @onready var safe_margin: MarginContainer = $SafeMargin
@@ -11,6 +12,7 @@ const MAIN_SCENE := "res://scenes/Main.tscn"
 @onready var subtitle_label: Label = $SafeMargin/CenterWrap/MainFrame/VBox/SubtitleLabel
 @onready var chibi_row: HBoxContainer = $SafeMargin/CenterWrap/MainFrame/VBox/ShowcaseCard/VBox/ChibiRow
 @onready var primary_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox/PrimaryBtn
+@onready var explore_world_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox/ExploreWorldBtn
 @onready var intro_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox/IntroBtn
 @onready var new_game_btn: Button = $SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox/NewGameBtn
 @onready var account_row: BoxContainer = $SafeMargin/CenterWrap/MainFrame/VBox/AccountBox/AccountRow
@@ -20,6 +22,7 @@ const MAIN_SCENE := "res://scenes/Main.tscn"
 @onready var fade_rect: ColorRect = $FadeRect
 
 var _is_google_signed_in: bool = false
+var _tour_overlay: Control = null
 
 var _transitioning: bool = false
 var _bg_tween: Tween = null
@@ -31,13 +34,17 @@ func _ready() -> void:
 		get_tree().root.get_node("AudioManager").play_bgm("bgm_title_theme", 0.5)
 
 	primary_btn.pressed.connect(_on_primary_pressed)
+	explore_world_btn.pressed.connect(_on_explore_world_pressed)
 	intro_btn.pressed.connect(_on_intro_pressed)
 	new_game_btn.pressed.connect(_on_new_game_pressed)
 	auth_btn.pressed.connect(_on_auth_pressed)
+	_tour_overlay = WORLD_TOUR_SCRIPT.new()
+	_tour_overlay.name = "WorldTourOverlay"
+	add_child(_tour_overlay)
 	if EventBus.has_signal("cloud_auth_changed"):
 		EventBus.connect("cloud_auth_changed", func(_info): _refresh_account_box())
 	if EventBus.has_signal("cloud_save_loaded"):
-		EventBus.connect("cloud_save_loaded", func(_src): _refresh_buttons())
+		EventBus.connect("cloud_save_loaded", func(_src): _cancel_restart())
 
 	get_viewport().size_changed.connect(_apply_responsive)
 	_refresh_account_box()
@@ -66,11 +73,20 @@ func _refresh_buttons() -> void:
 	else:
 		primary_btn.text = "Oyuna Başla"
 	new_game_btn.visible = has_save
+	new_game_btn.text = "Vazgeç" if _reset_armed else "Yeni Oyun"
+	explore_world_btn.visible = not _reset_armed
+	intro_btn.text = "Kaydı silip başlat" if _reset_armed else "Hikayeyi İzle (İntro)"
+	if _reset_armed:
+		primary_btn.text = "Gün %d  •  Tüm ilerleme silinecek" % GameState.day
+	primary_btn.disabled = _reset_armed
 
-	var visible_btns: Array[Button] = [primary_btn, intro_btn]
+	var visible_btns: Array[Button] = [primary_btn, explore_world_btn, intro_btn]
+	if _reset_armed:
+		visible_btns.erase(primary_btn)
+		visible_btns.erase(explore_world_btn)
 	if new_game_btn.visible:
 		visible_btns.append(new_game_btn)
-	if is_instance_valid(auth_btn) and auth_btn.visible:
+	if is_instance_valid(auth_btn) and auth_btn.visible and not _reset_armed:
 		visible_btns.append(auth_btn)
 	for i in range(visible_btns.size()):
 		var prev_b: Button = visible_btns[(i - 1 + visible_btns.size()) % visible_btns.size()]
@@ -103,16 +119,20 @@ func _refresh_account_box() -> void:
 		account_name_lbl.text = dname if dname != "" else "Google Hesabı"
 		account_email_lbl.text = email
 		account_email_lbl.visible = email != ""
-		auth_btn.custom_minimum_size = Vector2(96, 44)
+		auth_btn.custom_minimum_size = Vector2(96, 48)
 		auth_btn.text = "Bekle..." if busy else "Çıkış Yap"
 		auth_btn.disabled = busy
 	else:
 		account_name_lbl.theme_type_variation = &"InkMutedLabel"
 		account_name_lbl.text = "Misafir Hesap"
 		account_email_lbl.visible = false
-		auth_btn.custom_minimum_size = Vector2(180, 44)
+		auth_btn.custom_minimum_size = Vector2(180, 48)
 		auth_btn.text = "Bağlanıyor..." if busy else "Google ile Giriş Yap"
 		auth_btn.disabled = busy
+	if _reset_armed:
+		if str(info.get("uid",""))!=_reset_uid:
+			_cancel_restart()
+		else: auth_btn.disabled=true
 
 func _on_auth_pressed() -> void:
 	var cs: Node = _get_cloud_service()
@@ -192,35 +212,57 @@ func _start_animations() -> void:
 		_hop_tweens.append(tw)
 		idx += 1
 
+func _on_explore_world_pressed() -> void:
+	if _transitioning or _reset_armed or _tour_overlay == null:
+		return
+	_tour_overlay.open_tour(0)
+
 func _on_primary_pressed() -> void:
+	if _reset_armed or (_tour_overlay != null and _tour_overlay.is_open): return
 	if not GameState.needs_intro():
 		_change_scene(MAIN_SCENE)
 	else:
 		_change_scene(INTRO_SCENE)
 
+var _reset_armed := false
+var _reset_uid := ""
+
 func _on_intro_pressed() -> void:
+	if _transitioning: return
+	if _reset_armed:
+		if _reset_uid != CloudSaveService.uid:
+			_cancel_restart()
+			return
+		if not GameState.start_new_game():
+			_cancel_restart()
+			new_game_btn.text = "Kayıt yazılamadı • Tekrar dene"
+			return
 	_change_scene(INTRO_SCENE)
 
-var _reset_armed := false
+func _cancel_restart() -> void:
+	_reset_armed = false
+	_refresh_account_box()
+	_refresh_buttons()
+	if new_game_btn.visible: new_game_btn.grab_focus()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _tour_overlay != null and _tour_overlay.is_open:
+		return
+	if _reset_armed and event.is_action_pressed("ui_cancel"):
+		_cancel_restart()
+		get_viewport().set_input_as_handled()
 
 func _on_new_game_pressed() -> void:
-	if _transitioning:
+	if _transitioning: return
+	if _reset_armed:
+		_cancel_restart()
 		return
-	if not _reset_armed:
-		_reset_armed = true
-		var original := new_game_btn.text
-		new_game_btn.text = "Kaydı silip başlat?"
-		new_game_btn.disabled = true
-		await get_tree().create_timer(0.55).timeout
-		new_game_btn.disabled = false
-		await get_tree().create_timer(4.0).timeout
-		_reset_armed = false
-		new_game_btn.text = original
-		return
-	if new_game_btn.disabled:
-		return
-	GameState.reset_save_for_debug()
-	_change_scene(INTRO_SCENE)
+	_reset_uid = CloudSaveService.uid
+	_reset_armed = true
+	_refresh_account_box()
+	_refresh_buttons()
+	# The same double tap safely cancels. Confirm on a separate button.
+	new_game_btn.grab_focus()
 
 func _change_scene(target_path: String) -> void:
 	if _transitioning:

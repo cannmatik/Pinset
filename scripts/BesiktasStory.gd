@@ -18,7 +18,8 @@ func _init() -> void:
 	restore({})
 
 func restore(raw: Variant) -> void:
-	state = {"steps":{}, "trust":{}, "orders":[], "order_day":0, "research_day":0, "sales":0, "supplier":true, "invoices":0, "losses":0,
+	state = {"case_line":0,"case_paid":false,"case_net":0,"steps":{}, "trust":{}, "orders":[], "order_day":0, "research_day":0, "sales":0,
+		"auto_deals":true, "deal_day":0, "deal_shops":[], "deal_net":0, "deal_tasks":0, "deal_call":false, "supplier":true, "invoices":0, "losses":0,
 		"proof":false, "source":"", "own":0, "serial":0, "batches":[], "rival":false, "rescue":false, "end":-1, "last_badge":""}
 	if raw is Dictionary:
 		for key in state:
@@ -51,8 +52,9 @@ func progress() -> int:
 	var points := 0
 	for area in NAMES:
 		if GameState.is_district_unlocked(area):
-			points += 1 + int(state.steps[area])
-	return floori(points * 100.0 / 36.0)
+			# Ihlamurdere is open by default. Count the five unlocks a player earns.
+			points += int(state.steps[area]) + (0 if area=="ihlamurdere" else 1)
+	return floori(points * 100.0 / 35.0)
 
 func visits(id: int) -> int:
 	return int(state.trust.get(str(id),0))
@@ -142,7 +144,67 @@ func offer(id: int) -> Dictionary:
 	var tl := roundi(GameState.get_mushroom_unit_price(kind,"b2b",s.district)*kg*rate)
 	return {"kind":kind, "kg":kg, "tl":tl, "featured":featured}
 
-func deliver(id: int) -> bool:
+func can_delegate() -> bool:
+	return GameState.facility_level >= 6 and GameState.company_founded
+
+func toggle_deals() -> void:
+	if not can_delegate(): return
+	state.auto_deals = not state.auto_deals
+	EventBus.market_updated.emit()
+	GameState.save_game()
+
+func answer_deals() -> void:
+	if not can_delegate() or state.deal_shops.is_empty(): return
+	state.deal_call = false
+	AudioManager.play_voice("sude_deals")
+	EventBus.market_updated.emit()
+	GameState.save_game()
+
+func deal_summary() -> String:
+	if state.deal_shops.is_empty(): return "Can, hazır ürün olunca anlaşmaları ben yaparım."
+	return "Can, %d. gün %d anlaşma yaptım. Net %d TL  •  %d görev" % [state.deal_day,state.deal_shops.size(),state.deal_net,state.deal_tasks]
+
+func _available(id: int, mid: String, kg: float, key: String) -> bool:
+	if id == GameState.auto_destination() or id == int(GameState.shop_plan.get("node",-1)): return false
+	if state.deal_day == GameState.day and key in state.deal_shops: return false
+	return float(GameState.inventory_kg.get(mid,0)) - GameState.reserved_for_shop(mid) >= kg
+
+func arrange_deal() -> bool:
+	if not can_delegate() or not state.auto_deals or not GameState.sales_ready() or GameState.ledger.closed(): return false
+	if GameState.sude_tour_active or not GameState.partner_is_inside("sude"): return false
+	# Bir seferde tek teslimat. Kontrat koşulları ve günlük siparişler normal akışla aynı.
+	for ct in GameData.besiktas_db.b2b_contracts:
+		if not GameState.is_district_unlocked(ct.district): continue
+		var id := int(ct.get("target_node",GameState.get_district_center_node(ct.district)))
+		if ct.has("target_node") and (not can_trade(id) or GameState.shop_contract(id).get("id") != ct.id): continue
+		var key := str(id) if ct.has("target_node") else str(ct.id)
+		if _available(id,ct.mushroom,ct.kg,key): return GameState.deliver_contract(ct.id,true)
+	for order in orders():
+		if order.done: continue
+		var id := int(order.id)
+		var deal := offer(id)
+		if not deal.is_empty() and _available(id,deal.kind,deal.kg,str(id)):
+			return deliver(id,true)
+	return false
+
+func record_deal(key: String, net: int) -> void:
+	if state.deal_day != GameState.day:
+		state.deal_day = GameState.day
+		state.deal_shops = []
+		state.deal_net = 0
+		state.deal_tasks = 0
+		state.deal_call = true
+	state.deal_shops.append(key)
+	GameState.progression.record("deal")
+	state.deal_net += net
+	for area in NAMES:
+		var q := chapter(area)
+		while not q.is_empty() and q[3] in ["sales","trust","contract","district"] and claim(area,true):
+			state.deal_tasks += 1
+			q = chapter(area)
+	EventBus.market_updated.emit()
+
+func deliver(id: int, automatic := false) -> bool:
 	var deal := offer(id)
 	if not GameState.sales_ready() or deal.is_empty() or not GameState.partner_is_inside("sude") or GameState.sude_tour_active:
 		return false
@@ -152,13 +214,17 @@ func deliver(id: int) -> bool:
 	var shop: Dictionary = shops[id]
 	if not GameState.storehouse.take(deal.kind, deal.kg):
 		return false
+	GameState.release_order(id,"")
 	for task in orders():
 		if int(task.id) == id:
 			task.done = true
+	if automatic: deal.tl = roundi(deal.tl * 0.9)
 	var net := GameState.receive_sale(deal.tl)
 	GameState.reputation += 2 if deal.featured else 1
 	GameState.baron_dominance_pct = maxf(0.0,GameState.baron_dominance_pct-1.0)
 	credit(id)
+	GameState.progression.record("order")
+	if automatic: record_deal(str(id),net)
 	competition()
 	EventBus.courier_dispatched.emit(shop.district,id,shop.shop,deal.tl)
 	EventBus.cash_changed.emit(GameState.cash,net,Vector2.ZERO)
@@ -166,8 +232,21 @@ func deliver(id: int) -> bool:
 	EventBus.inventory_changed.emit()
 	EventBus.market_updated.emit()
 	GameState.save_game()
-	EventBus.follow_sude_requested.emit()
+	if not automatic: EventBus.follow_sude_requested.emit()
 	return true
+
+func finish_case(line: int) -> int:
+	if state.case_paid or not GameState.company_founded or line not in [17,22] or state.case_line != line: return 0
+	state.case_paid = true
+	var net := GameState.receive_sale(18000 if line == 22 else 12000)
+	state.case_net = net
+	GameState.reputation += 2 if line == 22 else 4
+	GameState.baron_dominance_pct = maxf(0,GameState.baron_dominance_pct-3)
+	GameState.save_game()
+	EventBus.cash_changed.emit(GameState.cash,net,Vector2.ZERO)
+	EventBus.reputation_changed.emit(GameState.reputation)
+	AudioManager.play_sfx("coin")
+	return net
 
 func chapter(area: String) -> Array:
 	var step := int(state.steps.get(area,0))
@@ -209,12 +288,12 @@ func objective(area: String) -> String:
 				hint = ct.client + " kontratını teslim et"
 	return "%s  %d/%d" % [hint,mini(value(area),int(q[4])),int(q[4])]
 
-func claim(area: String) -> bool:
+func claim(area: String, automatic := false) -> bool:
 	var q := chapter(area)
 	if q.is_empty() or not GameState.is_district_unlocked(area) or value(area) < int(q[4]):
 		return false
 	state.steps[area] += 1
-	AudioManager.play_sfx("reward")
+	if not automatic: AudioManager.play_sfx("reward")
 	state.last_badge = q[0]
 	if q[3] == "investigate":
 		state.supplier = false
@@ -224,11 +303,13 @@ func claim(area: String) -> bool:
 	GameState.reputation += 1
 	EventBus.rd_points_changed.emit(GameState.rd_points)
 	EventBus.reputation_changed.emit(GameState.reputation)
-	EventBus.toast_requested.emit("%s • +5 Ar-Ge, +1 itibar" % q[0],"good")
-	GameState.save_game()
+	if not automatic:
+		EventBus.toast_requested.emit("%s • +5 Ar-Ge, +1 itibar" % q[0],"good")
+		GameState.save_game()
 	return true
 
-func register_bag(own: bool, rifki := false) -> Dictionary:
+func register_bag(own: bool, rifki := false, from_move := false) -> Dictionary:
+	if from_move: return {"source":"Taşınma paketi","day":GameState.day,"bad":false,"number":0}
 	var alias: bool = not rifki and not own and GameState.company_founded and state.supplier and not revealed()
 	var source := "Kral Rıfkı" if rifki else "Atölye" if own else ("Bereket Tedarik" if alias else "Yerel tedarikçi")
 	state.serial += 1
@@ -258,7 +339,7 @@ func witness() -> void:
 		GameState.save_game()
 
 func needs_help() -> bool:
-	if GameState.cash >= GameState.get_bag_cost_tl() or GameState.prepared_bags > 0 or not GameState.partner_is_inside("sude"):
+	if GameState.cash >= GameState.get_bag_cost_tl() or GameState.ledger.move_bags > 0 or GameState.prepared_bags > 0 or not GameState.partner_is_inside("sude"):
 		return false
 	for kg in GameState.inventory_kg.values():
 		if float(kg) > 0.05:

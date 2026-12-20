@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/MainHUD.gd" id="1_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/TopResourceBar.tscn" id="2_top"]
@@ -17,7 +17,9 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icons/icon_workshop_home.png" id="15_home_ico"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/icon_map_besiktas.png" id="16_map_ico"]
 [ext_resource type="PackedScene" path="res://scenes/ui/RacksManagerModal.tscn" id="17_racks"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_comfort_cozy.png" id="18_rack_ico"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_act_seed.png" id="18_rack_ico"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_act_harvest.png" id="19_depot"]
 
 [node name="MainHUD" type="CanvasLayer"]
 layer = 10
@@ -162,15 +164,17 @@ mouse_filter = 2
 theme_override_constants/separation = 6
 
 [node name="RoomsFloatBtn" type="Button" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/WorkshopButtons"]
+texture_filter = 1
 custom_minimum_size = Vector2(132, 48)
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../RacksFloatBtn")
 theme_type_variation = &"WoodButton"
-text = "Tesisler"
+text = "Odalar"
 icon = ExtResource("15_home_ico")
 
 [node name="RacksFloatBtn" type="Button" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/WorkshopButtons"]
 visible = false
+texture_filter = 1
 custom_minimum_size = Vector2(142, 48)
 layout_mode = 2
 focus_neighbor_top = NodePath("../RoomsFloatBtn")
@@ -183,8 +187,24 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="MapFloatBtn" type="Button" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar"]
+[node name="TravelButtons" type="VBoxContainer" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar"]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="DepotFloatBtn" type="Button" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/TravelButtons"]
 visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(164, 48)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Depo"
+icon = ExtResource("19_depot")
+
+[node name="MapFloatBtn" type="Button" parent="SafeAreaRoot/LayoutVBox/CenterStage/ThumbZoneBar/TravelButtons"]
+visible = false
+texture_filter = 1
 custom_minimum_size = Vector2(124, 48)
 layout_mode = 2
 size_flags_vertical = 8

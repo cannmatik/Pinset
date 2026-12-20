@@ -19,9 +19,25 @@
     Cache-Control = "no-cache, must-revalidate"
 
 [[headers]]
-  for = "/game/*"
+  for = "/game/*.bin"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/game/*/index.*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/game/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[redirects]]
+  from = "https://pinset.netlify.app/"
+  to = "https://pinset.netlify.app/game/"
+  status = 302
+  force = true
 
 [[headers]]
   for = "/sw.js"
@@ -42,6 +58,11 @@
 
 [[headers]]
   for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/links/index.html"
   [headers.values]
     Cache-Control = "no-cache"
 

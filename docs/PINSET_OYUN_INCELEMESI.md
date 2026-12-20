@@ -1,28 +1,63 @@
 # PİNSET · Atölye, görevler ve otomasyon
 
-19 Aralık 2026 · Godot 4.8 · v1.5.1 · [Atölyeyi aç](https://pinset.netlify.app/)
+19 Aralık 2026 · Godot 4.8 · v1.5.3
+
+## Yeni oyun ve ilk adımlar
+
+- Açılışta **Yeni Oyun** ile onay ekranını aç. **Kaydı silip başlat** geçerli ilerlemeyi yeni oyunla değiştirir. **Vazgeç** kaydı korur. Süre sınırı yoktur. İlk gün 3.500 TL ve iki rafla başlar. Ihlamurdere baştan açık olduğu için hikâye ilerlemesi %0’dır.
+- İlk poşeti aç, ikinci rafa ekim yap. İlk hasadı erkenden aldıysan ödülün iklim adımı bitince bir kez gelir. **Raflar → İklim** içinde sıcaklık, nem ve havayı incele. **Anladım** dersi tamamlar, **Geç** erteler. Çarpı adımı açık bırakır. Dersi beklerken üretim saati durur.
+- Depoyu gör ve satış yap. Sude satışa giderse ödeme gelene kadar hedef bekler. Sonraki tesis sahnede küçük bir hedefle gösterilir. Koşullar tamamlanınca bir kez vurgulanır.
+- İlk taşınma için 6.000 TL ve gereken itibar yeterli. Beş taşınmada da yeni raf sayısı kadar Yaprak İstiridye poşeti ve iki günlük tesis gideri pakete dahildir. Ücretler kasadan ödenir. Eski kayıtta gecikmiş gider varsa veya bir günlük masrafla bir poşeti karşılayacak para yoksa mevcut tesise bir kez destek verilir. Borç silinmez.
+- Her tesisin uygulamalı işleri Defter’dedir. 30 hikâye görevi ayrıca korunur. **Harita → Barbaros Bulvarı → Adeks** ile mola ver. Alt katta kahve, yemek ve ortaklarla fikir masası, üst katta oyun bulunur. Molada işletme saati durur.
+- Mobilde kartın veya düğmenin üstünden dikey sürükle. Sarı ok altta devam olduğunu gösterir ve ilk kaydırmada kaybolur. Bilgisayarda fare tekerleği, Home, End ve sayfa tuşları kullanılabilir.
+
+[1.5.3 arayüz, kayıt ve yayın testleri](UI_TESTI_1_5_3.md)
+
+## Bu sürümde nasıl oynanır?
+
+- **Atölye → Ekipman → Tümü** her odadaki 32 ekipmanı listeler. İklim ve enerji, Kompost, Laboratuvar, Koruma ve Soğuk zincir kartın ait olduğu odayı gösterir. Şimdi al ve yerleştir hedef odayı açar. Ekip getirirse makine depoya gelir. Tesis kilitleri geçerlidir.
+- **Otomasyon → Raf ayarları** içinde raf adına dokun. Haritadaki Raflar listesinden de Oto tür ile aynı seçime ulaşılır. Dolu raf sonraki ekime kadar korunur. Genel türü izle ile tek rafın özelleştirmesi kaldırılır. **Otomasyon nasıl kurulur?** ile işe alımdan ilk otomatik hasada kadar sıradaki adımı gör.
+- **İklim → Can halletsin** oda kapasitesi ve tüm sağlıklı rafları hesaba katar. Can yönetiyor düğmesiyle elle ayara dönülür. İşlem para harcamaz. Makine etkisi kurulunca başlar.
+- **Pazar → Oto anlaşma** şirketle birlikte yalnızca 6. tesiste otomatik açılır. Sude serbest olduğunda, menü kapalıyken önce hazır kontratları, sonra günlük siparişleri alır. İndirim %10. Ayrılmış siparişe dokunmaz. Hazır ticaret görevlerini toplar. Hikâyedeki araştırma ve kararlar oyuncuya kalır. Günün ilk anlaşmasıyla başlayan sesli aramadan sonra özet aynı gün büyür.
+- **Defter → Tedarik** delili son fişlerden ayrı saklar. Fulya Hal açılınca şirket, fiş ve 40 bağ şartları tamamsa Rıfkı’nın telefonunu dinle. Mührü Raisa’ya gösterince Hikâyeler’de konuşma, delil ve sonuç birlikte görünür. Her başlık kendi konuşmacısını dinletir. Üç parti hazırlamak bağımsız üreticiliği tamamlar.
+- **Defter → Hikâyeler → On Üçüncü Kasa** şirket kurulduktan sonra oynanabilir. Yedi konuşmacı, 23 replik ve iki final var. Masrafı paylaşınca 12.000 TL ve 4 itibar, kasayı açınca 18.000 TL ve 2 itibar kazanılır. Kasa borçları brüt tutardan kesilebilir. Tekrar izleme yeni ödeme vermez.
+
+**Tasarım kaynakları**
+[Stardew Valley](https://stardewvalleywiki.com/Quests) görev günlüğü ve [Dreamlight Valley](https://dreamlightvalleywiki.com/Game_Guide) hedef takibi semt başına açık iş ve ilerleme göstergelerine örnek oldu. [The Great Ace Attorney](https://blog.playstation.com/2021/04/21/the-great-ace-attorney-chronicles-arrives-on-ps4-july-27/) hikâye modu ile [diyalog geçmişi](https://www.theaureview.com/games/the-great-ace-attorney-chronicles-preview/) konuşmayı dinleme ve yeniden açma seçimlerine esin verdi. [Screen Time](https://www.latimes.com/entertainment-arts/business/story/2026-05-28/issa-rae-made-tiktoks-biggest-micro-drama-screen-time-heres-how) ve [The Diamond Rose](https://www.washingtonpost.com/technology/2025/08/23/vertical-series-dramas-soap-streaming/) için anlatılan kısa açılış ve bölüm sonu merakı, özgün çarşı hikâyesinin yapısında kullanıldı.
+
+## İlk bakışta
+
+- İlk hasattan sonra **Depo** atölyede sağ altta açılır. Klavyede **D** de çalışır. Düğme stok kilosunu gösterir, %85 dolulukta altın rengine döner. Depoda **Satış için pazara git** satış ekranını açar. Satış için ayrıca seçim gerekir.
+- Sol alttaki **Raflar** hasat veya şoklama bekleyen raf sayısını gösterir. **Tesisler** üstündedir. Haritada sağ alttaki **Atölyeye Dön** turu kesmez. **Defter → Arşiv → Nasıl yaparım?** ilgili ekranlara götürür.
+- Menü açıkken rutin bildirimler görünmez, son uyarı kapanışta gösterilir. İşçinin üstünde dört otomasyon düğmesi bulunur. İsim yazan düğme sorumlu işçiye geçer. İşçisiz adımlar açılıp kapatılabilir. Raf ayarları ve Bakım ayrı açılır. Mantarlar ekranında **Makineye Git** yalnızca seçilen türün eksik ekipmanlarını gösterir.
+- İlk yönlendirmede hedefin çevresi kararır. Kısa hatırlatmalar üç başarılı kullanıma kadar tekrarlanır. Oyuncu yardım kapalıyken de aynı düğmeleri kullanabilir.
+
+[FarmVille 3’ün eve dönüşü](https://zyngasupport.helpshift.com/hc/en/91-farmville-3/faq/16032-how-do-i-visit-neighbors/) ve [Hay Day’in dükkânı](https://support.supercell.com/hay-day/en/articles/the-shop.html) sık kullanılan eylemler için sabit bir köşe kullanıyor. PİNSET’te harita ve geri dönüş aynı noktayı paylaşır. [Roblox’un başlangıç rehberindeki](https://create.roblox.com/docs/production/game-design/onboarding-techniques) ok ve karartma örneklerini, [FarmVille 3’ün görev kısayollarını](https://zyngasupport.helpshift.com/hc/en/91-farmville-3/faq/22489-introducing-new-quest-system/) ve [Factorio’nun yeniden açılabilen ipuçlarını](https://factorio.com/blog/post/fff-361) oyun içindeki rehber ve Defter için referans aldık.
 
 ## Ekranlarda ne değişti?
 
-Karakterler, Atölye, Pazar, Defter, raflar, kasa, odalar, iklim, semtler, olaylar ve istasyonlar aynı sayfa düzenini kullanıyor. Yeterli yer varsa sayfa düğmeleri gizleniyor. Uzun içerikte **Önceki / Sonraki**, klavyede Page Up / Page Down çalışıyor. Portreli ortak kartında yetenek, görev ve seviye ön planda. Özgeçmiş portre ipucuna taşındı. Tek başına ekrandan uzun bir metin için hâlâ editoryal kısaltma gerekebilir.
+Karakterler, Atölye, Pazar, Defter, raflar, kasa, odalar, iklim, semtler, olaylar ve istasyonlar aynı sayfa düzenini kullanıyor. Uzun listeler parmakla, fare tekerleğiyle veya klavyede Page Up / Page Down ile kayar. Başlık ve sekmeler sabit kalır. Kumanda odağı kartı görünür alana getirir. Geniş ekranda satış ile kasalar yan yana, telefonda alt alta durur. [Factorio karakter ekranı](https://www.factorio.com/blog/post/fff-338) ilişkili işlemleri bir araya getiriyor. [FarmVille 3’te depodan satış](https://zyngasupport.helpshift.com/hc/en/91-farmville-3/faq/18334-how-do-i-sell-items-in-the-game/) için kullanılan kısa yol, Depo ve Pazar bağlantısına örnek oldu. Portreli ortak kartında yetenek, görev ve seviye ön planda. Özgeçmiş portre ipucuna taşındı. Tek başına ekrandan uzun bir metin için hâlâ editoryal kısaltma gerekebilir.
 
 **Raflar → Tümünü Aşıla** önce türü sorar. **Liste** açık ve kilitli türleri, kullanıldığı kontratı, müşteriyi ya da satış fiyatını gösterir. Türü seçtikten sonra kaç rafın ekileceğini, depodan kaç poşet çıkacağını ve alış tutarını görürsün. Onay vermeden çıkabilirsin. Dolu, hastalıklı ve devre dışı raflar ile otomasyon ayarları korunur.
 
 ## İlk otomasyonu nasıl kurarım?
 
-1. Tesisi 2. seviyeye çıkar. **Atölye → Otomasyon** ekranını aç. **Karakterler → İşçiler** de aynı işleri yönetir.
-2. **Hasat → İşe Al ve başlat** ile ilk işçiyi al. İşe alım 3.500 TL, ücret her oyun günü 160 TL.
+1. Tesisi 2. seviyeye çıkar. **Atölye → Otomasyon** ekranını aç. **Ekip → İşçiler** de aynı işleri yönetir.
+2. **Otomasyon nasıl kurulur? → Hasatçıyı göster → İşe Al ve başlat** ile ilk işçiyi al. Ardından **Raf türünü seç** ile ilk rafa Yaprak İstiridye ata. İşe alım 3.500 TL, ücret her oyun günü 160 TL.
 3. **Döngüyü başlat** ile aşı, şok ve hasadı birlikte aç. **Poşet • Yalnız stok** yeni oyunun varsayılanıdır. Hazır poşetler bittiğinde otomatik alış istiyorsan bu düğmeye basıp **Stok bitince kasadan al** seçeneğine geç. Açık ekimle gelen eski kayıtlarda alış izni korunur.
-4. **Raf ayarları ve bakım** bölümünde raf başına tür belirle. Kuluçka sekmesi seviye 3'te açılır. Öncesinde aynı gelişim aşaması ana raflarda çalışır. **Tesisler → Kuluçka → Kuluçka takibi** bekleyen ve sorunlu raf sayılarını, hazırları şoklama ve otomasyona geçişi gösterir.
-5. İşçi 12 oyun saniyesinde bir kontrol eder. 3x hızda yaklaşık 4 gerçek saniyedir. Düşük ustalıktaki hızlı işlemlerde kayıp olabilir. Ürün depoya sığmıyorsa rafta kalır. **Döngüyü durdur** üç raf işini birlikte durdurur. Maaş, kompost işçisi, paketçi ve satış ayrı yönetilir.
+4. **Raf ayarları** bölümünde raf başına tür belirle. Kuluçka sekmesi seviye 3'te açılır. Öncesinde aynı gelişim aşaması ana raflarda çalışır. **Tesisler → Kuluçka → Kuluçka takibi** bekleyen ve sorunlu raf sayılarını, hazırları şoklama ve otomasyona geçişi gösterir.
+5. İşçi 12 oyun saniyesinde bir kontrol eder. 3x hızda yaklaşık 4 gerçek saniyedir. Düşük ustalıktaki hızlı işlemlerde kayıp olabilir. Ürün depoya sığmıyorsa rafta kalır. **İşçisiz adımları kapat** yalnızca işçisiz raf işlemlerini kapatır. Ücretli işçiler eski kayıtlarda da otomatik çalışır. Hasat işçisi kendi başına ekim veya poşet açma yapmaz. Arkadaki resimli raflar dekor, güncel ürün durumu Raflar ekranındadır.
+
+**Pazar → Sude’ye yardımcı al** ikinci tesiste Mehmet’in kartını açar. İşe alım 3.000 TL, yevmiye 140 TL. İşe alındığında oto satış açıktır. Depo 2 kg olunca Mehmet her türün yarısını 100 grama aşağı yuvarlayıp Sude’nin turu dışındaki bir dükkâna götürür. Hızlı satışın birim fiyatı üzerinden Mehmet %10 indirimle, oyuncunun gönderdiği Sude %25 primle satar. Ödeme teslimde yapılır. Pazar veya Mehmet’in kartından kapatmak sonraki çıkışı durdurur. Yol ve ödeme durumu kayda alınır. Bu değerler oyun dengesi için seçildi. Altı işçinin adlarını [TÜİK’in yaygın isimler tablosundan](https://nip.tuik.gov.tr/?value=EnCokKullanilanIsimler) seçtik.
 
 | İş | Ne zaman çalışır? | Takıldığında |
 |---|---|---|
-| Hasat | Olgun, sağlıklı ürünü toplar | Raflar → Depo'dan alan aç veya sat |
-| Kompost | Bir rafın türüne uygun stok 4 poşetin altına düşünce kayıtlı karışımı standart parti boyutunda hazırlar | Makine, depo, klima ve işlem ekipmanı kurulu olmalı. Boş üretim poşeti ve para gerekir. İşçi kiralama yapmaz. İlk tür engelliyse diğer türleri de kontrol eder |
-| Ekim | Boş raf ve uygun poşet bulunca eker | Uygun stok yoksa alış izni ve para gerekir. Depo doluysa yeni ekim bekler |
-| Poşet açma | İlgili raf oyun içinde hazır olduğunda | Sorunlu rafı incele |
-| Paketleme | Paketlenebilir hasat ve satış seti varsa ucuz setten başlar | Paketleme odasından satış seti al. Görevlinin satış ve teslimat avantajları da vardır |
+| Satış · Mehmet | Kendi dükkânına otomatik gider | Pazar’da Oto satış açık olsun |
+| Hasat · Hüseyin | Oto Aşıla açıkken boş rafları sırayla doldurur ve olgun ürünü toplar | Raflar → Depo'dan alan aç veya sat |
+| Kompost · Mustafa | Bir rafın türüne uygun stok 4 poşetin altına düşünce kayıtlı karışımı standart parti boyutunda hazırlar | Makine, depo, klima ve işlem ekipmanı kurulu olmalı. Boş üretim poşeti ve para gerekir. İşçi kiralama yapmaz. İlk tür engelliyse diğer türleri de kontrol eder |
+| Ekim · Ahmet | Boş raf ve uygun poşet bulunca eker | Uygun stok yoksa alış izni ve para gerekir. Depo doluysa yeni ekim bekler |
+| Poşet açma · Ali | İlgili raf oyun içinde hazır olduğunda | Sorunlu rafı incele |
+| Paketleme · Yusuf | Paketlenebilir hasat ve satış seti varsa ucuz setten başlar | Paketleme odasından satış seti al. Görevlinin satış ve teslimat avantajları da vardır |
 
 ## Bağlantı denetimi
 
@@ -54,12 +89,16 @@ Bu bir işlev ve arayüz karşılaştırması. Ticari oyunların kaynak koduna e
 
 ## Kompost tezgâhı ve araştırma
 
+Rehber açıkken Raisa Hoca ilk üç çeşitte hazır poşet seçimini açıklar ve ilk parti için bir taslak hazırlar. **Kendim düzenleyeyim** ile değiştirilebilir. Kayıtlı seçim korunur. Hazırlık, ödeme ve üretim onayı oyuncuda kalır.
+
+Meşe talaşı üçüncü tesiste açılır. [Ege Üniversitesi Ziraat Fakültesi Dergisi](https://dergipark.org.tr/tr/pub/zfdergi/article/528957) ve [Mantar Dergisi](https://dergipark.org.tr/tr/pub/mantar/article/1579979) yeni malzeme adları için kaynak oldu. On bir seçenek arasındaki dört yeni malzeme için mevsimlik tedarik fırsatı var. İlkbaharda çay posası, yazın mısır koçanı, sonbaharda üzüm posası, kışın zeytin pirinası poşet başına 12 TL indirim alır. Açılış seviyeleri sırasıyla 2, 2, 3 ve 4. Fiyatlar, mevsimler ve puanlar oyuna özgüdür.
+
 [Üniversitenin malzeme yönetimi özeti](https://extension.psu.edu/forage-and-food-crops/mushrooms/substrate-management) farklı kaynakların besin içeriğinin değiştiğini, [Cornell'in sektör incelemesi](https://smallfarms.cornell.edu/2020/04/the-three-sectors-of-the-specialty-mushroom/) farklı üretim sistemlerini, [Unicorn Bags ürün bilgileri](https://unicornbags.com/education/faqs/) filtreli ambalajlarda malzeme farklarını ele alıyor. Filtre ve ısı dayanımı farklı niteliklerdir. Gerçek ürünlerde ikisi aynı poşette bulunabilir.
 
 | Önceki açık | Şimdi oyuncu ne görüyor? |
 |---|---|
 | Hayalî ürün adları ve ortak stok | Katalogdaki buğday samanı, pamuk kapçığı, meşe talaşı ve diğer malzeme seçenekleri. Tür ve tesis ilerlemesine göre seçenekler değişir |
-| Aynı karışım her türe gidiyordu | On bir oyun çeşidi için ayrı poşet stokları. Beyaz Şapka, Kestane Mantarı'nın mevcut oyun modeli ve simgesini kullanan ayrı bir satış çeşidi |
+| Aynı karışım her türe gidiyordu | On bir oyun çeşidi için ayrı poşet stokları. Beyaz Şapka kendi simgesiyle gösterilir |
 | İşlem ekipmanının faydası belirsizdi | Malzeme kartı işlem yolunu ve gerekli üretim poşetini belirler. Pastörizasyon ve otoklav ekipmanları kendi yollarında kira ve kaliteyi etkiler |
 | Poşetsiz hazırlık mümkündü | Üretim uygun boş poşet olmadan başlamaz. Yanlış poşet ve para tüketilmez. Görevler de aynı tezgâhı açar |
 | Karışım yönetilemiyordu | Malzeme adına dokunarak değiştir. Üç satırda artı ve eksi payları 10 puan oynatır. Sıfır pay o malzemeyi dışarıda bırakır. Toplam her zaman %100 olur. Tür başına son taslak saklanır |
@@ -78,7 +117,7 @@ Bu bir işlev ve arayüz karşılaştırması. Ticari oyunların kaynak koduna e
 - Kötü iklim büyümeyi yavaşlatabilir, kaliteyi düşürebilir ve krizleri sıklaştırabilir. İlk iki seviye ve Yaprak İstiridye daha toleranslıdır. İklim paneli olası sonucu söyler.
 - Can'ın 1. seviyeden sonraki her eğitimi hızlı otomasyondaki hata veya kayıp etkisini başlangıca göre 15 puan daha azaltır. 5. seviyede toplam azalma %60. Doğaç'ın seviyeye ve odaya bağlı koruması kriz hızına ve hızlı ekimdeki küf olasılığına uygulanır. Üst sınır %80. Doğa büyümeyi ve kaliteyi, Sude satışı destekler.
 - **Pazar araştırması** günde bir kez üç esnafı işaretler. Stok çıkmaz, teslimat veya ödeme yazılmaz. Günlük fiyat katsayısına 0,10 eklenir. **Satış turu** stoğu alır ve duraklarda ödeme getirir. Hızlı satış ayrı bir anlık işlemdir. Kontratların gösterdiği teklif brüttür, borç kesilirse kasaya giren tutar azalabilir.
-- Yedi kısa efekt eklendi. Paketleme, parti, kurulum, anahtar, araştırma, ödül ve ekipman dönüşü. Araştırma sırasında para sesi çalmaz. Yeni seslendirme kaydı üretilmedi.
+- Google API ile hazırlanan pakette 83 görsel, 69 Türkçe ses kaydı ve 17 kısa efekt bulunuyor. İlk 44 görsel altı yevmiyeciyi, 32 ekipmanı, dört malzemeyi, Sude portresini ve Beyaz Şapka simgesini kapsıyor. Sonraki 39 görsel raf dekorları, ürün aşamaları ve Selçuk ile Nihat portrelerini içeriyor.
 
 ## Kod karşılaştırması
 
@@ -98,7 +137,7 @@ Bu bir işlev ve arayüz karşılaştırması. Ticari oyunların kaynak koduna e
 | 1 · Kayıt çakışması | İki cihazda ilerleme kaybı | Yerel ve bulut sürümleri gün, para ve tarihle karşılaştırılıp oyuncu seçebilmeli |
 | 2 · İlk kez oynayanlarla deneme | Otomasyonun gerçekten anlaşıldığını tıklama testleri göstermez | Yardımsız ilk hasat, ilk işe alım ve ilk parti süresi ölçülsün |
 | 3 · Ekonomi dengesi | Anında alım ile ekip gönderme aynı fiyatlı. Personelin geri ödeme süresi belirsiz | Her rol için ücret, ürün kaybı ve nakit akışı ayrı ölçülsün |
-| 4 · Görsel çeşitlilik ve ses | Beyaz Şapka ortak simge kullanıyor. Etki sesleri dinleyici onayı bekliyor | Düşük sesli telefon ve kulaklıkta ayrı deneme, bağımsız yeni tür resmi |
+| 4 · Görsel çeşitlilik ve ses | Yeni seslerin dinleyici değerlendirmesi bekleniyor | Düşük sesli telefon ve kulaklıkta konuşma, efekt ve müzik dengesini karşılaştır |
 | 5 · Çevrimdışı üretim | Oyunu yeniden açınca geçen sürenin değeri görünmüyor | Çift kazanç, depoya sığmayan hasat, günlük gider ve cihaz saati testleri tamamlanmalı |
 
 Test kapsamı ve yayın sınırları için [Firebase ve doğrulama raporuna](PINSET_FIREBASE_QA.md) bakın.

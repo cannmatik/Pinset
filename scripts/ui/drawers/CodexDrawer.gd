@@ -21,7 +21,7 @@ var page_area := ""
 
 var _active_subtab: String = "story"
 var _story_id := -1
-var voice_index := 2
+var voice_index := 0
 var history_page := -1
 var _compact: bool = false
 var _wide: bool = false
@@ -34,6 +34,10 @@ func _ready() -> void:
 	EventBus.quest_completed.connect(func(_q): if visible: refresh())
 	EventBus.codex_entry_read.connect(func(_e, _r): if visible: refresh())
 	EventBus.inventory_changed.connect(func(): if visible: refresh())
+	EventBus.rack_state_updated.connect(func(id):
+		if not visible or _story_id<0 or id<1 or id>GameState.racks.size(): return
+		var r: Dictionary = GameState.racks[id-1]
+		if r.stage in ["ready_to_fruit","harvest_ready","empty"]: call_deferred("refresh"))
 	EventBus.partner_place_changed.connect(func(cid, _place):
 		if visible and cid == "sude" and _active_subtab == "story":
 			call_deferred("refresh")
@@ -42,7 +46,7 @@ func _ready() -> void:
 	for page in sections:
 		var tab := Button.new()
 		tab.text = sections[page]
-		tab.custom_minimum_size = Vector2(108,48)
+		tab.custom_minimum_size = Vector2(76,48)
 		tab.set_meta("page",page)
 		tab.pressed.connect(func():
 			EventBus.lesson_action.emit("codex")
@@ -51,12 +55,18 @@ func _ready() -> void:
 		sub_tabs.add_child(tab)
 	visibility_changed.connect(func():
 		if not visible:
+			if AudioManager._current_voice.begins_with("seal_") or AudioManager._current_voice.begins_with("story_"):
+				AudioManager.stop_voice()
+			if content.has_node("VoiceStory"):
+				var page := content.get_node("VoiceStory")
+				content.remove_child(page)
+				page.queue_free()
 			_active_subtab = "story"
 			_story_id = -1
 			expanded_group = ""
 			entry_key_filter = ""
 			page_area = ""
-			$VBox/Scroll.scroll_vertical = 0)
+			TouchScrollHelper.attach($VBox/Scroll).reset())
 	refresh()
 
 func open_story(id: int = -1) -> void:
@@ -64,7 +74,7 @@ func open_story(id: int = -1) -> void:
 		expanded_group = ""
 		history_page = -1
 	_story_id = id
-	$VBox/Scroll.scroll_vertical = 0
+	TouchScrollHelper.attach($VBox/Scroll).reset()
 	set_subtab("story")
 
 func lesson_topic() -> String:
@@ -74,7 +84,7 @@ func lesson_topic() -> String:
 
 func set_subtab(tab_id: String) -> void:
 	_active_subtab = tab_id
-	$VBox/Scroll.scroll_vertical = 0
+	TouchScrollHelper.attach($VBox/Scroll).reset()
 	refresh()
 	if visible: EventBus.lesson_requested.emit(lesson_topic())
 
@@ -84,6 +94,9 @@ func apply_responsive(viewport_size: Vector2) -> void:
 	if not is_node_ready():
 		return
 	content.add_theme_constant_override("separation", 6 if _wide else 10)
+	var tab_min_w := 76.0 if _compact else 108.0
+	for tab: Button in sub_tabs.get_children():
+		tab.custom_minimum_size = Vector2(tab_min_w, 48.0)
 	if visible:
 		refresh()
 
@@ -91,17 +104,40 @@ func open_entry(section: String,key: String) -> void:
 	entry_key_filter = key
 	set_subtab(section)
 
+func _return_to_archive() -> void:
+	var key := entry_key_filter
+	expanded_group = _active_subtab
+	entry_key_filter = ""
+	set_subtab("story")
+	for i in 3:
+		await get_tree().process_frame
+		if not is_inside_tree() or not visible or _active_subtab != "story" or _story_id != -7: return
+	for link in content.find_children("*", "Button", true, false):
+		if link.get_meta("archive_key","") == key:
+			if InputHelper.is_gamepad(): link.grab_focus()
+			TouchScrollHelper.attach($VBox/Scroll).reveal(link)
+			break
+
+func focus_recording(index: int) -> void:
+	var b := content.find_child("Recording"+str(index),true,false) as Button
+	if b and b.is_visible_in_tree(): b.grab_focus()
+
 func history_turn(index: int) -> void:
 	history_page = index
-	$VBox/Scroll.scroll_vertical = 0
+	TouchScrollHelper.attach($VBox/Scroll).reset()
 	refresh()
 
 func expand(group: String) -> void:
 	history_page = -1
-	if group.begins_with("story_"): $VBox/Scroll.scroll_vertical = 0
+	if group.begins_with("story_") or group.begins_with("shops_"): TouchScrollHelper.attach($VBox/Scroll).reset()
 	expanded_group = "" if expanded_group == group else group
 	if expanded_group != "": EventBus.lesson_action.emit("codex")
 	refresh()
+	if expanded_group.begins_with("shops_"):
+		for b in content.find_children("*","Button",true,false):
+			if b.text.begins_with("-   "):
+				TouchScrollHelper.attach($VBox/Scroll).reveal.call_deferred(b)
+				break
 
 func open_area(area: String) -> void:
 	page_area = area
@@ -110,7 +146,7 @@ func open_area(area: String) -> void:
 func _tabs() -> void:
 	var current := -1
 	if _active_subtab in ["mushrooms","substrates","crises"] or _story_id == -7: current = -7
-	elif _story_id in [-5,-6,-8]: current = -6
+	elif _story_id in [-5,-6,-8,-9]: current = -6
 	elif _story_id == -2: current = -2
 	var shown: Array[Button] = []
 	for tab: Button in sub_tabs.get_children():
@@ -127,7 +163,10 @@ func _tabs() -> void:
 
 func refresh() -> void:
 	_tabs()
-	rd_val.text = str(GameState.rd_points) + " Ar-Ge"
+	# Satış ve ekip sinyalleri süren konuşmayı başa sarmasın.
+	if _story_id == -9 and _active_subtab == "story" and content.has_node("VoiceStory"): return
+	rd_val.text = str(GameState.rd_points) if _compact else (str(GameState.rd_points) + " Ar-Ge")
+	$VBox/Header/RdPill.tooltip_text = "Ar-Ge puanı"
 	heart_val.text = str(GameState.raisa_score)
 
 	for c in content.get_children():
@@ -141,11 +180,16 @@ func refresh() -> void:
 		back.theme_type_variation = &"WoodButton"
 		back.text = "<  Deftere dön"
 		back.custom_minimum_size.y = 48
-		back.pressed.connect(open_story.bind(-1))
+		if _story_id == -7 and _active_subtab in ["mushrooms","substrates","crises"]:
+			back.text = "<  Arşive dön"
+			back.pressed.connect(_return_to_archive)
+		else:
+			back.pressed.connect(open_story.bind(-1))
 		content.add_child(back)
 	match _active_subtab:
 		"story":
 			var page = preload("res://scripts/ui/drawers/StoryBook.gd").new()
+			if _story_id == -9: page.name = "VoiceStory"
 			content.add_child(page)
 			page.build(self, _story_id)
 		"raisa":
@@ -193,6 +237,24 @@ func _build_raisa_board() -> void:
 	tier_perk.text = String(tier_d.get("perk_ui", ""))
 	tier_perk.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.add_child(tier_perk)
+
+	var bond_row := HBoxContainer.new()
+	bond_row.add_theme_constant_override("separation", 8)
+	info.add_child(bond_row)
+	_add_small_icon(bond_row, TEX_HEART)
+	var bond_bar := ProgressBar.new()
+	bond_bar.theme_type_variation = &"GreenProgressBar"
+	bond_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bond_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bond_bar.custom_minimum_size.y = 14
+	bond_bar.show_percentage = false
+	bond_bar.max_value = 100
+	bond_bar.value = clampi(GameState.raisa_score, 0, 100)
+	bond_row.add_child(bond_bar)
+	var bond_lbl := Label.new()
+	bond_lbl.theme_type_variation = &"InkBoldLabel"
+	bond_lbl.text = "%d/100" % clampi(GameState.raisa_score, 0, 100)
+	bond_row.add_child(bond_lbl)
 
 
 	var q_header := Label.new()
@@ -428,7 +490,7 @@ func _build_substrates_codex() -> void:
 		if is_active:
 			use_btn.theme_type_variation = &"ActiveTabButton"
 			use_btn.icon = TEX_CHECK
-			use_btn.text = "Aktif Harç"
+			use_btn.text = "Aktif Kompost"
 			use_btn.disabled = true
 		else:
 			use_btn.text = "Uygun türlerde kullan"

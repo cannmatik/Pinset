@@ -5,9 +5,29 @@ var arrears := 0
 var missed := 0
 var loan := 0
 var met := false
+# Separate stock avoids granting the workshop's own-compost yield bonus.
+var move_bags := 0
+var covered_days := 0
+var package_level := 1
+
+func grant_move(level: int) -> void:
+	if level <= 1 or level <= package_level: return
+	package_level = level
+	move_bags += GameState.get_active_rack_count()
+	covered_days = 2
+
+func migrate_business() -> void:
+	if package_level != 0: return
+	if arrears > 0 or GameState.cash < GameState.daily_costs().total + GameState.get_bag_cost_tl("wheat_straw"):
+		grant_move(GameState.facility_level)
+	package_level = GameState.facility_level
+
+func due_today() -> int:
+	var costs := GameState.daily_costs()
+	return costs.wages if covered_days > 0 else costs.total
 
 func snapshot() -> Dictionary:
-	return {"arrears":arrears, "missed":missed, "loan":loan, "met":met}
+	return {"arrears":arrears, "missed":missed, "loan":loan, "met":met, "move_bags":move_bags, "covered_days":covered_days, "package_level":package_level}
 
 func restore(value: Variant) -> void:
 	var raw: Dictionary = value if value is Dictionary else {}
@@ -15,17 +35,25 @@ func restore(value: Variant) -> void:
 	missed = clampi(int(raw.get("missed",0)),0,GRACE) if arrears > 0 else 0
 	loan = maxi(0,int(raw.get("loan",0)))
 	met = bool(raw.get("met",false))
+	move_bags = clampi(int(raw.get("move_bags",0)),0,90)
+	covered_days = clampi(int(raw.get("covered_days",0)),0,2)
+	package_level = clampi(int(raw.get("package_level",0)),0,6)
 
 func closed() -> bool:
 	return arrears > 0 and missed >= GRACE
 
 func low() -> bool:
-	return arrears > 0 or GameState.cash < GameState.daily_costs().total
+	return arrears > 0 or GameState.cash < due_today()
 
 func close_day() -> void:
 	if closed():
 		return
-	arrears += GameState.daily_costs().total
+	var costs := GameState.daily_costs(true)
+	arrears += int(costs.wages)
+	if covered_days > 0:
+		covered_days -= 1
+	else:
+		arrears += int(costs.facility)
 	var paid := mini(GameState.cash,arrears)
 	GameState.cash -= paid
 	arrears -= paid
@@ -52,7 +80,7 @@ func settle(gross: int) -> int:
 	return gross - share - bill
 
 func bag_offer() -> Dictionary:
-	if closed() or loan > 0 or GameState.prepared_bags > 0 or not GameState.partner_is_inside("sude"):
+	if closed() or loan > 0 or move_bags > 0 or GameState.prepared_bags > 0 or not GameState.partner_is_inside("sude"):
 		return {}
 	var cost := GameState.get_bag_cost_tl()
 	if GameState.cash >= cost or not GameState.storehouse.rows().is_empty():
@@ -87,7 +115,7 @@ func reopen() -> void:
 	arrears = 0
 	missed = 0
 	GameState.reputation = maxi(0,GameState.reputation-5)
-	GameState.gift_bags(2-GameState.supplies.count("oyster"))
+	GameState.gift_bags(2-GameState.available_bags("oyster"))
 	EventBus.reputation_changed.emit(GameState.reputation)
 	EventBus.cash_changed.emit(GameState.cash,0,Vector2.ZERO)
 	GameState.save_game()

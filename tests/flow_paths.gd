@@ -38,7 +38,7 @@ func check():
 	await shot("guide")
 	hud.racks_float_btn.pressed.emit()
 	verify(gs.guide_step==1 and hud.racks_modal.visible,"rack_guide")
-	verify(gs.lesson_paused and not hud.bottom_dock.visible,"first_pause")
+	verify(gs.lesson_paused and not hud.bottom_dock.btn_workshop.visible and not hud.bottom_dock.btn_market.visible and not hud.bottom_dock.btn_team.visible and hud.bottom_dock.btn_codex.visible,"first_pause")
 	await shot("lesson")
 	var open_button = hud.racks_modal.grid.find_children("*","Button",true,false).filter(func(b):return b.text.begins_with("Şokla"))[0]
 	open_button.pressed.emit()
@@ -56,6 +56,7 @@ func check():
 	verify(hud.racks_modal.climate.is_visible_in_tree(),"climate_entry")
 	hud.racks_modal.climate.pressed.emit()
 	await shot("climate")
+	hud.lessons.row.get_child(1).pressed.emit()
 	verify(hud.climate_modal.visible and not hud.racks_modal.visible,"climate")
 
 	hud.close_all_modals()
@@ -75,6 +76,10 @@ func check():
 	hud._drawers.market.sude_tour_btn.pressed.emit()
 	await process_frame
 	verify(cam._follow_target==main.atlas.sude and main.showing_besiktas_map and not hud.has_active_modal() and gs.guide_step==6,"follow")
+	verify(main.atlas.street.visible and not main.besiktas_map.visible and not main.map_overlay.visible,"sude_street_no_fog")
+	main._refresh_world_visuals()
+	main.atlas.apply_map_view(true)
+	verify(cam._follow_target==main.atlas.sude and main.atlas.street.visible and not main.besiktas_map.visible and not main.map_overlay.visible,"sude_transition_order")
 	verify(not main._partner_actors.sude.visible and m.courier_root.visible,"outside")
 	await shot("tracking")
 	var baseline=0.0
@@ -123,6 +128,15 @@ func check():
 	bus.drawer_requested.emit("codex")
 	await shot("book")
 	var book=hud._drawers.codex
+	var home_bars=book.content.find_children("*","ProgressBar",true,false)
+	var home_lbls=book.content.find_children("*","Label",true,false)
+	verify(home_bars.size()>=2 and home_lbls.any(func(l):return l.text.contains("Atölye İşletme Görevleri")),"quest_hero_ui")
+	book.expand("districts")
+	var dist_bars=book.content.find_children("*","ProgressBar",true,false)
+	verify(dist_bars.size()>=8,"district_bars")
+	book.open_story(-10)
+	var biz_lbls=book.content.find_children("*","Label",true,false)
+	verify(biz_lbls.any(func(l):return l.text.contains("Atölye İşletme Özeti")) and book.content.find_children("*","ProgressBar",true,false).size()>=2,"business_ui")
 	book.open_story(-7)
 	book.expand("mushrooms")
 	await shot("accordion")
@@ -164,7 +178,19 @@ func check():
 	bus.world_view_toggled.emit(false)
 	hud.racks_float_btn.pressed.emit()
 	await shot("racks6")
-	verify(hud.racks_modal.grid.get_child_count()==gs.get_active_rack_count(),"all")
+	# The summary intentionally previews only the next actionable rack per status.
+	var grid=hud.racks_modal.grid
+	var ids={}
+	var groups=grid.get_children().filter(func(c): return c is Button).size()
+	for i in groups:
+		grid.get_child(i).pressed.emit()
+		await process_frame
+		for card in grid.get_children():
+			if card.has_meta("rack_id"):
+				var id=int(card.get_meta("rack_id"))
+				verify(not ids.has(id) and id>0 and id<=gs.get_active_rack_count(),"rack_"+str(id))
+				ids[id]=true
+	verify(ids.size()==gs.get_active_rack_count(),"all")
 	hud.close_all_modals()
 	bus.drawer_requested.emit("codex")
 	book.open_area("fulya_hal")
@@ -188,6 +214,13 @@ func check():
 	book.open_story(-6)
 	await shot("revealed")
 	verify(gs.story.revealed(),"exposed")
+	var seal_pics=book.content.find_children("*","TextureRect",true,false)
+	verify(seal_pics.any(func(p):return p.texture==book.TEX_RAISA_STARDEW) and book.content.find_child("Recording4",true,false)!=null,"seal_story_ui")
+	var hist_lbls=book.content.find_children("*","Label",true,false)
+	verify(hist_lbls.any(func(l):return l.text=="Turgut") and hist_lbls.any(func(l):return l.text=="Kamil"),"sidekick_story_ui")
+	book.open_story(-2)
+	var sup_lbls=book.content.find_children("*","Label",true,false)
+	verify(sup_lbls.any(func(l):return l.text=="Turgut") and sup_lbls.any(func(l):return l.text=="Kamil"),"sidekick_supply_ui")
 	hud.close_all_modals()
 	gs.cash=150000
 	gs.set_active_room("compost_room")
@@ -253,6 +286,7 @@ func check():
 	quit(errors)
 func shot(title):
 	for i in 5: await process_frame
+	if DisplayServer.get_name() == "headless": return
 	await RenderingServer.frame_post_draw
 	var prefix = "phone_" if root.size.x < root.size.y else "test_"
 	root.get_texture().get_image().save_png("res://.godot/qa_shots/"+prefix+title+".png")

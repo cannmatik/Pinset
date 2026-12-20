@@ -3,7 +3,7 @@ const {chromium}=require('playwright-core')
 if (!process.argv[2]) throw Error("Web export path required")
 const root=path.resolve(process.argv[2])
 const server=http.createServer((req,res)=>{
- const file=new URL(req.url,'http://localhost').pathname.slice(1)||"index.html"
+ const file=new URL(req.url,'http://localhost').pathname.slice(1).replace(/^game\/$/,"game/index.html")||"index.html"
  if (!/^(?:game\/(?:[0-9a-f]+\/)?[\w.-]+|index\.[\w.-]+|sw\.js|manifest\.webmanifest|[\w.-]+\.(?:ttf|png|ico))$/.test(file)|| !fs.statSync(path.join(root,file),{throwIfNoEntry:false})?.isFile())return res.writeHead(404).end()
  const type={".wasm":"application/wasm",".ttf":"font/ttf",".js":"application/javascript",".html":"text/html",".png":"image/png"}
  res.writeHead(200,{'Content-Type':type[path.extname(file)]||"application/octet-stream",'Content-Length':fs.statSync(path.join(root,file)).size})
@@ -20,8 +20,8 @@ server.listen(0,'127.0.0.1',async()=>{
  for(const phone of [true,false]){
    const mode=phone?'mobile':'desktop'
    const page=await browser.newPage({viewport:phone?{width:390,height:844}:{width:1280,height:720},hasTouch:phone,isMobile:phone})
-   const url='http://127.0.0.1:'+server.address().port+'/'
-   await page.route('**/*',route=>route.request().url().startsWith(url)?route.continue():route.abort())
+   const url=process.argv.includes('--production')?'https://pinset.netlify.app/game/':'http://127.0.0.1:'+server.address().port+'/game/'
+   await page.route('**/*',route=>route.request().url().startsWith(url)&&!route.request().url().includes('/.netlify/')?route.continue():route.abort())
    page.on('pageerror',e=>errors.push(e.message))
    page.on('console',e=>{if(/SCRIPT ERROR|Parse Error|Failed to load script|wasm error/i.test(e.text()))errors.push(e.text())})
    const delay=ms=>page.waitForTimeout(ms)
@@ -35,6 +35,72 @@ server.listen(0,'127.0.0.1',async()=>{
      if(await page.locator('#sound-start').isVisible())await page.locator('#sound-start').click()
      await page.waitForSelector('#status',{state:'detached',timeout:90000})
      await delay(1700)
+   }
+   if(process.argv.includes('--restart')||process.argv.includes('--swipe')){
+     if(!phone){await page.close();continue}
+     const assert=require('node:assert/strict')
+     await page.addInitScript(()=>{
+       const key='pinset.checkpoint.v1'
+       if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({
+         day:134,facility_level:6,cash:500000,company_founded:true,first_harvest_done:true,
+         intro_seen:true,intro_version:5,guide_step:8,guide_dismissed:true,racks:[],
+         local_write_ms:Date.now(),updated_at:Math.floor(Date.now()/1000)
+       }))
+     })
+     const save=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('pinset.checkpoint.v1')))
+     await start()
+     await snap('restart-title')
+     assert.equal((await save()).day,134)
+     if(process.argv.includes('--swipe')){
+       await tap(195,397)
+       await delay(1600)
+       await snap('workshop-scene')
+       await tap(53,808)
+       await tap(54,150)
+       await snap('list-start')
+       const session=await page.context().newCDPSession(page)
+       const gesture=async(from,to)=>{
+         for(let i=0;i<=14;i++){
+           await session.send('Input.dispatchTouchEvent',{type:i?'touchMove':'touchStart',touchPoints:[{x:180,y:Math.round(from+(to-from)*i/14)}]})
+           await delay(36)
+         }
+         await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+         await delay(460)
+       }
+       // Compare the top card artwork and title. The last touched button can retain its hover tint.
+       const list=()=>page.screenshot({clip:{x:34,y:260,width:300,height:60}})
+       const a=await list()
+       for(let i=0;i<5;i++)await gesture(630,300)
+       await snap('list-end')
+       const b=await list()
+       for(let i=0;i<5;i++)await gesture(300,630)
+       await snap('list-back')
+       const c=await list()
+       assert(!a.equals(b),'no movement')
+       assert(a.equals(c),'did not return to initial card')
+       assert.equal((await save()).cash,500000)
+       console.log('PASS Chrome touch swipe down and back, no purchase')
+       await page.close()
+       continue
+     }
+     await tap(195,505)
+     await snap('restart-confirm')
+     await tap(195,452)
+     await snap('restart-intro')
+     const fresh=await save()
+     assert.equal(fresh.day,1)
+     assert.equal(fresh.cash,3500)
+     assert.equal(fresh.facility_level,1)
+     assert.equal(fresh.guide_step,0)
+     assert.equal(fresh.first_harvest_done,false)
+     assert.ok(fresh.restart_ms>0)
+     await start()
+     await snap('restart-reload')
+     assert.equal((await save()).restart_ms,fresh.restart_ms)
+     assert.equal((await save()).day,1)
+     console.log('PASS mobile restart day 134 -> 1, reload')
+     await page.close()
+     continue
    }
    await start()
    await snap('01-intro')

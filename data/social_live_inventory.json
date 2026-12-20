@@ -1,0 +1,775 @@
+{
+  "audited_at": "2026-12-20T14:08:14.000Z",
+  "audit_source": "Official APIs ONLY (YouTube Data API v3 + Meta Graph API v23.0)",
+  "branding_cdn": {
+    "profile_logo_1024x1024": "https://cdn.pinsetmantar.com/social/branding/01-profil-logo-1024x1024.png",
+    "youtube_banner_2048x1152": "https://cdn.pinsetmantar.com/social/branding/02-youtube-banner-2048x1152.png",
+    "youtube_watermark_150x150": "https://cdn.pinsetmantar.com/social/branding/03-youtube-watermark-150x150.png"
+  },
+  "protected_meta_ads": {
+    "campaign_id": "120252559679610189",
+    "campaign_name": "PINSET_Trafik_Oyun_TR_2026-12",
+    "campaign_status": "PAUSED",
+    "paused_at": "2026-12-20T14:27:00.000Z",
+    "paused_reason": "Paused per founder approval to collect clean organic Season 1 data before spending on winners.",
+    "adset_id": "120252559679620189",
+    "ad_account_id": "act_1505473848188480",
+    "amount_spent_usd": 3.75,
+    "balance_usd": 0.34,
+    "active_ads": [],
+    "paused_ads": [
+      {
+        "ad_id": "120252559710030189",
+        "name": "NS05_3_Mantar_Efsanesi_Reels",
+        "slug": "ns05-viral-efsane",
+        "status": "PAUSED",
+        "creative_permalink": "https://www.instagram.com/p/DhJbfl3MsfX/",
+        "backing_ig_media_id": "18116035703237458",
+        "backing_yt_video_id": "mXDdhKQZ-kw"
+      },
+      {
+        "ad_id": "120252559679630189",
+        "name": "NS03_Sari_Damlalar_Reels",
+        "slug": "ns03-viral-uyarlama",
+        "status": "PAUSED",
+        "creative_permalink": "https://www.instagram.com/p/DhJbnN0sgdy/",
+        "backing_ig_media_id": "18090597890322642",
+        "backing_yt_video_id": "7ACIOFJ6y0I"
+      },
+      {
+        "ad_id": "120252559777430189",
+        "name": "REK02_Rifki_Gizli_Gorev_Reels",
+        "slug": "rek02-rifki-gizli-gorev",
+        "status": "PAUSED",
+        "creative_permalink": "https://www.instagram.com/p/DhJiR0lsmHk/",
+        "backing_ig_media_id": "18121807273826034",
+        "backing_yt_video_id": "nWqRMV0Vpro",
+        "note": "Ad uses dark post 18121807273826034 (DhJiR0lsmHk); separate organic IG Reel 18125592428517686 (DhJhuU-Mekq) deleted in Wave 5."
+      },
+      {
+        "ad_id": "120252558722300189",
+        "name": "Instagram gönderisi: Link Bioda",
+        "effective_status": "CAMPAIGN_PAUSED",
+        "creative_permalink": "https://www.instagram.com/p/DhJF6L6M8d3/"
+      },
+      {
+        "ad_id": "120252554715940189",
+        "name": "Instagram gönderisi: Birkaç ay sonra gerçek...",
+        "effective_status": "CAMPAIGN_PAUSED",
+        "creative_permalink": "https://www.instagram.com/p/DhIYhGtM4NG/"
+      }
+    ]
+  },
+  "cleanup_actions_2026_12_20": {
+    "youtube_deleted": [
+      {
+        "external_id": "iA6ZHlEEknI",
+        "matched_video_id": "rek01-iki-raf-reklam",
+        "title": "İndirmeden Oyna: İki Raflı Mantar Oyunu! #Shorts",
+        "delete_http": 204,
+        "oembed_http_after": 404,
+        "in_uploads_playlist_after": false,
+        "views_before_delete": 3,
+        "reason": "Old REK01 (Link Bioda, virality 83 REVISE, 3 views)"
+      },
+      {
+        "external_id": "8ZX_DIstqoU",
+        "matched_video_id": "md-s01-intro-story",
+        "title": "4 Arkadaş vs Kral Rıfkı: Beşiktaş Mantar Savaşları! #Shorts",
+        "delete_http": 204,
+        "oembed_http_after": 403,
+        "videos_list_after": "absent",
+        "in_uploads_playlist_after": false,
+        "privacy_before_delete": "private",
+        "views_before_delete": 0,
+        "publish_at_before_delete": "2026-12-20T15:30:00Z",
+        "deleted_wave": "wave7",
+        "deleted_at": "2026-12-20T14:07:43.972Z",
+        "reason": "Old pre-remaster private 0-view S01E00 draft deleted (Option 1) before 18:30 TRT auto-publish; full-bleed (?v=2) YT upload queued after 24h channel uploadLimitExceeded reset."
+      },
+      {
+        "external_id": "YpIECn7zkig",
+        "matched_video_id": "md-s01-b1-tesis-acildi",
+        "title": "2 Rafla Başladık, Rıfkı Kapıya Dayandı! Bölüm 1/6 #Shorts",
+        "delete_http": 204,
+        "oembed_http_after": 403,
+        "videos_list_after": "absent",
+        "in_uploads_playlist_after": false,
+        "privacy_before_delete": "private",
+        "views_before_delete": 0,
+        "publish_at_before_delete": "2026-12-20T16:30:00Z",
+        "deleted_wave": "wave7",
+        "deleted_at": "2026-12-20T14:07:46.516Z",
+        "reason": "Old pre-remaster private 0-view S01E01 draft deleted (Option 1) before 19:30 TRT auto-publish; full-bleed (?v=2) YT upload queued after 24h channel uploadLimitExceeded reset."
+      }
+    ],
+    "instagram_deleted": [
+      {
+        "media_id": "18080769239771180",
+        "shortcode": "DhJFBA2Iztp",
+        "matched_video_id": "ns01-bolum1-iki-raf",
+        "delete_http": 200,
+        "views_before_delete": 555,
+        "reach_before_delete": 470,
+        "likes_before_delete": 7,
+        "saved_before_delete": 1,
+        "shares_before_delete": 1,
+        "reason": "Old v1 pilot NS01 (superseded by Season 1 md-s01-b1-tesis-acildi)"
+      },
+      {
+        "media_id": "17877898539676417",
+        "shortcode": "DhJFn65ovoY",
+        "matched_video_id": "ns02-bolum2-yari-fiyat",
+        "delete_http": 200,
+        "views_before_delete": 1605,
+        "reach_before_delete": 1436,
+        "likes_before_delete": 10,
+        "saved_before_delete": 2,
+        "shares_before_delete": 2,
+        "reason": "Old v1 pilot NS02 (superseded by Season 1 md-s01-b2-yari-fiyatina-sabotaj)"
+      },
+      {
+        "media_id": "18125592428517686",
+        "shortcode": "DhJhuU-Mekq",
+        "matched_video_id": "rek02-rifki-gizli-gorev",
+        "delete_http": 200,
+        "deleted_wave": "wave5",
+        "views_before_delete": 412,
+        "reach_before_delete": 368,
+        "likes_before_delete": 5,
+        "saved_before_delete": 0,
+        "shares_before_delete": 0,
+        "reason": "Organic IG Reel duplicate removed in Wave 5; active Meta Ad 120252559777430189 uses separate dark post 18121807273826034 (DhJiR0lsmHk) and YT nWqRMV0Vpro stays untouched."
+      }
+    ],
+    "instagram_manual_review": [
+      {
+        "media_id": "18136446301843879",
+        "shortcode": "DhJFJt1oju8",
+        "url": "https://www.instagram.com/pinset.mantar/reel/DhJFJt1oju8/",
+        "matched_video_id": "rek01-iki-raf-reklam",
+        "delete_http": 400,
+        "error_code": -1,
+        "error_subcode": 2207085,
+        "error_message": "Fatal",
+        "views": 193,
+        "reach": 159,
+        "likes": 2,
+        "reason": "Old REK01 'Link Bioda' (virality 83 REVISE); API delete returned subcode 2207085 (likely paused boost tie-in or transient Meta guard). Manual archive/delete recommended."
+      }
+    ],
+    "youtube_branding_updated": {
+      "ok": true,
+      "channel_id": "UC4FJ3IXzpO-1_ZOP7TckNVg",
+      "description_len_before": 301,
+      "description_len_after": 825,
+      "keywords_len_before": 78,
+      "keywords_len_after": 194,
+      "country": "TR",
+      "has_banner": true
+    }
+  },
+  "totals_summary": {
+    "live_instagram_posts": 7,
+    "live_instagram_stories": 3,
+    "live_instagram_views": 2937,
+    "live_instagram_reach": 2515,
+    "live_instagram_likes": 23,
+    "live_instagram_comments": 1,
+    "live_instagram_saved": 3,
+    "live_instagram_shares": 5,
+    "pre_cleanup_instagram_views": 5509,
+    "live_youtube_public_videos": 5,
+    "live_youtube_scheduled_videos": 0,
+    "live_youtube_total_videos": 5,
+    "live_youtube_views": 2257,
+    "live_youtube_likes": 7,
+    "live_youtube_comments": 0,
+    "pre_cleanup_youtube_views": 1929,
+    "combined_live_views_ig_plus_yt": 5194,
+    "combined_pre_cleanup_views_ig_plus_yt": 7438
+  },
+  "accounts": {
+    "instagram": {
+      "handle": "@pinset.mantar",
+      "ig_user_id": "17841447513795642",
+      "url": "https://www.instagram.com/pinset.mantar/",
+      "posts_count": 7,
+      "followers": 32,
+      "following": 4,
+      "live_stories": [
+        {
+          "external_id": "18140517850737697",
+          "url": "https://www.instagram.com/stories/pinset.mantar/4056355223080668718",
+          "type": "story",
+          "published_at": "2026-12-20T14:01:45.084Z",
+          "matched_video_id": "md-s01-intro-story",
+          "media_url": "https://cdn.pinsetmantar.com/social/md-s01-intro-story.mp4?v=2",
+          "published_wave": "wave7",
+          "verified_http": 200
+        },
+        {
+          "external_id": "17927896644225960",
+          "type": "story",
+          "published_at": "2026-12-20T12:21:26+0000"
+        },
+        {
+          "external_id": "18431134396156479",
+          "type": "story",
+          "published_at": "2026-12-19T19:30:31+0000"
+        }
+      ],
+      "live_posts": [
+        {
+          "external_id": "18131956940514169",
+          "shortcode": "DhLEyxABJO-",
+          "url": "https://www.instagram.com/reel/DhLEyxABJO-/",
+          "type": "reel",
+          "published_at": "2026-12-20T14:04:43+0000",
+          "caption_snippet": "Gece 02:30'da Fulya Hal'de gizli görev: Rıfkı'nın adamları etiketleri değiştirip bizim mantarı bize satmaya kalktı!",
+          "matched_video_id": "rek02-rifki-gizli-gorev",
+          "media_url": "https://cdn.pinsetmantar.com/social/rek02-rifki-gizli-gorev.mp4?v=2",
+          "published_wave": "wave7",
+          "verified_http": 200,
+          "note": "Wave 7 full-bleed remaster organic IG Reel (9-voice TTS). Active Meta Ad 120252559777430189 dark post 18121807273826034 (DhJiR0lsmHk) remains untouched.",
+          "metrics": {
+            "views": 0,
+            "reach": 0,
+            "likes": 0,
+            "comments": 0,
+            "saved": 0,
+            "shares": 0
+          }
+        },
+        {
+          "external_id": "18103539923654289",
+          "shortcode": "DhLEk2mACxA",
+          "url": "https://www.instagram.com/reel/DhLEk2mACxA/",
+          "type": "reel",
+          "published_at": "2026-12-20T14:03:07+0000",
+          "caption_snippet": "2 rafla açtığımız gün Kral Rıfkı adamlarıyla kapıya dayandı!",
+          "matched_video_id": "md-s01-b1-tesis-acildi",
+          "media_url": "https://cdn.pinsetmantar.com/social/md-s01-b1-tesis-acildi.mp4?v=2",
+          "published_wave": "wave7",
+          "verified_http": 200,
+          "note": "Wave 7 full-bleed Season 1 Episode 1 live launch Reel.",
+          "metrics": {
+            "views": 0,
+            "reach": 0,
+            "likes": 0,
+            "comments": 0,
+            "saved": 0,
+            "shares": 0
+          }
+        },
+        {
+          "external_id": "18129353137940516",
+          "shortcode": "DhK4NRhz3us",
+          "url": "https://www.instagram.com/reel/DhK4NRhz3us/",
+          "type": "reel",
+          "published_at": "2026-12-20T12:16:38+0000",
+          "caption_snippet": "POV: Saat 06:00 ve Beşiktaş'ın en sakin piksel mantar oyununu buldun.",
+          "matched_video_id": "ns06-viral-pov-besiktas",
+          "protected": true,
+          "note": "Neon DB kayıtlı instagram_reels ID 17892546519486322 (DhK4NILOUra) ile canlı API shortcode DhK4NRhz3us farklılık gösteriyor; canlı reel DB'de instagram_story altında.",
+          "metrics": {
+            "views": 98,
+            "reach": 74,
+            "likes": 3,
+            "comments": 1,
+            "saved": 0,
+            "shares": 0
+          }
+        },
+        {
+          "external_id": "18090597890322642",
+          "shortcode": "DhJXjw0Bica",
+          "url": "https://www.instagram.com/reel/DhJXjw0Bica/",
+          "type": "reel",
+          "published_at": "2026-12-19T22:24:23+0000",
+          "caption_snippet": "\"Sakın ellemeyin, çöpe atmayın!\" Raisa Hoca rafta bir şey gördü.",
+          "matched_video_id": "ns03-viral-uyarlama",
+          "protected": true,
+          "protected_reason": "Active Meta Ad NS03_Sari_Damlalar_Reels",
+          "metrics": {
+            "views": 804,
+            "reach": 726,
+            "likes": 3,
+            "comments": 0,
+            "saved": 1,
+            "shares": 0
+          }
+        },
+        {
+          "external_id": "18116035703237458",
+          "shortcode": "DhJXpulBngb",
+          "url": "https://www.instagram.com/reel/DhJXpulBngb/",
+          "type": "reel",
+          "published_at": "2026-12-19T22:24:04+0000",
+          "caption_snippet": "Mantar sanıp çöpe atılan üç şeyi 26 saniyede ayırdık!",
+          "matched_video_id": "ns05-viral-efsane",
+          "protected": true,
+          "protected_reason": "Active Meta Ad NS05_3_Mantar_Efsanesi_Reels",
+          "metrics": {
+            "views": 1096,
+            "reach": 1000,
+            "likes": 5,
+            "comments": 0,
+            "saved": 0,
+            "shares": 0
+          }
+        },
+        {
+          "external_id": "18136446301843879",
+          "shortcode": "DhJFJt1oju8",
+          "url": "https://www.instagram.com/reel/DhJFJt1oju8/",
+          "type": "reel",
+          "published_at": "2026-12-19T19:29:48+0000",
+          "caption_snippet": "Link Bioda",
+          "matched_video_id": "rek01-iki-raf-reklam",
+          "protected": false,
+          "cleanup_status": "manual_review_needed",
+          "metrics": {
+            "views": 193,
+            "reach": 159,
+            "likes": 2,
+            "comments": 0,
+            "saved": 0,
+            "shares": 0
+          }
+        },
+        {
+          "external_id": "18118931561141351",
+          "shortcode": "DhIX5IYoYQk",
+          "url": "https://www.instagram.com/reel/DhIX5IYoYQk/",
+          "type": "reel",
+          "published_at": "2026-12-19T12:55:45+0000",
+          "caption_snippet": "Birkaç ay sonra gerçek mantar üretim tesisimizi kuruyoruz ama heyecanımıza yenik düşüp hikayemizi şimdiden oynanabilir bir oyuna dönüştürdük!",
+          "matched_video_id": "ad01-oyun-ici-tanitim",
+          "protected": true,
+          "protected_reason": "AD01 protected flagship reel",
+          "metrics": {
+            "views": 746,
+            "reach": 556,
+            "likes": 10,
+            "comments": 0,
+            "saved": 2,
+            "shares": 5
+          }
+        }
+      ]
+    },
+    "youtube": {
+      "handle": "@pinsetmantar",
+      "channel_id": "UC4FJ3IXzpO-1_ZOP7TckNVg",
+      "url": "https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg/shorts",
+      "subscribers": 1,
+      "shorts_count": 5,
+      "scheduled_count": 0,
+      "videos_count": 5,
+      "branding_verified": {
+        "description_len": 825,
+        "keywords_len": 194,
+        "country": "TR",
+        "has_banner": true
+      },
+      "live_posts": [
+        {
+          "external_id": "NcjX9SWlBdo",
+          "url": "https://youtube.com/shorts/NcjX9SWlBdo",
+          "title": "POV: Beşiktaş'ta Sabah 06:00 Mantar Rotası #Shorts",
+          "matched_video_id": "ns06-viral-pov-besiktas",
+          "privacy_status": "public",
+          "published_at": "2026-12-20T12:14:44Z",
+          "duration": "PT39S",
+          "tags_count": 12,
+          "description_len": 444,
+          "category_id": "22",
+          "protected": true,
+          "metrics": {
+            "views": 366,
+            "likes": 0,
+            "comments": 0
+          }
+        },
+        {
+          "external_id": "nWqRMV0Vpro",
+          "url": "https://youtube.com/shorts/nWqRMV0Vpro",
+          "title": "Rıfkı'nın Gizli Görevi Patladı! On Üçüncü Kasa #Shorts",
+          "matched_video_id": "rek02-rifki-gizli-gorev",
+          "privacy_status": "public",
+          "published_at": "2026-12-19T23:37:56Z",
+          "duration": "PT53S",
+          "tags_count": 12,
+          "description_len": 514,
+          "category_id": "22",
+          "protected": true,
+          "metrics": {
+            "views": 8,
+            "likes": 0,
+            "comments": 0
+          }
+        },
+        {
+          "external_id": "ouyuMWvQsaE",
+          "url": "https://youtube.com/shorts/ouyuMWvQsaE",
+          "title": "Gerçek Tesis Yerini Ararken Hikâyesini Oyun Yaptık! #Shorts",
+          "matched_video_id": "ad01-oyun-ici-tanitim",
+          "privacy_status": "public",
+          "published_at": "2026-12-19T23:16:49Z",
+          "duration": "PT47S",
+          "tags_count": 12,
+          "description_len": 572,
+          "category_id": "22",
+          "protected": true,
+          "metrics": {
+            "views": 244,
+            "likes": 1,
+            "comments": 0
+          }
+        },
+        {
+          "external_id": "mXDdhKQZ-kw",
+          "url": "https://youtube.com/shorts/mXDdhKQZ-kw",
+          "title": "3 Mantar Efsanesi vs Gerçek! Üçte Kaç Bildin? #Shorts",
+          "matched_video_id": "ns05-viral-efsane",
+          "privacy_status": "public",
+          "published_at": "2026-12-19T22:10:58Z",
+          "duration": "PT43S",
+          "tags_count": 12,
+          "description_len": 476,
+          "category_id": "22",
+          "protected": true,
+          "metrics": {
+            "views": 974,
+            "likes": 5,
+            "comments": 0
+          }
+        },
+        {
+          "external_id": "7ACIOFJ6y0I",
+          "url": "https://youtube.com/shorts/7ACIOFJ6y0I",
+          "title": "Rafta Sarı Damlalar Çıktı! Çöpe mi Atıyoruz? #Shorts",
+          "matched_video_id": "ns03-viral-uyarlama",
+          "privacy_status": "public",
+          "published_at": "2026-12-19T22:10:25Z",
+          "duration": "PT45S",
+          "tags_count": 12,
+          "description_len": 471,
+          "category_id": "22",
+          "protected": true,
+          "metrics": {
+            "views": 665,
+            "likes": 1,
+            "comments": 0
+          }
+        }
+      ]
+    },
+    "tiktok": {
+      "handle": "@pinset.mantar",
+      "url": "https://www.tiktok.com/@pinset.mantar",
+      "videos_count": 0,
+      "followers": 0,
+      "likes_total": 0,
+      "live_posts": []
+    }
+  },
+  "rendered_videos_matrix": [
+    {
+      "id": "ad01-oyun-ici-tanitim",
+      "category": "tanitim",
+      "title": "Oyun İçi Tanıtım (Balkondan Tesise)",
+      "media_url": "https://cdn.pinsetmantar.com/social/ad01-oyun-ici-tanitim.mp4",
+      "media_type": "video",
+      "virality_score": 94,
+      "youtube_title": "Gerçek Tesis Yerini Ararken Hikâyesini Oyun Yaptık! #Shorts",
+      "platforms": {
+        "instagram_reels": {
+          "status": "published",
+          "url": "https://www.instagram.com/reel/DhIX5IYoYQk/",
+          "external_id": "18118931561141351",
+          "metrics": {
+            "views": 746,
+            "reach": 556,
+            "likes": 10,
+            "comments": 0,
+            "saved": 2,
+            "shares": 5
+          }
+        },
+        "youtube_shorts": {
+          "status": "published",
+          "url": "https://youtube.com/shorts/ouyuMWvQsaE",
+          "external_id": "ouyuMWvQsaE",
+          "metrics": {
+            "views": 199,
+            "likes": 1,
+            "comments": 0
+          }
+        },
+        "tiktok": {
+          "status": "unpublished"
+        }
+      }
+    },
+    {
+      "id": "ns03-viral-uyarlama",
+      "category": "tekil-kisalar",
+      "title": "Sarı Damlalar: Çöpe mi Atıyoruz? (Viral Uyarlama)",
+      "media_url": "https://cdn.pinsetmantar.com/social/ns03-viral-uyarlama.mp4",
+      "media_type": "video",
+      "virality_score": 100,
+      "youtube_title": "Rafta Sarı Damlalar Çıktı! Çöpe mi Atıyoruz? #Shorts",
+      "platforms": {
+        "instagram_reels": {
+          "status": "published",
+          "url": "https://www.instagram.com/reel/DhJXjw0Bica/",
+          "external_id": "18090597890322642",
+          "metrics": {
+            "views": 804,
+            "reach": 726,
+            "likes": 3,
+            "comments": 0,
+            "saved": 1,
+            "shares": 0
+          }
+        },
+        "youtube_shorts": {
+          "status": "published",
+          "url": "https://youtube.com/shorts/7ACIOFJ6y0I",
+          "external_id": "7ACIOFJ6y0I",
+          "metrics": {
+            "views": 605,
+            "likes": 1,
+            "comments": 0
+          }
+        },
+        "tiktok": {
+          "status": "unpublished"
+        }
+      }
+    },
+    {
+      "id": "ns05-viral-efsane",
+      "category": "tekil-kisalar",
+      "title": "3 Mantar Efsanesi vs Gerçek",
+      "media_url": "https://cdn.pinsetmantar.com/social/ns05-viral-efsane.mp4",
+      "media_type": "video",
+      "virality_score": 100,
+      "youtube_title": "3 Mantar Efsanesi vs Gerçek! Üçte Kaç Bildin? #Shorts",
+      "platforms": {
+        "instagram_reels": {
+          "status": "published",
+          "url": "https://www.instagram.com/reel/DhJXpulBngb/",
+          "external_id": "18116035703237458",
+          "metrics": {
+            "views": 1096,
+            "reach": 1000,
+            "likes": 5,
+            "comments": 0,
+            "saved": 0,
+            "shares": 0
+          }
+        },
+        "youtube_shorts": {
+          "status": "published",
+          "url": "https://youtube.com/shorts/mXDdhKQZ-kw",
+          "external_id": "mXDdhKQZ-kw",
+          "metrics": {
+            "views": 974,
+            "likes": 5,
+            "comments": 0
+          }
+        },
+        "tiktok": {
+          "status": "unpublished"
+        }
+      }
+    },
+    {
+      "id": "ns06-viral-pov-besiktas",
+      "category": "tekil-kisalar",
+      "title": "POV: Beşiktaş'ta 4 Arkadaşın Sabah 06:00 Rotası",
+      "media_url": "https://cdn.pinsetmantar.com/social/ns06-viral-pov-besiktas.mp4",
+      "media_type": "video",
+      "virality_score": 100,
+      "youtube_title": "POV: Beşiktaş'ta Sabah 06:00 Mantar Rotası #Shorts",
+      "platforms": {
+        "instagram_reels": {
+          "status": "published",
+          "url": "https://www.instagram.com/reel/DhK4NRhz3us/",
+          "external_id": "18129353137940516",
+          "metrics": {
+            "views": 98,
+            "reach": 74,
+            "likes": 3,
+            "comments": 1,
+            "saved": 0,
+            "shares": 0
+          }
+        },
+        "youtube_shorts": {
+          "status": "published",
+          "url": "https://youtube.com/shorts/NcjX9SWlBdo",
+          "external_id": "NcjX9SWlBdo",
+          "metrics": {
+            "views": 140,
+            "likes": 0,
+            "comments": 0
+          }
+        },
+        "tiktok": {
+          "status": "unpublished"
+        }
+      }
+    },
+    {
+      "id": "rek02-rifki-gizli-gorev",
+      "category": "reklamlar",
+      "title": "Rıfkı'nın Gizli Görevi: On Üçüncü Kasa",
+      "media_url": "https://cdn.pinsetmantar.com/social/rek02-rifki-gizli-gorev.mp4?v=2",
+      "media_type": "video",
+      "virality_score": 100,
+      "youtube_title": "Rıfkı'nın Gizli Görevi Patladı! On Üçüncü Kasa #Shorts",
+      "platforms": {
+        "instagram_reels": {
+          "status": "published",
+          "url": "https://www.instagram.com/reel/DhLEyxABJO-/",
+          "external_id": "18131956940514169",
+          "shortcode": "DhLEyxABJO-",
+          "published_at": "2026-12-20T14:04:43+0000",
+          "verified_http": 200,
+          "note": "Wave 7 full-bleed remaster organic IG Reel live (9-voice TTS). Earlier organic reel 18125592428517686 (DhJhuU-Mekq) deleted in Wave 5; active Meta Ad 120252559777430189 uses dark post 18121807273826034 (DhJiR0lsmHk)."
+        },
+        "youtube_shorts": {
+          "status": "published",
+          "url": "https://youtube.com/shorts/nWqRMV0Vpro",
+          "external_id": "nWqRMV0Vpro",
+          "wave7_upload_status": "uploadLimitExceeded_kept_old_video",
+          "note": "Wave 7 full-bleed YT upload deferred: YouTube channel hit daily uploadLimitExceeded. Old 8-view video kept untouched.",
+          "metrics": {
+            "views": 8,
+            "likes": 0,
+            "comments": 0
+          }
+        },
+        "tiktok": {
+          "status": "unpublished"
+        }
+      }
+    },
+    {
+      "id": "md-s01-intro-story",
+      "category": "diziler",
+      "title": "Sezon 1 Tanıtım — Beşiktaş Mantar Savaşları",
+      "media_url": "https://cdn.pinsetmantar.com/social/md-s01-intro-story.mp4?v=2",
+      "media_type": "video",
+      "virality_score": 95,
+      "youtube_title": "4 Arkadaş vs Kral Rıfkı: Beşiktaş Mantar Savaşları! #Shorts",
+      "platforms": {
+        "instagram_story": {
+          "status": "published",
+          "external_id": "18140517850737697",
+          "url": "https://www.instagram.com/stories/pinset.mantar/4056355223080668718",
+          "published_at": "2026-12-20T14:01:45.084Z",
+          "verified_http": 200
+        },
+        "youtube_shorts": {
+          "status": "deferred_quota",
+          "deleted_old_external_id": "8ZX_DIstqoU",
+          "deleted_at": "2026-12-20T14:07:43.972Z",
+          "retry_after": "2026-12-21T07:00:00Z",
+          "note": "Old pre-remaster private 0-view draft 8ZX_DIstqoU deleted (DELETE HTTP 204, videos.list absent). Full-bleed (?v=2) YT upload deferred due to daily uploadLimitExceeded."
+        }
+      }
+    },
+    {
+      "id": "md-s01-b1-tesis-acildi",
+      "category": "diziler",
+      "title": "Bölüm 1 — Tesis Açıldı",
+      "media_url": "https://cdn.pinsetmantar.com/social/md-s01-b1-tesis-acildi.mp4?v=2",
+      "media_type": "video",
+      "virality_score": 100,
+      "youtube_title": "2 Rafla Başladık, Rıfkı Kapıya Dayandı! Bölüm 1/6 #Shorts",
+      "platforms": {
+        "instagram_reels": {
+          "status": "published",
+          "external_id": "18103539923654289",
+          "shortcode": "DhLEk2mACxA",
+          "url": "https://www.instagram.com/reel/DhLEk2mACxA/",
+          "published_at": "2026-12-20T14:03:07+0000",
+          "verified_http": 200
+        },
+        "youtube_shorts": {
+          "status": "deferred_quota",
+          "deleted_old_external_id": "YpIECn7zkig",
+          "deleted_at": "2026-12-20T14:07:46.516Z",
+          "retry_after": "2026-12-21T07:00:00Z",
+          "note": "Old pre-remaster private 0-view draft YpIECn7zkig deleted (DELETE HTTP 204, videos.list absent). Full-bleed (?v=2) YT upload deferred due to daily uploadLimitExceeded."
+        }
+      }
+    },
+    {
+      "id": "rek01-iki-raf-reklam",
+      "category": "arsiv",
+      "title": "İki Raf Reklam",
+      "virality_score": 83,
+      "platforms": {
+        "instagram_reels": {
+          "status": "manual_review_needed",
+          "url": "https://www.instagram.com/reel/DhJFJt1oju8/",
+          "external_id": "18136446301843879",
+          "metrics": {
+            "views": 193,
+            "reach": 159,
+            "likes": 2,
+            "comments": 0
+          }
+        },
+        "youtube_shorts": {
+          "status": "deleted",
+          "external_id": "iA6ZHlEEknI",
+          "deleted_at": "2026-12-20T13:22:53Z"
+        },
+        "tiktok": {
+          "status": "unpublished"
+        }
+      }
+    },
+    {
+      "id": "ns01-bolum1-iki-raf",
+      "category": "arsiv",
+      "title": "Bölüm 1 — İki Rafla mı? (Eski Pilot v1)",
+      "virality_score": 96,
+      "platforms": {
+        "instagram_reels": {
+          "status": "deleted",
+          "external_id": "18080769239771180",
+          "shortcode": "DhJFBA2Iztp",
+          "deleted_at": "2026-12-20T13:22:53Z"
+        },
+        "youtube_shorts": {
+          "status": "deleted"
+        }
+      }
+    },
+    {
+      "id": "ns02-bolum2-yari-fiyat",
+      "category": "arsiv",
+      "title": "Bölüm 2 — Yarı Fiyatına Sabotaj (Eski Pilot v1)",
+      "virality_score": 96,
+      "platforms": {
+        "instagram_reels": {
+          "status": "deleted",
+          "external_id": "17877898539676417",
+          "shortcode": "DhJFn65ovoY",
+          "deleted_at": "2026-12-20T13:22:53Z"
+        },
+        "youtube_shorts": {
+          "status": "deleted"
+        }
+      }
+    }
+  ]
+}

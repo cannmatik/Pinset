@@ -52,7 +52,7 @@
           "id": "open_inside_mistake",
           "label": "Merak Edip Odada Aç (Tehlikeli!)",
           "req": "none",
-          "effect": "Komşu 2 rafa daha spor sıçrar!"
+          "effect": "Raf boşalır; diğer ekili rafların gelişimi yarıya iner!"
         }
       ],
       "codex_science": "Trichoderma harzianum: Gliotoksin salgılayarak miseli eritir; yeşil sporları hava akımıyla saniyeler içinde tüm çadıra yayılır."
@@ -109,7 +109,7 @@
           "id": "discard_sour",
           "label": "Ekşiyen Partiyi Ayır",
           "req": "none",
-          "effect": "Misel yürüyemez, parti yenilenir."
+          "effect": "Ekşiyen raf boşaltılır, diğer raflar korunur."
         }
       ],
       "codex_science": "Bacillus endosporları kaynar suda ölmez; 121°C otoklav çevrimi kesintiye uğrarsa anaerobik ekşi çürüklük (sour rot) yapar."
@@ -130,7 +130,7 @@
           "id": "sell_discounted",
           "label": "Esnaf Lokantasına İndirimli Sat (+280 TL)",
           "req": "none",
-          "effect": "-%25 fiyatla nakde çevrilir."
+          "effect": "Raf boşalır, esnaf lokantasından sabit +280 TL alınır."
         }
       ],
       "codex_science": "Pseudomonas tolaasii: Mantar şapkası üzerinde 3-4 saatten uzun süre serbest su filmi kalırsa bakteriyel kahverengi leke oluşturur."
@@ -145,7 +145,7 @@
           "id": "ask_raisa",
           "label": "Raisa Hoca'ya Sor",
           "req": "none",
-          "effect": "Hoca güldü: 'Korkmayın çocuklar, o mantarın doğal savunma damlası! Çöpe atmayın, hasada devam!' (+10 Ustalık)"
+          "effect": "Hoca güldü: 'Korkmayın çocuklar, o mantarın doğal savunma damlası! Çöpe atmayın, hasada devam!' (+5 Ar-Ge, +10 Ustalık)"
         },
         {
           "id": "panic_trash",
@@ -166,7 +166,7 @@
           "id": "ventilate_only",
           "label": "Küf Değil! Pencereyi / Fanı Aç",
           "req": "none",
-          "effect": "Tüyler yatıştı, mantarlar pırıl pırıl büyümeye devam etti! (+8 Ustalık)"
+          "effect": "Tüyler yatıştı, mantarlar pırıl pırıl büyümeye devam etti! (+5 Ar-Ge, +8 Ustalık)"
         },
         {
           "id": "panic_trash",
@@ -193,7 +193,7 @@
           "id": "patch_bags",
           "label": "Delinen Poşetleri Ayır ve Onar",
           "req": "none",
-          "effect": "1 raf kaybedilir, temizlik masrafı çıkar."
+          "effect": "Temizlik ve onarım yapılır (-180 TL)."
         }
       ]
     },
@@ -201,7 +201,7 @@
       "id": "sciarid_fly_swarm",
       "is_false_alarm": false,
       "ui_title": "Siyah Mantar Sinekleri Uçuşuyor!",
-      "ui_dialogue": "Özellikle ucuz pamuk harcı sinekleri çekti; ayaklarıyla küf taşımadan durduralım!",
+      "ui_dialogue": "Nemli poşetler ve havasız köşeler mantar sineklerini çekti; ayaklarıyla küf taşımadan durduralım!",
       "choices": [
         {
           "id": "mesh_traps",
@@ -213,7 +213,7 @@
           "id": "clean_sweep",
           "label": "Genel Temizlik Yap",
           "req": "none",
-          "effect": "Geçici yavaşlama ve ilaçlama masrafı."
+          "effect": "Genel temizlik ve ilaçlama yapılır (-180 TL)."
         }
       ]
     },
@@ -233,13 +233,13 @@
           "id": "sude_brand_story",
           "label": "Sude Akaretler Şeflerine Tadım Yaptırsın",
           "req": "sude_lv3",
-          "effect": "Şefler Rıfkı'nın kamyonundan inen sulu malı reddetti; +%25 primli satış!"
+          "effect": "Şefler Rıfkı'nın kamyonundan inen malı reddetti; +4 İtibar ve Rıfkı baskısı azalır!"
         },
         {
           "id": "hal_compromise",
           "label": "Mecbur Hal'e Düşük Fiyattan Ver",
           "req": "none",
-          "effect": "%12.6 Hal kesintisi ve düşük fiyatla nakde dönülür."
+          "effect": "Rıfkı Fulya Hal'de baskıyı artırır (+%2,5); %12,6 kesintili Hal yerine şeflere yönel!"
         }
       ]
     },
@@ -260,7 +260,7 @@
           "id": "hygiene_pass_basic",
           "label": "Genel Temizlik Kontrolüne Gir",
           "req": "none",
-          "effect": "Temiz harç varsa +4 İtibar; ucuz pamuk harcında -650 TL idari uyarı."
+          "effect": "Temiz kompost varsa +4 İtibar; ucuz pamuk kompostunda -650 TL idari uyarı."
         }
       ],
       "codex_science": "Resmi işletme ruhsatlı mantar tesislerinde hijyen kaydı, zararlı sinek bariyerleri ve gıda temasına uygun temizlik prosedürleri düzenli denetlenir."

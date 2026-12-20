@@ -5,6 +5,7 @@
 .netlify/
 .env
 .env.*
+.secrets/
 
 # Logs & temporary files
 *.log
@@ -13,10 +14,17 @@
 .DS_Store
 Thumbs.db
 
-# Heavy native/mobile builds (Web build under builds/web/ stays tracked for Netlify CD)
+# Heavy native/mobile builds (Web export base stays tracked; generated pack/publish & R2 videos stay local)
 builds/steam_win/
 builds/steam_mac/
 builds/steam_linux/
 builds/android/
 builds/ios/
+builds/web/publish/
+builds/web/game/
+builds/web/*.mp4
+builds/web/r2-upload-manifest.json
+builds/web/legacy-worker.js
+dist/
 node_modules/
+web/admin/social-studio/node_modules/

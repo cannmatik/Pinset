@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.0.0",
+  "source_analysis": "docs/INSTAGRAM_VIRAL_ANALIZ_VE_UYARLAMA.md",
+  "reference_account": "@saklisansim",
+  "brand": "Pinset Mantar",
+  "real_account_handle": "@pinset.mantar",
+  "updated_at": "2026-12-19",
+  "posts": [
+    {
+      "id": "viral-w1-d1-gercekte-yer-oyunda-balkon",
+      "week": 1,
+      "day": 1,
+      "platform": "instagram_reels",
+      "target_platforms": [
+        "instagram_reels",
+        "tiktok",
+        "youtube_shorts"
+      ],
+      "pillar": "Oyun vs Gerçek",
+      "title": "Gerçekte Yer Arıyoruz, Oyunda Rıfkı'yla Kapışıyoruz",
+      "hook": "Üstte Beşiktaş'ta baktığımız boş dükkânlar. Altta aynı hayalin piksel oyunu.",
+      "visual_brief": "9:16 (1080x1920), 30fps, split-50-50. Üst yarı (0..960px): Can, Doğaç ve Sude'nin Beşiktaş'ta kiralık mekân kapısında not defteriyle kısa gerçek çekimi [çekim notu: sadece gerçek tesis arayışı veya kurs defteri çekimi kullanın, üretim rafı görüntüsü eklemeyin]. Alt yarı (960..1920px): assets/nano_banana_3/ev_ve_balkon_izometrik_hd.png + brand/04-karakter-varyantlari/ içinden can, doga, dogac, sude pozları ve assets/ui/kral_rifki_truck_pixel.png zoom-slam. Ortada 8px #5A341C çizgi. Altyazı y:220..1420 güvenli alan, sıfır logo girişi.",
+      "script": "[0.0-1.6s] KANCA | EKRAN: GERÇEKTE VS OYUNDA | SES: Gerçekte Beşiktaş'ta yer bakıyoruz. Oyunda 4 arkadaş Kral Rıfkı'yla kapışıyoruz!\n[1.6-6.0s] GERÇEK TARAF | EKRAN: Üst yarıda defter ve boş dükkân kapısı | SES (CAN): Raisa Kalkay ile bir yıllık mantar eğitimimiz bitti. Şimdi Doğaç ve Sude'yle tesis için uygun yer arıyoruz.\n[6.0-12.5s] OYUN TARAF | EKRAN: Alt yarıda 4 arkadaş (Can, Doğa, Doğaç, Sude) + rackgrown_5.png | SES: Oyunda ise balkonda iki rafla başlayıp Beşiktaş esnafına taze mantar yetiştiriyoruz. Mentor Raisa Hoca da hep yanımızda.\n[12.5-17.0s] ÇATIŞMA + SEÇİM | EKRAN: kral_rifki_portre_pixel.png sarsıntı | SES (RIFKI): Bu iki rafla bana kafa mı tutuyorsunuz? | EKRAN: İKİNCİ BÖLÜMDE NE OLSUN?\n[17.0-20.0s] CTA + DÖNGÜ | EKRAN: brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png · ÜCRETSİZ OYNA | SES: Link profilde, tarayıcıda indirmeden aç. [İlk kareye kamyon kornasıyla bağla]",
+      "caption": "Gerçekte Beşiktaş'ta boş dükkân bakıyoruz, oyunda ise 4 arkadaş Kral Rıfkı'ya kafa tutuyoruz.\n\nCan Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu, Raisa Kalkay ile 1 yıllık mantar eğitimini tamamladı; şu an tesis için yer arıyoruz. Oyundaki hikâyede ise 4 arkadaş ve mentor Raisa Hoca sıfırdan başlıyor.\n\nSen olsan önce gerçek tesis vloglarını mı izlersin, yoksa oyundaki yeni bölümü mü? Yorumlara yaz, oyunu profildeki linkten ücretsiz aç.",
+      "hashtags": [
+        "#pinsetmantar",
+        "#besiktas",
+        "#indieoyun"
+      ],
+      "campaign_slug": "viral_w1_gercek_vs_oyun",
+      "status": "cekilecek",
+      "platform_overrides": {
+        "youtube_title": "Gerçekte Yer Arıyoruz, Oyunda Rıfkı'yla Kapışıyoruz | Pinset Mantar",
+        "youtube_privacy": "public",
+        "tiktok_mode": "inbox",
+        "instagram_share_to_feed": true
+      },
+      "featured_on_site": true
+    },
+    {
+      "id": "viral-w1-d2-bolum-iki-isim-oylama",
+      "week": 1,
+      "day": 2,
+      "platform": "instagram_reels",
+      "target_platforms": [
+        "instagram_reels",
+        "tiktok",
+        "youtube_shorts"
+      ],
+      "pillar": "Karakter Skeçi",
+      "title": "İlk Kasanın Adını Sen Koy! (Mini Bölüm)",
+      "hook": "Sude sepeti kaptı, Rıfkı yolu kesti... Tam o anda telefon çaldı!",
+      "visual_brief": "9:16 (1080x1920), 30fps, 1.2-1.6s tempolu kesim. assets/map/koyici.png üzerinde sude_yurume.png + can_saskin.png + dogac_inceleme.png + doga_not.png; sağdan kral_rifki_truck_pixel.png zoom-slam ve kral_rifki_alayci.png. Turgut yalnızca ses/altyazı balonu (yeni yüz yok). Finalde parşömen oylama kartı: 'A) Balkon Kasası · B) Kartal Sepeti · C) Sen Yaz!'.",
+      "script": "[0.0-1.5s] KANCA | EKRAN: YOLUMUZU KESTİ! | RIFKI: Köyiçi'nde izinsiz kasa gezdirmek yasak!\n[1.5-5.5s] YANCI KOMEDİ | EKRAN: TURGUT (altyazı/ses balonu) | TURGUT: Abi Rıfkı Bey durdur dedi ama... bu kasanın kokusu şahane, bir tane bana mı ayırsanız?\n[5.5-10.5s] EKİP TEPKİ | EKRAN: 4 arkadaş hızlı kesit | SUDE: İspanyolca selam verip geçerim, dert etme. | DOĞAÇ: Kasa tertemiz, spor dökülmedi. | CAN: Sensör bile heyecanlandı. | DOĞA: Adını henüz koymadık ki!\n[10.5-15.5s] CLIFFHANGER | EKRAN: İlk kasa üzerinde dev soru işareti | SUDE: İlk satış kasamızın adını izleyiciler koysun!\n[15.5-19.0s] CTA + DÖNGÜ | EKRAN: YORUMA YAZ · EN ÇOK BEĞENİLEN OYUNA GİRER | @pinset.mantar takip et, sıradaki bölümü kaçırma.",
+      "caption": "Tam Köyiçi'ne inmişken Kral Rıfkı yolu kesti, şoförü Turgut ise gizlice kasa istedi.\n\nCan, Doğa, Doğaç ve Sude 4 arkadaş ilk kasanın üstüne ne yazacağına karar veremedi. Biri teknik kod diyor, biri espri yapıyor.\n\nİlk satış kasamızın adını sen koy! En çok beğeni alan ismi bir sonraki bölüme ve oyuna yazıyoruz. Yorumlara bırak.",
+      "hashtags": [
+        "#pinsetmantar",
+        "#minidizi",
+        "#besiktas"
+      ],
+      "campaign_slug": "viral_w1_isim_oylama",
+      "status": "cekilecek",
+      "platform_overrides": {
+        "youtube_title": "İlk Satış Kasasının Adını Sen Koy! | Pinset Mini Bölüm",
+        "youtube_privacy": "public",
+        "tiktok_mode": "inbox",
+        "instagram_share_to_feed": true
+      },
+      "featured_on_site": false
+    },
+    {
+      "id": "viral-w1-d4-meme-uc-arkadas-gece-uc",
+      "week": 1,
+      "day": 4,
+      "platform": "instagram_carousel",
+      "target_platforms": [
+        "instagram_carousel"
+      ],
+      "pillar": "Topluluk",
+      "title": "Grup Sohbetimiz: Mantar mı, Oyun mu?",
+      "hook": "Bir yıllık eğitimi bitirdik ama gece üçteki mesajlaşmamızı kimse tahmin edemez.",
+      "visual_brief": "4:5 (1080x1350), 5 slayt parşömen (#F3EEDF) ve koyu ahşap (#24170E) paleti. Slayt 1: kalın kapak başlığı + can_saskin.png. Slayt 2: gerçek hayat tesis arama sohbet balonu kartı (Can, Doğaç, Sude — sade esprili metin). Slayt 3 (meme arası): 'Planlanan: Sakin bir iş fikri / Gerçekleşen: Hem dükkân bakıp hem piksel oyun yazmak' yazılı tek bakışlık mizah karesi. Slayt 4: oyundaki 4 arkadaş (can, doga, dogac, sude) + Kral Rıfkı ekran kesiti. Slayt 5: oylama çağrısı + 02-balkon-tabela-rozet.png.",
+      "script": "Slayt 1 (Kapak): Mantar tesisi kuracaktık. Sonra gece üçte olan oldu.\nSlayt 2 (Gerçek Grup Sohbeti): Can: Beşiktaş'taki yerin tavan yüksekliğini not ettim. Doğaç: Havalandırma hattına da bakalım. Sude: Bu arada oyundaki kasa simgesi de küçücük kalmış!\nSlayt 3 (Mizah Arası): Beklenti: Sadece sakin sakin kiralık dükkân gezmek. Gerçek: Gündüz yer arayışı ve planlama, gece piksel mantar çizimi.\nSlayt 4 (Oyun Dünyası): Oyunda 4 arkadaş (Can, Doğa, Doğaç, Sude) ve Raisa Hoca şimdiden Kral Rıfkı'yla yarışıyor.\nSlayt 5 (Soru): Sizin arkadaş grubunda gece üçte en alakasız fikri kim atar? Etiketle ya da yoruma yaz. Oyun linki profilde.",
+      "caption": "Gündüz Beşiktaş'ta yer bakıyoruz, gece oyunda kasa pikseli düzeltiyoruz.\n\nDoğaç listeleri düzenliyor, Sude her fikre isim buluyor, Can ise telefon bildirimleriyle yaşıyor. Grup sohbeti bazen oyun stüdyosu, bazen emlak günlüğü gibi.\n\nSizin ekipte gece üçte böyle fikir atan kim var? Yorumda etiketle, oyunda kendi ekibini profildeki linkten aç.",
+      "hashtags": [
+        "#pinsetmantar",
+        "#oyunkeyfi",
+        "#besiktas"
+      ],
+      "campaign_slug": "viral_w1_meme_sohbet",
+      "status": "cekilecek",
+      "platform_overrides": {
+        "youtube_title": "Mantar mı Oyun mu? Grup Sohbetimiz",
+        "youtube_privacy": "public",
+        "tiktok_mode": "inbox",
+        "instagram_share_to_feed": true
+      },
+      "featured_on_site": false
+    },
+    {
+      "id": "viral-w1-d5-besiktas-yer-arama-gunlugu",
+      "week": 1,
+      "day": 5,
+      "platform": "instagram_reels",
+      "target_platforms": [
+        "instagram_reels",
+        "tiktok",
+        "youtube_shorts"
+      ],
+      "pillar": "Gerçek Tesis",
+      "title": "Beşiktaş'ta Yer Bakarken Kontrol Ettiğimiz 3 Şey",
+      "hook": "1 yıllık eğitim bitti. Dükkân bakarken kiradan önce ilk şu üç şeye bakıyoruz.",
+      "visual_brief": "9:16 (1080x1920), 30fps, ham ve samimi telefon çekimi (kurumsal stüdyo havası yok). Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu Beşiktaş sokaklarında veya boş bir mekân önünde yürürken not defterindeki 3 maddeyi gösterir [çekim notu: gerçek kira veya adres bilgisi paylaşmadan önce izin kontrolü yapın; hiçbir sahte raf veya hasat görüntüsü eklemeyin].",
+      "script": "[0.0-1.8s] KANCA | EKRAN: KİRADAN ÖNCE ŞU 3 ŞEY! | SES (SUDE): Beşiktaş'ta mantar tesisi için yer bakıyoruz. Kiradan önce baktığımız üç şey var.\n[1.8-6.5s] MADDE 1 | EKRAN: 1. Su ve gider hattı | SES (DOĞAÇ): İçeride temizlik ve nemli ortam gerekecek. Sağlam su girişi ve gider yoksa baştan eliyoruz.\n[6.5-11.5s] MADDE 2 | EKRAN: 2. Taze hava çıkışı | SES (CAN): İçerinin sürekli nefes alması lazım. Komşuyu rahatsız etmeden hava çıkışı açabilecek miyiz, ilk buna bakıyoruz.\n[11.5-16.5s] MADDE 3 | EKRAN: 3. Ulaşım ve yükleme | SES (SUDE): İleride malzeme girişi ve taze ürün çıkışı merdivenli bodruma takılmasın istiyoruz.\n[16.5-21.0s] KAPANIS + SORU | EKRAN: [çekim notu: gerçek görüşme sayısı/notu ekleyin] | SES (CAN): Raisa Kalkay ile bir yıllık eğitimi bitirdik, şimdi doğru mekânı bulma zamanı. Sence dördüncü kontrol ne olmalı?",
+      "caption": "Beşiktaş'ta bir dükkânı beğendik ama kapıyı açar açmaz vazgeçtiğimiz detaylar var.\n\nCan Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu olarak Raisa Kalkay ile 1 yıllık mantar yetiştiriciliği eğitimini tamamladık. Şu an henüz üretimde değiliz; önce suyu, havalandırması ve girişi uygun gerçek bir yer bulmaya çalışıyoruz.\n\nDükkân ya da atölye ararken senin ilk kontrol edeceğin madde ne olurdu? Yorumda yaz, bize de göz olsun.",
+      "hashtags": [
+        "#pinsetmantar",
+        "#besiktas",
+        "#mantaruretimi"
+      ],
+      "campaign_slug": "viral_w1_yer_arama",
+      "status": "cekilecek",
+      "platform_overrides": {
+        "youtube_title": "Beşiktaş'ta Mantar Tesisi İçin Yer Bakarken İlk 3 Kontrol",
+        "youtube_privacy": "public",
+        "tiktok_mode": "inbox",
+        "instagram_share_to_feed": true
+      },
+      "featured_on_site": true
+    },
+    {
+      "id": "viral-w1-d7-raisa-kapiyi-caldi-cliffhanger",
+      "week": 1,
+      "day": 7,
+      "platform": "instagram_reels",
+      "target_platforms": [
+        "instagram_reels",
+        "tiktok",
+        "youtube_shorts"
+      ],
+      "pillar": "Karakter Skeçi",
+      "title": "Raisa Hoca Rafta Bir Şey Gördü... Sence Ne?",
+      "hook": "Herkes 'küf bastı, çöpe atalım!' dedi. Raisa Hoca bir saniye durdu ve gülümsedi.",
+      "visual_brief": "9:16 (1080x1920), 30fps, 1.3-1.7s kesim. assets/nano_banana_3/ev_ve_balkon_izometrik_hd.png + assets/racks/rackgrown_5.png yakın plan üzerinde küçük kehribar/sarı damla efekti. can_saskin.png, dogac_inceleme.png, sude_saskin.png, doga_not.png sırayla girer. 12. saniyede altın çerçeveyle raisa_hoca_uyari.png -> raisa_hoca_gururlu.png donma karesi. Kesinlikle cevap verilmeden cliffhanger ile biter.",
+      "script": "[0.0-1.5s] KANCA | EKRAN: ÇÖPE Mİ ATIYORUZ? | CAN: Eyvah, rafın üstünde sarı damlalar çıktı!\n[1.5-5.5s] PANİK | EKRAN: 4 arkadaş hızlı reaksiyon | DOĞAÇ: Karantinaya alalım mı? | SUDE: Yarınki sepet siparişi ne olacak? | DOĞA: Durun, Raisa Hoca'yı arayalım!\n[5.5-11.0s] GELİŞ | EKRAN: raisa_hoca_konusma.png | RAİSA HOCA: Çocuklar sakın ellemeyin, bana yakından gösterin.\n[11.0-16.5s] DURAKSAMA + CLIFFHANGER | EKRAN: Kehribar damlaya zoom-in, saat tıkırtısı | RAİSA HOCA: O düşündüğünüz şey değil...\n[16.5-20.0s] CTA + DÖNGÜ | EKRAN: SENCE BU NE? YORUMA YAZ · CEVAP SONRAKİ BÖLÜMDE | @pinset.mantar takip et, oyunu profilde dene.",
+      "caption": "Raisa Hoca rafta sarı bir damla gördü ve 'Sakın çöpe atmayın!' dedi.\n\nCan panikledi, Doğaç hemen karantina bezi aradı, Doğa ve Sude bir an donup kaldı. 4 arkadaş tam poşeti kaldıracakken hoca muzipçe gülümsedi.\n\nSence o kehribar damlalar ne? A) Zararlı küf, B) Mantarın doğal savunma sıvısı, C) Susuzluk işareti. Tahminini yoruma yaz, cevabı sonraki bölümde ve oyundaki defterde gör.",
+      "hashtags": [
+        "#pinsetmantar",
+        "#minidizi",
+        "#mantarbilimi"
+      ],
+      "campaign_slug": "viral_w1_raisa_cliffhanger",
+      "status": "cekilecek",
+      "platform_overrides": {
+        "youtube_title": "Raisa Hoca Rafta Bir Şey Gördü... Sence Ne?",
+        "youtube_privacy": "public",
+        "tiktok_mode": "inbox",
+        "instagram_share_to_feed": true
+      },
+      "featured_on_site": false
+    },
+    {
+      "id": "viral-w2-d1-besiktas-karakter-rehberi-oylama",
+      "week": 2,
+      "day": 1,
+      "platform": "instagram_carousel",
+      "target_platforms": [
+        "instagram_carousel"
+      ],
+      "pillar": "Mantar Bilimi",
+      "title": "Pinset Ekibi Rehberi: Sen Hangisisin?",
+      "hook": "Balkonda iki rafla başlayan 4 arkadaş, bir hoca ve mahallenin kibirli toptancısı.",
+      "visual_brief": "4:5 (1080x1350), 7 slayt. Marka paleti #0E2922 orman yeşili + #F3EEDF krem parşömen + ahşap köşebent. Her slayt brand/04-karakter-varyantlari/ altındaki doğrulanmış tek poz PNG ile (sıfır yeni yüz!). Slayt 4 araya giren meme/mola slaytı: 'İki rafla mahalle açılır mı?' -> Rıfkı'nın alaycı yüzü. Slayt 7: 'Yoruma numaranı yaz!' + 02-balkon-tabela-rozet.png.",
+      "script": "Slayt 1 (Kapak): Bizim Beşiktaş ekibinde sen hangisisin? (1-6 arası seç)\nSlayt 2: 1) Can — Sistem ve düzen tutkunu. Gece üçte telefonuna bakmadan uyuyamıyor. 2) Doğaç — Steril masa şampiyonu. 'Küfe erişim izni yok!'\nSlayt 3: 3) Sude — Sepeti kapan şefleri bağlıyor. 4) Doğa — Adım sayan düzen mimarı. İki rafın yerini kaydırıp işi yarıya indiriyor.\nSlayt 4 (Mizah Molası): Ekip sabaha kadar plan yaparken Kral Rıfkı: 'Benim şoförün torpidosunda üç raf var!'\nSlayt 5: 5) Raisa Hoca — Panik anında gülümseyip 'Sabır çocuklar' diyen bilge mentor.\nSlayt 6: Bilgi Notu — Bu karakterlerin gerçekte öğrettiği mantarcılık adımlarını (kuluçka, şoklama, pinleme, hasat) oyundaki Mikoloji Defteri'nde topluyoruz.\nSlayt 7 (CTA): 1'den 5'e (ya da gizliden Kral Rıfkı!) hangisi sensin? Numaranı yoruma yaz, arkadaşını etiketle. Oyun linki profilde.",
+      "caption": "Bir tarafta 4 arkadaş ve Raisa Hoca, diğer tarafta mavi kamyonlu Kral Rıfkı.\n\nCan sensör kontrol ediyor, Doğaç temizlikten taviz vermiyor, Sude şeflerle konuşuyor, Doğa ise her adımı ölçüyor. Aralarında en sakin kalan yine Raisa Hoca.\n\nSen bizim ekipte hangisi olurdun? Numaranı yoruma bırak, oyundaki hikâyeyi profildeki linkten ücretsiz aç.",
+      "hashtags": [
+        "#pinsetmantar",
+        "#besiktas",
+        "#indieoyun"
+      ],
+      "campaign_slug": "viral_w2_karakter_rehberi",
+      "status": "cekilecek",
+      "platform_overrides": {
+        "youtube_title": "Pinset Ekibi Rehberi: Sen Hangisisin?",
+        "youtube_privacy": "public",
+        "tiktok_mode": "inbox",
+        "instagram_share_to_feed": true
+      },
+      "featured_on_site": true
+    },
+    {
+      "id": "viral-w2-d2-ekipman-butce-seffafligi",
+      "week": 2,
+      "day": 2,
+      "platform": "instagram_reels",
+      "target_platforms": [
+        "instagram_reels",
+        "tiktok",
+        "youtube_shorts"
+      ],
+      "pillar": "Gerçek Tesis",
+      "title": "Tesis Kurarken İlk Araştırdığımız Ekipman Listesi",
+      "hook": "Henüz tek bir raf bile almadık. Önce para harcamadan kâğıtta sıralıyoruz!",
+      "visual_brief": "9:16 (1080x1920), 30fps, masa başı sade defter ve kalem çekimi + Can Matik ve Doğaç Berk Erenoğlu el/masa kesitleri. Ekranda el yazısı liste kartları belirir [çekim notu: fiyat uydurmayın; çekim gününde yalnızca gerçek alınan teklif aralıklarını veya 'teklif toplanıyor' notunu yazın]. Arada kısa olarak oyundaki ekipman ekranından 2 saniyelik görsel bağ kurulur.",
+      "script": "[0.0-1.8s] KANCA | EKRAN: TEK KURUŞ HARCAMADAN ÖNCE | SES (DOĞAÇ): Mantar tesisi kurarken henüz raf bile almadık. Önce defterde sıralıyoruz.\n[1.8-6.5s] KALEM 1-2 | EKRAN: 1. Raf ve düzen · 2. Hava dolaşımı | SES (CAN): Birincisi paslanmayacak sağlam raf sistemi. İkincisi içeride sürekli taze hava çevirecek sessiz fan hattı.\n[6.5-11.5s] KALEM 3-4 | EKRAN: 3. Nem dengesi · 4. Temiz çalışma masası | SES (DOĞAÇ): Üçüncüsü suyu eşit dağıtan nemlendirme, dördüncüsü temizlikte elimizi rahatlatan düz yüzeyler.\n[11.5-16.5s] OYUN BAĞI | EKRAN: [çekim notu: teklif toplama defterinden yakın kare + 2sn oyun atölye kesiti] | SES (SUDE): Eğitimde Raisa Kalkay ile not aldığımız her kalemi şimdi tekliflerle karşılaştırıyoruz. Aynı sırayı oyuna da koyduk.\n[16.5-20.0s] CTA + DÖNGÜ | EKRAN: BÜTÇE GÜNLÜĞÜ DEVAM ETSİN Mİ? | SES: Teklifler geldikçe paylaşmamızı istersen yoruma 'DEVAM' yaz.",
+      "caption": "Henüz tek bir raf almadık ama bütçe defteri şimdiden doldu.\n\nCan Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu olarak önce teklif topluyoruz. Raf, hava dolaşımı, nemlendirme ve temiz çalışma alanı sırasını eğitim notlarımıza göre çıkardık.\n\nGerçek fiyat teklifleri geldikçe şeffaf bütçe tablosunu paylaşalım mı? İstiyorsan yoruma 'DEVAM' yaz, takipte kal.",
+      "hashtags": [
+        "#pinsetmantar",
+        "#mantaruretimi",
+        "#besiktas"
+      ],
+      "campaign_slug": "viral_w2_ekipman_liste",
+      "status": "cekilecek",
+      "platform_overrides": {
+        "youtube_title": "Mantar Tesisi Kurarken İlk Araştırdığımız Ekipman Listesi",
+        "youtube_privacy": "public",
+        "tiktok_mode": "inbox",
+        "instagram_share_to_feed": true
+      },
+      "featured_on_site": false
+    },
+    {
+      "id": "viral-w2-d4-rifki-vs-kamil-komedi-ara",
+      "week": 2,
+      "day": 4,
+      "platform": "instagram_reels",
+      "target_platforms": [
+        "instagram_reels",
+        "tiktok",
+        "youtube_shorts"
+      ],
+      "pillar": "Karakter Skeçi",
+      "title": "Rıfkı Bağırırken Kamil'in Gizli Siparişi",
+      "hook": "Kral Rıfkı telefonda esip gürlerken çırağı Kamil arkada bize göz kırptı!",
+      "visual_brief": "9:16 (1080x1920), 30fps, hafif komedi/mola temposu. assets/map/fulya_hal.webp önünde kral_rifki_ofkeli.png -> kral_rifki_sok.png ve kral_rifki_truck_pixel.png. Kamil yalnızca ses/altyazı balonu olarak (yeni yüz yok!) fısıldayarak konuşur. 15. saniyede arka planda kısa telefon titreşimi ve assets/map/muhittin.png tamamen siyah silüet ipucu.",
+      "script": "[0.0-1.5s] KANCA | EKRAN: PATRON DUYMASIN! | RIFKI: Fulya'da benim bir tek rakibim var. Onu da her sabah aynada görüyorum!\n[1.5-6.0s] FISILTI | EKRAN: KAMİL (altyazı/ses balonu) | KAMİL: Abi Rıfkı Bey bağırmayı bitirsin, sizin taze istiridyelerden iki kasa kenara ayırır mısınız?\n[6.0-10.5s] TEPKİ | EKRAN: dogac_sevinc.png + sude_saskin.png + can_sevinc.png + doga_sevinc.png | SUDE: Kamil, patron duymasın bari! | DOĞA: Kamyonun kendi müşterisini kaptık.\n[10.5-15.5s] GİZEMLİ KANCASI | EKRAN: Telefon çalar · siyah silüet (muhittin.png) | RIFKI: Efendim patron? Yok, faturayı görmediler... Ne?\n[15.5-19.0s] CTA + DÖNGÜ | EKRAN: SEZON FİNALİNDE KİM ARADI? · @pinset.mantar | Oyunda Fulya Hal'e gel.",
+      "caption": "Kral Rıfkı 'tek rakibim ayna' dedi ama kendi çırağı Kamil bizden gizlice iki kasa istedi.\n\nFulya Hal'de işler karışık. Can, Doğa, Doğaç ve Sude tam gülüyordu ki Rıfkı'nın telefonu başka birinden çaldı ve sesi bir anda inceldi.\n\nSence Rıfkı bile kimden bu kadar korkuyor? Tahminini yoruma yaz, tüm bölümleri YouTube kanalımızda tek seferde izle.",
+      "hashtags": [
+        "#pinsetmantar",
+        "#minidizi",
+        "#oyunkeyfi"
+      ],
+      "campaign_slug": "viral_w2_rifki_kamil_ara",
+      "status": "cekilecek",
+      "platform_overrides": {
+        "youtube_title": "Kral Rıfkı Bağırırken Çırağı Gizlice Bizden Sipariş Verdi!",
+        "youtube_privacy": "public",
+        "tiktok_mode": "inbox",
+        "instagram_share_to_feed": true
+      },
+      "featured_on_site": false
+    },
+    {
+      "id": "viral-w2-d5-yorumdan-oyuna-secim",
+      "week": 2,
+      "day": 5,
+      "platform": "instagram_reels",
+      "target_platforms": [
+        "instagram_reels",
+        "tiktok",
+        "youtube_shorts"
+      ],
+      "pillar": "Oyun vs Gerçek",
+      "title": "Yorumun Oyuna Girsin: Sıradaki Güncelleme Ne Olsun?",
+      "hook": "Bu hafta Pinset oyununa ekleyeceğimiz yeni özelliği sen seçiyorsun!",
+      "visual_brief": "9:16 (1080x1920), 30fps. İlk karede pinsetmantar.com'daki Birlikte Geliştiriyoruz bölümünden temiz ekran görüntüsü veya oyun haritası (assets/map/besiktas.png). Ortada 2 dev ahşap/parşömen seçenek kartı: 'A) Yağmurlu Vapur Siparişi' vs 'B) Gece 03:00 Nem Alarmı'. 4 arkadaşın piksel pozlarıyla (brand/04-karakter-varyantlari/) hızlı geçiş.",
+      "script": "[0.0-1.6s] KANCA | EKRAN: SIRADAKİ ÖZELLİĞİ SEN SEÇ! | SES (CAN): Pinset oyununa bu hafta eklenecek yeni görevi yorumlarda sen seçiyorsun.\n[1.6-6.5s] SEÇENEK A | EKRAN: assets/map/ortakoy.png + vapur kartı | SES (SUDE): A seçeneği: Yağmurlu sabah vapuru. Taze kasaları İskele'ye süre bitmeden yetiştir.\n[6.5-11.5s] SEÇENEK B | EKRAN: ev_ve_balkon_izometrik_hd.png + can_saskin.png | SES (DOĞA): B seçeneği: Gece üçte nem alarmı. Can'ın meşhur gece uyanışı mini olay olarak gelsin.\n[11.5-16.5s] KANIT | EKRAN: pinsetmantar.com/game açılış akışı | SES (DOĞAÇ): Oyun hem telefonda hem bilgisayarda indirmeden ücretsiz açılıyor. 4 arkadaş ve Raisa Hoca seni bekliyor.\n[16.5-20.0s] CTA + DÖNGÜ | EKRAN: A MI B Mİ? YORUMA YAZ · LİNK PROFİLDE | Kazananı sonraki videoda göstereceğiz.",
+      "caption": "Oyunu tek başımıza kapatıp yapmıyoruz, yorumlardaki fikirleri gerçekten içeri alıyoruz.\n\nA) Yağmurlu sabah vapuruna hızlı teslimat mı, B) Can'ın meşhur gece 03:00 nem alarmı mı? Doğaç düzeni kurdu, Doğa süreyi ölçtü, Sude şeflere haber verdi bile.\n\nYoruma sadece 'A' ya da 'B' yaz (veya kendi fikrini bırak). Kazananı bir sonraki güncellemede oyuna ekliyoruz, link profilde.",
+      "hashtags": [
+        "#pinsetmantar",
+        "#indieoyun",
+        "#turkceoyun"
+      ],
+      "campaign_slug": "viral_w2_yorumdan_oyuna",
+      "status": "cekilecek",
+      "platform_overrides": {
+        "youtube_title": "Sıradaki Oyun Özelliğini Sen Seç: A mı B mi?",
+        "youtube_privacy": "public",
+        "tiktok_mode": "inbox",
+        "instagram_share_to_feed": true
+      },
+      "featured_on_site": true
+    },
+    {
+      "id": "viral-w2-d7-sezon-ozeti-youtube-davet",
+      "week": 2,
+      "day": 7,
+      "platform": "youtube_shorts",
+      "target_platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "tiktok"
+      ],
+      "pillar": "Topluluk",
+      "title": "Beşiktaş Mantar Savaşları — Tüm Bölümler YouTube'da!",
+      "hook": "İki rafla başlayan hikâyeyi tek videoda izlemek ister misin? Sezon 2 de oylamaya açıldı!",
+      "visual_brief": "9:16 (1080x1920), 30fps, hızlı fragman kurgusu (0.9-1.2s kesim). data/mini_dizi_seed.json 1-6. bölümlerden en güçlü kareler: kral_rifki_truck_pixel.png, koyici.png, akaretler.webp, raisa_hoca_stardew_portre_2k.jpg, tent.png ve finalde siyah silüet assets/map/muhittin.png. Son 4 saniyede brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png + 'TÜM BÖLÜMLER YOUTUBE'DA' kartı.",
+      "script": "[0.0-1.5s] KANCA | EKRAN: İKİ RAFTAN ÇADIRA! | ANLATICI: İki raflık balkonda başladılar. Kral Rıfkı fiyatı kırdı. Raisa Hoca oyunu çevirdi.\n[1.5-8.5s] HIZLI DERLEME | EKRAN: 4 arkadaş (Can, Doğa, Doğaç, Sude) + Rıfkı kamyon + Akaretler şef masası | SUDE: Sepet bizde! | DOĞAÇ: Sıfır küf! | CAN: Tekel kırıldı!\n[8.5-14.0s] GİZEM | EKRAN: muhittin.png gölge + telefon | MUHİTTİN: Alo... Rıfkı düştü demek. Sıra bende.\n[14.0-20.0s] YOUTUBE DÖNGÜSÜ | EKRAN: TÜM SEZON TEK VİDEO · YouTube: Pinset Mantar | ANLATICI: Kaçırdığın tüm bölümler tek video olarak YouTube kanalımızda.\n[20.0-24.0s] SEZON 2 OYLAMA + CTA | EKRAN: SEZON 2'DE HANGİ SEMT? YORUMA YAZ · ÜCRETSİZ OYNA | pinsetmantar.com/game linki profilde.",
+      "caption": "Kral Rıfkı'nın kamyonu boş döndü, asıl patron Misel Muhittin yeni aradı.\n\n4 arkadaş ve mentor Raisa Hoca'nın tüm maceralarını kaçırdıysan dert etme: 1. sezonun tamamını tek video halinde YouTube 'Pinset Mantar' kanalında birleştirdik.\n\nSezon 2'de ilk hangi İstanbul semtini görmek istersin? Yorumlara yaz, oyunu profildeki linkten indirmeden ücretsiz oyna.",
+      "hashtags": [
+        "#pinsetmantar",
+        "#minidizi",
+        "#besiktas"
+      ],
+      "campaign_slug": "viral_w2_youtube_derleme",
+      "status": "cekilecek",
+      "platform_overrides": {
+        "youtube_title": "Beşiktaş Mantar Savaşları — 1. Sezon Tek Video! (Oyun & Dizi)",
+        "youtube_privacy": "public",
+        "tiktok_mode": "inbox",
+        "instagram_share_to_feed": true
+      },
+      "featured_on_site": true
+    }
+  ]
+}

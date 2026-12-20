@@ -1,10 +1,12 @@
 extends PanelContainer
 
+signal sell_requested
 signal layout_changed
 signal close_requested
 signal seed_select_requested(rack_id: int, screen_pos: Vector2)
 
 const ICON_EMPTY := preload("res://assets/ui/icons/icon_act_seed.png")
+const ICON_HOME := preload("res://assets/ui/icons/icon_workshop_home.png")
 
 const ZONES := [
 	{"id": "all", "label": "Tümü", "start": 1, "end": 40},
@@ -25,9 +27,13 @@ const ZONES := [
 @onready var grid: GridContainer = $VBox/Scroll/Grid
 
 var climate := Button.new()
+var exit_btn := Button.new()
 var _zone_filter: String = "all"
+var _status_filter := -1
 var _refresh_pending := false
 var _icon_cache: Dictionary = {}
+
+signal edit_rack_type(rack_id: int)
 
 func _ready() -> void:
 	TouchScrollHelper.attach(scroll)
@@ -37,6 +43,16 @@ func _ready() -> void:
 	climate.pressed.connect(EventBus.climate_controls_requested.emit)
 	$VBox/Header.add_child(climate)
 	$VBox/Header.move_child(climate,2)
+	exit_btn.name = "ExitGuidanceBtn"
+	exit_btn.text = "Atölyeye Dön"
+	exit_btn.icon = ICON_HOME
+	exit_btn.theme_type_variation = &"GreenButton"
+	exit_btn.custom_minimum_size = Vector2(0, 48)
+	exit_btn.visible = false
+	exit_btn.pressed.connect(func(): close_requested.emit())
+	$VBox.add_child(exit_btn)
+	visibility_changed.connect(func():
+		if not visible: _reset_exit_guidance())
 	$VBox/Header/TitleLabel.pressed.connect(func():
 		if _zone_filter == "depot": EventBus.lesson_action.emit("depot")
 		open_with_filter("all")
@@ -85,13 +101,36 @@ func _flush_refresh() -> void:
 		refresh()
 	_refresh_pending = false
 
+func _reset_exit_guidance() -> void:
+	exit_btn.visible = false
+	close_btn.theme_type_variation = &"WoodButton"
+	close_btn.tooltip_text = "Kapat (Esc)"
+
+func show_exit_cta(label_text := "Atölyeye Dön") -> void:
+	exit_btn.text = label_text
+	exit_btn.visible = true
+	close_btn.theme_type_variation = &"GreenButton"
+	close_btn.tooltip_text = "Kapat ve Devam Et (Esc)"
+	layout_changed.emit()
+
 func apply_responsive(vp_size: Vector2) -> void:
 	if is_instance_valid(grid):
 		grid.columns = 1 if vp_size.x < 760.0 else 2
+	var header := $VBox/Header as HBoxContainer
+	var narrow := vp_size.x < 560.0
+	var min_t := float(PlatformService.touch_minimum())
+	header.add_theme_constant_override("separation", 4 if narrow else 8)
+	$VBox/Header/TitleLabel.custom_minimum_size = Vector2(maxf(min_t, 88.0 if narrow else 104.0), min_t)
+	depot.custom_minimum_size = Vector2(maxf(min_t, 76.0 if narrow else 104.0), min_t)
+	climate.custom_minimum_size = Vector2(maxf(min_t, 76.0 if narrow else 96.0), min_t)
+	close_btn.custom_minimum_size = Vector2(maxf(min_t, 92.0), min_t)
+	summary_label.visible = (not narrow) and (not climate.visible or vp_size.x >= 760.0)
 
 func open_with_filter(zone_id: String = "all") -> void:
 	scroll.scroll_vertical = 0
 	_zone_filter = zone_id if zone_id != "" else "all"
+	_status_filter = -1
+	_reset_exit_guidance()
 	apply_responsive(get_viewport_rect().size)
 	refresh()
 
@@ -104,8 +143,9 @@ func refresh() -> void:
 	summary_label.visible = not climate.visible or get_viewport_rect().size.x >= 760
 	$VBox/Header/TitleLabel.theme_type_variation = &"WoodButton" if storage else &"ActiveTabButton"
 	depot.theme_type_variation = &"ActiveTabButton" if storage else &"WoodButton"
-	filter_row.visible = not storage and GameState.get_active_rack_count() > 2
+	filter_row.visible = not storage and GameState.get_active_rack_count() > 4
 	$VBox/BatchRow.visible = not storage and GameState.progression.allows("batch")
+	depot.focus_neighbor_bottom = NodePath()
 	if storage:
 		_show_stock()
 		layout_changed.emit()
@@ -147,12 +187,16 @@ func refresh() -> void:
 				harvest_cnt += 1
 
 	summary_label.text = "%d / %d dolu" % [filled,active_count]
+	var very_narrow := size.x < 460.0 or PlatformService.is_compact_width(get_viewport_rect().size)
 	inoculate_all_btn.disabled = empty_cnt == 0
-	inoculate_all_btn.text = "Tümünü Aşıla (%d)" % empty_cnt if empty_cnt > 0 else "Tümünü Aşıla"
+	var inoc_lbl := "Aşıla" if very_narrow else "Tümünü Aşıla"
+	inoculate_all_btn.text = "%s (%d)" % [inoc_lbl, empty_cnt] if empty_cnt > 0 else inoc_lbl
 	shock_all_btn.disabled = shock_cnt == 0
-	shock_all_btn.text = "Tümünü Şokla (%d)" % shock_cnt if shock_cnt > 0 else "Tümünü Şokla"
+	var shock_lbl := "Şokla" if very_narrow else "Tümünü Şokla"
+	shock_all_btn.text = "%s (%d)" % [shock_lbl, shock_cnt] if shock_cnt > 0 else shock_lbl
 	harvest_all_btn.disabled = harvest_cnt == 0
-	harvest_all_btn.text = "Tümünü Hasat Et (%d)" % harvest_cnt if harvest_cnt > 0 else "Tümünü Hasat Et"
+	var harv_lbl := "Hasat Et" if very_narrow else "Tümünü Hasat Et"
+	harvest_all_btn.text = "%s (%d)" % [harv_lbl, harvest_cnt] if harvest_cnt > 0 else harv_lbl
 
 	var indices := range(z_start - 1, z_end)
 	var priority := {"mold":0,"harvest_ready":1,"ready_to_fruit":2,"empty":4}
@@ -160,6 +204,30 @@ func refresh() -> void:
 	for idx in indices:
 		ranks[idx] = priority.get(SimTranslator.get_rack_stage(GameState.racks[idx]).id,3)
 	indices.sort_custom(func(a,b): return ranks[a] < ranks[b] or (ranks[a]==ranks[b] and a<b))
+	if active_count > 4 and _zone_filter=="all":
+		var shown := {}
+		var state_titles := ["Karantina","Hasat","Şokla","Büyüyor","Boş"]
+		for rank in state_titles.size():
+			var group := indices.filter(func(i):return ranks[i]==rank)
+			if group.is_empty(): continue
+			var button := Button.new()
+			button.text = "%s   •   %d" % [state_titles[rank],group.size()]
+			button.custom_minimum_size.y = 48
+			button.theme_type_variation = &"ActiveTabButton" if rank==_status_filter else &"WoodButton"
+			button.pressed.connect(func():
+				_status_filter = -1 if rank==_status_filter else rank
+				refresh())
+			grid.add_child(button)
+		if _status_filter not in ranks.values(): _status_filter = -1
+		for idx in indices:
+			var rank: int = ranks[idx]
+			if _status_filter>=0 and rank!=_status_filter: continue
+			if _status_filter<0 and (rank==3 or shown.has(rank)): continue
+			shown[rank] = true
+			grid.add_child(_build_rack_card(idx+1,GameState.racks[idx]))
+		if is_visible_in_tree(): EventBus.lesson_requested.emit("racks_refresh")
+		layout_changed.emit()
+		return
 	for idx in indices:
 		if idx < 0 or idx >= GameState.racks.size():
 			continue
@@ -191,6 +259,27 @@ func _show_stock() -> void:
 	meter.max_value = capacity
 	meter.value = used
 	info.add_child(meter)
+	var remaining := Label.new()
+	var shortage := GameState.harvest_space_needed()
+	remaining.name = "RemainingSpace"
+	remaining.theme_type_variation = &"WoodMutedLabel"
+	remaining.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	remaining.text = ("%.1f kg boş" % maxf(0,capacity-used)).replace(".",",")
+	if shortage > 0:
+		remaining.text += ("   •   Hasat için %.1f kg daha yer aç" % shortage).replace(".",",")
+	info.add_child(remaining)
+	if used > 0 and GameState.progression.allows("market"):
+		var sell := Button.new()
+		sell.name = "OpenMarket"
+		sell.theme_type_variation = &"GreenButton"
+		sell.text = "Satış için pazara git"
+		sell.custom_minimum_size.y = 48
+		sell.pressed.connect(sell_requested.emit)
+		info.add_child(sell)
+		sell.focus_neighbor_top = depot.get_path()
+		depot.focus_neighbor_bottom = sell.get_path()
+	else:
+		depot.focus_neighbor_bottom = NodePath()
 	var expand := Button.new()
 	var price := stock.expansion_cost()
 	expand.theme_type_variation = &"WoodButton"
@@ -200,13 +289,22 @@ func _show_stock() -> void:
 	expand.disabled = GameState.cash<price
 	expand.pressed.connect(stock.expand.bind(price))
 	info.add_child(expand)
+	if info.has_node("OpenMarket"):
+		info.get_node("OpenMarket").focus_neighbor_bottom = expand.get_path()
+		expand.focus_neighbor_top = info.get_node("OpenMarket").get_path()
+	var bags_title := Label.new()
+	bags_title.theme_type_variation = &"WoodMutedLabel"
+	bags_title.text = "Ekim poşetleri   •   Depoda yer kaplamaz"
+	bags_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	for mid in stock.bags:
-		if stock.count(mid)==0: continue
+		if GameState.available_bags(mid)==0: continue
+		if not bags_title.get_parent(): info.add_child(bags_title)
 		var line := Label.new()
 		line.theme_type_variation = &"WoodTitleLabel"
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		line.text = "%s   •   %d poşet" % [GameData.mushroom_by_id[mid].ui.name,stock.count(mid)]
+		line.text = "%s   •   %d poşet" % [GameData.mushroom_by_id[mid].ui.name,GameState.available_bags(mid)]
 		info.add_child(line)
+	if not bags_title.get_parent(): bags_title.free()
 	for row in rows:
 		total += row.kg
 		var panel := PanelContainer.new()
@@ -218,6 +316,7 @@ func _show_stock() -> void:
 		var headline := HBoxContainer.new()
 		box.add_child(headline)
 		var icon := TextureRect.new()
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.custom_minimum_size = Vector2(36,36)
@@ -244,6 +343,11 @@ func _show_stock() -> void:
 			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			line.text = ("%.1f kg   •   " % lot.kg).replace(".",",") + ("Paketli   •   " if lot.get("packed",false) else "") + note
 			box.add_child(line)
+	if GameState.auto_destination() >= 0:
+		var consignment := Label.new()
+		consignment.theme_type_variation = &"WoodTitleLabel"
+		consignment.text = ("Mehmet’te  •  %.1f kg" % GameState.mehmet_trip.kg).replace(".",",")
+		grid.add_child(consignment)
 	if not GameState.tour_cargo.is_empty():
 		var kg := 0.0
 		for qty in GameState.tour_cargo.values(): kg += float(qty)
@@ -259,7 +363,7 @@ func _show_stock() -> void:
 		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		empty.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(empty)
-	summary_label.text = ("%d tür   •   %.1f kg" % [rows.size(),total]).replace(".",",")
+	summary_label.text = "%d tür" % rows.size() if get_viewport_rect().size.x < 760 else ("Hasat   •   %d tür   •   %.1f kg" % [rows.size(),total]).replace(".",",")
 
 func _rebuild_filters(active_count: int) -> void:
 	for c in filter_row.get_children():
@@ -277,6 +381,7 @@ func _rebuild_filters(active_count: int) -> void:
 		btn.theme_type_variation = &"ActiveTabButton" if zid == _zone_filter else &"WoodButton"
 		btn.pressed.connect(func():
 			_zone_filter = zid
+			_status_filter = -1
 			refresh()
 		)
 		filter_row.add_child(btn)
@@ -288,7 +393,7 @@ func _build_rack_card(rack_id: int, r: Dictionary) -> PanelContainer:
 	card.theme_type_variation = &"ParchmentCard"
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	row.add_theme_constant_override("separation", 6)
 	card.add_child(row)
 
 	var mid := String(r.get("mushroom_id", ""))
@@ -306,7 +411,7 @@ func _build_rack_card(rack_id: int, r: Dictionary) -> PanelContainer:
 
 	var info := VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.add_theme_constant_override("separation", 2)
+	info.add_theme_constant_override("separation", 1)
 
 	var m_name := "Boş"
 	if mid != "" and GameData.mushroom_by_id.has(mid):
@@ -349,9 +454,20 @@ func _build_rack_card(rack_id: int, r: Dictionary) -> PanelContainer:
 	bar.value = 0.0 if st_id == "empty" else clampf(prog, 0.0, 100.0)
 	bar.visible = st_id != "mold"
 	info.add_child(bar)
+	if GameState.progression.allows("automation"):
+		var plan := Button.new()
+		plan.name = "RackPlan"
+		plan.custom_minimum_size = Vector2(120,48)
+		plan.theme_type_variation = &"WoodButton"
+		plan.clip_text = true
+		var target := GameState.get_rack_auto_seed(rack_id)
+		plan.text = "Oto tür  •  " + str(GameData.mushroom_by_id[target].ui.name)
+		plan.pressed.connect(edit_rack_type.emit.bind(rack_id))
+		info.add_child(plan)
 	row.add_child(info)
 
 	var act_btn := Button.new()
+	card.set_meta("guide_action",act_btn)
 	act_btn.custom_minimum_size = Vector2(104, 48)
 	act_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	match st_id:
@@ -359,6 +475,7 @@ func _build_rack_card(rack_id: int, r: Dictionary) -> PanelContainer:
 			act_btn.text = "Aşıla"
 			act_btn.theme_type_variation = &"WoodButton"
 			act_btn.pressed.connect(func():
+				GameState.progression.practiced("seed")
 				seed_select_requested.emit(rack_id, act_btn.get_global_rect().get_center())
 			)
 		"ready_to_fruit":
@@ -366,6 +483,7 @@ func _build_rack_card(rack_id: int, r: Dictionary) -> PanelContainer:
 			act_btn.theme_type_variation = &"GreenButton"
 			act_btn.pressed.connect(func():
 				GameState.open_rack_for_fruiting(rack_id, true)
+				if GameState.racks[rack_id-1].fruiting_opened: GameState.progression.practiced("racks")
 				refresh()
 			)
 		"harvest_ready":
@@ -373,6 +491,10 @@ func _build_rack_card(rack_id: int, r: Dictionary) -> PanelContainer:
 			act_btn.theme_type_variation = &"GreenButton"
 			act_btn.pressed.connect(func():
 				GameState.harvest_rack(rack_id, true)
+				if GameState.racks[rack_id-1].mushroom_id == "":
+					GameState.progression.practiced("harvest")
+					if not GameState.guide_dismissed and GameState.guide_step == 5 and GameState.first_harvest_done:
+						show_exit_cta("Atölyeye Dön")
 				refresh()
 			)
 		"mold":

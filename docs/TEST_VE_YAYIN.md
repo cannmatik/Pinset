@@ -153,17 +153,103 @@ netlify deploy --no-build --dir="$out/publish" --functions=netlify/functions --s
 4. Kişisel hesap kullanmadan test hesabıyla bulut geri yükleme, çakışma ve ağ kesintisini ayrı sınamak gerekir. İki hesaba ait kayıtların birbirine geçmemesini kontrol et.
 5. `/intro/` sayfasında iki video ve ses bağlantılarını kontrol et. Telefonun indirdiği dosya MP4 olmalı. Web çalışma dizininde test, log, .env, ham ses, dahili hikâye belgesi veya yerel kullanıcı verisi bulunmamalı.
 
-## Canlıya alma ve geri dönüş
+## Canlıya alma ve geri dönüş (Güncel R2 Hibrit + Sosyal Stüdyo Hattı)
 
-Yetkili yayın adımında önizlemeyi geçen **aynı** klasörü kullan. Şablonu tekrar dışa aktardıysan önizlemeyi yenile.
+Üretim paketlemesi her zaman **`https://cdn.pinsetmantar.com`** (`pinset-game-assets`) hibrit CDN yapısıyla yapılır. `*.r2.dev` Türkiye ISP engeli nedeniyle canlıda kesinlikle kullanılmaz. API anahtarı, OAuth token'ı veya R2 gizli anahtarları HTML'e, Git'e veya dokümanlara yazılmaz (yalnızca ortam değişkenleri / yerel `.env` kullanılır).
+
+### 1. Kurumsal OG ve İkonları Yeniden Üretme (gerektiğinde)
+
+`scripts/render_site_og.cjs` `playwright-core` kullanır ve `NODE_PATH` olarak `.godot/webqa/node_modules` gerektirir:
 
 ```powershell
-netlify deploy --prod --no-build --dir="$out/publish" --functions=netlify/functions --site $site --message "PİNSET web sürümü"
-if ($LASTEXITCODE) { throw 'Yayın başarısız' }
-curl.exe -fsSI https://pinset.netlify.app/admin/
-curl.exe -fsSI https://pinset.netlify.app/intro/
+$before = $env:NODE_PATH
+try {
+    $env:NODE_PATH = (Resolve-Path '.godot/webqa/node_modules').Path
+    node scripts/render_site_og.cjs
+} finally {
+    $env:NODE_PATH = $before
+}
 ```
 
-Netlify’da dağıtımın hazır olduğunu doğrula. PCK parçalı sunulur. Canlı index.html içindeki release.chunks sırasıyla parçaları birleştirip SHA-256 değerini yerel adayla karşılaştır. [Son yayın ve Firebase kontrollerini](PINSET_FIREBASE_QA.md) tekrarla. Sürüm defterine tarih, kimlik, test sonucu ve açık riski ekle.
+### 2. Sosyal Stüdyo (`/admin/#social`) Derleme ve Yayın Senkronizasyonu
+
+```powershell
+Push-Location web/admin/social-studio
+npm run build
+Pop-Location
+Copy-Item -Force web/admin/studio-app.js, web/admin/studio-app.css builds/web/publish/admin/
+```
+
+*(Not: `scripts/pack_web.cjs` çalıştırıldığında `web/admin/studio-app.js` ve `studio-app.css` otomatik olarak `builds/web/publish/admin/` altına kopyalanır.)*
+
+### 3. Hibrit Web Paketleme ve Cloudflare R2 Yükleme
+
+```powershell
+$env:ASSET_BASE_URL = 'https://cdn.pinsetmantar.com'
+$env:EXCLUDE_HEAVY_FROM_PUBLISH = '1'
+node scripts/pack_web.cjs builds/web
+
+# R2 oyun parçaları (SHA-256 doğrulama + kuru prova, ardından gerçek yükleme)
+node scripts/upload_r2.mjs builds/web/r2-upload-manifest.json --dry-run
+node scripts/upload_r2.mjs builds/web/r2-upload-manifest.json
+
+# R2 sosyal medya / marka görselleri (--only-branding, --force, --dry-run bayrakları)
+node scripts/upload_social_r2.mjs --dry-run
+node scripts/upload_social_r2.mjs --only-branding --dry-run
+node scripts/upload_social_r2.mjs --only-branding --force
+node scripts/upload_social_r2.mjs
+```
+
+### 4. Yerel Önizleme (`http://127.0.0.1:4175/`)
+
+```powershell
+node scripts/preview_local.mjs 4175
+# Varsayılan port 4173; bu komut http://127.0.0.1:4175/ üzerinde site, /game/, /intro/, /admin/ ve mock API önizler.
+```
+
+### 5. Web / Node ve İzole Godot Doğrulama Komutları
+
+```powershell
+# Node / Backend / Paket Kontrolleri
+node tests/social.mjs
+node tests/panel.mjs
+node tests/web_handoff.cjs builds/web/publish
+
+# İzole APPDATA ile Godot Kontrolleri
+$godot = "$HOME/Desktop/Godot_v4.8-stable_win64.exe"
+$old = $env:APPDATA
+$tmp = Join-Path $env:TEMP ("pinset-test-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+try {
+    $env:APPDATA = $tmp
+    & $godot --headless --path . --quit-after 300 res://scenes/TestRunner.tscn
+    & $godot --headless --path . -s tests/guide_paths.gd -- --isolated-test
+    & $godot --headless --path . -s tests/flow_paths.gd -- --isolated-test
+    & $godot --headless --path . -s tests/campaign_paths.gd -- --isolated-test
+} finally {
+    $env:APPDATA = $old
+    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $tmp
+}
+
+# UX Düzen ve Dokunmatik Hedef Denetimi
+.\scripts\Run-UXAudit.ps1 -Sizes 360x740,390x844,1280x720 -Phases layout
+```
+
+### 6. Netlify Üretim Dağıtımı (`--skip-functions-cache`)
+
+Yetkili yayın adımında önizlemeyi geçen **aynı** `builds/web/publish` klasörünü kullan. Netlify CLI'da fonksiyon önbelleği kaynaklı **`422 no records matched`** hatasını önlemek için `--skip-functions-cache` bayrağı eklenir:
+
+```powershell
+npx.cmd netlify deploy --prod --dir=builds/web/publish --skip-functions-cache
+if ($LASTEXITCODE) { throw 'Yayın başarısız' }
+curl.exe -fsSI https://pinsetmantar.com/
+curl.exe -fsSI https://pinsetmantar.com/game/
+curl.exe -fsSI https://pinsetmantar.com/admin/
+curl.exe -fsSI https://pinsetmantar.com/intro/
+```
+
+*(Önceki doğrudan dağıtım örneği, tarihsel kayıt: `netlify deploy --prod --no-build --dir="$out/publish" --functions=netlify/functions --site $site --message "PİNSET web sürümü"`.)*
+
+Netlify’da dağıtımın hazır olduğunu doğrula. PCK parçalı sunulur. Canlı `index.html` içindeki `release.chunks` sırasıyla parçaları birleştirip SHA-256 değerini yerel adayla karşılaştır. [Son yayın ve Firebase kontrollerini](PINSET_FIREBASE_QA.md) tekrarla. Sürüm defterine tarih, kimlik, test sonucu ve açık riski ekle.
 
 Kritik hata varsa yeni yayımlamayı durdur. Netlify’da **Deploys** içinden son doğrulanmış tam oyun dağıtımını seç ve önce kalıcı önizleme adresini kontrol et. **Publish deploy** ile o sürüme dön. Yalnız video içeren dağıtımı seçme. Üretim alan adında oyunu, kayıt uyumunu ve intro bağlantılarını yeniden sına. Dağıtımı geri almak oyuncu kayıtlarını veya Firestore kurallarını geri almaz. Eski sürüm yeni kayıt alanlarını koruyamıyorsa geri dönüş öncesi kayıt yazma riskini değerlendir.

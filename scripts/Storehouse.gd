@@ -106,6 +106,7 @@ func pack_fresh(index := 0, quantity := 1) -> float:
 		amount = snappedf(amount+kg,0.1)
 	supplies.packaging[index]-=quantity
 	supplies.wipes-=quantity
+	if amount>0: GameState.progression.record("pack")
 	GameState.save_game()
 	EventBus.inventory_changed.emit()
 	EventBus.market_updated.emit()

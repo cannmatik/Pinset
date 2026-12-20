@@ -37,7 +37,7 @@ func _ready() -> void:
 	TouchScrollHelper.attach($VBox/Scroll)
 	_neighborhood.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_neighborhood.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_neighborhood.custom_minimum_size.y = 188
+	_neighborhood.custom_minimum_size.y = 140
 	_neighborhood.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$VBox/Scroll/Body.add_child(_neighborhood)
 	$VBox/Scroll/Body.move_child(_neighborhood, 0)
@@ -93,7 +93,15 @@ func open_for_district(dist_id: String, target: int = -1) -> void:
 	_shop_node = target
 	_neighborhood.visible = dist_id in ["koyici", "ortakoy"]
 	if _neighborhood.visible:
-		_neighborhood.texture = load("res://assets/map/" + dist_id + ".png")
+		var png_path := "res://assets/map/" + dist_id + ".png"
+		var webp_path := "res://assets/map/" + dist_id + ".webp"
+		if ResourceLoader.exists(png_path):
+			_neighborhood.texture = load(png_path) as Texture2D
+		elif ResourceLoader.exists(webp_path):
+			_neighborhood.texture = load(webp_path) as Texture2D
+		else:
+			_neighborhood.texture = null
+			_neighborhood.visible = false
 	$VBox/Scroll.scroll_vertical = 0
 	$VBox/Scroll/Body.move_child(contracts_box, 2 if target != -1 else -1)
 	compare_card.visible = target == -1
@@ -148,7 +156,7 @@ func refresh() -> void:
 	if rifki_portrait != null:
 		rifki_portrait.visible = (_district_id == "fulya_hal" and _rifki_tex != null)
 
-	# Fulya Hal (%12.6 Kesinti & Kral Rıfkı) vs Akaretler / Ortaköy Doğrudan Şef & İhracat Karşılaştırması
+	# Fulya Hal (%12,6 Kesinti & Kral Rıfkı) vs Akaretler / Ortaköy Doğrudan Şef & İhracat Karşılaştırması
 	var ref_mid: String = _pick_reference_mushroom()
 	var ref_name: String = String(GameData.mushroom_by_id.get(ref_mid, {}).get("ui", {}).get("name", "Yaprak İstiridye"))
 	var hal_p: int = GameState.get_mushroom_unit_price(ref_mid, "hal", "fulya_hal")
@@ -159,18 +167,18 @@ func refresh() -> void:
 
 	if _district_id == "fulya_hal":
 		if founded:
-			compare_title.text = "Fulya Hal (Kral Rıfkı) • %12.6 Kesinti • Rekabet Aktif!"
-			compare_label.text = ref_name + " net: Hal (-%12.6) " + str(hal_p) + " TL/kg • Akaretler Şef " + str(akaretler_p) + " TL/kg • Ortaköy " + str(ortakoy_p) + " TL/kg"
+			compare_title.text = "Fulya Hal (Kral Rıfkı) • %12,6 Kesinti • Rekabet Aktif!"
+			compare_label.text = ref_name + " net: Hal (-%12,6) " + SimTranslator.fmt_num(hal_p) + " TL/kg • Akaretler Şef " + SimTranslator.fmt_num(akaretler_p) + " TL/kg • Ortaköy " + SimTranslator.fmt_num(ortakoy_p) + " TL/kg"
 			advantage_label.theme_type_variation = &"DangerLabel"
 			advantage_label.text = "Eşofmanlı Hal baronu eski kamyonuyla piyasana müdahil oldu; doğrudan şef satışı +%" + str(maxi(0, diff_pct)) + " daha kârlı!"
 		else:
-			compare_title.text = "Fulya Hal (Kral Rıfkı) • %12.6 Kesinti"
-			compare_label.text = ref_name + " net: Hal (-%12.6) " + str(hal_p) + " TL/kg • Akaretler Şef " + str(akaretler_p) + " TL/kg • Ortaköy " + str(ortakoy_p) + " TL/kg"
+			compare_title.text = "Fulya Hal (Kral Rıfkı) • %12,6 Kesinti"
+			compare_label.text = ref_name + " net: Hal (-%12,6) " + SimTranslator.fmt_num(hal_p) + " TL/kg • Akaretler Şef " + SimTranslator.fmt_num(akaretler_p) + " TL/kg • Ortaköy " + SimTranslator.fmt_num(ortakoy_p) + " TL/kg"
 			advantage_label.theme_type_variation = &"InkMutedLabel"
 			advantage_label.text = "Kral Rıfkı küçük balkon/konteyner üretimini henüz ciddiye almıyor; Sv.3 Mantar Çadırı + Şirket Kuruluşu ile piyasasına girince müdahil olmaya başlayacak!"
 	elif _district_id == "ortakoy":
 		compare_title.text = "Ortaköy Boğaz İhracatı (%0 Kesinti) vs Fulya Hal"
-		compare_label.text = ref_name + " için net fiyatlar:\n• Ortaköy Rıhtımı (+%25 ihracat primi): " + str(ortakoy_p) + " TL/kg\n• Fulya Hal (Kral Rıfkı, -%12.6): " + str(hal_p) + " TL/kg"
+		compare_label.text = ref_name + " için net fiyatlar:\n• Ortaköy Rıhtımı (+%25 ihracat primi): " + SimTranslator.fmt_num(ortakoy_p) + " TL/kg\n• Fulya Hal (Kral Rıfkı, -%12,6): " + SimTranslator.fmt_num(hal_p) + " TL/kg"
 		if not founded:
 			advantage_label.theme_type_variation = &"InkMutedLabel"
 			advantage_label.text = "Kurumsal ihracat kontratları Şirket Kuruluşu (Sv.3) ile açılır • Mahalle tadım turu ve semt satışı açık!"
@@ -179,7 +187,7 @@ func refresh() -> void:
 			advantage_label.text = "Doğrudan Boğaz ihracatıyla Hal'e göre +%" + str(maxi(0, diff_pct)) + " fazla kazanç!"
 	elif _district_id == "akaretler":
 		compare_title.text = "Akaretler Şef Satışı (%0 Kesinti) vs Fulya Hal"
-		compare_label.text = ref_name + " için net fiyatlar:\n• Akaretler Bistroları (+%18 şef primi): " + str(akaretler_p) + " TL/kg\n• Fulya Hal (Kral Rıfkı, -%12.6): " + str(hal_p) + " TL/kg"
+		compare_label.text = ref_name + " için net fiyatlar:\n• Akaretler Bistroları (+%18 şef primi): " + SimTranslator.fmt_num(akaretler_p) + " TL/kg\n• Fulya Hal (Kral Rıfkı, -%12,6): " + SimTranslator.fmt_num(hal_p) + " TL/kg"
 		if not founded:
 			advantage_label.theme_type_variation = &"InkMutedLabel"
 			advantage_label.text = "Kurumsal şef ve market kontratları Şirket Kuruluşu (Sv.3) ile açılır • Mahalle tadım turu ve semt satışı açık!"
@@ -188,7 +196,7 @@ func refresh() -> void:
 			advantage_label.text = "Aracısız şef teslimatıyla Hal'e göre +%" + str(maxi(0, diff_pct)) + " fazla kazanç!"
 	else:
 		compare_title.text = "Doğrudan Satış (%0 Kesinti) vs Fulya Hal"
-		compare_label.text = ref_name + " için net fiyatlar:\n• Bu Bölge Doğrudan: " + str(direct_p) + " TL/kg\n• Akaretler Şef / Ortaköy: " + str(akaretler_p) + " / " + str(ortakoy_p) + " TL/kg\n• Fulya Hal (Kral Rıfkı, -%12.6): " + str(hal_p) + " TL/kg"
+		compare_label.text = ref_name + " için net fiyatlar:\n• Bu Bölge Doğrudan: " + SimTranslator.fmt_num(direct_p) + " TL/kg\n• Akaretler Şef / Ortaköy: " + SimTranslator.fmt_num(akaretler_p) + " / " + SimTranslator.fmt_num(ortakoy_p) + " TL/kg\n• Fulya Hal (Kral Rıfkı, -%12,6): " + SimTranslator.fmt_num(hal_p) + " TL/kg"
 		advantage_label.theme_type_variation = &"SuccessLabel"
 		advantage_label.text = "Sude'nin aracısız teslimatıyla Hal'e göre +%" + str(maxi(0, diff_pct)) + " daha fazla kazanırsın!"
 
@@ -198,7 +206,9 @@ func refresh() -> void:
 	open_market_btn.visible = unlocked
 	if unlocked:
 		if total_kg > 0.05:
-			dispatch_btn.text = "Sude'yi Buraya Gönder (" + str(snappedf(total_kg, 0.1)) + " kg)"
+			var est_net := _estimate_district_net_tl(_district_id)
+			var kg_txt := ("%.1f" % snappedf(total_kg, 0.1)).replace(".", ",")
+			dispatch_btn.text = "Sude'yi Buraya Gönder (%s kg • ~%s TL)" % [kg_txt, SimTranslator.fmt_num(est_net)]
 			dispatch_btn.theme_type_variation = &"WoodButton" if _district_id == "fulya_hal" else &"GreenButton"
 		else:
 			dispatch_btn.text = "Sude'yi Buraya Gönder"
@@ -254,7 +264,7 @@ func _rebuild_district_contracts(unlocked: bool, founded: bool) -> void:
 
 		var sub := Label.new()
 		sub.theme_type_variation = &"InkMutedLabel"
-		sub.text = "%d kg %s • %d TL" % [req_kg,m_name,GameState.contract_payout(ct)]
+		sub.text = "%d kg %s • %s TL" % [req_kg, m_name, SimTranslator.fmt_num(GameState.contract_payout(ct))]
 		sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		info.add_child(sub)
 		row.add_child(info)
@@ -355,13 +365,16 @@ func _total_inventory_kg() -> float:
 		tot += float(v)
 	return tot
 
+func _estimate_district_net_tl(dist_id: String) -> int:
+	var channel := "hal" if dist_id == "fulya_hal" else "b2b"
+	var gross := 0
+	for m_id in GameState.inventory_kg.keys():
+		var kg := float(GameState.inventory_kg[m_id])
+		if kg <= 0.05:
+			continue
+		var unit_p := float(GameState.get_mushroom_unit_price(m_id, channel, dist_id))
+		gross += int(round(kg * unit_p))
+	return GameState.ledger.net_for(gross)
+
 func _format_tl(val: int) -> String:
-	var s := str(abs(val))
-	var out := ""
-	var cnt := 0
-	for i in range(s.length() - 1, -1, -1):
-		out = s[i] + out
-		cnt += 1
-		if cnt % 3 == 0 and i > 0:
-			out = "." + out
-	return out + " TL"
+	return SimTranslator.fmt_tl(val)

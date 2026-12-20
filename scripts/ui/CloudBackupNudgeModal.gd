@@ -27,6 +27,11 @@ func _ready() -> void:
 func open_nudge() -> void:
 	if _is_google_connected():
 		return
+	if GameState.modal_open or not GameState.active_crisis.is_empty() or GameState.sude_tour_active:
+		return
+	var p := get_parent()
+	if p != null and "showing_besiktas_map" in p and bool(p.get("showing_besiktas_map")):
+		return
 	_sync_responsive()
 	visible = true
 	if EventBus.has_signal("cloud_backup_nudge_visibility_changed"):

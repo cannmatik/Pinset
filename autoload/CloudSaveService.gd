@@ -367,6 +367,15 @@ func _poll_web_auth_state() -> void:
 		elif _pending_payload_json != "":
 			_flush_cloud_save()
 
+func queue_new_game(payload: Dictionary) -> void:
+	# A pull already in flight predates the user's confirmation.
+	_pull_force_apply = false
+	_conflicting_uid = ""
+	queue_cloud_save(payload)
+	if not enabled or uid=="" or _offline or _pull_busy or _sync_busy: return
+	if _pulled_uid!=uid: pull_cloud_save()
+	else: _flush_cloud_save()
+
 func queue_cloud_save(payload: Dictionary) -> void:
 	if not enabled or DisplayServer.get_name() == "headless":
 		return
@@ -416,6 +425,7 @@ func _on_pull_completed(_result: int, response_code: int, _headers: PackedString
 		return
 
 	if response_code == 404:
+		GameState.local_profile = uid.sha256_text()
 		_revision = ""
 		_conflicting_uid = ""
 		_pulled_uid = uid
@@ -457,6 +467,20 @@ func _on_pull_completed(_result: int, response_code: int, _headers: PackedString
 	if cloud_updated_at > 0 and int(cloud_dict.get("updated_at", 0)) < cloud_updated_at:
 		cloud_dict["updated_at"] = cloud_updated_at
 
+	var profile := uid.sha256_text()
+	var remote_restart := maxi(0,int(cloud_dict.get("restart_ms",0)))
+	var same_profile := GameState.local_profile==profile
+	var local_restart := GameState.restart_ms
+	# Never transfer an offline reset to another account. If no prior account
+	# can be identified, preserve both copies until an explicit choice.
+	if not _pull_force_apply and local_restart>0 and GameState.local_profile=="" and remote_restart<local_restart:
+		_conflicting_uid = uid
+		_cloud_confirmed = false
+		EventBus.cloud_auth_changed.emit(get_user_info())
+		EventBus.toast_requested.emit("Yeni oyun cihazda. Eski bulut kaydı için Ayarlar’dan yükle.","warning")
+		return
+	var preserve_restart := same_profile and local_restart>remote_restart
+	var remote_campaign := remote_restart>local_restart or (local_restart>0 and not same_profile)
 	var cloud_day: int = int(cloud_dict.get("day", 1))
 	var cloud_lv: int = int(cloud_dict.get("facility_level", 1))
 	var local_is_fresh: bool = GameState.day <= 1 and GameState.facility_level <= 1
@@ -466,7 +490,8 @@ func _on_pull_completed(_result: int, response_code: int, _headers: PackedString
 	_pulled_uid = uid
 	_retry_at = 0
 	_cloud_confirmed = true
-	if _pull_force_apply or cloud_is_newer or cloud_is_ahead:
+	GameState.local_profile = profile
+	if _pull_force_apply or remote_campaign or (not preserve_restart and (cloud_is_newer or cloud_is_ahead)):
 		_conflicting_uid = ""
 		_notify_after_write = false
 		_pending_payload_json = ""
@@ -475,7 +500,7 @@ func _on_pull_completed(_result: int, response_code: int, _headers: PackedString
 		EventBus.cloud_save_loaded.emit("cloud")
 		EventBus.cloud_auth_changed.emit(get_user_info())
 		EventBus.toast_requested.emit("Buluttaki kaydın yüklendi (Gün " + str(GameState.day) + ")!", "success")
-	elif cloud_updated_at == GameState.last_saved_at and _pending_payload_json == "":
+	elif not preserve_restart and cloud_updated_at == GameState.last_saved_at and _pending_payload_json == "":
 		last_sync_status = "Bulut Senkron"
 		EventBus.cloud_auth_changed.emit(get_user_info())
 	else:
@@ -495,7 +520,7 @@ func _on_pull_completed(_result: int, response_code: int, _headers: PackedString
 		_flush_cloud_save()
 
 func _maybe_apply_founder_vip() -> bool:
-	if not is_google_signed_in:
+	if not is_google_signed_in or GameState.restart_ms>0:
 		return false
 	var norm_email: String = email.strip_edges().to_lower()
 	if not GameState.FOUNDER_VIP_HASHES.has(norm_email.sha256_text()):
@@ -613,6 +638,7 @@ func _on_db_completed(_result: int, response_code: int, _headers: PackedStringAr
 			return
 		_retry_delay = 5
 		_cloud_confirmed = true
+		GameState.local_profile = uid.sha256_text()
 		if _sent_payload == _pending_payload_json:
 			_pending_payload_json = ""
 			if _notify_after_write and is_google_signed_in:

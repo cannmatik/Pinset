@@ -17,9 +17,9 @@ const RIFKI_ANGLES := [
 
 @onready var main_vbox: VBoxContainer = $VBox
 @onready var title_label: Label = $VBox/Header/Title
-@onready var team_sec_btn: Button = $VBox/Header/SectionTabs/TeamSecBtn
-@onready var workers_sec_btn: Button = $VBox/Header/SectionTabs/WorkersSecBtn
-@onready var npc_sec_btn: Button = $VBox/Header/SectionTabs/NpcSecBtn
+@onready var team_sec_btn: Button = $VBox/SectionTabs/TeamSecBtn
+@onready var workers_sec_btn: Button = $VBox/SectionTabs/WorkersSecBtn
+@onready var npc_sec_btn: Button = $VBox/SectionTabs/NpcSecBtn
 @onready var close_btn: Button = $VBox/Header/CloseBtn
 @onready var char_tabs: HFlowContainer = $VBox/CharTabs
 @onready var scroll: ScrollContainer = $VBox/Scroll
@@ -58,7 +58,29 @@ var _char_buttons: Dictionary = {}
 var _compact: bool = false
 var _tour_tick_acc: float = 0.0
 
+var partner_task := Button.new()
+var cafe := Button.new()
+
 func _ready() -> void:
+	partner_section.add_child(cafe)
+	cafe.theme_type_variation = &"WoodButton"
+	cafe.custom_minimum_size.y = 48
+	cafe.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cafe.pressed.connect(EventBus.station_requested.emit.bind("adeks","team"))
+	partner_section.move_child(cafe,0)
+	partner_section.add_child(partner_task)
+	partner_task.custom_minimum_size.y = 48
+	partner_task.theme_type_variation = &"GreenButton"
+	partner_task.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	partner_task.pressed.connect(func():
+		if GameState.start_shift(_selected_char): refresh())
+	partner_section.move_child(partner_task,0)
+	partner_task.focus_neighbor_top = quote_btn.get_path()
+	partner_task.focus_neighbor_bottom = cafe.get_path()
+	cafe.focus_neighbor_top = partner_task.get_path()
+	cafe.focus_neighbor_bottom = upgrade_partner_btn.get_path()
+	EventBus.day_progressed.connect(func(today,_season,_progress):
+		if visible and partner_task.get_meta("day",0)!=today: refresh())
 	var board := Button.new()
 	board.text = "Raisa’nın Panosu"
 	board.custom_minimum_size.y = 48
@@ -81,7 +103,7 @@ func _ready() -> void:
 	rot_right_btn.pressed.connect(func(): _rotate_angle(1))
 	quote_btn.pressed.connect(_next_quote)
 	model_preview.gui_input.connect(func(event: InputEvent):
-		if _selected_char in ["kral_rifki", "raisa_hoca"] and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			_next_quote()
 			model_preview.accept_event()
 	)
@@ -127,7 +149,7 @@ func apply_responsive(viewport_size: Vector2) -> void:
 	body_split.vertical = _compact
 	tiers_list.columns = 1
 	workers_grid.columns = 1 if _compact else 2
-	title_label.text = "Karakterler"
+	title_label.text = "Ekip"
 
 	if _compact:
 		main_vbox.add_theme_constant_override("separation", 8)
@@ -176,7 +198,7 @@ func set_section(sec_id: String) -> void:
 	if sec_id != "team" and sec_id != "workers" and sec_id != "npcs":
 		return
 	_stop_quote()
-	$VBox/Scroll.scroll_vertical = 0
+	TouchScrollHelper.attach($VBox/Scroll).reset()
 	_active_section = sec_id
 	if _active_section != "workers":
 		var members: Array = _get_section_characters(_active_section)
@@ -197,7 +219,7 @@ func select_character(char_id: String) -> void:
 	if not GameData.character_by_id.has(char_id):
 		return
 	_stop_quote()
-	$VBox/Scroll.scroll_vertical = 0
+	TouchScrollHelper.attach($VBox/Scroll).reset()
 	var ch: Dictionary = GameData.character_by_id[char_id]
 	var grp: String = _char_group(ch)
 	if grp != _active_section:
@@ -276,14 +298,12 @@ func _next_quote() -> void:
 	if _selected_char == "kral_rifki":
 		_quote_idx = AudioManager.play_rifki_quote()
 		_spoken_quote = AudioManager._current_voice
-	elif _selected_char == "raisa_hoca":
-		var voices: Array = ch.ui.quote_voices
+	else:
+		var voices: Array = ch.ui.get("quote_voices",[])
 		if not _spoken_quote.is_empty():
 			_quote_idx = (_quote_idx + 1) % quotes.size()
-		_spoken_quote = voices[_quote_idx]
+		_spoken_quote = voices[_quote_idx] if not voices.is_empty() else _selected_char+"_"+str(_quote_idx)
 		AudioManager.play_voice(_spoken_quote)
-	else:
-		_quote_idx = (_quote_idx + 1) % quotes.size()
 	quote_btn.text = "\"" + String(quotes[_quote_idx]) + "\""
 
 func _on_upgrade_partner() -> void:
@@ -291,12 +311,17 @@ func _on_upgrade_partner() -> void:
 		refresh()
 
 func refresh() -> void:
+	cafe.text = GameState.adeks.mood()+"   •   Adeks’e git"
+	partner_task.set_meta("day",GameState.day)
+	partner_task.text = GameState.shift_caption(_selected_char)
+	partner_task.visible = GameState.first_harvest_done and not partner_task.text.is_empty()
+	partner_task.disabled = GameState.shifts.get(_selected_char,-1)==GameState.day or not GameState.partner_is_inside(_selected_char)
 	workers_sec_btn.visible = GameState.progression.allows("workers")
 	npc_sec_btn.visible = true
 	npc_sec_btn.text = ("Dostlar" if _compact else "Raisa & Rıfkı") if _met_rifki() else ("Raisa" if _compact else "Raisa Hoca")
 	team_sec_btn.focus_neighbor_right = workers_sec_btn.get_path() if workers_sec_btn.visible else npc_sec_btn.get_path()
 	npc_sec_btn.focus_neighbor_left = workers_sec_btn.get_path() if workers_sec_btn.visible else team_sec_btn.get_path()
-	$VBox/Header/SectionTabs.visible = workers_sec_btn.visible or npc_sec_btn.visible
+	$VBox/SectionTabs.visible = workers_sec_btn.visible or npc_sec_btn.visible
 	workers_sec_btn.focus_neighbor_right = npc_sec_btn.get_path() if npc_sec_btn.visible else close_btn.get_path()
 	team_sec_btn.theme_type_variation = &"ActiveTabButton" if _active_section == "team" else &"WoodButton"
 	workers_sec_btn.theme_type_variation = &"ActiveTabButton" if _active_section == "workers" else &"WoodButton"
@@ -335,7 +360,7 @@ func refresh() -> void:
 	if GameState.errands.has(_selected_char):
 		special_label.visible = true
 		var job: Dictionary = GameState.errands[_selected_char]
-		special_label.text = ("Dönüyor   •   " if job.returning else "Almaya gitti   •   ") + str(GameData.equipment_by_id[job.item].ui.name)
+		special_label.text = ("Dönüyor   •   " if job.returning else "Almaya gitti   •   ") + GameState.errand_title(job)
 		special_label.theme_type_variation = &"SuccessLabel"
 	elif _selected_char == "sude" and GameState.get("sude_tour_active") == true:
 		special_label.visible = true
@@ -399,7 +424,7 @@ func _refresh_showcase() -> void:
 	var ch: Dictionary = GameData.character_by_id.get(_selected_char, {})
 	var assets_d: Dictionary = ch.get("assets", {})
 	var tex_path: String = ""
-	var voiced := _selected_char in ["kral_rifki", "raisa_hoca"]
+	var voiced: bool = not ch.get("ui",{}).get("cozy_quotes",[]).is_empty()
 	model_preview.mouse_filter = Control.MOUSE_FILTER_STOP if voiced else Control.MOUSE_FILTER_IGNORE
 	model_preview.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if voiced else Control.CURSOR_ARROW
 	model_preview.tooltip_text = "Repliği dinle" if voiced else ""

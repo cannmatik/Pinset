@@ -42,13 +42,23 @@ static func area(room: String) -> PackedVector2Array:
 	return vertices
 
 static func obstacles(room: String) -> Array[Rect2]:
+	var out := _machine_bounds(room)
+	for i in GameState.get_workers_in_room(room).size():
+		var foot := worker(room,i)
+		var lane := worker_lane(room,foot)
+		var pad := Vector2(53,88) if small(room) else Vector2(39,54)
+		out.append(Rect2(foot-pad,pad*2).merge(Rect2(lane-pad,pad*2)))
+	return out
+
+static func _machine_bounds(room: String) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	if GameState.facility_level == 1: return out
 	for place in GameState.machine_placements.values():
 		if place.room != room: continue
 		var center: Vector2 = GameState.Layout.position(place.room,place.slot)
 		# Sprite foot, machine base and room for the partner's shoulders.
-		out.append(Rect2(center-Vector2(37,35),Vector2(74,56)))
+		if small(room): out.append(Rect2(center-Vector2(54,64),Vector2(108,154)))
+		else: out.append(Rect2(center-Vector2(40,35),Vector2(80,60)))
 	return out
 
 static func clear_path(a: Vector2, b: Vector2, blocks: Array[Rect2]) -> bool:
@@ -59,8 +69,10 @@ static func clear_path(a: Vector2, b: Vector2, blocks: Array[Rect2]) -> bool:
 	return true
 
 static func nearest(point: Vector2, room: String) -> Vector2:
+	return _free_point(point,room,obstacles(room))
+
+static func _free_point(point: Vector2,room: String,blocks: Array[Rect2]) -> Vector2:
 	var base := _floor_point(point,room)
-	var blocks := obstacles(room)
 	if clear_path(base,base,blocks): return base
 	var polygon := area(room)
 	for radius in range(4,960,4):
@@ -70,8 +82,8 @@ static func nearest(point: Vector2, room: String) -> Vector2:
 				return test
 	return base
 
-static func route(a: Vector2, b: Vector2, room: String) -> PackedVector2Array:
-	var blocks := obstacles(room)
+static func route(a: Vector2, b: Vector2, room: String, worker_route := false) -> PackedVector2Array:
+	var blocks := _machine_bounds(room) if worker_route else obstacles(room)
 	if clear_path(a,b,blocks): return PackedVector2Array([b])
 	var graph := AStar2D.new()
 	var polygon := area(room)
@@ -117,20 +129,33 @@ static func patrol(cid: String) -> Array[Vector2]:
 	if index % 2 == 1: span.y *= -1
 	return [nearest(center-span,room),nearest(center+span,room)]
 
+static func worker_lane(room: String,foot: Vector2) -> Vector2:
+	var polygon := area(room)
+	var bounds := _machine_bounds(room)
+	for d in [Vector2(69,-30),Vector2(-69,30),Vector2(38,14),Vector2(-38,-14),Vector2(20,0)]:
+		var dest: Vector2 = foot+d
+		if Geometry2D.is_point_in_polygon(dest,polygon) and clear_path(foot,dest,bounds):
+			return dest
+	return foot
+
 static func worker(room: String, index: int) -> Vector2:
-	if small(room): return nearest(contact(CENTERS[room])+Vector2(30+index*62,57),room)
-	var p: Array = LANES[room][index%4]
-	return nearest(contact(Vector2(p[0],p[1]),room)+Vector2(32,15),room)
+	var preferred: Vector2
+	if small(room):
+		preferred = contact(CENTERS[room])+Vector2(123+index*62,30)
+	else:
+		var p: Array = LANES[room][(index+3)%4]
+		preferred = contact(Vector2(p[0],p[1]),room)+Vector2(23,12)
+	return _free_point(preferred,room,_machine_bounds(room)).round()
 
 static func machine(room: String, slot: int) -> Vector2:
 	if not small(room): return GameState.Layout.position(room,slot)
 	# Each section uses a separate staggered row. Slot IDs survive every move.
 	var rows := {
-		"fruiting_room":[[341,721],[410,692],[479,663],[548,634],[413,752],[482,723],[551,694]],
-		"incubation_room":[[617,605],[686,576],[686,636],[755,607]],
-		"compost_room":[[550,793],[619,764],[688,735],[757,706],[826,677],[620,824],[689,795],[758,766],[827,737],[896,708]],
-		"spawn_lab_room":[[756,547],[825,576],[894,605],[963,634],[1032,663],[894,665],[963,694],[1032,723],[1101,692]],
-		"packing_cold_room":[[1170,721],[1101,750],[1032,779],[963,808],[894,837],[825,866]]
+		"fruiting_room":[[650,740],[736,702],[822,664],[744,788],[830,750],[916,712],[838,836]],
+		"incubation_room":[[592,642],[678,604],[764,642],[678,708]],
+		"compost_room":[[520,762],[604,724],[688,686],[772,648],[856,610],[624,812],[708,774],[792,736],[876,698],[960,660]],
+		"spawn_lab_room":[[688,612],[774,648],[860,684],[946,720],[1032,756],[602,690],[688,726],[774,762],[860,798]],
+		"packing_cold_room":[[1108,718],[1022,756],[936,794],[850,832],[764,870],[936,706]]
 	}
 	var p: Array = rows[room][slot]
 	return contact(Vector2(p[0],p[1]))

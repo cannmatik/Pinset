@@ -8,7 +8,7 @@ func run(map: BesiktasMapLayer, check: Callable) -> void:
 	map._reset_courier()
 	var plans: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/neighborhoods.json"))
 	var nodes: Array = GameData.besiktas_db.besiktas_street_network.nodes
-	check.call(plans.size()==9 and story.catalog().size()==35, "Nine neighborhoods, 35 merchants")
+	check.call(plans.size()==10 and plans.has("barbaros") and ResourceLoader.exists("res://assets/map/"+plans.barbaros.texture) and story.catalog().size()==35, "Ten map areas, 35 merchants")
 	var valid := true
 	for n in nodes:
 		var spec: Dictionary = plans[n.area]

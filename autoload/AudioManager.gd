@@ -93,6 +93,9 @@ func _ready() -> void:
 		_sfx_pool.append(p)
 
 	_synth_all_sfx()
+	for key in _sfx_streams.keys() + ["sow","shock"]:
+		var clip := _load_stream(SFX_DIR,key,false)
+		if clip: _sfx_streams[key] = clip
 	_connect_signals()
 	_wire_existing_buttons()
 	if get_tree() != null:
@@ -174,7 +177,14 @@ func _connect_signals() -> void:
 	EventBus.machine_placed.connect(func(_room,_eq): play_sfx("install"))
 	EventBus.auto_settings_changed.connect(func(_settings): play_sfx("switch"))
 	EventBus.quest_completed.connect(func(_id): play_sfx("reward"))
-	EventBus.worker_hired.connect(func(_id): play_sfx("reward"))
+	EventBus.worker_hired.connect(func(id):
+		play_sfx("reward")
+		play_voice(id))
+	EventBus.rack_conditioned.connect(func(id):
+		if Time.get_ticks_msec() - _last_action_sfx_ms > 120:
+			_last_action_sfx_ms = Time.get_ticks_msec()
+			if id >= 1 and id <= GameState.racks.size():
+				play_sfx("shock" if GameState.racks[id-1].fruiting_opened else "sow"))
 	if EventBus.has_signal("rack_harvested"):
 		EventBus.rack_harvested.connect(func(_idx, _m, _kg): play_sfx("harvest"))
 	if EventBus.has_signal("climate_adjusted"):
@@ -209,7 +219,8 @@ func _on_tree_node_added(node: Node) -> void:
 func _wire_button_node(node: Node) -> void:
 	if node is BaseButton and not node.has_meta("_pinset_sfx_wired"):
 		node.set_meta("_pinset_sfx_wired", true)
-		(node as BaseButton).pressed.connect(func(): play_sfx("click"))
+		var sfx_id := "close" if node.name == "CloseBtn" else "click"
+		(node as BaseButton).pressed.connect(func(): play_sfx(sfx_id))
 
 func _resolve_bus(preferred: StringName) -> StringName:
 	if AudioServer.get_bus_index(preferred) >= 0:
@@ -405,7 +416,21 @@ func _get_sfx_offset_db(sfx_id: String) -> float:
 		_:
 			return -9.0
 
+const RACK_EFFECTS := ["sow","shock","harvest"]
+
+func sync_rack_audio(room_id: String, is_map: bool) -> void:
+	_active_room = room_id
+	_is_map_view = is_map
+	if not is_map and room_id=="fruiting_room": return
+	for player in _sfx_pool:
+		if not player.playing: continue
+		for key in RACK_EFFECTS:
+			if player.stream==_sfx_streams.get(key):
+				player.stop()
+				break
+
 func play_sfx(sfx_id: String, pitch_jitter: float = 0.04) -> void:
+	if sfx_id in RACK_EFFECTS and (_is_map_view or _active_room!="fruiting_room"): return
 	if sfx_id == "" or _bg_muted or _sfx_pool.is_empty():
 		return
 	var st: AudioStream = get_sfx_stream(sfx_id)
@@ -441,6 +466,9 @@ func play_rifki_quote() -> int:
 	play_voice("rifki_taunt_" + str(index + 1))
 	return index
 
+func worker_line(id: String) -> void:
+	play_voice({"harvest_worker":"harvest_shift","sales_helper":"sales_shift"}.get(id,id))
+
 func play_voice(voice_id: String) -> void:
 	if voice_id == "" or _bg_muted or _voice_player == null:
 		return
@@ -461,7 +489,8 @@ func stop_voice() -> void:
 	_current_voice = ""
 	if _voice_player != null and _voice_player.playing:
 		_voice_player.stop()
-		_unduck_bgm_after_voice()
+		if not _bg_muted:
+			_unduck_bgm_after_voice()
 
 func _duck_bgm_for_voice() -> void:
 	if _voice_duck_tween and _voice_duck_tween.is_valid(): _voice_duck_tween.kill()
@@ -492,7 +521,7 @@ func _desired_workshop_track() -> String:
 	return "bgm_workshop_cozy"
 
 func _on_world_view_toggled(is_map: bool) -> void:
-	_is_map_view = is_map
+	sync_rack_audio(_active_room,is_map)
 	play_sfx("open")
 	if is_map:
 		play_bgm("bgm_besiktas_map", CROSSFADE_SEC)
@@ -500,7 +529,8 @@ func _on_world_view_toggled(is_map: bool) -> void:
 		play_bgm(_desired_workshop_track(), CROSSFADE_SEC)
 
 func _on_room_changed(room_id: String) -> void:
-	_active_room = room_id
+	sync_rack_audio(room_id,_is_map_view)
+	play_sfx("switch")
 	if not _is_map_view:
 		play_bgm(_desired_workshop_track(), CROSSFADE_SEC)
 

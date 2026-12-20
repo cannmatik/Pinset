@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/TitleScreen.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/map/besiktas.png" id="2_bg"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/nano_banana_3/dogac_chibi_sprite_hd.png" id="5_dogac"]
 [ext_resource type="Texture2D" path="res://assets/nano_banana_3/sude_chibi_sprite_hd.png" id="6_sude"]
 [ext_resource type="Texture2D" path="res://assets/nano_banana_3/raisa_hoca_chibi_sprite_hd.png" id="7_raisa"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_map_besiktas.png" id="8_map"]
 
 [node name="TitleScreen" type="Control"]
 texture_filter = 1
@@ -199,6 +200,13 @@ layout_mode = 2
 theme_type_variation = &"GreenButton"
 text = "Oyuna Başla"
 
+[node name="ExploreWorldBtn" type="Button" parent="SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"WoodButton"
+text = "Pinset Dünyasını Keşfet"
+icon = ExtResource("8_map")
+
 [node name="IntroBtn" type="Button" parent="SafeMargin/CenterWrap/MainFrame/VBox/ButtonsVBox"]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
@@ -240,7 +248,7 @@ text = ""
 text_overrun_behavior = 3
 
 [node name="AuthBtn" type="Button" parent="SafeMargin/CenterWrap/MainFrame/VBox/AccountBox/AccountRow"]
-custom_minimum_size = Vector2(180, 44)
+custom_minimum_size = Vector2(180, 48)
 layout_mode = 2
 size_flags_vertical = 4
 theme_type_variation = &"WoodButton"
@@ -250,7 +258,7 @@ text = "Google ile Giriş Yap"
 layout_mode = 2
 theme_type_variation = &"WoodSuccessLabel"
 theme_override_colors/font_color = Color(0.95, 0.89, 0.76, 0.9)
-text = "Pinset by Can Matik v1.5.1"
+text = "Pinset by Can Matik v1.5.3"
 horizontal_alignment = 1
 autowrap_mode = 3
 

@@ -3,21 +3,23 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
-		<title>PINSET — Mushroom Empire</title>
+		<title>PİNSET — Mushroom Empire</title>
 		<meta name="description" content="Kendi evindeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine! 2.5D piksel sanatlı cozy mantar yetiştiriciliği ve mahalle ticareti oyunu.">
 		<meta name="theme-color" content="#24170E">
 		<meta name="color-scheme" content="dark">
 		<meta name="apple-mobile-web-app-capable" content="yes">
 		<meta name="mobile-web-app-capable" content="yes">
 		<meta name="apple-mobile-web-app-title" content="PİNSET">
-		<link rel="canonical" href="https://pinset.netlify.app/">
+		<link rel="manifest" href="/game/manifest.webmanifest">
+		<link rel="canonical" href="https://pinsetmantar.com/game/">
 
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="PİNSET">
-		<meta property="og:url" content="https://pinset.netlify.app/">
-		<meta property="og:title" content="PINSET — Mushroom Empire">
+		<meta property="og:url" content="https://pinsetmantar.com/game/">
+		<meta property="og:title" content="PİNSET — Mushroom Empire">
 		<meta property="og:description" content="Kendi evindeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine! 2.5D piksel sanatlı cozy mantar yetiştiriciliği ve mahalle ticareti oyunu.">
-		<meta property="og:image" content="https://pinset.netlify.app/og-image.png">
+		<meta property="og:image" content="https://pinsetmantar.com/game/og-image.png?v=4">
+		<meta property="og:image:secure_url" content="https://pinsetmantar.com/game/og-image.png?v=4">
 		<meta property="og:image:type" content="image/png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -25,16 +27,34 @@
 		<meta property="og:locale" content="tr_TR">
 
 		<meta name="twitter:card" content="summary_large_image">
-		<meta name="twitter:title" content="PINSET — Mushroom Empire">
+		<meta name="twitter:title" content="PİNSET — Mushroom Empire">
 		<meta name="twitter:description" content="Kendi evindeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine! 2.5D piksel sanatlı cozy mantar yetiştiriciliği ve mahalle ticareti oyunu.">
-		<meta name="twitter:image" content="https://pinset.netlify.app/og-image.png">
+		<meta name="twitter:image" content="https://pinsetmantar.com/game/og-image.png?v=4">
 		<meta name="twitter:image:alt" content="PİNSET — Beşiktaş Mantar Atölyesi piksel sanatı kapak görseli">
+
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-0SJPHFD1Z8"></script>
+		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0SJPHFD1Z8');</script>
 
 		<style>
 @font-face {
 	font-family: 'PinsetPixel';
 	src: url('pinset-font.ttf') format('truetype');
 	font-display: swap;
+}
+
+:root {
+	--tex-wood-panel: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAo0lEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRloZDgMsMEaapQzVDN144RnDy+//UC1gYGBgKJ0ayRDrN50iwxdvymTYaN0L58ODKM1ShuHS4w8M999+o8gCRWEuhvtvv2H3AbIicgA2xzGRZRIJYNSCUQtGLRi1YDBYgLU0pbTIxmnB4k2ZVKlwbLBVOOKc1A0tjAoHJkBtwHTn3Q9GmpjMAGm2AAD5bTa0DdUd+QAAAABJRU5ErkJggg==');
+	--tex-brass-pill: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAmUlEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRpjht8+VUtVwVaNuMA22AGT452tbqWrB4UOPGPJnfWFgQRbk1fJmiPWbTpHBizdlMmybgTCDCVmSUsOxmYFiAS0A06gFhMBoEBEEo0FEEIwG0UgLosWbMik2cDGaGSg1GqgmivSizIJtSLUZCMAr/YlpPJSZjAZA9THYAhBBy2YLAH3JKruXcAwMAAAAAElFTkSuQmCC');
+	--tex-btn-wood: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAbklEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRloZDgMsMMa5JVpUNdgo5hqqBQwMDAwzpn6iqiUMDAwMTFQ3cdSCUQtGLRi1YNSCoWgBvMoU56SuXS+//2NgYKCDD+BVJsxGagOmO+9+MNLEZAZIswUA1AoXMcRU2aIAAAAASUVORK5CYII=');
+	--tex-btn-wood-hover: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAdElEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRloZDgMsMMbtc6VUNVjVqBvVAgYGBobu7OVUMbx0aiSczUQVE/GAUQtGLRi1YNSCUQuoAVDqA+RynFoAXmWKc1LXMy+//2NgYKBnEMFspDZguvPuByNNTGaANFsAHNQZd6uzoBMAAAAASUVORK5CYII=');
+	--tex-btn-green: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAaklEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRloZDgMsMIbLMjWqGrwn6haqBQwMDAzXLj6jqiUMDAwMTFQ3cdSCUQtGLRi1YNSCoWgBvMr870Rduxj3/WNgYKCnD2gFmO68+8FIK8PvvPvBCABCcBX7E+DylQAAAABJRU5ErkJggg==');
+	--tex-btn-brass-hover: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAb0lEQVR4nGNkYGBgUBHi+M9AA3Dn3Q9GRloZDgMsMMbtc6VUNVjVqBvVAgYGBobP17ZSxXBeLW84m4kqJuIBoxaMWjBqwagFoxZQA6DUB8jlONUt2DZjOtUNZ2CgQxDRvNJnuvPuByOtDL/z7gcjAAOyFJ2Z7S0tAAAAAElFTkSuQmCC');
+	--cursor-pinset-arrow: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABNUlEQVR4AcSSuw7CMAxFTReYEI8BCSZgZ+PD+AC+kI2JBZjKxkNMdCq6g9sqxXKTOgXpKmoe9skhyXzYz6uhjn9Jx/1q7QqA9LQjhG3UdkaaKAAi1VfL1gDS54OQrkzUAFRk4w0iACwgsU2IAMYXFcuVALM9EeJsvVwPhMQyUQI4jbv6VAH6ozUhsIBYm1ABYpvwBoAFxMqEN4C1kWAAWEDamggGsDLRGgAWkFATrQHamjADgAWETfCoAZoBaI2k9WCA1XJLvyI1kuaDAaSCvvMqQPY6E8KF+da3d9ZrEj4njSqAdNBqXgRYjCeEDKabHsI3x0tHPvdjjjR97RKwCCAdsJ4vAHDbavj/1RrCBhJqogDQGsVaT/im7ug25HV+C+566Pf/DfiSuybYCM/71otuQAP6AgAA//8LNGjTAAAABklEQVQDANJttPk++GMLAAAAAElFTkSuQmCC') 2 2, auto;
+	--cursor-pinset-pointer: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABd0lEQVR4AdSTIU4DURBApxXgSKiAhCqKQeFIwCG4BafAU4fnFNwCgQONwoAhIBAIHKr0kbzmZ8rSNnRht8nL7Pz9+zvzdra7tbY6+omo+det+fyZx08KeL4/jRKfzHZcX1acFLCsAxc9Z7qAzWHEmNIG1x68bCPTBfhPfxS7L+8fHejvXsQX673oj8ECPK0MA24f36LE+n5r5P8N2AkWwBwLYL7ReYiS0gbX7lvUSHMM2EFVfB3tBAy29wMOBr0ArWChxHM0Yp5j8wwwB5ArrcqxAZowlja4rjLRPAO5U94zuH5+eR1gji3AQokm3IcFyCaaa4CuwA6Mx4d7AeZG9oK5NsyrYnMN5IqZA3CdOYD8TrEA7uMZuLq5C3Dd2HwDdANWbGQOwDxHngHXz06OAsyNzTdgpUbeJ5gzB5BnwftY+A7vt8eAXVi5kTkA80VjewzkzpgD4NuGfH/evH0G8izwbcO8Hed97TNgB5rI0fvzxtoNzCrkEwAA///EDRLFAAAABklEQVQDAOG4BlAu3RTpAAAAAElFTkSuQmCC') 2 2, pointer;
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
 }
 
 html, body, #canvas {
@@ -58,23 +78,44 @@ body {
 	outline: none;
 }
 
+@media (pointer: fine) {
+	body, #canvas {
+		cursor: var(--cursor-pinset-arrow);
+	}
+	#status button,
+	#chrome-open,
+	#safari-open,
+	#strip-open,
+	a {
+		cursor: var(--cursor-pinset-pointer);
+	}
+}
+
 #status {
-	position: absolute;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
+	position: fixed;
+	inset: 0;
 	background-color: #24170E;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
+	justify-content: safe center;
 	align-items: center;
-	gap: 22px;
+	padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) calc(44px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+	overflow-x: hidden;
+	overflow-y: auto;
 	visibility: hidden;
 	opacity: 1;
 	transition: opacity 0.6s ease;
 	font-family: 'PinsetPixel', 'Courier New', monospace;
+	-webkit-font-smoothing: none;
 	z-index: 10;
+}
+
+#status.has-ios-cue {
+	padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+}
+
+#status.has-ios-cue #status-footer {
+	display: none;
 }
 
 #status.fade-out {
@@ -82,14 +123,415 @@ body {
 	pointer-events: none;
 }
 
+@media (pointer: coarse) {
+	#status {
+		scrollbar-width: none;
+		touch-action: pan-y;
+	}
+	#status::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.shell-stack {
+	width: 100%;
+	max-width: 440px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.hero {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
 #status-splash {
 	display: block;
-	width: min(460px, 82vw);
+	width: min(360px, 78vw);
 	height: auto;
-	max-height: 56vh;
+	max-height: 25vh;
 	object-fit: contain;
 	image-rendering: pixelated;
 	image-rendering: crisp-edges;
+}
+
+#hero-tagline {
+	margin: 0;
+	max-width: min(380px, 92vw);
+	font-size: 18px;
+	line-height: 1.28;
+	text-align: center;
+	color: #f6e7c1;
+	text-shadow: 2px 2px 0 #1a0e07;
+}
+
+.pix-icon {
+	display: block;
+	width: 20px;
+	height: 20px;
+	flex: 0 0 auto;
+	image-rendering: pixelated;
+	shape-rendering: crispEdges;
+}
+
+/* Pixel 9-slice buttons */
+#status button,
+#chrome-open,
+#safari-open,
+#strip-open {
+	font-family: 'PinsetPixel', 'Courier New', monospace;
+	image-rendering: pixelated;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	background: transparent;
+	border-style: solid;
+	line-height: 1.15;
+}
+
+#status button:focus-visible,
+#status a:focus-visible,
+#link-value:focus-visible {
+	outline: 3px solid #ffdf86;
+	outline-offset: 2px;
+}
+
+#status button:active,
+#chrome-open:active,
+#safari-open:active,
+#strip-open:active {
+	transform: translateY(2px);
+}
+
+.btn-brass,
+#download,
+#sound-start {
+	color: #24170e;
+	font-size: 24px;
+	min-height: 58px;
+	width: 100%;
+	max-width: 390px;
+	padding: 2px 10px;
+	border-width: 10px;
+	border-color: transparent;
+	border-image: url('pinset-button.png') 8 fill / 12px stretch;
+}
+
+.btn-brass:hover,
+#download:hover,
+#sound-start:hover {
+	border-image-source: var(--tex-btn-brass-hover);
+}
+
+.btn-green,
+#install,
+#chrome-open,
+#safari-open {
+	color: #fff6de;
+	font-size: 20px;
+	min-height: 50px;
+	width: 100%;
+	max-width: 390px;
+	padding: 0 10px;
+	border-width: 8px;
+	border-color: transparent;
+	border-image: var(--tex-btn-green) 6 fill / 10px stretch;
+	text-shadow: 0 2px 0 #1a0e07;
+}
+
+.btn-green:hover,
+#install:hover,
+#chrome-open:hover,
+#safari-open:hover {
+	filter: brightness(1.08);
+}
+
+#install.is-desktop-pill {
+	width: auto;
+	max-width: 320px;
+	font-size: 18px;
+	min-height: 48px;
+	padding: 0 12px;
+}
+
+.btn-wood,
+#copy-link {
+	color: #f6e7c1;
+	font-size: 18px;
+	min-height: 48px;
+	padding: 0 10px;
+	border-width: 8px;
+	border-color: transparent;
+	border-image: var(--tex-btn-wood) 6 fill / 10px stretch;
+	text-shadow: 0 2px 0 #1a0e07;
+}
+
+.btn-wood:hover,
+#copy-link:hover {
+	border-image-source: var(--tex-btn-wood-hover);
+}
+
+#status #copy-link.is-copied,
+#status #strip-copy.is-copied {
+	border-image-source: var(--tex-btn-green);
+	color: #fff6de;
+}
+
+#status .btn-chip {
+	font-size: 16px;
+	min-height: 48px;
+	min-width: 72px;
+	padding: 0 6px;
+	color: #ffdf86;
+	border-width: 6px;
+	border-color: transparent;
+	border-image: var(--tex-brass-pill) 6 fill / 8px stretch;
+	white-space: nowrap;
+	flex: 0 0 auto;
+}
+
+#status .btn-stay {
+	width: 100%;
+	min-height: 48px;
+	font-size: 20px;
+	color: #f6e7c1;
+	background: #2b1a0f;
+	border: 2px solid #7a5326;
+	padding: 4px 14px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+#status .btn-stay:hover {
+	background: #3a2415;
+	border-color: #ffc344;
+	color: #ffdf86;
+}
+
+.size-badge {
+	display: inline-flex;
+	align-items: center;
+	font-size: 16px;
+	color: #ffdf86;
+	padding: 0 6px;
+	border: 5px solid transparent;
+	border-image: var(--tex-brass-pill) 6 fill / 6px stretch;
+	image-rendering: pixelated;
+	white-space: nowrap;
+	flex: 0 0 auto;
+}
+
+/* Non-blocking returning in-app browser strip */
+#browser-strip {
+	width: 100%;
+	max-width: 420px;
+	padding: 4px 8px;
+	border: 8px solid transparent;
+	border-image: var(--tex-wood-panel) 6 fill / 10px stretch;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	font-size: 16px;
+	color: #f6e7c1;
+}
+
+#browser-strip-text {
+	flex: 1 1 150px;
+	min-width: 0;
+	line-height: 1.2;
+}
+
+.strip-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+#strip-open,
+#strip-copy {
+	font-size: 16px;
+	min-height: 48px;
+	padding: 0 8px;
+	color: #fff6de;
+	border-width: 6px;
+	border-color: transparent;
+	text-shadow: 0 2px 0 #1a0e07;
+	white-space: nowrap;
+}
+
+#strip-open {
+	border-image: var(--tex-btn-green) 6 fill / 8px stretch;
+}
+
+#strip-copy {
+	border-image: var(--tex-btn-wood) 6 fill / 8px stretch;
+}
+
+.cta-block {
+	width: 100%;
+	max-width: 390px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.meta-note {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.25;
+	text-align: center;
+	color: #d9c398;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+.wood-card {
+	width: 100%;
+	max-width: 420px;
+	padding: 6px 8px 8px;
+	border: 10px solid transparent;
+	border-image: var(--tex-wood-panel) 6 fill / 12px stretch;
+	image-rendering: pixelated;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	color: #f6e7c1;
+}
+
+.card-head {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	text-align: center;
+}
+
+.card-kicker {
+	font-size: 16px;
+	letter-spacing: 1px;
+	color: #cbb282;
+}
+
+#browser-guide strong,
+#ios-title {
+	color: #ffc344;
+	font-size: 18px;
+	line-height: 1.18;
+	text-shadow: 2px 2px 0 #1a0e07;
+}
+
+#browser-guide strong {
+	font-size: 24px;
+}
+
+#browser-tip,
+.install-lead {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.25;
+	text-align: center;
+	color: #f6e7c1;
+}
+
+.install-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+#ios-body {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.step-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.step-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 8px;
+	background: #24170E;
+	border: 2px solid #5a3a1e;
+}
+
+.step-icon {
+	width: 38px;
+	height: 38px;
+	flex: 0 0 38px;
+	display: grid;
+	place-items: center;
+	position: relative;
+	border: 5px solid transparent;
+	border-image: var(--tex-brass-pill) 6 fill / 6px stretch;
+	color: #ffdf86;
+}
+
+.step-num {
+	position: absolute;
+	top: -8px;
+	left: -8px;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 2px;
+	background: #e2a832;
+	color: #1a0e07;
+	border: 1px solid #1a0e07;
+	font-size: 16px;
+	line-height: 16px;
+	text-align: center;
+}
+
+.step-text {
+	font-size: 16px;
+	line-height: 1.22;
+	color: #f6e7c1;
+	text-align: left;
+}
+
+.step-text b {
+	color: #ffc344;
+	font-weight: normal;
+}
+
+.action-row {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+#link-value {
+	font: 16px 'PinsetPixel', 'Courier New', monospace;
+	width: 100%;
+	min-height: 44px;
+	padding: 6px 8px;
+	background: #1a0e07;
+	color: #ffdf86;
+	border: 2px solid #7a5326;
 }
 
 #status-bar-wrap {
@@ -97,17 +539,16 @@ body {
 	flex-direction: column;
 	align-items: center;
 	gap: 10px;
-	width: min(420px, 78vw);
+	width: min(420px, 86vw);
 }
 
 #status-bar {
-	box-sizing: border-box;
 	width: 100%;
 	height: 26px;
 	padding: 3px;
 	background: #3a2415;
 	border: 3px solid #1a0e07;
-	box-shadow: 0 0 0 2px #7a5326;
+	outline: 2px solid #7a5326;
 }
 
 #status-bar-fill {
@@ -121,38 +562,219 @@ body {
 	font-size: 20px;
 	letter-spacing: 1px;
 	color: #f6e7c1;
+	text-align: center;
 	text-shadow: 2px 2px 0 #1a0e07;
 }
 
 #status-notice {
 	display: none;
-	box-sizing: border-box;
-	max-width: min(440px, 86vw);
-	padding: 14px 18px;
-	background: #3a2415;
-	border: 3px solid #7a5326;
+	width: 100%;
+	max-width: 420px;
+	padding: 10px 14px;
+	border: 10px solid transparent;
+	border-image: var(--tex-wood-panel) 6 fill / 12px stretch;
 	color: #f6e7c1;
-	font-size: 19px;
-	line-height: 1.35;
+	font-size: 18px;
+	line-height: 1.3;
 	text-align: center;
+}
+
+.shell-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 4px 16px;
+}
+
+.text-link,
+#previous {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 48px;
+	padding: 0 4px;
+	font-size: 18px;
+	color: #ffda8a;
+	text-align: center;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.text-link:hover,
+#previous:hover {
+	color: #fff2c4;
+}
+
+#site-link {
+	color: #d9c398;
 }
 
 #status-footer {
-	position: absolute;
+	position: fixed;
 	left: 0;
 	right: 0;
-	bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+	bottom: calc(10px + env(safe-area-inset-bottom, 0px));
 	text-align: center;
-	font-size: 15px;
+	font-size: 18px;
 	letter-spacing: 1px;
 	color: #a98757;
+	pointer-events: none;
+}
+
+/* iOS Safari bottom Share cue */
+#ios-share-cue {
+	position: fixed;
+	left: 50%;
+	bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+	transform: translateX(-50%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	color: #ffc344;
+	font-size: 16px;
+	text-shadow: 2px 2px 0 #1a0e07;
+	pointer-events: none;
+	z-index: 12;
+	animation: pinset-bounce 1.2s steps(4, end) infinite;
+}
+
+#ios-share-cue .pix-icon {
+	width: 24px;
+	height: 24px;
+}
+
+@keyframes pinset-bounce {
+	0%, 100% { transform: translate(-50%, 0); }
+	50% { transform: translate(-50%, 6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#ios-share-cue {
+		animation: none;
+	}
+	#status {
+		transition: none;
+	}
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* Short landscape phones (e.g. 844x390, 740x360) */
+@media (max-height: 500px) {
+	#status {
+		padding: max(6px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+	}
+	#status.has-ios-cue {
+		padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+	}
+	.shell-stack {
+		max-width: min(680px, 96vw);
+		gap: 6px;
+	}
+	#status-splash {
+		max-height: 82px;
+		width: auto;
+	}
+	#hero-tagline {
+		font-size: 16px;
+		max-width: 92vw;
+	}
+	.wood-card {
+		max-width: min(660px, 96vw);
+		padding: 4px 6px 6px;
+		border-width: 8px;
+		gap: 5px;
+	}
+	.btn-brass,
+	#download,
+	#sound-start {
+		min-height: 50px;
+		font-size: 20px;
+		border-width: 8px;
+	}
+	#status.is-embedded #status-splash {
+		max-height: 54px;
+	}
+	#status.is-embedded #hero-tagline,
+	#status.is-embedded .shell-links,
+	#status.is-embedded #browser-tip,
+	#status.is-embedded .card-kicker {
+		display: none;
+	}
+	#status.is-embedded .step-list {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+	}
+	#status.is-embedded .step-item {
+		padding: 4px 6px;
+		gap: 6px;
+	}
+	#status.is-embedded .step-icon {
+		width: 30px;
+		height: 30px;
+		flex-basis: 30px;
+	}
+	#status.is-embedded .action-row {
+		flex-direction: row;
+	}
+	#status.is-embedded .action-row > * {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+	#status.is-embedded #browser-guide strong {
+		font-size: 20px;
+	}
+	#status-footer,
+	#ios-share-cue {
+		display: none !important;
+	}
+	.text-link {
+		min-height: 48px;
+		font-size: 16px;
+	}
+}
+
+/* Desktop width polish */
+@media (min-width: 720px) and (min-height: 560px) {
+	.shell-stack {
+		max-width: 520px;
+		gap: 14px;
+	}
+	#status-splash {
+		width: min(400px, 82vw);
+		max-height: 290px;
+	}
+	#hero-tagline {
+		max-width: 500px;
+		font-size: 20px;
+	}
+	.btn-brass,
+	#download,
+	#sound-start {
+		font-size: 27px;
+		min-height: 62px;
+	}
+}
+
+@media (max-width: 380px) {
+	.btn-brass,
+	#download,
+	#sound-start {
+		font-size: 20px;
+	}
+	#status-splash {
+		max-height: 22vh;
+	}
 }
 		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
-		<link rel="icon" type="image/png" href="favicon.png">
-		<link rel="apple-touch-icon" href="apple-touch-icon.png">
+		
+		<link rel="icon" type="image/png" href="/game/favicon.png?v=4">
+		<link rel="apple-touch-icon" href="/game/apple-touch-icon.png?v=4">
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -164,18 +786,247 @@ body {
 		</noscript>
 
 		<div id="status">
-			<img id="status-splash" src="pinset-splash.png" alt="PİNSET — Beşiktaş Mantar Atölyesi" width="800" height="600" fetchpriority="high">
-			<div id="status-bar-wrap">
-				<div id="status-bar"><div id="status-bar-fill"></div></div>
-				<div id="status-label">PİNSET hazırlanıyor... %0</div>
+			<div class="shell-stack">
+				<header class="hero">
+					<img id="status-splash" src="pinset-splash.png" alt="PİNSET — Beşiktaş Mantar Atölyesi" width="800" height="600" fetchpriority="high">
+					<p id="hero-tagline">Beşiktaş'ta kuracağımız mantar tesisinin yolculuğundan ilham alan atölye oyunu</p>
+				</header>
+
+				<div id="status-bar-wrap">
+					<div id="status-bar"><div id="status-bar-fill"></div></div>
+					<div id="status-label">PİNSET hazırlanıyor... %0</div>
+				</div>
+
+				<div id="status-notice" role="alert"></div>
+
+				<div id="browser-strip" hidden>
+					<span id="browser-strip-text">Tam ekran ve uygulama için tarayıcıda aç.</span>
+					<div class="strip-actions">
+						<a id="strip-open" hidden>Chrome'da aç</a>
+						<button type="button" id="strip-copy">Kopyala</button>
+					</div>
+				</div>
+
+				<section id="browser-guide" class="wood-card" aria-labelledby="browser-title" hidden>
+					<div class="card-head">
+						<span class="card-kicker" id="browser-kicker">UYGULAMA İÇİ TARAYICI</span>
+						<strong id="browser-title"></strong>
+					</div>
+					<p id="browser-tip"></p>
+					<ol class="step-list" id="browser-steps"></ol>
+					<div class="action-row">
+						<a id="chrome-open" class="btn-green" hidden>
+							<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="4" width="2" height="10" fill="currentColor"/><rect x="2" y="12" width="10" height="2" fill="currentColor"/><rect x="10" y="8" width="2" height="5" fill="currentColor"/><rect x="2" y="4" width="5" height="2" fill="currentColor"/><rect x="9" y="1" width="6" height="2" fill="currentColor"/><rect x="13" y="1" width="2" height="6" fill="currentColor"/><rect x="11" y="3" width="2" height="2" fill="currentColor"/><rect x="9" y="5" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/></svg>
+							<span>Chrome'da aç</span>
+						</a>
+						<a id="safari-open" class="btn-green" hidden>
+							<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="4" width="2" height="10" fill="currentColor"/><rect x="2" y="12" width="10" height="2" fill="currentColor"/><rect x="10" y="8" width="2" height="5" fill="currentColor"/><rect x="2" y="4" width="5" height="2" fill="currentColor"/><rect x="9" y="1" width="6" height="2" fill="currentColor"/><rect x="13" y="1" width="2" height="6" fill="currentColor"/><rect x="11" y="3" width="2" height="2" fill="currentColor"/><rect x="9" y="5" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/></svg>
+							<span>Safari'de aç</span>
+						</a>
+						<button type="button" id="copy-link" class="btn-wood">
+							<svg class="pix-icon" id="copy-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="1" width="8" height="2" fill="currentColor"/><rect x="1" y="2" width="2" height="9" fill="currentColor"/><rect x="2" y="10" width="3" height="2" fill="currentColor"/><rect x="9" y="2" width="2" height="3" fill="currentColor"/><rect x="5" y="4" width="9" height="2" fill="currentColor"/><rect x="5" y="5" width="2" height="10" fill="currentColor"/><rect x="12" y="5" width="2" height="10" fill="currentColor"/><rect x="5" y="13" width="9" height="2" fill="currentColor"/></svg>
+							<span id="copy-label">Bağlantıyı kopyala</span>
+						</button>
+					</div>
+					<input id="link-value" aria-label="Oyun bağlantısı" readonly hidden>
+					<button type="button" id="stay" class="btn-stay">Şimdi Burada Oyna</button>
+				</section>
+
+				<div id="cta-block" class="cta-block" hidden>
+					<button type="button" id="download" class="btn-brass" hidden>
+						<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="2" height="12" fill="currentColor"/><rect x="5" y="3" width="2" height="10" fill="currentColor"/><rect x="7" y="4" width="2" height="8" fill="currentColor"/><rect x="9" y="5" width="2" height="6" fill="currentColor"/><rect x="11" y="6" width="2" height="4" fill="currentColor"/></svg>
+						<span id="download-label">Oyunu indir ve oyna</span>
+						<span id="download-size" class="size-badge" hidden></span>
+					</button>
+					<p id="download-info" class="meta-note" hidden></p>
+					<a id="previous" href="/game/?offline=1" hidden>Önceki sürümü aç</a>
+				</div>
+
+				<button type="button" id="sound-start" class="btn-brass" hidden>
+					<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="2" height="12" fill="currentColor"/><rect x="5" y="3" width="2" height="10" fill="currentColor"/><rect x="7" y="4" width="2" height="8" fill="currentColor"/><rect x="9" y="5" width="2" height="6" fill="currentColor"/><rect x="11" y="6" width="2" height="4" fill="currentColor"/></svg>
+					<span>Oyuna başla</span>
+				</button>
+
+				<button type="button" id="install" class="btn-green" hidden>
+					<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="8" fill="currentColor"/><rect x="4" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="8" width="4" height="2" fill="currentColor"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/><rect x="2" y="12" width="12" height="2" fill="currentColor"/><rect x="2" y="10" width="2" height="3" fill="currentColor"/><rect x="12" y="10" width="2" height="3" fill="currentColor"/></svg>
+					<span id="install-label">Ana Ekrana Ekle (Uygulama)</span>
+				</button>
+
+				<section id="ios" class="wood-card" aria-labelledby="ios-title" hidden>
+					<div class="install-head">
+						<strong id="ios-title">Telefonuna Uygulama Gibi Ekle</strong>
+						<button type="button" id="ios-toggle" class="btn-chip" aria-expanded="true" aria-controls="ios-body">Gizle</button>
+					</div>
+					<div id="ios-body">
+						<p id="ios-lead" class="install-lead" hidden></p>
+						<ol id="ios-steps" class="step-list"></ol>
+					</div>
+				</section>
+
+				<nav class="shell-links" aria-label="Ek bağlantılar">
+					<a href="/game/aktar/" id="migration" class="text-link">Kayıt aktar · Google veya misafir</a>
+					<a href="https://pinsetmantar.com/" id="site-link" class="text-link" target="_blank" rel="noopener">
+						<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="2" fill="#c9653c"/><rect x="3" y="3" width="10" height="2" fill="#c9653c"/><rect x="2" y="5" width="12" height="3" fill="#b4502b"/><rect x="5" y="3" width="2" height="2" fill="#f6e7c1"/><rect x="9" y="5" width="2" height="2" fill="#f6e7c1"/><rect x="3" y="8" width="10" height="1" fill="#7a321a"/><rect x="6" y="9" width="4" height="5" fill="#f6e7c1"/><rect x="5" y="13" width="6" height="2" fill="#d9c398"/></svg>
+						<span>Tesis Kurulum Günlüğü</span>
+					</a>
+				</nav>
 			</div>
-			<div id="status-notice"></div>
-			<div id="status-footer">Pinset by Can Matik v1.2.0</div>
+
+			<div id="ios-share-cue" aria-hidden="true" hidden>
+				<span>Paylaş</span>
+				<svg class="pix-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="10" fill="currentColor"/><rect x="3" y="8" width="2" height="2" fill="currentColor"/><rect x="5" y="10" width="2" height="2" fill="currentColor"/><rect x="7" y="12" width="2" height="2" fill="currentColor"/><rect x="9" y="10" width="2" height="2" fill="currentColor"/><rect x="11" y="8" width="2" height="2" fill="currentColor"/></svg>
+			</div>
+
+			<div id="status-footer">Pinset by Can Matik v1.5.3</div>
 		</div>
 
-		<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-		<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 		<script>
+(function () {
+	const ATTR_KEY = 'pinset.attribution.v1';
+	const GA_ID = 'G-0SJPHFD1Z8';
+	const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+	const CLICK_KEYS = ['fbclid', 'ttclid', 'gclid'];
+	const debugMode = new URLSearchParams(location.search).get('debug_analytics') === '1';
+	let firebaseAnalytics = null;
+	let firebaseMeasurementId = '';
+	let analyticsLoading = null;
+
+	function clean(val, max) {
+		if (val === undefined || val === null) return '';
+		return String(val).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max || 64);
+	}
+
+	function readStored() {
+		try {
+			const raw = localStorage.getItem(ATTR_KEY);
+			return raw ? JSON.parse(raw) : null;
+		} catch {
+			return null;
+		}
+	}
+
+	function writeStored(data) {
+		try { localStorage.setItem(ATTR_KEY, JSON.stringify(data)); } catch {}
+	}
+
+	function collectCurrentTouch() {
+		const params = new URLSearchParams(location.search);
+		const touch = {};
+		for (const k of UTM_KEYS) {
+			const v = clean(params.get(k), 64);
+			if (v) touch[k] = v;
+		}
+		for (const k of CLICK_KEYS) {
+			const v = clean(params.get(k), 128);
+			if (v) touch[k] = v;
+		}
+		try {
+			const host = document.referrer ? clean(new URL(document.referrer).hostname.toLowerCase(), 80) : '';
+			if (host && host !== location.hostname.toLowerCase()) touch.referrer_host = host;
+		} catch {}
+		touch.updated_at = new Date().toISOString();
+		return touch;
+	}
+
+	function hasSignal(touch) {
+		return UTM_KEYS.some(k => !!touch[k]) || CLICK_KEYS.some(k => !!touch[k]) || !!touch.referrer_host;
+	}
+
+	const stored = readStored() || {};
+	const currentTouch = collectCurrentTouch();
+	let firstTouch = stored.first_touch && typeof stored.first_touch === 'object' ? {...stored.first_touch} : {...currentTouch};
+	let lastTouch = stored.last_touch && typeof stored.last_touch === 'object' ? {...stored.last_touch} : {...currentTouch};
+	if (hasSignal(currentTouch)) {
+		lastTouch = {...lastTouch, ...currentTouch};
+		if (!hasSignal(firstTouch)) firstTouch = {...currentTouch};
+	}
+	const attrState = { first_touch: firstTouch, last_touch: lastTouch };
+	writeStored(attrState);
+
+	function flatAttribution() {
+		const l = attrState.last_touch || {};
+		const f = attrState.first_touch || {};
+		const out = {};
+		for (const k of [...UTM_KEYS, ...CLICK_KEYS, 'referrer_host', 'source', 'browser_mode']) {
+			if (l[k]) out[k] = clean(l[k], 128);
+		}
+		if (f.utm_source || f.source) out.first_source = clean(f.utm_source || f.source, 64);
+		if (f.utm_campaign) out.first_campaign = clean(f.utm_campaign, 64);
+		return out;
+	}
+
+	function sanitizeParams(params) {
+		const merged = {...flatAttribution()};
+		if (params && typeof params === 'object') {
+			for (const [k, v] of Object.entries(params)) {
+				const key = clean(k, 40).toLowerCase().replace(/[^a-z0-9_]/g, '_');
+				if (!key || v === undefined || v === null || v === '') continue;
+				if (typeof v === 'boolean') merged[key] = v ? 1 : 0;
+				else if (typeof v === 'number') { if (Number.isFinite(v)) merged[key] = v; }
+				else merged[key] = clean(v, 100);
+			}
+		}
+		return merged;
+	}
+
+	function loadAnalyticsSdk() {
+		return new Promise((resolve, reject) => {
+			const tag = document.createElement('script');
+			tag.src = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js';
+			tag.onload = resolve;
+			tag.onerror = reject;
+			document.head.appendChild(tag);
+		});
+	}
+
+	function enableFirebase(measurementId) {
+		const id = clean(measurementId, 32);
+		if (!id || firebaseAnalytics || analyticsLoading || !navigator.onLine) return;
+		firebaseMeasurementId = id;
+		analyticsLoading = (window.firebase?.analytics ? Promise.resolve() : loadAnalyticsSdk())
+			.then(() => {
+				if (window.firebase?.apps?.length && window.firebase?.analytics) {
+					firebaseAnalytics = window.firebase.analytics();
+				}
+			})
+			.catch(() => { analyticsLoading = null; });
+	}
+
+	function setAttribution(meta) {
+		if (!meta || typeof meta !== 'object') return;
+		const src = clean(meta.source, 32);
+		const mode = clean(meta.browser_mode, 32);
+		if (src) attrState.last_touch.source = src;
+		if (mode) attrState.last_touch.browser_mode = mode;
+		if (src && !attrState.first_touch.source) attrState.first_touch.source = src;
+		if (mode && !attrState.first_touch.browser_mode) attrState.first_touch.browser_mode = mode;
+		writeStored(attrState);
+	}
+
+	function track(eventName, params) {
+		const name = clean(eventName, 40).toLowerCase().replace(/[^a-z0-9_]/g, '_');
+		if (!name) return;
+		const enriched = sanitizeParams(params);
+		if (debugMode) console.info('[pinset-analytics]', name, enriched);
+		try {
+			if (typeof window.gtag === 'function') {
+				window.gtag('event', name, enriched);
+			}
+			// Avoid double-dispatch when firebase.analytics() points to the same GA4 stream.
+			if (firebaseAnalytics && (typeof window.gtag !== 'function' || (firebaseMeasurementId && firebaseMeasurementId !== GA_ID))) {
+				firebaseAnalytics.logEvent(name, enriched);
+			}
+		} catch {}
+	}
+
+	window.pinsetAnalytics = {
+		getAttribution: flatAttribution,
+		setAttribution: setAttribution,
+		enableFirebase: enableFirebase,
+		track: track,
+	};
+}());
+
 (function () {
 	const state = {
 		ready: false,
@@ -194,7 +1045,28 @@ body {
 
 	let auth = null;
 	let initialized = false;
-	let retriedInit = false;
+	let config, loading;
+	let visibleEpoch = 0;
+	document.addEventListener('visibilitychange', () => {
+		if (!document.hidden) visibleEpoch++;
+	});
+	window.addEventListener('pageshow', () => { visibleEpoch++; });
+	function loadSdk(name) {
+		return new Promise((resolve,reject) => {
+			const tag = document.createElement('script');
+			tag.src = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-' + name + '-compat.js';
+			tag.onload = resolve;
+			tag.onerror = reject;
+			document.head.appendChild(tag);
+		});
+	}
+	window.addEventListener('offline', bump);
+	window.addEventListener('online', () => {
+		bump();
+		if (config && !initialized) init(config);
+		else if (auth?.currentUser) syncUser(auth.currentUser, true);
+		else if (auth) auth.signInAnonymously().catch(bump);
+	});
 
 	function bump() {
 		state.stateVersion += 1;
@@ -239,28 +1111,31 @@ body {
 		if (initialized) {
 			return;
 		}
-		if (typeof firebase === 'undefined' || !firebase.auth) {
-			if (!retriedInit) {
-				retriedInit = true;
-				setTimeout(function () {
-					init(configJson);
-				}, 150);
-			} else {
-				state.ready = true;
-				state.error = 'Firebase SDK yuklenemedi.';
-				bump();
-			}
+		config = configJson;
+		if (!navigator.onLine) { bump(); return; }
+		if (!window.firebase?.auth) {
+			if (!loading) loading = (window.firebase ? Promise.resolve() : loadSdk('app'))
+				.then(() => loadSdk('auth')).then(() => init(config)).catch(() => {
+					loading = null;
+					state.error = 'Çevrimdışı';
+					bump();
+				});
 			return;
 		}
 		try {
 			const cfg = typeof configJson === 'string' ? JSON.parse(configJson) : (configJson || {});
 			if (!firebase.apps || firebase.apps.length === 0) {
-				firebase.initializeApp({
+				const appConfig = {
 					apiKey: cfg.api_key,
 					authDomain: cfg.auth_domain,
 					projectId: cfg.project_id,
 					appId: cfg.app_id,
-				});
+				};
+				if (cfg.measurement_id) appConfig.measurementId = cfg.measurement_id;
+				firebase.initializeApp(appConfig);
+			}
+			if (cfg.measurement_id) {
+				window.pinsetAnalytics?.enableFirebase(cfg.measurement_id);
 			}
 			initialized = true;
 			auth = firebase.auth();
@@ -412,6 +1287,8 @@ body {
 		bump();
 		try {
 			await auth.signOut();
+			Object.assign(state,{uid:'', idToken:'', signedIn:false, isGoogle:false, isAnonymous:true, displayName:'', email:'', busy:false});
+			bump();
 		} catch (err) {
 			state.busy = false;
 			state.error = err && err.message ? err.message : String(err);
@@ -438,7 +1315,7 @@ body {
 	}
 
 	function getStateJson() {
-		return JSON.stringify(state);
+		return JSON.stringify({...state,online:navigator.onLine,visibleEpoch:document.hidden ? -1 : visibleEpoch});
 	}
 
 	window.pinsetAuth = {
@@ -451,202 +1328,673 @@ body {
 	};
 }());
 
-(function () {
-	const contexts = [];
-	let pausedByBg = false;
-
-	function wrapAudioContext(name) {
-		const NativeCtx = window[name];
-		if (typeof NativeCtx !== 'function' || NativeCtx.__pinsetWrapped) {
-			return;
-		}
-		function TrackedAudioContext() {
-			const ctx = Reflect.construct(NativeCtx, arguments, NativeCtx);
-			contexts.push(ctx);
-			return ctx;
-		}
-		TrackedAudioContext.prototype = NativeCtx.prototype;
-		Object.setPrototypeOf(TrackedAudioContext, NativeCtx);
-		TrackedAudioContext.__pinsetWrapped = true;
-		window[name] = TrackedAudioContext;
-	}
-
-	wrapAudioContext('AudioContext');
-	wrapAudioContext('webkitAudioContext');
-
-	function suspendAll() {
-		pausedByBg = true;
-		for (let i = contexts.length - 1; i >= 0; i -= 1) {
-			const ctx = contexts[i];
-			if (!ctx || ctx.state === 'closed') {
-				contexts.splice(i, 1);
-				continue;
-			}
-			if (ctx.state === 'running' && typeof ctx.suspend === 'function') {
-				ctx.suspend().catch(function () {});
-			}
-		}
-	}
-
-	function resumeAll() {
-		if (document.hidden) {
-			return;
-		}
-		pausedByBg = false;
-		for (let i = contexts.length - 1; i >= 0; i -= 1) {
-			const ctx = contexts[i];
-			if (!ctx || ctx.state === 'closed') {
-				contexts.splice(i, 1);
-				continue;
-			}
-			if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
-				ctx.resume().catch(function () {});
-			}
-		}
-	}
-
-	document.addEventListener('visibilitychange', function () {
-		if (document.hidden) {
-			suspendAll();
-		} else {
-			resumeAll();
-		}
-	});
-	window.addEventListener('pagehide', suspendAll);
-	window.addEventListener('pageshow', resumeAll);
-	window.addEventListener('blur', function () {
-		if (document.hidden) {
-			suspendAll();
-		}
-	});
-	window.addEventListener('focus', resumeAll);
-	function resumeOnGesture() {
-		if (pausedByBg && !document.hidden) {
-			resumeAll();
-		}
-	}
-	window.addEventListener('pointerdown', resumeOnGesture, { passive: true });
-	window.addEventListener('touchstart', resumeOnGesture, { passive: true });
-	window.addEventListener('keydown', resumeOnGesture, { passive: true });
-}());
 		</script>
-		<script src="index.js"></script>
 		<script>
-const PINSET_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":70360088,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const PINSET_THREADS = false;
-const engine = new Engine(PINSET_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusBarWrap = document.getElementById('status-bar-wrap');
-	const statusBarFill = document.getElementById('status-bar-fill');
-	const statusLabel = document.getElementById('status-label');
-	const statusNotice = document.getElementById('status-notice');
-
-	const MSG_UNSUPPORTED = 'Tarayıcı bu oyunu çalıştırmak için gereken özellikleri desteklemiyor.\nLütfen güncel bir Chrome, Edge, Firefox veya Safari kullan.';
-	const MSG_FAILURE = 'Oyun yüklenirken bir sorun oluştu.\nSayfayı yenilemeyi dene.';
-
-	let initializing = true;
-	let statusMode = '';
-	let shownPct = 0;
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			initializing = false;
-			statusOverlay.classList.add('fade-out');
-			setTimeout(function () {
-				statusOverlay.remove();
-			}, 700);
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusBarWrap.style.display = mode === 'progress' ? 'flex' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
+const PINSET_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":55538960,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+// IndexedDB may finish after the tab closes. Keep one synchronous local checkpoint.
+window.pinsetCheckpoint = {
+	read() {
+		try { return localStorage.getItem('pinset.checkpoint.v1') || ''; }
+		catch { return ''; }
+	},
+	write(json) {
+		try {
+			if (json) localStorage.setItem('pinset.checkpoint.v1', json);
+			else localStorage.removeItem('pinset.checkpoint.v1');
+			return true;
+		} catch { return false; }
 	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		text.split('\n').forEach(function (line) {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function setProgress(pct) {
-		pct = Math.max(shownPct, Math.min(100, Math.round(pct)));
-		shownPct = pct;
-		statusBarFill.style.width = pct + '%';
-		statusLabel.textContent = 'PİNSET hazırlanıyor... %' + pct;
-	}
-
-	function displayFailureNotice(err, friendlyText) {
-		console.error(err);
-		setStatusNotice(friendlyText || MSG_FAILURE);
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: PINSET_THREADS,
-	});
-
-	if (missing.length !== 0) {
-		if (PINSET_CONFIG['serviceWorker'] && PINSET_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+};
+const release = {"id":"1321795e0c3047847f6e70f279e022c53d5f026b85d3e6aaba8103d07d6edf9b","base":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index","engine":[{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.js","hash":"c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16","size":282807,"type":"application/javascript"},{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.wasm","hash":"ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0","size":32012415,"type":"application/wasm"},{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.audio.worklet.js","hash":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","size":7298,"type":"application/javascript"},{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.audio.position.worklet.js","hash":"9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9","size":2968,"type":"application/javascript"}],"chunks":[{"url":"https://cdn.pinsetmantar.com/game/4db9ea6242bf87df8a90e324150ada8eb01ca4f3b1e70cdef72cc469cb632211.bin","hash":"4db9ea6242bf87df8a90e324150ada8eb01ca4f3b1e70cdef72cc469cb632211","size":4073264,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/131afc2f461756ef8b857dcbd5460e5855eae119351aef684dbfbe734b47f555.bin","hash":"131afc2f461756ef8b857dcbd5460e5855eae119351aef684dbfbe734b47f555","size":4442896,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/4ab9510f4c2c58abf03ef53243a8b9d51fbd33c29ea26a2fdd42e3a7ac564c97.bin","hash":"4ab9510f4c2c58abf03ef53243a8b9d51fbd33c29ea26a2fdd42e3a7ac564c97","size":4147456,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/b0a521f2bf2a4f800a7549274463dbd3cd742f155f7163df72752c88e0f925ea.bin","hash":"b0a521f2bf2a4f800a7549274463dbd3cd742f155f7163df72752c88e0f925ea","size":4212048,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/59fbc80b09b9c5ef611dfcb5b7ea9ee2f9dda7ff086525f6d78c5e272961989a.bin","hash":"59fbc80b09b9c5ef611dfcb5b7ea9ee2f9dda7ff086525f6d78c5e272961989a","size":4070384,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/c1aee15382889f82df96b19dd774e077186d629828a66a502172f1f7045f7aec.bin","hash":"c1aee15382889f82df96b19dd774e077186d629828a66a502172f1f7045f7aec","size":4687184,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/1661cb2381f391940774dbaacd0f705346f9454b0d6b11108c0c19c652bd9d6d.bin","hash":"1661cb2381f391940774dbaacd0f705346f9454b0d6b11108c0c19c652bd9d6d","size":4771840,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/7c0cd5db4043cf95ced5be78cc5c624e1cb9dbb831e56354aa058be7cc1eabec.bin","hash":"7c0cd5db4043cf95ced5be78cc5c624e1cb9dbb831e56354aa058be7cc1eabec","size":4476976,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/6eb4722fed78bf7f4398de5e19733fe24f638ae93e98a8064853344e770a8a1d.bin","hash":"6eb4722fed78bf7f4398de5e19733fe24f638ae93e98a8064853344e770a8a1d","size":4846592,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/6bb6a178e7520229c2ce556d805b482be38b57a3cfdcafac88c5cc39cf0ae1fe.bin","hash":"6bb6a178e7520229c2ce556d805b482be38b57a3cfdcafac88c5cc39cf0ae1fe","size":4032800,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/9a180acf883a5cece65683b731da348cc5f10d283147f386b9b55898d9ff5e9b.bin","hash":"9a180acf883a5cece65683b731da348cc5f10d283147f386b9b55898d9ff5e9b","size":4568624,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/83beb8b29f4e859d4ba89f4fb04217ebf97c086c95d8d7d7582dcdf67ee4686f.bin","hash":"83beb8b29f4e859d4ba89f4fb04217ebf97c086c95d8d7d7582dcdf67ee4686f","size":4210768,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/5f9e85f21bdb3a1cdbba4b35de21281365606b7d5a52fed6f461d63a3bdc027b.bin","hash":"5f9e85f21bdb3a1cdbba4b35de21281365606b7d5a52fed6f461d63a3bdc027b","size":2998128,"type":"application/octet-stream"}],"static":["/game/manifest.webmanifest","/game/icon-192.png","/game/apple-touch-icon.png","/game/favicon.png","/game/pinset-button.png","/game/pinset-font.ttf","/game/pinset-splash.png","/game/index.icon.png","/game/index.apple-touch-icon.png"]};
+(() => {
+	const contexts = new Set();
+	const gate = document.getElementById('sound-start');
+	let waiting = true, away = false, blurred = false, timer, retries = 0;
+	const blocked = ctx => ['suspended', 'interrupted'].includes(ctx.state);
+	const audio = window.pinsetAudio = {
+		get background() { return away || blurred || document.hidden; },
+		start(enter) {
+			if (![...contexts].some(blocked)) {
+				waiting = false;
+				enter();
+				return;
 			}
-			// Servis çalışanı kurulumu sorunu çözebilir
-			Promise.race([
-				serviceWorkerRegistrationPromise.then(function (registration) {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(function () { return engine.installServiceWorker(); }),
-				new Promise(function (resolve) {
-					setTimeout(function () { resolve(); }, 2000);
-				}),
-			]).then(function () {
-				window.location.reload();
-			}).catch(function (err) {
-				console.error('Error while registering service worker:', err);
-				displayFailureNotice(missing.join('\n'), MSG_UNSUPPORTED);
-			});
-		} else {
-			displayFailureNotice(missing.join('\n'), MSG_UNSUPPORTED);
+			document.getElementById('status-bar-wrap').style.display = 'none';
+			gate.hidden = false;
+			gate.focus({preventScroll:true});
+			gate.onclick = event => {
+				event.stopPropagation();
+				if (!waiting) return;
+				waiting = false;
+				wake();
+				enter();
+				document.getElementById('canvas').focus();
+			};
 		}
-	} else {
-		setStatusMode('progress');
-		setProgress(0);
-		const sizes = PINSET_CONFIG['fileSizes'] || {};
-		let knownTotal = 0;
-		Object.keys(sizes).forEach(function (k) { knownTotal += sizes[k]; });
-		engine.startGame({
-			'onProgress': function (current, total) {
-				const denom = total > 0 ? total : knownTotal;
-				if (current > 0 && denom > 0) {
-					// Son %2'lik dilim motorun başlatılması için ayrılır
-					setProgress(Math.min(98, (current / denom) * 98));
-				}
-			},
-		}).then(function () {
-			setProgress(100);
-			setStatusMode('hidden');
-		}, function (err) {
-			displayFailureNotice(err, MSG_FAILURE);
+	};
+	function retry() {
+		clearTimeout(timer);
+		if (waiting || audio.background || ![...contexts].some(blocked) || retries >= 4) return;
+		timer = setTimeout(reconcile, [90, 300, 800, 1600][retries++]);
+	}
+	function reconcile() {
+		for (const ctx of contexts) {
+			if (ctx.state === 'closed') contexts.delete(ctx);
+			else if (audio.background || waiting) {
+				if (ctx.state === 'running') ctx.suspend().catch(() => {});
+			} else if (blocked(ctx)) {
+				ctx.resume().catch(() => {});
+			}
+		}
+		retry();
+	}
+	for (const name of ['AudioContext', 'webkitAudioContext']) {
+		const Native = window[name];
+		if (!Native) continue;
+		window[name] = new Proxy(Native, {
+			construct(target, args) {
+				const ctx = Reflect.construct(target, args);
+				contexts.add(ctx);
+				ctx.addEventListener('statechange', () => {
+					if (ctx.state === 'closed') contexts.delete(ctx);
+					if (ctx.state === 'running') {
+						retries = 0;
+						if (waiting || audio.background) reconcile();
+					} else retry();
+				});
+				reconcile();
+				return ctx;
+			}
 		});
 	}
-}());
+	function sleep() {
+		if (!away) window.pinsetSave?.();
+		away = true;
+		reconcile();
+	}
+	function wake() {
+		if (document.hidden) return;
+		away = blurred = false;
+		retries = 0;
+		reconcile();
+	}
+	document.addEventListener('visibilitychange', () => document.hidden ? sleep() : wake());
+	window.addEventListener('pagehide', sleep);
+	window.addEventListener('pageshow', wake);
+	window.addEventListener('blur', () => { blurred = true; reconcile(); });
+	window.addEventListener('focus', wake);
+	document.addEventListener('freeze', sleep);
+	document.addEventListener('resume', wake);
+	for (const name of ['pointerdown','pointerup','touchend','keydown','click']) {
+		window.addEventListener(name, () => {
+			if (!waiting && (audio.background || [...contexts].some(blocked))) wake();
+		}, {capture:true, passive:true});
+	}
+})();
+
+(async () => {
+	const get = id => document.getElementById(id);
+	(function initDesktopPixelCursor() {
+		if (!window.matchMedia?.('(pointer: fine)').matches) return;
+		const canvas = get('canvas');
+		if (!canvas) return;
+		const rootStyle = getComputedStyle(document.documentElement);
+		const arrowCss = (rootStyle.getPropertyValue('--cursor-pinset-arrow') || '').trim() || 'auto';
+		const pointerCss = (rootStyle.getPropertyValue('--cursor-pinset-pointer') || '').trim() || 'pointer';
+		let normalizing = false;
+		const normalize = () => {
+			if (normalizing) return;
+			const raw = (canvas.style.cursor || '').trim();
+			let target = null;
+			if (!raw || raw === 'auto' || raw === 'default' || raw.includes('blob:')) {
+				target = arrowCss;
+			} else if (raw === 'pointer') {
+				target = pointerCss;
+			} else if (raw === 'none' && document.pointerLockElement !== canvas) {
+				target = arrowCss;
+			}
+			if (target && raw !== target) {
+				normalizing = true;
+				canvas.style.cursor = target;
+				normalizing = false;
+			}
+		};
+		normalize();
+		if (window.MutationObserver) {
+			new MutationObserver(normalize).observe(canvas, { attributes: true, attributeFilter: ['style'] });
+		}
+	})();
+	const status = get('status'), notice = get('status-notice'), download = get('download');
+	const downloadLabel = get('download-label'), downloadSize = get('download-size');
+	const ctaBlock = get('cta-block'), install = get('install'), installLabel = get('install-label');
+	const iosCard = get('ios'), iosTitle = get('ios-title'), iosToggle = get('ios-toggle');
+	const iosBody = get('ios-body'), iosLead = get('ios-lead'), iosSteps = get('ios-steps');
+	const iosCue = get('ios-share-cue'), fallback = get('previous');
+	const browserStrip = get('browser-strip'), stripOpen = get('strip-open'), stripCopy = get('strip-copy');
+	const info = get('download-info'), progress = get('status-bar-wrap');
+	const links = document.querySelector('.shell-links');
+	const files = [...release.engine, ...release.chunks];
+	const appCache = 'pinset-assets-v1';
+	const pathOf = u => new URL(u, location.origin).pathname;
+	const COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000;
+	const INAPP_DISMISS_KEY = 'pinset.inapp_dismissed_at.v1';
+	const PWA_DISMISS_KEY = 'pinset.pwa_dismissed_at.v1';
+	const ICONS = {
+		share: '<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="1" fill="currentColor"/><rect x="6" y="2" width="1" height="1" fill="currentColor"/><rect x="9" y="2" width="1" height="1" fill="currentColor"/><rect x="5" y="3" width="1" height="1" fill="currentColor"/><rect x="10" y="3" width="1" height="1" fill="currentColor"/><rect x="7" y="2" width="2" height="8" fill="currentColor"/><rect x="2" y="6" width="2" height="9" fill="currentColor"/><rect x="12" y="6" width="2" height="9" fill="currentColor"/><rect x="3" y="6" width="3" height="2" fill="currentColor"/><rect x="10" y="6" width="3" height="2" fill="currentColor"/><rect x="3" y="13" width="10" height="2" fill="currentColor"/></svg>',
+		addBox: '<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="1" width="12" height="2" fill="currentColor"/><rect x="2" y="13" width="12" height="2" fill="currentColor"/><rect x="1" y="2" width="2" height="12" fill="currentColor"/><rect x="13" y="2" width="2" height="12" fill="currentColor"/><rect x="7" y="4" width="2" height="8" fill="currentColor"/><rect x="4" y="7" width="8" height="2" fill="currentColor"/></svg>',
+		check: '<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="8" width="2" height="2" fill="currentColor"/><rect x="4" y="10" width="2" height="2" fill="currentColor"/><rect x="6" y="8" width="2" height="2" fill="currentColor"/><rect x="8" y="6" width="2" height="2" fill="currentColor"/><rect x="10" y="4" width="2" height="2" fill="currentColor"/><rect x="12" y="2" width="2" height="2" fill="currentColor"/></svg>',
+		dots: '<svg class="pix-icon" viewBox="0 0 15 15" aria-hidden="true" shape-rendering="crispEdges"><rect x="6" y="1" width="3" height="3" fill="currentColor"/><rect x="6" y="6" width="3" height="3" fill="currentColor"/><rect x="6" y="11" width="3" height="3" fill="currentColor"/></svg>',
+		moreH: '<svg class="pix-icon" viewBox="0 0 15 15" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="6" width="3" height="3" fill="currentColor"/><rect x="6" y="6" width="3" height="3" fill="currentColor"/><rect x="11" y="6" width="3" height="3" fill="currentColor"/></svg>',
+		install: '<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="8" fill="currentColor"/><rect x="4" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="8" width="4" height="2" fill="currentColor"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/><rect x="2" y="12" width="12" height="2" fill="currentColor"/><rect x="2" y="10" width="2" height="3" fill="currentColor"/><rect x="12" y="10" width="2" height="3" fill="currentColor"/></svg>',
+		external: '<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="4" width="2" height="10" fill="currentColor"/><rect x="2" y="12" width="10" height="2" fill="currentColor"/><rect x="10" y="8" width="2" height="5" fill="currentColor"/><rect x="2" y="4" width="5" height="2" fill="currentColor"/><rect x="9" y="1" width="6" height="2" fill="currentColor"/><rect x="13" y="1" width="2" height="6" fill="currentColor"/><rect x="11" y="3" width="2" height="2" fill="currentColor"/><rect x="9" y="5" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/></svg>',
+		copy: '<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="1" width="8" height="2" fill="currentColor"/><rect x="1" y="2" width="2" height="9" fill="currentColor"/><rect x="2" y="10" width="3" height="2" fill="currentColor"/><rect x="9" y="2" width="2" height="3" fill="currentColor"/><rect x="5" y="4" width="9" height="2" fill="currentColor"/><rect x="5" y="5" width="2" height="10" fill="currentColor"/><rect x="12" y="5" width="2" height="10" fill="currentColor"/><rect x="5" y="13" width="9" height="2" fill="currentColor"/></svg>'
+	};
+	const analytics = (name, data) => window.pinsetAnalytics?.track?.(name, data);
+	function inCooldown(key) {
+		try {
+			const ts = Number(localStorage.getItem(key) || 0);
+			return ts > 0 && (Date.now() - ts) < COOLDOWN_MS;
+		} catch { return false; }
+	}
+	function markDismissed(key) {
+		try { localStorage.setItem(key, String(Date.now())); } catch {}
+	}
+	let cache, old, installEvent, storageFailed = false, playing = false, installAcceptedTracked = false, downloadStartTracked = false;
+	status.style.visibility = 'visible';
+	const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+	const ua = navigator.userAgent;
+	const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+	const iosVersionMatch = ios ? (ua.match(/OS (\d+)_/i) || ua.match(/Version\/(\d+)\./i)) : null;
+	const iosMajor = iosVersionMatch ? parseInt(iosVersionMatch[1], 10) : 0;
+	const iosChrome = ios && /CriOS/i.test(ua);
+	const iosSafari = ios && !iosChrome && !/FxiOS|EdgiOS/i.test(ua);
+	const android = /Android/i.test(ua);
+	const instagram = /Instagram/i.test(ua);
+	const tiktok = /TikTok|musical_ly|trill|BytedanceWebview|aweme/i.test(ua);
+	const twitter = /Twitter/i.test(ua);
+	const telegram = /Telegram/i.test(ua);
+	const linkedin = /LinkedInApp/i.test(ua);
+	const otherApp = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|WhatsApp|Snapchat|Line\//i.test(ua) || twitter || telegram || linkedin;
+	const params = new URLSearchParams(location.search);
+	const tag = (params.get('utm_source') || params.get('from') || '').toLowerCase();
+	const slugClean = (raw) => String(raw || '').toLowerCase().trim().replace(/[^a-z0-9_-]/g, '').slice(0, 48);
+	const campaignSlug = slugClean(params.get('utm_campaign'));
+	const mediumSlug = slugClean(params.get('utm_medium'));
+	let ref = '';
+	try { ref = new URL(document.referrer).hostname; } catch {}
+	const fromInstagram = /(^|\.)instagram\.com$/i.test(ref) || ['instagram','ig'].includes(tag);
+	const fromTiktok = /(^|\.)tiktok\.com$/i.test(ref) || ['tiktok','tt'].includes(tag);
+	const fromSite = /(^|\.)pinsetmantar\.com$/i.test(ref) || tag === 'site';
+	const source = standalone ? 'home' : instagram ? 'instagram' : tiktok ? 'tiktok' :
+		otherApp ? 'other' : fromInstagram ? 'instagram' : fromTiktok ? 'tiktok' : fromSite ? 'site' : 'unknown';
+	const embedded = !standalone && (instagram || tiktok || otherApp ||
+		((fromInstagram || fromTiktok) && (/; wv\)/i.test(ua) || (ios && !/Safari|CriOS|FxiOS/i.test(ua)))));
+	const browserMode = standalone ? 'standalone' : embedded ? 'inapp' : (ios || android) ? 'mobile_web' : 'desktop_web';
+	window.pinsetAnalytics?.setAttribution?.({source, browser_mode: browserMode});
+
+	// Preserve campaign/UTM params while stripping unrelated query junk (e.g. ?tracking=...).
+	const keepKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'from'];
+	const preserved = new URLSearchParams();
+	for (const k of keepKeys) {
+		const v = params.get(k);
+		if (v) {
+			const clean = String(v).trim().replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 64);
+			if (clean) preserved.set(k, clean);
+		}
+	}
+	const shareSearch = preserved.toString() ? '?' + preserved.toString() : '';
+	const shareLink = location.origin + '/game/' + shareSearch;
+	const intentHref = (android && location.protocol === 'https:')
+		? 'intent://' + location.host + '/game/' + shareSearch + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(shareLink) + ';end'
+		: '';
+	const safariHref = (ios && location.protocol === 'https:')
+		? shareLink.replace(/^https:/, 'x-safari-https:')
+		: '';
+
+	function renderSteps(listEl, steps) {
+		listEl.replaceChildren(...steps.map((step, index) => {
+			const li = document.createElement('li');
+			li.className = 'step-item';
+			const iconWrap = document.createElement('span');
+			iconWrap.className = 'step-icon';
+			iconWrap.innerHTML = ICONS[step.icon];
+			const num = document.createElement('span');
+			num.className = 'step-num';
+			num.setAttribute('aria-hidden', 'true');
+			num.textContent = String(index + 1);
+			iconWrap.appendChild(num);
+			const text = document.createElement('span');
+			text.className = 'step-text';
+			for (const part of step.parts) {
+				if (typeof part === 'string') {
+					text.appendChild(document.createTextNode(part));
+				} else {
+					const b = document.createElement('b');
+					b.textContent = part.bold;
+					text.appendChild(b);
+				}
+			}
+			li.append(iconWrap, text);
+			return li;
+		}));
+	}
+
+	function setIosExpanded(expanded, fromUser) {
+		iosBody.hidden = !expanded;
+		iosToggle.setAttribute('aria-expanded', String(expanded));
+		iosToggle.textContent = expanded ? 'Gizle' : 'Göster';
+		if (fromUser) {
+			if (expanded) analytics('pwa_guide_open', {platform: ios ? 'ios' : 'android'});
+			else markDismissed(PWA_DISMISS_KEY);
+		}
+		updateIosCue();
+	}
+
+	function updateIosCue() {
+		const isOldSafari = iosSafari && iosMajor < 26;
+		const show = !standalone && !embedded && isOldSafari && !playing && !iosCard.hidden && !iosBody.hidden && window.innerHeight > 500;
+		iosCue.hidden = !show;
+		status.classList.toggle('has-ios-cue', show);
+	}
+
+	function setDownloadButton(label, sizeText) {
+		if (downloadLabel) downloadLabel.textContent = label;
+		else download.textContent = label;
+		if (downloadSize) {
+			downloadSize.textContent = sizeText || '';
+			downloadSize.hidden = !sizeText;
+		}
+		download.hidden = false;
+		ctaBlock.hidden = false;
+	}
+
+	function showInstallGuide() {
+		if (standalone || embedded || playing || (!ios && !android)) return;
+		iosTitle.textContent = 'Telefonuna Uygulama Gibi Ekle';
+		iosToggle.hidden = false;
+		iosLead.hidden = true;
+		if (ios) {
+			if (iosSafari && iosMajor >= 26) {
+				renderSteps(iosSteps, [
+					{icon: 'moreH', parts: ['Alt çubuktaki ', {bold: '⋯ menü'}, ' → ', {bold: 'Paylaş'}, ' seçeneğine dokun']},
+					{icon: 'addBox', parts: ['Aşağı kaydırıp ', {bold: 'Ana Ekrana Ekle'}, ' seçeneğine bas']},
+					{icon: 'check', parts: ['Sağ üstteki ', {bold: 'Ekle'}, ' düğmesine dokun — artık tam ekran açılır!']}
+				]);
+			} else {
+				const edge = iosChrome ? 'Sağ üstteki ' : 'Ekranın altındaki ';
+				renderSteps(iosSteps, [
+					{icon: 'share', parts: [edge, {bold: 'Paylaş'}, ' simgesine dokun']},
+					{icon: 'addBox', parts: ['Aşağı kaydırıp ', {bold: 'Ana Ekrana Ekle'}, ' seçeneğine bas']},
+					{icon: 'check', parts: ['Sağ üstteki ', {bold: 'Ekle'}, ' düğmesine dokun — artık tam ekran açılır!']}
+				]);
+			}
+		} else {
+			renderSteps(iosSteps, [
+				{icon: 'dots', parts: ['Sağ üstteki ', {bold: '⋮ menü'}, ' simgesine dokun']},
+				{icon: 'install', parts: [{bold: 'Uygulamayı yükle'}, ' veya Ana ekrana ekle seç']},
+				{icon: 'check', parts: [{bold: 'Yükle'}, ' düğmesine bas — simgen ana ekrana gelir!']}
+			]);
+		}
+		iosCard.hidden = false;
+		const startOpen = window.innerHeight > 500 && !inCooldown(PWA_DISMISS_KEY);
+		setIosExpanded(startOpen, false);
+		if (startOpen) analytics('pwa_guide_open', {platform: ios ? 'ios' : 'android'});
+	}
+
+	function showInstalledNote(message) {
+		iosTitle.textContent = 'Ana Ekrana Eklendi';
+		iosToggle.hidden = true;
+		iosSteps.replaceChildren();
+		iosLead.textContent = message;
+		iosLead.hidden = false;
+		iosBody.hidden = false;
+		iosCard.hidden = false;
+		updateIosCue();
+	}
+
+	iosToggle.onclick = () => setIosExpanded(iosBody.hidden, true);
+	window.addEventListener('resize', updateIosCue);
+
+	// Only count visible launches. Never send the referrer URL or the raw search string.
+	function countOpen() {
+		if (document.hidden) return;
+		document.removeEventListener('visibilitychange',countOpen);
+		analytics('game_shell_open', {release_id: release.id.slice(0, 12)});
+		if (!navigator.onLine || !('fetch' in window)) return;
+		const payload = {source};
+		if (campaignSlug) payload.campaign = campaignSlug;
+		if (mediumSlug) payload.medium = mediumSlug;
+		fetch('/.netlify/functions/pinset-open',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+			headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
+	}
+	document.addEventListener('visibilitychange',countOpen);
+	countOpen();
+	const attempt=window.crypto?.randomUUID?.(), mb=n=>(n/1000000).toLocaleString('tr-TR',{maximumFractionDigits:1})+' MB';
+	let mode='first', engineBytes=0, packBytes=0, needed=0;
+	function track(stage){
+		if(!attempt || !navigator.onLine)return;
+		fetch('/.netlify/functions/pinset-download',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+			headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({
+				session:attempt,release:release.id,mode,stage,engine:engineBytes,pack:packBytes
+			})}).catch(()=>{});
+	}
+
+	function showInappStrip(browser) {
+		if (!browserStrip) return;
+		const stripText = get('browser-strip-text');
+		if (stripText) stripText.textContent = 'Tam ekran için ' + browser + ' açabilirsin.';
+		if (intentHref && stripOpen) {
+			stripOpen.href = intentHref;
+			stripOpen.textContent = "Chrome'da aç";
+			stripOpen.hidden = false;
+			stripOpen.onclick = () => analytics('inapp_open_external_click', {target: 'chrome', surface: 'strip'});
+		} else if (safariHref && stripOpen) {
+			stripOpen.href = safariHref;
+			stripOpen.textContent = "Safari'de aç";
+			stripOpen.hidden = false;
+			stripOpen.onclick = () => analytics('inapp_open_external_click', {target: 'safari', surface: 'strip'});
+		}
+		if (stripCopy) {
+			stripCopy.onclick = async () => {
+				analytics('inapp_copy_link', {surface: 'strip'});
+				try {
+					await navigator.clipboard.writeText(shareLink);
+					stripCopy.classList.add('is-copied');
+					stripCopy.textContent = 'Kopyalandı!';
+				} catch {
+					stripCopy.textContent = 'Kopyalanamadı';
+				}
+			};
+		}
+		browserStrip.hidden = false;
+	}
+
+	if (embedded) {
+		const appName = instagram ? 'instagram' : tiktok ? 'tiktok' : twitter ? 'twitter' : telegram ? 'telegram' : linkedin ? 'linkedin' : 'other';
+		const browser = ios ? 'Safari’de' : android ? 'Chrome’da' : 'Tarayıcıda';
+		analytics('inapp_browser_detected', {inapp: appName});
+		if (inCooldown(INAPP_DISMISS_KEY)) {
+			showInappStrip(browser);
+		} else {
+			status.classList.add('is-embedded');
+			const guide = get('browser-guide');
+			guide.hidden = false;
+			const kicker = get('browser-kicker');
+			if (kicker) {
+				kicker.textContent = instagram ? 'INSTAGRAM İÇİ TARAYICI' : tiktok ? 'TIKTOK İÇİ TARAYICI' :
+					twitter ? 'X İÇİ TARAYICI' : telegram ? 'TELEGRAM İÇİ TARAYICI' : linkedin ? 'LINKEDIN İÇİ TARAYICI' : 'UYGULAMA İÇİ TARAYICI';
+			}
+			get('browser-title').textContent = 'Oyunu ' + browser + ' aç';
+			get('browser-tip').textContent = 'Uygulama olarak yükleyip tam ekran oynamak için iki kısa adım:';
+			renderSteps(get('browser-steps'), [
+				{icon: 'dots', parts: ['Sağ üstteki ', {bold: 'menü'}, ' simgesine dokun']},
+				{icon: 'external', parts: [{bold: 'Tarayıcıda aç'}, ' seçeneğine bas']}
+			]);
+			if (intentHref) {
+				const open = get('chrome-open');
+				open.href = intentHref;
+				open.hidden = false;
+				open.onclick = () => analytics('inapp_open_external_click', {target: 'chrome', surface: 'card'});
+			}
+			if (safariHref) {
+				const safariOpen = get('safari-open');
+				if (safariOpen) {
+					safariOpen.href = safariHref;
+					safariOpen.hidden = false;
+					safariOpen.onclick = () => analytics('inapp_open_external_click', {target: 'safari', surface: 'card'});
+				}
+			}
+			get('copy-link').onclick = async () => {
+				const copyBtn = get('copy-link');
+				const copyText = get('copy-label');
+				const copyIcon = get('copy-icon');
+				analytics('inapp_copy_link', {surface: 'card'});
+				try {
+					await navigator.clipboard.writeText(shareLink);
+					copyBtn.classList.add('is-copied');
+					if (copyText) copyText.textContent = 'Kopyalandı!';
+					else copyBtn.textContent = 'Kopyalandı!';
+					if (copyIcon) copyIcon.outerHTML = ICONS.check.replace('class="pix-icon"', 'class="pix-icon" id="copy-icon"');
+					get('browser-tip').textContent = 'Bağlantıyı ' + browser + ' adres çubuğuna yapıştır.';
+				} catch {
+					const value = get('link-value');
+					value.hidden = false;
+					value.value = shareLink;
+					value.focus();
+					value.select();
+					get('browser-tip').textContent = 'Bağlantıya basılı tutup kopyala.';
+				}
+			};
+			await new Promise(resolve => {
+				get('stay').onclick = () => {
+					markDismissed(INAPP_DISMISS_KEY);
+					analytics('inapp_continue_here', {inapp: appName});
+					resolve();
+				};
+			});
+			guide.hidden = true;
+			status.classList.remove('is-embedded');
+			showInappStrip(browser);
+		}
+	}
+	if (!standalone && !embedded && (ios || android)) {
+		showInstallGuide();
+	}
+	window.addEventListener('beforeinstallprompt', event => {
+		event.preventDefault();
+		installEvent = event;
+		const canShow = !standalone && !embedded && !playing;
+		install.hidden = !canShow;
+		install.classList.toggle('is-desktop-pill', !ios && !android);
+		if (installLabel) {
+			installLabel.textContent = ios || android ? 'Ana Ekrana Ekle (Uygulama)' : 'Masaüstüne Yükle (Uygulama)';
+		}
+		if (!install.hidden) {
+			iosCard.hidden = true;
+			updateIosCue();
+			analytics('pwa_install_prompt_shown', {platform: ios ? 'ios' : android ? 'android' : 'desktop'});
+		}
+	});
+	window.addEventListener('appinstalled', () => {
+		installEvent = null;
+		install.hidden = true;
+		if (!installAcceptedTracked) {
+			installAcceptedTracked = true;
+			analytics('pwa_install_accepted', {via: 'appinstalled'});
+		}
+		if (!playing) showInstalledNote('Ana ekranındaki PİNSET simgesinden tam ekran açabilirsin.');
+	});
+	install.onclick = async () => {
+		if (!installEvent) return;
+		install.hidden = true;
+		try {
+			await installEvent.prompt();
+			const choice = await installEvent.userChoice;
+			installEvent = null;
+			if (choice?.outcome === 'accepted') {
+				if (!installAcceptedTracked) {
+					installAcceptedTracked = true;
+					analytics('pwa_install_accepted', {via: 'prompt'});
+				}
+				showInstalledNote('Ana ekranındaki PİNSET simgesinden tam ekran açabilirsin.');
+			} else if (ios || android) {
+				showInstallGuide();
+			}
+		} catch {
+			if (ios || android) showInstallGuide();
+		}
+	};
+	function report(text) {
+		notice.textContent = text;
+		notice.style.display = 'block';
+	}
+	function percent(value) {
+		const n = Math.min(100, Math.round(value));
+		get('status-bar-fill').style.width = n + '%';
+		get('status-label').textContent = (needed ? mb(engineBytes+packBytes)+' / '+mb(needed)+' · ' : '') + 'Hazırlanıyor… %' + n;
+	}
+	async function store(url, res) {
+		if (!cache || storageFailed) return;
+		try { await cache.put(url, res); }
+		catch { storageFailed = true; }
+	}
+	async function offlineSetup() {
+		if (!('serviceWorker' in navigator) || !window.caches) return;
+		try {
+			cache = await caches.open(appCache);
+			old = await cache.match('/game/pinset-offline');
+			if (!navigator.serviceWorker.controller?.scriptURL.endsWith('/game/sw.js') || navigator.onLine) {
+				await Promise.race([
+					navigator.serviceWorker.register('/game/sw.js', {updateViaCache:'none'}).then(() => navigator.serviceWorker.ready),
+					new Promise(resolve => setTimeout(resolve, 3500))
+				]);
+			}
+		} catch { /* An existing controller can still serve an offline launch. */ }
+		if (!navigator.serviceWorker.controller?.scriptURL.endsWith('/game/sw.js')) {
+			await new Promise(resolve => {
+				navigator.serviceWorker.addEventListener('controllerchange', resolve, {once:true});
+				setTimeout(resolve, 1500);
+			});
+			storageFailed = !navigator.serviceWorker.controller?.scriptURL.endsWith('/game/sw.js');
+		}
+	}
+	async function asset(file) {
+		const saved = await cache?.match(file.url);
+		const isCrossOrigin = new URL(file.url, location.origin).origin !== location.origin;
+		const res = saved || await fetch(file.url, isCrossOrigin ? {mode: 'cors'} : undefined);
+		if (!res.ok) throw Error(file.url + ' ' + res.status);
+		const bytes = await res.arrayBuffer();
+		if (bytes.byteLength !== file.size || (window.crypto?.subtle &&
+			Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
+				v => v.toString(16).padStart(2,'0')).join('') !== file.hash)) {
+			await cache?.delete(file.url);
+			throw Error('Dosya doğrulanamadı ' + file.url);
+		}
+		if(!saved){
+			if(file.url.endsWith('.bin'))packBytes+=bytes.byteLength;else engineBytes+=bytes.byteLength;
+		}
+		if (!saved) await store(file.url, new Response(bytes, {headers:{'Content-Type':file.type}}));
+		return bytes;
+	}
+	async function commit() {
+		if (!cache || storageFailed || !navigator.serviceWorker.controller) return;
+		if (old?.headers.get('X-Release') === release.id) return;
+		try {
+			const html = await fetch('/game/', {cache:'no-cache'});
+			const sourceHtml = await html.text();
+			if (!html.ok || !sourceHtml.includes('"id":"' + release.id + '"')) return;
+			for (const url of release.static) {
+				const res = await fetch(url);
+				if (!res.ok) return;
+				await store(url, res);
+			}
+			if (storageFailed) return;
+			await store('/game/pinset-offline', new Response(sourceHtml, {headers:{
+				'Content-Type':'text/html; charset=utf-8', 'X-Release':release.id
+			}}));
+			if (storageFailed) return;
+			const keep = new Set(files.map(f => pathOf(f.url)));
+			for (const key of await cache.keys()) {
+				const path = pathOf(key.url);
+				if (/^\/game\/[a-f0-9]{24,64}(\/|\.bin)/.test(path) && !keep.has(path)) await cache.delete(key);
+			}
+		} catch { /* Keep the last complete offline release while disconnected. */ }
+	}
+	async function play() {
+		playing = true;
+		download.hidden = info.hidden = fallback.hidden = ctaBlock.hidden = true;
+		install.hidden = true;
+		iosCard.hidden = true;
+		if (browserStrip) browserStrip.hidden = true;
+		if (links) links.hidden = true;
+		updateIosCue();
+		track(1);
+		if (!downloadStartTracked) {
+			downloadStartTracked = true;
+			analytics('game_download_start', {mode, needed_mb: Math.round(needed / 100000) / 10});
+		}
+		const interrupted=()=>track(1);
+		window.addEventListener('pagehide',interrupted,{once:true});
+		notice.style.display = 'none';
+		progress.style.display = 'flex';
+		percent(0);
+		if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
+		const total = files.reduce((sum,f) => sum+f.size,0);
+		let count = 0;
+		for (const f of release.engine) {
+			if (cache && !storageFailed) await asset(f);
+			count += f.size;
+			percent(count / total * 94);
+		}
+		await new Promise((resolve,reject) => {
+			const script = document.createElement('script');
+			script.src = release.base + '.js';
+			if (/^https?:\/\//i.test(release.base)) script.crossOrigin = 'anonymous';
+			script.onload = resolve;
+			script.onerror = () => reject(Error('Motor yüklenemedi'));
+			document.head.appendChild(script);
+		});
+		if (Engine.getMissingFeatures({threads:false}).length) throw Error('Tarayıcı uyumsuz');
+		const engine = new Engine({...PINSET_CONFIG, executable:release.base});
+		const pack = new Uint8Array(PINSET_CONFIG.fileSizes['index.pck']);
+		let offset = 0;
+		for (const f of release.chunks) {
+			const data = new Uint8Array(await asset(f));
+			pack.set(data, offset);
+			offset += data.length;
+			count += data.length;
+			percent(count / total * 94);
+		}
+		if (pack.length !== offset) throw Error('Paket eksik');
+		await engine.init(release.base);
+		percent(98);
+		await engine.preloadFile(pack, 'index.pck');
+		if(!cache||storageFailed)engineBytes=release.engine.reduce((sum,f)=>sum+f.size,0);
+		window.removeEventListener('pagehide',interrupted);
+		track(2);
+		analytics('game_download_complete', {mode, engine_mb: Math.round(engineBytes / 100000) / 10, pack_mb: Math.round(packBytes / 100000) / 10});
+		await engine.start({args:['--main-pack','index.pck', ...PINSET_CONFIG.args]});
+		await commit();
+		percent(100);
+		if (!cache || storageFailed) report('Bu cihazda çevrimdışı saklama kullanılamıyor.');
+		window.pinsetAudio.start(() => {
+			track(3);
+			analytics('game_launch_ready', {mode});
+			status.classList.add('fade-out');
+			setTimeout(() => status.remove(), 700);
+		});
+	}
+	try {
+		await offlineSetup();
+		const keys = new Set((await cache?.keys() || []).map(r => pathOf(r.url)));
+		needed = files.filter(f => !keys.has(pathOf(f.url))).reduce((sum,f) => sum+f.size,0);
+		mode=!needed?'cached':old?'update':files.some(f=>keys.has(pathOf(f.url)))?'resume':'first';
+		if(!needed && location.hostname==='pinset.netlify.app' && !old && !params.has('offline')){
+			setDownloadButton('Burada oynamaya devam et', '');
+			await new Promise(resolve=>{download.onclick=resolve});
+		}
+		if (needed) {
+			info.textContent = cache && !storageFailed ? 'İndirdikten sonra internetsiz de çalışır.' : 'Bu cihazda oynamak için internet gerekiyor.';
+			setDownloadButton(old ? 'Güncelle ve oyna' : 'Oyunu indir ve oyna', mb(needed));
+			fallback.hidden = !old || old.headers.get('X-Release') === release.id;
+			info.hidden = false;
+			await new Promise(resolve => { download.onclick = resolve; });
+		}
+		await play();
+	} catch (err) {
+		playing = false;
+		if(engineBytes||packBytes)track(1);
+		analytics('game_launch_error', {mode, error_kind: String(err?.name || 'Error').slice(0, 32)});
+		if (links) links.hidden = false;
+		console.warn(err);
+		progress.style.display = 'none';
+		report('Oyun açılamadı. Bağlantını ve boş alanı kontrol et.');
+		setDownloadButton('Tekrar dene', '');
+		download.onclick = () => location.reload();
+		fallback.hidden = !old || old.headers.get('X-Release') === release.id;
+	}
+})();
+
 		</script>
 	</body>
 </html>
-

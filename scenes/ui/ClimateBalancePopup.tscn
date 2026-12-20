@@ -3,11 +3,11 @@
 [ext_resource type="Script" path="res://scripts/ui/ClimateBalancePopup.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/icon_close_x.png" id="2_close"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/icon_comfort_cozy.png" id="3_cozy"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_comfort_dry.png" id="4_hum"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/icon_act_spray.png" id="4_hum"]
 
 [node name="ClimateBalancePopup" type="PanelContainer"]
 visible = false
-custom_minimum_size = Vector2(360, 380)
+custom_minimum_size = Vector2(280, 320)
 offset_right = 540.0
 offset_bottom = 440.0
 script = ExtResource("1_script")
@@ -34,23 +34,26 @@ size_flags_horizontal = 3
 theme_type_variation = &"WoodTitleLabel"
 text = "Oda İklim Dengesi"
 clip_text = true
+text_overrun_behavior = 3
 
 [node name="CloseBtn" type="Button" parent="VBox/Header"]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(92, 48)
 layout_mode = 2
+tooltip_text = "Kapat (Esc)"
 theme_type_variation = &"WoodButton"
+text = "Kapat"
 icon = ExtResource("2_close")
-icon_alignment = 1
 
 [node name="Scroll" type="ScrollContainer" parent="VBox"]
 layout_mode = 2
 scroll_deadzone = 12
 size_flags_vertical = 3
 
-[node name="Body" type="VBoxContainer" parent="VBox/Scroll"]
+[node name="Body" type="GridContainer" parent="VBox/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 8
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
 
 [node name="StatusCard" type="PanelContainer" parent="VBox/Scroll/Body"]
 layout_mode = 2

@@ -22,10 +22,21 @@ func run() -> void:
 	if g.racks[0].stage!="ready_to_fruit" or g.racks[1].mushroom_id!="":
 		quit(1)
 		return
+	# The harvest worker fills one slot at a time with the selected crop.
+	g.supplies.add("oyster",3,2)
+	g.prepared_bags+=3
+	var balance=g.cash
+	for slot in [1,2,3]:
+		g._step_worker_automation(1.5)
+		if g.racks[slot].mushroom_id!="oyster" or (slot<3 and g.racks[slot+1].mushroom_id!="") or g.cash!=balance:
+			quit(1)
+			return
+		g._clear_rack(slot)
 	g.set_rack_cycle(true)
+	g.hired_workers.harvest_worker.auto=false
 	g.save_game()
 	g.load_game()
-	if g.cycle_count()!=3 or g.can_auto_sow("oyster") or g.auto_buy_bags:
+	if not g.hired_workers.harvest_worker.auto or g.cycle_count()!=3 or g.can_auto_sow("oyster") or g.auto_buy_bags:
 		quit(1)
 		return
 	g.toggle_bag_supply()
@@ -40,7 +51,7 @@ func run() -> void:
 		quit(1)
 		return
 	g.set_rack_cycle(false)
-	if g.cycle_count()!=0:
+	if g.cycle_count()!=1 or not g.rack_step_active("harvest"):
 		quit(1)
 		return
 	g.facility_level=3

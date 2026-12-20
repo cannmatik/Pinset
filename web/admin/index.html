@@ -1,47 +1,769 @@
 <!doctype html>
-<html lang="tr"><head>
+<html lang="tr">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>PİNSET • Atölye panosu</title>
-<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="panel.css">
+<title>PİNSET • Yönetim ve Sosyal Medya Panosu</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="studio-app.css">
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script defer src="panel.js"></script></head>
-<body><main>
-<header><img src="/icon-192.png" alt="" width="64" height="64"><h1>PİNSET<br>Oyuncu panosu</h1>
-<button id="exit" hidden>Çıkış</button></header>
-<p id="notice" role="status">Yönetici hesabınla giriş yap.</p>
-<button id="login" disabled>Google ile giriş yap</button>
-<div id="panel" hidden>
-<div class="totals">
-<section>Son 2 dakika<strong id="active"></strong>aktif hesap</section>
-<section>Bugün<strong id="today"></strong>tekil hesap</section>
-<section>Geri dönen<strong id="repeat"></strong>bugün</section>
-<section>Son 7 gün<strong id="week"></strong>tekil hesap</section>
+<script defer src="downloads.js"></script>
+<script defer src="editor.js"></script>
+<script defer src="panel.js"></script>
+<script defer src="studio-app.js"></script>
+</head>
+<body>
+<header class="appbar" role="banner">
+  <div class="appbar-inner">
+    <button type="button" id="nav-toggle" class="icon-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav-drawer" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="brand">
+      <img src="/icon-192.png" alt="Pinset" width="40" height="40">
+      <div class="brand-text">
+        <div class="brand-row">
+          <h1>PİNSET</h1>
+          <span id="active-page-badge" class="pill gold" hidden>Genel &amp; Huni</span>
+        </div>
+        <p id="notice" class="status-line" role="status">Yönetici veya editör hesabınla giriş yap.</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="theme-toggle" type="button" class="icon-btn" aria-label="Açık temaya geç" title="Tema değiştir" data-mode="dark">
+        <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="refresh" type="button" class="btn secondary sm" hidden>Yenile</button>
+      <button id="exit" type="button" class="btn ghost sm" hidden>Çıkış</button>
+    </div>
+  </div>
+</header>
+
+<div id="nav-backdrop" class="drawer-backdrop" hidden></div>
+<aside id="nav-drawer" class="mui-drawer" aria-label="Yönetim menüsü" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-brand">
+      <img src="/icon-192.png" alt="" width="34" height="34">
+      <div>
+        <strong>PİNSET</strong>
+        <span>Atölye &amp; Sosyal Pano</span>
+      </div>
+    </div>
+    <button type="button" id="nav-close" class="icon-btn" aria-label="Menüyü kapat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div id="tabs" class="drawer-list" role="tablist" aria-orientation="vertical" aria-label="Pano bölümleri">
+    <div class="drawer-subheader" data-group-header="analytics" hidden>Analitik</div>
+    <button type="button" role="tab" id="tab-overview" class="drawer-item" data-view="overview" data-group="analytics" aria-selected="true" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span>Genel &amp; Huni</span>
+    </button>
+    <button type="button" role="tab" id="tab-marketing" class="drawer-item" data-view="marketing" data-group="analytics" aria-selected="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8M15 7h5v5"/></svg>
+      <span>Pazarlama &amp; Analitik</span>
+    </button>
+    <button type="button" role="tab" id="tab-progress" class="drawer-item" data-view="progress" data-group="analytics" aria-selected="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>
+      <span>İlerleme</span>
+    </button>
+    <button type="button" role="tab" id="tab-saves" class="drawer-item" data-view="saves" data-group="analytics" aria-selected="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 8.5a3.5 3.5 0 0 1 .5 6.96M12 12v7m-3-3l3 3 3-3"/></svg>
+      <span>Firebase</span>
+    </button>
+    <button type="button" role="tab" id="tab-downloads" class="drawer-item" data-view="downloads" data-group="analytics" aria-selected="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4-4l4 4 4-4M4 19h16"/></svg>
+      <span>İndirmeler</span>
+    </button>
+    <button type="button" role="tab" id="tab-live" class="drawer-item" data-view="live" data-group="analytics" aria-selected="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></svg>
+      <span>Canlı</span>
+    </button>
+
+    <div class="drawer-divider" data-group-header="social" hidden></div>
+    <div class="drawer-subheader" data-group-header="social" hidden>Pazarlama &amp; Sosyal</div>
+    <button type="button" role="tab" id="tab-social" class="drawer-item" data-view="social" data-group="social" aria-selected="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.3 10.8l7.4-4.6M8.3 13.2l7.4 4.6"/></svg>
+      <span>Sosyal Medya</span>
+    </button>
+
+    <div class="drawer-divider" data-group-header="manage" hidden></div>
+    <div class="drawer-subheader" data-group-header="manage" hidden>Site &amp; Yönetim</div>
+    <button type="button" role="tab" id="tab-studio" class="drawer-item" data-view="studio" data-group="studio" aria-selected="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h4"/></svg>
+      <span>Site &amp; Günlük</span>
+    </button>
+    <button type="button" role="tab" id="tab-access" class="drawer-item" data-view="access" data-group="owner" aria-selected="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.7-3.8"/></svg>
+      <span>Yöneticiler</span>
+    </button>
+  </div>
+</aside>
+
+<div class="shell">
+  <section id="login-screen" class="login-card">
+    <div class="eyebrow">Beşiktaş · Pinset Mantar</div>
+    <h2>Yönetim erişimi</h2>
+    <p>Oyun istatistikleri, huni raporu, kuruluş günlüğü ve sosyal medya içerik takvimini yönetmek için yetkili Google hesabınla oturum aç.</p>
+    <button id="login" class="btn primary" disabled>Google ile giriş yap</button>
+    <small>Erişim yalnızca pano sahibi tarafından tanımlanan doğrulanmış Google hesaplarına açıktır.</small>
+  </section>
+
+  <div id="workspace" hidden>
+
+    <div id="panel" hidden>
+      <div class="kpi-grid">
+        <article class="kpi kpi-live"><span>Son 2 dakika</span><strong id="active">0</strong><small>aktif hesap</small></article>
+        <article class="kpi"><span>Bugün</span><strong id="today">0</strong><small>tekil hesap</small></article>
+        <article class="kpi"><span>Geri dönen</span><strong id="repeat">0</strong><small>bugün</small></article>
+        <article class="kpi"><span>Son 7 gün</span><strong id="week">0</strong><small>tekil hesap</small></article>
+      </div>
+      <div class="summary-bar"><span id="activity"></span></div>
+    </div>
+
+    <section id="overview" class="view" role="tabpanel" aria-labelledby="tab-overview" hidden>
+      <div class="card card-full">
+        <div class="card-head">
+          <div><div class="eyebrow">Günlük Dönüşüm Hunisi</div><h2>Açılıştan ikinci tesise</h2></div>
+          <span id="funnel-note" class="pill">İstanbul saati</span>
+        </div>
+        <div id="funnel" class="funnel-grid"></div>
+        <small>Açılış ve aktif hesaplar bugünkü toplamları gösterir; adım yüzdeleri ilerleme bildiren hesaplara göre hesaplanır.</small>
+      </div>
+      <div class="grid-two">
+        <section class="card">
+          <div class="card-head">
+            <div><div class="eyebrow">Trend</div><h2>Son 7 gün</h2></div>
+            <button id="export" class="btn secondary sm">CSV indir</button>
+          </div>
+          <div class="legend"><span><i></i>Tekil hesap</span><span><i class="alt"></i>Sayfa açılışı</span></div>
+          <div id="trend"></div>
+          <p id="retention" class="muted"></p>
+          <small>Geri dönenler bugün ve önceki altı günde en az birer kez oynadı. Günler İstanbul saatine göre ayrılır.</small>
+        </section>
+        <section class="card">
+          <div class="eyebrow">Kanal Dağılımı</div>
+          <h2>Bugünkü açılışlar</h2>
+          <p id="share" class="highlight-text"></p>
+          <div id="sources" class="rows"></div>
+          <small>Yeniden açılışlar sayılır. Oyuna girmeyenler de dahildir.</small>
+        </section>
+      </div>
+    </section>
+
+    <section id="marketing" class="view" role="tabpanel" aria-labelledby="tab-marketing" hidden>
+      <div class="card card-full">
+        <div class="card-head">
+          <div><div class="eyebrow">Tam Düşüş Hunisi</div><h2>Açılış → İndirme → Oyun → İlk Hasat → İlk Satış → 2. Tesis</h2></div>
+          <span class="pill">Bugün · İstanbul</span>
+        </div>
+        <div id="marketing-funnel" class="funnel-grid marketing-funnel"></div>
+        <small>İndirme sayıları çevrimiçi oturumlardan (<code>pinset_downloads</code>), adım sayıları ilerleme bildiren hesaplardan gelir.</small>
+      </div>
+      <div class="grid-two">
+        <section class="card">
+          <div class="eyebrow">UTM Atıf</div>
+          <h2>Son 7 gün kampanya kırılımı</h2>
+          <p class="muted">Reels, TikTok, Shorts veya web sitesi bağlantılarından gelen <code>utm_campaign</code> / <code>utm_medium</code> açılışları.</p>
+          <div id="campaigns" class="rows"></div>
+        </section>
+        <section class="card">
+          <div class="eyebrow">Ölçüm Bağlantıları</div>
+          <h2>GA4 / Firebase &amp; Reklam Pikselleri</h2>
+          <p class="muted">Ana web/oyun analitik akışı: <code id="ga4-badge">G-0SJPHFD1Z8</code> · Atıf anahtarı: <code>pinset.attribution.v1</code>.</p>
+          <p class="muted">Takip edilen etkinlikler: <code>site_play_cta_click</code>, <code>site_social_click</code>, <code>game_shell_open</code>, <code>game_download_complete</code>, <code>first_harvest</code>, <code>first_sale</code>, <code>facility_upgrade</code>.</p>
+          <div id="marketing-settings-wrap" class="subpanel" hidden>
+            <h3>Opsiyonel piksel kimlikleri (Sahip)</h3>
+            <p class="muted">HTML’e gizli anahtar gömülmez. Meta / TikTok reklam hesapları açıldığında yalnızca kamuya açık kimlik numaralarını buraya kaydedin.</p>
+            <form id="marketing-form">
+              <label>GA4 Measurement ID<input name="ga4_measurement_id" maxlength="32" placeholder="G-0SJPHFD1Z8"></label>
+              <label>Meta Pixel ID (isteğe bağlı, sadece rakam)<input name="meta_pixel_id" maxlength="32" placeholder="123456789012345"></label>
+              <label>TikTok Pixel ID (isteğe bağlı)<input name="tiktok_pixel_id" maxlength="32" placeholder="C1234567890ABCDEF"></label>
+              <button type="submit" class="btn primary sm">Ayarları kaydet</button>
+            </form>
+            <p id="marketing-result" class="toast-line" role="status"></p>
+          </div>
+          <small id="marketing-readonly-note" class="muted">Piksel kimliklerini yalnızca pano sahibi düzenleyebilir.</small>
+        </section>
+      </div>
+    </section>
+
+    <section id="social" class="view" role="tabpanel" aria-labelledby="tab-social" hidden>
+      <div id="social-mui-root"></div>
+      <div id="social-legacy-compat" hidden aria-hidden="true">
+      <header class="studio-topbar">
+        <div class="studio-topbar-main">
+          <div>
+            <div class="eyebrow">Sosyal Stüdyo</div>
+            <h2>İçerik &amp; Yayın</h2>
+          </div>
+          <div class="studio-topbar-actions">
+            <button id="social-new" type="button" class="btn primary sm">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Yeni Gönderi</span>
+            </button>
+            <button id="social-tools-trigger" type="button" class="icon-btn" popovertarget="social-tools-menu" aria-label="Diğer stüdyo araçları" aria-haspopup="menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="social-kpis" class="kpi-strip" aria-label="Özet sayılar"></div>
+      </header>
+
+      <div id="social-tools-menu" class="mui-menu" popover="auto" role="menu" aria-label="Stüdyo araçları">
+        <button id="social-seed" type="button" role="menuitem" class="mui-menu-item">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Başlangıç Paketi (6 şablon)</span>
+        </button>
+        <button id="social-import-toggle" type="button" role="menuitem" class="mui-menu-item">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>JSON İçe Aktar</span>
+        </button>
+        <div class="mui-menu-divider" role="separator"></div>
+        <button id="social-goto-channels" type="button" role="menuitem" class="mui-menu-item">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg>
+          <span>Kanalları Yönet</span>
+        </button>
+      </div>
+
+      <div class="subtabs" role="tablist" aria-label="Sosyal Stüdyo bölümleri">
+        <button type="button" role="tab" id="subtab-posts" class="subtab-btn" data-subtab="posts" aria-selected="true" tabindex="0">Gönderiler &amp; Takvim</button>
+        <button type="button" role="tab" id="subtab-channels" class="subtab-btn" data-subtab="channels" aria-selected="false" tabindex="-1">Kanallar &amp; Bağlantılar</button>
+        <button type="button" role="tab" id="subtab-tools" class="subtab-btn" data-subtab="tools" aria-selected="false" tabindex="-1">UTM &amp; Araçlar</button>
+      </div>
+
+      <div id="subpanel-posts" role="tabpanel" aria-labelledby="subtab-posts" class="subtab-panel">
+        <div class="subtab-body">
+          <div class="studio-toolbar">
+            <div id="social-status-chips" class="chip-strip" role="group" aria-label="Durum filtresi">
+              <button type="button" class="filter-chip" data-status="" aria-pressed="true">Tümü</button>
+              <button type="button" class="filter-chip" data-status="taslak" aria-pressed="false">Taslak</button>
+              <button type="button" class="filter-chip" data-status="cekilecek" aria-pressed="false">Çekilecek</button>
+              <button type="button" class="filter-chip" data-status="hazir" aria-pressed="false">Hazır</button>
+              <button type="button" class="filter-chip" data-status="planlandi" aria-pressed="false">Planlandı</button>
+              <button type="button" class="filter-chip" data-status="yayimlandi" aria-pressed="false">Yayımlandı</button>
+            </div>
+            <select id="social-filter-status" class="sr-only" tabindex="-1" aria-hidden="true">
+              <option value="">Tüm durumlar</option>
+              <option value="taslak">Taslak</option>
+              <option value="cekilecek">Çekilecek</option>
+              <option value="hazir">Hazır</option>
+              <option value="planlandi">Planlandı</option>
+              <option value="yayimlandi">Yayımlandı</option>
+            </select>
+            <div class="toolbar-controls">
+              <select id="social-filter-platform" aria-label="Platforma göre filtrele">
+                <option value="">Tüm platformlar</option>
+                <option value="instagram_reels">Instagram Reels</option>
+                <option value="tiktok">TikTok</option>
+                <option value="youtube_shorts">YouTube Shorts</option>
+                <option value="instagram_carousel">Instagram Karusel</option>
+                <option value="instagram_story">Instagram Hikâye</option>
+                <option value="x_post">X</option>
+              </select>
+              <input id="social-filter-search" type="search" placeholder="Başlık, kanca veya kategori ara…">
+              <div class="view-toggle" role="group" aria-label="Görünüm seçimi">
+                <button type="button" id="social-view-grid" class="view-toggle-btn" data-view="grid" aria-pressed="true" aria-label="Kart görünümü" title="Kartlar">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                  <span>Kartlar</span>
+                </button>
+                <button type="button" id="social-view-list" class="view-toggle-btn" data-view="list" aria-pressed="false" aria-label="Liste görünümü" title="Liste">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                  <span>Liste</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="social-posts" class="post-grid"></div>
+        </div>
+      </div>
+
+      <div id="subpanel-channels" role="tabpanel" aria-labelledby="subtab-channels" class="subtab-panel" hidden="until-found">
+        <div class="subtab-body">
+          <section class="card" id="social-wizard">
+            <div class="card-head">
+              <div>
+                <div class="eyebrow">Yayın Motoru &amp; Hesap Bağlantıları</div>
+                <h2>Instagram, TikTok &amp; YouTube Nasıl Bağlanır?</h2>
+              </div>
+              <span class="pill gold">2 Motor · Güvenli</span>
+            </div>
+            <p class="muted">Aynı gönderiyi tek seferde Instagram, TikTok ve YouTube Shorts’a göndermek için Postiz Köprüsünü veya doğrudan OAuth bağlantısını kullanın. Şifre ve anahtarlar tarayıcıda tutulmaz, sunucuda şifreli saklanır.</p>
+
+            <div id="social-oauth-banner" class="status-banner" role="status" aria-live="polite" hidden>
+              <span id="social-oauth-banner-text"></span>
+              <button id="social-oauth-banner-close" type="button" class="btn ghost sm" aria-label="Durum mesajını kapat">Kapat</button>
+            </div>
+
+            <div class="engine-tabs" role="tablist" aria-label="Yayın motoru seçimi">
+              <button type="button" role="tab" id="engine-tab-postiz" class="engine-tab" data-engine="postiz" aria-selected="true" aria-controls="engine-panel-postiz">
+                <strong>Postiz Köprüsü</strong>
+                <span>GitHub Hazır Panel · gitroomhq/postiz-app</span>
+              </button>
+              <button type="button" role="tab" id="engine-tab-oauth" class="engine-tab" data-engine="oauth" aria-selected="false" aria-controls="engine-panel-oauth">
+                <strong>Doğrudan OAuth Bağlantısı</strong>
+                <span>Sunucusuz · Netlify</span>
+              </button>
+            </div>
+
+            <div id="engine-panel-postiz" class="engine-panel" role="tabpanel" aria-labelledby="engine-tab-postiz">
+              <div class="engine-panel-head">
+                <div>
+                  <h3>Postiz Köprüsü</h3>
+                  <p class="muted">Kendi sunucunuzda çalışan <code>gitroomhq/postiz-app</code> örneğini bağlayın; bağlı Instagram, TikTok ve YouTube kanalları otomatik çekilir ve tek istekle zamanlanır/yayımlanır.</p>
+                </div>
+                <span id="postiz-status-pill" class="pill warn">Bağlı Değil</span>
+              </div>
+
+              <form id="postiz-config-form" class="postiz-form" hidden>
+                <div class="form-grid two">
+                  <label>Postiz URL (https://)
+                    <input id="postiz-base-url" name="base_url" type="url" maxlength="300" placeholder="https://postiz.alanadiniz.com" required>
+                  </label>
+                  <label>API Anahtarı (şifreli saklanır, tekrar gösterilmez)
+                    <input id="postiz-api-key" name="api_key" type="password" maxlength="512" autocomplete="new-password" placeholder="Yeni anahtar girmek için yazın…">
+                  </label>
+                </div>
+                <div class="btn-group">
+                  <button type="submit" class="btn primary sm">Kaydet &amp; Kanalları Çek</button>
+                  <button id="postiz-sync-btn" type="button" class="btn secondary sm">Kanalları Yenile</button>
+                  <button id="postiz-disconnect-btn" type="button" class="btn danger sm">Bağlantıyı Kes</button>
+                </div>
+              </form>
+              <p id="postiz-readonly-note" class="muted" hidden>Postiz URL ve API anahtarını yalnızca pano sahibi düzenleyebilir.</p>
+
+              <div class="engine-subblock">
+                <div class="eyebrow">Senkronize Kanallar</div>
+                <div id="postiz-integrations" class="badge-row mt-xs" aria-live="polite"></div>
+              </div>
+
+              <p class="engine-note">Kurulum notu: Hazır Docker Compose şablonu repoda <code>docker/postiz/docker-compose.yml</code> ve <code>docker/postiz/.env.example</code> dosyalarındadır. Ayrıntılı adımlar için <code>docs/SOSYAL_MEDYA_BAGLANTI_REHBERI.md</code> rehberine bakın.</p>
+            </div>
+
+            <div id="engine-panel-oauth" class="engine-panel" role="tabpanel" aria-labelledby="engine-tab-oauth" hidden>
+              <div class="engine-panel-head">
+                <div>
+                  <h3>Doğrudan OAuth Bağlantısı (Sunucusuz · Netlify)</h3>
+                  <p class="muted">Her platformu kendi resmi OAuth ekranıyla doğrudan Netlify işlevlerine bağlayın. Erişim anahtarları AES-256-GCM ile şifrelenip veritabanında tutulur.</p>
+                </div>
+                <span id="oauth-secret-pill" class="pill warn">Şifreleme Kontrolü</span>
+              </div>
+              <div id="oauth-cards" class="oauth-grid"></div>
+            </div>
+
+            <div id="wizard-status-strip" class="badge-row mt-sm" aria-live="polite"></div>
+
+            <details class="wizard-details mt-sm">
+              <summary>Webhook Köprüsü ve API Env Detayları (Gelişmiş)</summary>
+              <div class="wizard-grid mt-sm">
+                <div class="wizard-card is-recommended">
+                  <div class="badge-row"><span class="pill ok">Webhook · 5 dk</span><span class="pill gold">Meta Onayı Yok</span></div>
+                  <h3>Webhook Köprüsü (Aracı Platformlar)</h3>
+                  <p class="muted"><strong>Make.com</strong>, <strong>n8n</strong>, <strong>Zapier</strong>, <strong>Metricool</strong> veya <strong>Buffer</strong> üzerinde hesaplarınızı bağlayıp oluşan tek <code>https://</code> Webhook URL’sini aşağıdaki profil kartına yapıştırın.</p>
+                  <ol class="wizard-steps">
+                    <li>Aracı platformda <strong>Webhook tetikleyici</strong> oluşturun ve URL’yi kopyalayın.</li>
+                    <li>Aşağıdaki kanal kartında <strong>Webhook URL</strong> alanına yapıştırıp kaydedin (yalnızca pano sahibi).</li>
+                    <li>Gönderi kartındaki <strong>Webhook ile tetikle</strong> düğmesi <code>pinset.social.publish</code> yükünü güvenle iletir.</li>
+                  </ol>
+                </div>
+                <div class="wizard-card">
+                  <div class="badge-row"><span class="pill">Doğrudan API</span><span class="pill">Netlify Env</span></div>
+                  <h3>Netlify Ortam Değişkenleri</h3>
+                  <p class="muted">Gizli anahtar ve token’lar <strong>HTML’e veya sohbete ASLA yazılmaz</strong>; yalnızca Netlify <em>Environment variables</em> paneline (<code>Functions</code> scope) eklenir:</p>
+                  <ul class="wizard-list">
+                    <li><strong>Şifreleme &amp; OAuth:</strong> <code>SOCIAL_TOKEN_SECRET</code> (en az 32 karakter).</li>
+                    <li><strong>Instagram (<code>graph.instagram.com</code>):</strong> <em>Instagram API with Instagram Login</em> — Facebook Sayfası gerekmez. Env: <code>META_ACCESS_TOKEN</code>, <code>META_IG_USER_ID</code> (veya OAuth için <code>INSTAGRAM_APP_ID</code>, <code>INSTAGRAM_APP_SECRET</code>).</li>
+                    <li><strong>TikTok:</strong> <em>developers.tiktok.com</em> Content Posting API <strong>Inbox/Draft</strong> modu (<code>video.upload</code> scope). Env: <code>TIKTOK_CLIENT_KEY</code>, <code>TIKTOK_CLIENT_SECRET</code>.</li>
+                    <li><strong>YouTube Shorts:</strong> Google Cloud (<code>pinset-mushroom-empire</code>) &rarr; YouTube Data API v3 OAuth (<code>youtube.upload</code> scope). Env: <code>YOUTUBE_CLIENT_ID</code>, <code>YOUTUBE_CLIENT_SECRET</code>.</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="eyebrow">Hesap Bağlantıları</div>
+                <h2>Sosyal medya profilleri</h2>
+              </div>
+              <span id="webhook-role-note" class="pill">Otomasyon</span>
+            </div>
+            <p class="muted">Herkese açık kullanıcı adı, profil URL ve bio linki siteye yansır. Webhook bağlantısını ve API ortam değişkeni durumunu yalnızca pano sahibi yönetir.</p>
+            <div id="social-profile-cards" class="profile-grid"></div>
+          </section>
+        </div>
+      </div>
+
+      <div id="subpanel-tools" role="tabpanel" aria-labelledby="subtab-tools" class="subtab-panel" hidden="until-found">
+        <div class="subtab-body tools-grid">
+          <section class="card" id="utm-builder">
+            <div class="card-head">
+              <div><div class="eyebrow">Ölçüm</div><h2>UTM kampanya link üretici</h2></div>
+            </div>
+            <div class="utm-builder">
+              <label>Platform
+                <select id="utm-platform">
+                  <option value="instagram">Instagram</option>
+                  <option value="tiktok">TikTok</option>
+                  <option value="youtube">YouTube Shorts</option>
+                  <option value="x">X</option>
+                  <option value="site">Web Sitesi</option>
+                </select>
+              </label>
+              <label>Ortam (medium)
+                <select id="utm-medium">
+                  <option value="social">social</option>
+                  <option value="bio">bio</option>
+                  <option value="reel">reel</option>
+                  <option value="story">story</option>
+                </select>
+              </label>
+              <label>Kampanya kodu
+                <input id="utm-campaign" type="text" maxlength="80" placeholder="ornek: ilk-pinset-w1">
+              </label>
+            </div>
+            <div class="utm-output">
+              <input id="utm-result" type="text" readonly aria-label="Üretilen UTM bağlantısı">
+              <button id="utm-copy" type="button" class="btn primary">Linki kopyala</button>
+            </div>
+          </section>
+
+          <section class="card" id="social-import-card">
+            <div class="card-head">
+              <div><div class="eyebrow">Toplu İçe Aktarım</div><h2>JSON İçerik Paketi</h2></div>
+              <button id="social-seed-inline" type="button" class="btn secondary sm">Başlangıç Paketi</button>
+            </div>
+            <div id="social-import-box" class="subpanel-clean">
+              <p class="muted"><code>data/social_content_seed.json</code> veya <code>data/instagram_viral_uyarlama_seed.json</code> dosyasını seçip yükleyin ya da JSON dizisini yapıştırın. Aynı kodlu (slug) kayıtlar tekrar eklenmez.</p>
+              <div class="import-row">
+                <input id="social-import-file" type="file" accept=".json,application/json">
+              </div>
+              <textarea id="social-import-text" rows="5" placeholder='[{"id":"w1-d1-ornek","platform":"instagram_reels","pillar":"Gerçek Tesis","title":"...","hook":"...","caption":"...","hashtags":["#pinset"]}]'></textarea>
+              <div class="btn-group">
+                <button id="social-import-run" type="button" class="btn primary sm">İçe aktar</button>
+                <button id="social-import-cancel" type="button" class="btn ghost sm">Temizle</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="social-post-menu" class="mui-menu" popover="auto" role="menu" aria-label="Gönderi işlemleri"></div>
+
+      <dialog id="social-composer-dialog" class="composer-drawer" closedby="any" aria-labelledby="social-form-title">
+        <form id="social-form" class="composer-form">
+          <header class="composer-header">
+            <div>
+              <div class="eyebrow">Gönderi Düzenleyici</div>
+              <h3 id="social-form-title">Yeni gönderi</h3>
+            </div>
+            <button id="social-form-close" type="button" class="icon-btn" aria-label="Kapat">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </header>
+
+          <div class="composer-body">
+            <section class="composer-group">
+              <div class="composer-group-title">1. Platform &amp; Medya</div>
+
+              <fieldset class="composer-fieldset">
+                <legend>Eşzamanlı Yayın Platformları</legend>
+                <div class="platform-check-grid" id="target-platforms-group">
+                  <label class="check-label"><input type="checkbox" name="target_platforms" value="instagram_reels"> <span>Instagram Reels</span></label>
+                  <label class="check-label"><input type="checkbox" name="target_platforms" value="tiktok"> <span>TikTok</span></label>
+                  <label class="check-label"><input type="checkbox" name="target_platforms" value="youtube_shorts"> <span>YouTube Shorts</span></label>
+                  <label class="check-label"><input type="checkbox" name="target_platforms" value="instagram_carousel"> <span>Instagram Karusel</span></label>
+                  <label class="check-label"><input type="checkbox" name="target_platforms" value="instagram_story"> <span>Instagram Hikâye</span></label>
+                  <label class="check-label"><input type="checkbox" name="target_platforms" value="x_post"> <span>X Gönderisi</span></label>
+                </div>
+                <small class="composer-hint">Ana platform alanı seçilen ilk kutu ile otomatik senkronize edilir.</small>
+              </fieldset>
+
+              <div class="form-grid">
+                <label>Ana Platform
+                  <select name="platform" required>
+                    <option value="instagram_reels">Instagram Reels</option>
+                    <option value="tiktok">TikTok</option>
+                    <option value="youtube_shorts">YouTube Shorts</option>
+                    <option value="instagram_carousel">Instagram Karusel</option>
+                    <option value="instagram_story">Instagram Hikâye</option>
+                    <option value="x_post">X Gönderisi</option>
+                  </select>
+                </label>
+                <label>İçerik sütunu
+                  <select name="pillar">
+                    <option value="Gerçek Tesis">Gerçek Tesis</option>
+                    <option value="Oyun vs Gerçek">Oyun vs Gerçek</option>
+                    <option value="Karakter Skeçi">Karakter Skeçi</option>
+                    <option value="Mantar Bilimi">Mantar Bilimi</option>
+                    <option value="Topluluk">Topluluk</option>
+                  </select>
+                </label>
+                <label>Durum
+                  <select name="status">
+                    <option value="taslak">Taslak</option>
+                    <option value="cekilecek">Çekilecek</option>
+                    <option value="hazir">Hazır</option>
+                    <option value="planlandi">Planlandı</option>
+                    <option value="yayimlandi">Yayımlandı</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>Başlık<input name="title" maxlength="140" required autofocus></label>
+              <label>Açıklama (Caption)<textarea name="caption" rows="4" maxlength="2200"></textarea></label>
+              <label>Hashtagler<input name="hashtags" maxlength="600" placeholder="#pinsetmantar #besiktas #mantar"></label>
+
+              <fieldset class="composer-fieldset" id="social-media-box">
+                <legend>Medya / Video Yükleme (Cloudflare R2)</legend>
+                <div id="media-dropzone" class="media-dropzone" tabindex="0" role="button" aria-label="Video veya görsel yüklemek için tıklayın ya da sürükleyip bırakın">
+                  <div class="media-dropzone-text">
+                    <strong>Video veya görseli sürükleyip bırakın</strong>
+                    <span>MP4, MOV (en fazla 150 MB) · JPG, PNG, WEBP (en fazla 15 MB)</span>
+                  </div>
+                  <div class="btn-group">
+                    <button id="media-upload-btn" type="button" class="btn secondary sm">Dosya seç</button>
+                    <button id="media-clear-btn" type="button" class="btn ghost sm" hidden>Temizle</button>
+                  </div>
+                  <input id="social-media-file" type="file" accept="video/mp4,video/quicktime,image/jpeg,image/png,image/webp" hidden>
+                </div>
+                <p id="media-r2-note" class="engine-note" hidden>Doğrudan dosya yükleme henüz aktif değil (R2 ortam değişkenleri eksik). Aşağıdaki alana doğrudan <code>https://</code> R2 bağlantısı yapıştırabilirsiniz.</p>
+                <p id="media-upload-status" class="media-status" role="status" aria-live="polite"></p>
+                <div id="social-media-preview" class="media-preview" hidden></div>
+                <div class="form-grid media-url-grid">
+                  <label>Medya URL (https://)
+                    <input name="media_url" type="url" maxlength="600" placeholder="https://cdn.pinsetmantar.com/social/...">
+                  </label>
+                  <label>Medya türü
+                    <select name="media_type">
+                      <option value="">Otomatik algıla</option>
+                      <option value="video">Video</option>
+                      <option value="image">Görsel</option>
+                    </select>
+                  </label>
+                  <label>Kapak görseli URL (isteğe bağlı)
+                    <input name="cover_url" type="url" maxlength="600" placeholder="https://cdn.pinsetmantar.com/social/cover.jpg">
+                  </label>
+                </div>
+              </fieldset>
+            </section>
+
+            <details class="composer-details" id="composer-group-schedule" open>
+              <summary>2. Zamanlama &amp; Platform Ayarları</summary>
+              <div class="composer-details-body">
+                <div class="form-grid">
+                  <label>Planlanan tarih<input name="scheduled_date" type="date"></label>
+                  <label>Hafta (1-52)<input name="week" type="number" min="1" max="52"></label>
+                  <label>Gün (1-7)<input name="day" type="number" min="1" max="7"></label>
+                </div>
+                <div class="form-grid two">
+                  <label>Kampanya kodu (UTM)<input name="campaign_slug" maxlength="80" placeholder="ornek: balkon-pinset"></label>
+                  <label>İçerik kodu (isteğe bağlı slug)<input name="slug" maxlength="80" placeholder="ornek: w1-d1-balkon"></label>
+                </div>
+                <div class="form-grid two">
+                  <label>Yayın bağlantısı (https://)<input name="live_url" type="url" maxlength="400" placeholder="https://www.instagram.com/reel/..."></label>
+                  <label class="check-label override-check"><input name="featured_on_site" type="checkbox"> <span>Sitede öne çıkar (Yayımlandı durumunda)</span></label>
+                </div>
+
+                <fieldset class="composer-fieldset">
+                  <legend>Platforma Özel Ayarlar</legend>
+                  <div class="form-grid two">
+                    <label>YouTube Shorts Başlığı <span id="yt-title-count" class="char-count">0/100</span>
+                      <input name="override_youtube_title" maxlength="100" placeholder="Boş bırakılırsa ana başlık kullanılır">
+                    </label>
+                    <label>YouTube Gizlilik
+                      <select name="override_youtube_privacy">
+                        <option value="public">Herkese açık (public)</option>
+                        <option value="unlisted">Liste dışı (unlisted)</option>
+                        <option value="private">Gizli (private)</option>
+                      </select>
+                    </label>
+                    <label>TikTok Modu
+                      <select name="override_tiktok_mode">
+                        <option value="inbox">Taslak Kutusu (inbox)</option>
+                        <option value="direct">Doğrudan Yayın (direct)</option>
+                      </select>
+                    </label>
+                    <label class="check-label override-check"><input name="override_instagram_share_to_feed" type="checkbox" checked> <span>Instagram Akışta Paylaş</span></label>
+                  </div>
+                </fieldset>
+
+                <section id="composer-publish-panel" class="publish-panel">
+                  <div class="card-head publish-panel-head">
+                    <div>
+                      <div class="eyebrow">Yayın Durumu</div>
+                      <h4>Platform Sonuçları ve Dağıtım</h4>
+                    </div>
+                    <div id="composer-target-pills" class="badge-row"></div>
+                  </div>
+                  <div id="composer-publish-results" class="badge-row"></div>
+                  <div id="composer-schedule-wrap" class="schedule-inline" hidden>
+                    <input id="composer-schedule-at" type="datetime-local" aria-label="Postiz zamanlama tarihi ve saati">
+                    <button id="composer-schedule-btn" type="button" class="btn secondary sm">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      <span>Postiz ile Zamanla</span>
+                    </button>
+                  </div>
+                  <p id="composer-publish-note" class="engine-note">Yayınlamadan önce formdaki değişiklikler otomatik kaydedilir.</p>
+                </section>
+              </div>
+            </details>
+
+            <details class="composer-details" id="composer-group-script">
+              <summary>3. Çekim &amp; Senaryo (Hook, Shot List, Script)</summary>
+              <div class="composer-details-body">
+                <label>İlk 3 saniye kancası (Hook)<textarea name="hook" rows="2" maxlength="300"></textarea></label>
+                <label>Görsel çekim notu / shot list<textarea name="visual_brief" rows="3" maxlength="1600"></textarea></label>
+                <label>Seslendirme / diyalog metni (Script)<textarea name="script" rows="4" maxlength="4000"></textarea></label>
+              </div>
+            </details>
+          </div>
+
+          <footer class="composer-footer">
+            <button id="social-copy-form" type="button" class="btn ghost sm" title="Metin + hashtag kopyala">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Kopyala</span>
+            </button>
+            <div class="composer-footer-primary">
+              <button type="submit" class="btn secondary sm">Gönderiyi kaydet</button>
+              <div id="composer-owner-publish" class="inline-publish-slot" hidden>
+                <button id="composer-publish-now" type="button" class="btn primary sm">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                  <span>Şimdi Yayınla</span>
+                </button>
+              </div>
+            </div>
+          </footer>
+        </form>
+      </dialog>
+
+      <p id="social-result" class="toast-line" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="studio" class="view" role="tabpanel" aria-labelledby="tab-studio" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div><div class="eyebrow">Web Sitesi &amp; Kuruluş Günlüğü</div><h2>Site &amp; Günlük</h2></div>
+          <button id="create" type="button" class="btn primary">+ Yeni yazı</button>
+        </div>
+        <div id="staff" class="subpanel" hidden>
+          <h3>Site editörleri</h3>
+          <form id="grant" class="inline-form">
+            <input type="email" placeholder="Editörün Google e-postası" required maxlength="254" aria-label="Editör e-postası" id="address">
+            <button class="btn secondary">Editör ekle</button>
+          </form>
+          <div id="editors" class="chip-list"></div>
+        </div>
+        <div id="posts" class="journal-list"></div>
+        <form id="entry" class="subpanel" hidden>
+          <div class="card-head">
+            <h3>Günlük yazısı düzenle</h3>
+            <button id="entry-close" type="button" class="btn ghost sm">Kapat</button>
+          </div>
+          <div class="form-grid">
+            <label>Bölüm
+              <select name="section">
+                <option value="gunluk">Kuruluş günlüğü</option>
+                <option value="uretim">Üretim</option>
+                <option value="urunler">Ürünlerimiz</option>
+                <option value="tesisimiz">Tesisimiz</option>
+              </select>
+            </label>
+            <label>Tarih<input type="date" name="date" required></label>
+            <label>Kategori<input name="category" required maxlength="48"></label>
+          </div>
+          <label>Başlık<input name="title" required maxlength="130"></label>
+          <label>Yazı<textarea name="body" rows="8" maxlength="16000" required></textarea></label>
+          <label>Fotoğraflar · İlk fotoğraf kapaktır (en fazla 8)<input id="photos" type="file" multiple accept="image/*"></label>
+          <div id="images" class="image-grid"></div>
+          <div class="btn-group">
+            <button type="button" id="preview" class="btn secondary">Önizle</button>
+            <button id="draft" class="btn secondary">Taslağı kaydet</button>
+            <button id="publish" class="btn primary">Yayımla</button>
+          </div>
+          <article id="proof" class="proof-card" hidden></article>
+        </form>
+        <p role="status" id="result" class="toast-line"></p>
+      </div>
+    </section>
+
+    <section id="progress" class="view" role="tabpanel" aria-labelledby="tab-progress" hidden>
+      <div class="grid-two">
+        <section class="card">
+          <div class="eyebrow">İlerleme</div>
+          <h2>Oyuncular nereye ulaştı?</h2>
+          <p id="tracking" class="muted"></p>
+          <div id="steps" class="rows"></div>
+          <small>Bugün görülen son durumlar. Yüzdeler ilerleme bildiren hesaplara göre hesaplanır.</small>
+        </section>
+        <section class="card">
+          <div class="eyebrow">Dağılım</div>
+          <h2>Bugün tesis seviyeleri</h2>
+          <div id="levels" class="rows"></div>
+          <h2 class="mt">Oyunun çalıştığı ortam</h2>
+          <div id="platforms" class="rows"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="saves" class="view" role="tabpanel" aria-labelledby="tab-saves" hidden>
+      <div class="grid-two">
+        <section class="card">
+          <div class="eyebrow">Bulut Kayıt</div>
+          <h2>Firestore kayıt kontrolü</h2>
+          <div id="slots" class="rows"></div>
+          <p id="sync" class="muted"></p>
+          <small>Kayıt varlığı, son değişikliklerin yüklendiğini garanti etmez. Kontrol oyuncu bağlıyken yenilenir. Oyun dosyası yöneticilere açılmaz.</small>
+        </section>
+        <section class="card">
+          <div class="eyebrow">Kimlik</div>
+          <h2>Bugünkü Firebase oturumları</h2>
+          <div id="providers" class="rows"></div>
+          <p class="muted">Bir hesap aynı gün bir kez sayılır. Ayrı misafir profilleri ayrı hesaptır.</p>
+          <small>Misafir girişi ile yetkili Google girişi farklıdır. Yönetim erişimini yalnızca pano sahibi düzenler.</small>
+        </section>
+      </div>
+    </section>
+
+    <section id="downloads" class="view" role="tabpanel" aria-labelledby="tab-downloads" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div><div class="eyebrow">Paket &amp; Trafik</div><h2>İndirmeler</h2></div>
+          <button id="download-csv" class="btn secondary sm">Sürüme göre CSV indir</button>
+        </div>
+        <p class="muted">Çevrimiçi oturumlar · İstanbul saati. Boyutlar önbellekte bulunmayan dosyaların açılmış boyutudur. Sıkıştırılmış ağ trafiği ve kredi tüketimi Netlify’da ölçülür.</p>
+        <p class="muted"><strong>Kapasite notu:</strong> Netlify Free planı (300 kredi ≈ 15 GB) soğuk açılışta yaklaşık 245 ziyareti karşılar; viral kampanyalar öncesi statik <code>.wasm</code>/<code>.bin</code> paketlerinin Cloudflare R2 (<code>cdn.pinsetmantar.com</code>, $0 egress) üzerine taşınması önerilir.</p>
+        <div id="download-days" class="grid-two"></div>
+      </div>
+    </section>
+
+    <section id="live" class="view" role="tabpanel" aria-labelledby="tab-live" hidden>
+      <div class="card">
+        <div class="eyebrow">Anlık Durum</div>
+        <h2>Son 2 dakika</h2>
+        <p class="muted">Son iki dakika içinde ön plandan bildirim gönderen hesaplar</p>
+        <div class="grid-two" id="stats"></div>
+      </div>
+    </section>
+
+    <section id="access" class="view" role="tabpanel" aria-labelledby="tab-access" hidden>
+      <div class="card">
+        <div class="eyebrow">Yetkilendirme</div>
+        <h2>Pano yöneticileri</h2>
+        <p class="muted">Ek yöneticiler toplu istatistikleri görür. Erişim listesini ve webhook ayarlarını yalnızca pano sahibi değiştirebilir.</p>
+        <form id="invite" class="inline-form">
+          <input id="email" type="email" aria-label="Google hesabı" maxlength="254" required placeholder="Google hesabının e-postası">
+          <button class="btn primary">Yönetici ekle</button>
+        </form>
+        <div id="admins" class="rows"></div>
+      </div>
+    </section>
+  </div>
 </div>
-<div class="summary"><span id="activity"></span><button id="refresh">Yenile</button></div>
-<nav aria-label="Raporlar">
-<button data-view="overview" aria-pressed="true">Genel</button><button data-view="progress">İlerleme</button>
-<button data-view="saves">Firebase</button><button data-view="live">Canlı</button>
-</nav>
-<div id="overview" class="view grid">
-<section><h2>Son 7 gün</h2><div class="legend">Tekil hesap <span>Site açılışı</span></div>
-<div id="trend"></div><p id="retention"></p><small>Geri dönenler bugün ve önceki altı günde en az birer kez oynadı. Günler İstanbul saatine göre ayrılır.</small>
-<button id="export">CSV indir</button></section>
-<section><h2>Bugünkü açılışlar</h2><p id="share"></p><div id="sources"></div><small>Yeniden açılışlar sayılır. Oyuna girmeyenler de dahildir.</small></section>
-</div>
-<div id="progress" class="view grid" hidden>
-<section><h2>Oyuncular nereye ulaştı?</h2><p id="tracking"></p><div id="steps"></div><small>Bugün görülen son durumlar. Yüzdeler ilerleme bildiren hesaplara göre hesaplanır.</small></section>
-<section><h2>Bugün tesis seviyeleri</h2><div id="levels"></div><h2>Oyunun çalıştığı ortam</h2><div id="platforms"></div></section>
-</div>
-<div id="saves" class="view grid" hidden>
-<section><h2>Firestore kayıt kontrolü</h2><div id="slots"></div>
-<p id="sync"></p><small>Kayıt varlığı, son değişikliklerin yüklendiğini garanti etmez. Kontrol oyuncu bağlıyken yenilenir. Oyun dosyası yöneticilere açılmaz.</small></section>
-<section><h2>Bugünkü Firebase oturumları</h2><div id="providers"></div><p>Bir hesap aynı gün bir kez sayılır. Ayrı misafir profilleri ayrı hesaptır.</p><small>Misafir girişi ile yetkili Google girişi farklıdır. Yönetim erişimini yalnızca pano sahibi düzenler.</small></section>
-</div>
-<div id="live" class="view" hidden><p>Son iki dakika içinde bildirim gönderen hesaplar</p><div class="grid" id="stats"></div></div>
-<section id="access" hidden><details><summary>Yöneticiler</summary>
-<p>Ek yöneticiler toplu istatistikleri görür. Erişim listesini değiştiremez.</p>
-<form id="invite"><input id="email" type="email" aria-label="Google hesabı" maxlength="254" required placeholder="Google hesabının e-postası"><button>Ekle</button></form>
-<div id="admins"></div></details></section></div>
-</main></body></html>
+</body>
+</html>

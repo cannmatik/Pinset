@@ -14,8 +14,10 @@ var ui := Control.new()
 var controls := Control.new()
 var street := Node2D.new()
 var backdrop := Sprite2D.new()
+var facade := preload("res://scripts/ui/AdeksSign.gd").new()
 var actors := {}
 var sude: Node2D
+var mehmet: Node2D
 var pins := {}
 var buttons: Array[Button] = []
 var options: Array[Button] = []
@@ -27,6 +29,8 @@ var roads := {}
 var extra: Sprite2D
 var boss: Sprite2D
 var clock := 0.0
+var cafe := Button.new()
+var _pending_area := ""
 
 func setup(game) -> void:
 	main = game
@@ -60,12 +64,17 @@ func setup(game) -> void:
 	if GameState.sude_tour_active:
 		city._on_sude_tour_started(0,0)
 	main.world_bg.add_child(backdrop)
+	backdrop.add_child(facade)
+	facade.hide()
 	city.get_parent().add_child(street)
 	street.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	street.y_sort_enabled = true
 	street.hide()
 	sude = city.courier_root.duplicate(0)
 	street.add_child(sude)
+	mehmet = city.mehmet.duplicate(0)
+	street.add_child(mehmet)
+	city.add_mehmet_voice(mehmet)
 	for rm in city._roamers:
 		var actor: Node2D = rm.root.duplicate(0)
 		street.add_child(actor)
@@ -84,32 +93,73 @@ func setup(game) -> void:
 	resume.pressed.connect(EventBus.follow_sude_requested.emit)
 	resume.hide()
 	ui.add_child(resume)
+	cafe.name = "BarbarosEntrance"
+	cafe.theme_type_variation = &"WoodButton"
+	cafe.pressed.connect(func():
+		if not main.hud.has_active_modal() and not cam.is_dragging_or_recent():
+			if area=="": visit("barbaros")
+			elif area=="barbaros": EventBus.station_requested.emit("adeks","map"))
+	ui.add_child(cafe)
+	cafe.hide()
 	for layer in [ui,controls]:
 		layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for box in [city._courier_tag_panel, city._sude_bubble_panel, city._sude_hit_btn]:
 		box.reparent(ui, false)
-	EventBus.world_view_toggled.connect(_toggle)
 	EventBus.visit_area.connect(visit)
 	EventBus.district_unlocked.connect(_on_unlock)
-	_toggle(false)
+	apply_map_view(false)
 
 func _on_unlock(district: String) -> void:
 	if area != "" and areas[area].district == district:
 		_select(area)
 
-func _toggle(enabled: bool) -> void:
+func apply_map_view(enabled: bool) -> void:
 	ui.visible = enabled
 	set_process(enabled or not pending.is_empty())
-	if enabled and not GameState.partner_is_inside("sude"):
-		track_sude()
+	if enabled:
+		if _pending_area != "":
+			var target := _pending_area
+			_pending_area = ""
+			_select(target)
+			cam.reset_to_cover()
+			cam.reset_smoothing()
+			_sync_actors()
+			if InputHelper.is_gamepad():
+				if buttons.is_empty():
+					city.focus_first_district_pin()
+				else:
+					buttons[0].grab_focus()
+		elif not GameState.partner_is_inside("sude"):
+			track_sude()
+		else:
+			_select("")
 	else:
+		_pending_area = ""
 		_select("")
+
+func _toggle(enabled: bool) -> void:
+	apply_map_view(enabled)
 
 func _clear_tiles() -> void:
 	for sprite in tiles.values():
 		sprite.queue_free()
 	tiles.clear()
+	_drain_finished_tiles()
+	set_process(ui.visible or not pending.is_empty())
+
+func _drain_finished_tiles() -> void:
+	for key in pending.keys():
+		var status := ResourceLoader.load_threaded_get_status(key)
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			continue
+		pending.erase(key)
+		if status == ResourceLoader.THREAD_LOAD_LOADED:
+			ResourceLoader.load_threaded_get(key)
+
+func _exit_tree() -> void:
+	_drain_finished_tiles()
+	pending.clear()
 
 func _update_tiles() -> void:
 	var vp := get_viewport().get_visible_rect().size
@@ -142,7 +192,7 @@ func _finish_tiles() -> void:
 		if status != ResourceLoader.THREAD_LOAD_LOADED:
 			continue
 		var tex: Texture2D = ResourceLoader.load_threaded_get(key)
-		if tiles.has(key) and tex:
+		if tiles.has(key) and is_instance_valid(tiles[key]) and tex:
 			var sp: Sprite2D = tiles[key]
 			sp.texture = tex
 			sp.scale = size / Vector2(3,2) / main.world_bg.scale / tex.get_size()
@@ -153,18 +203,28 @@ func visit(key: String) -> void:
 		return
 	if not areas.has(key) and key != "":
 		return
-	if not main.showing_besiktas_map:
+	var was_on_map: bool = main.showing_besiktas_map
+	if not was_on_map:
+		_pending_area = key
 		EventBus.world_view_toggled.emit(true)
+		main.hud.close_all_modals()
+		return
 	main.hud.close_all_modals()
-	_select(key)
-	cam.reset_to_cover()
-	cam.reset_smoothing()
-	_sync_actors()
-	if InputHelper.is_gamepad():
-		if buttons.is_empty():
-			city.focus_first_district_pin()
-		else:
-			buttons[0].grab_focus()
+	var apply_street := func():
+		_select(key)
+		cam.reset_to_cover()
+		cam.reset_smoothing()
+		_sync_actors()
+		if InputHelper.is_gamepad():
+			if buttons.is_empty():
+				city.focus_first_district_pin()
+			else:
+				buttons[0].grab_focus()
+	if was_on_map and key != area and main.has_method("play_pixel_transition") and not main._instant_transitions():
+		var dest_title := String(areas[key].title) if areas.has(key) else "BEŞİKTAŞ HARİTASI"
+		main.play_pixel_transition(dest_title, apply_street, 0.10, 0.12, 0.96)
+	else:
+		apply_street.call()
 
 func _button(caption: String, action: Callable, style := &"WoodButton") -> Button:
 	var b := Button.new()
@@ -188,11 +248,13 @@ func _select(key: String) -> void:
 	street.visible = local
 	city.street_courier = sude if local else null
 	cam.map_zoom_limit = 2.0
+	facade.hide()
 	backdrop.texture = null
 	extra.texture = null
 	boss.texture = null
 	_clear_tiles()
 	for button in buttons:
+		if button==cafe: continue
 		button.hide()
 		button.queue_free()
 	buttons.clear()
@@ -200,16 +262,27 @@ func _select(key: String) -> void:
 	pins.clear()
 	if not main.showing_besiktas_map:
 		return
+	cafe.visible = area in ["","barbaros"]
+	cafe.icon = preload("res://assets/map/adeks_logo.png") if local else null
+	cafe.text = "59/A   •   Gir" if local else "Barbaros Bulvarı"
 	if not local:
 		return
 	var spec: Dictionary = areas[area]
 	backdrop.texture = load("res://assets/map/" + spec.texture)
 	backdrop.scale = main.tex_besiktas.get_size() / backdrop.texture.get_size()
+	if area=="barbaros":
+		facade.position = -backdrop.texture.get_size()*0.5
+		facade.scale = Vector2.ONE*backdrop.texture.get_width()/850.0
+		facade.show()
 	cam.map_zoom_limit = backdrop.texture.get_width() / size.x
 	_button("< Harita",visit.bind(""))
 	var unlocked := GameState.is_district_unlocked(spec.district)
 	var title := str(spec.title) if unlocked else str(spec.title) + " • Kilitli"
-	_button(title,EventBus.district_selected.emit.bind(spec.district),&"ActiveTabButton")
+	if area=="barbaros":
+		_button(spec.title,cam.reset_to_cover,&"ActiveTabButton")
+		buttons.append(cafe)
+	else:
+		_button(title,EventBus.district_selected.emit.bind(spec.district),&"ActiveTabButton")
 	for link in spec.links:
 		var name_tr: String = FUTURE[link] + " • Yakında" if FUTURE.has(link) else areas[link].title
 		options.append(_button(name_tr + " >",visit.bind(link)))
@@ -247,10 +320,29 @@ func _road(key: String, t: float) -> Vector2:
 	var b := Vector2(points[i+1][0],points[i+1][1])
 	return _world(a.lerp(b,t-i))
 
+func _cross_edge_sample(near_id: int, frac: float) -> Dictionary:
+	var key: String = node_area[near_id]
+	var curve: Curve2D = roads[key]
+	var baked_len: float = curve.get_baked_length()
+	var t0: float = road_points[near_id]
+	var go_end: bool = t0 >= baked_len * 0.5
+	var edge_t: float = baked_len if go_end else 0.0
+	var travel: float = minf(160.0, absf(edge_t - t0))
+	var step_dist: float = frac * 160.0
+	if step_dist <= travel:
+		var t_pos: float = t0 + (step_dist if go_end else -step_dist)
+		return {"key": key, "t": clampf(t_pos, 0.0, baked_len), "offset": Vector2.ZERO}
+	var edge_pt: Vector2 = curve.sample_baked(edge_t)
+	var back_t: float = maxf(0.0, edge_t - 24.0) if go_end else minf(baked_len, edge_t + 24.0)
+	var out_dir: Vector2 = (edge_pt - curve.sample_baked(back_t)).normalized()
+	if out_dir.length_squared() < 0.01:
+		out_dir = Vector2.RIGHT if go_end else Vector2.LEFT
+	return {"key": key, "t": edge_t, "offset": out_dir * (step_dist - travel)}
+
 # Follow actual graph edges, including intermediate bends, without jumping across buildings.
 func _project(pos: Vector2, path, idx: int, idle: int) -> Dictionary:
 	if path.is_empty() or idx <= 0 or idx >= path.size():
-		return {"key":node_area[idle],"t":road_points[idle]}
+		return {"key":node_area[idle],"t":road_points[idle],"offset":Vector2.ZERO}
 	var left := idx-1
 	var right := idx
 	var walked := pos.distance_to(path[left])
@@ -264,18 +356,30 @@ func _project(pos: Vector2, path, idx: int, idle: int) -> Dictionary:
 	var a = city._node_positions.find_key(path[left])
 	var b = city._node_positions.find_key(path[right])
 	if a == null or b == null:
-		return {"key":node_area[idle],"t":road_points[idle]}
+		return {"key":node_area[idle],"t":road_points[idle],"offset":Vector2.ZERO}
 	var f := walked / maxf(0.001, walked + remaining)
 	if node_area[a] != node_area[b]:
-		var near_id: int = a if f < 0.5 else b
-		return {"key":node_area[near_id],"t":road_points[near_id]}
-	return {"key":node_area[a],"t":lerpf(road_points[a],road_points[b],f)}
+		if f < 0.5:
+			return _cross_edge_sample(int(a), f * 2.0)
+		return _cross_edge_sample(int(b), (1.0 - f) * 2.0)
+	return {"key":node_area[a],"t":lerpf(road_points[a],road_points[b],f),"offset":Vector2.ZERO}
 
 func _sude_location() -> Dictionary:
 	return _project(city.courier_root.position,city._courier_path,city._courier_idx,city._courier_node_id)
 
+func _hud_top_y() -> float:
+	var top: float = main.hud.top_bar.get_global_rect().end.y + 8.0
+	var gp: Control = main.hud.get_node_or_null("OnboardingGuide/GoalPill")
+	if is_instance_valid(gp) and gp.is_visible_in_tree() and gp.size.y > 4.0:
+		top = maxf(top, gp.get_global_rect().end.y + 8.0)
+	return top
+
 func track_sude() -> void:
-	_select(_sude_location().key)
+	city.courier_root.visible = true
+	var loc := _sude_location()
+	_select(loc.key)
+	street.visible = true
+	sude.visible = true
 	_sync_actors()
 	cam.follow_actor(sude)
 
@@ -290,8 +394,17 @@ func _sync_actors() -> void:
 		_select(loc.key)
 		cam.zoom = Vector2.ONE * maxf(cam._compute_min_cover_zoom(),minf(1.2,cam.map_zoom_limit))
 	sude.visible = city.courier_root.visible and loc.key == area
+	mehmet.hide()
+	if city.mehmet.visible:
+		var stop := _project(city.mehmet.position,city.helper_path,city.helper_idx,city.helper_start)
+		if stop.key == area:
+			mehmet.show()
+			mehmet.position = roads[area].sample_baked(stop.t) + stop.get("offset", Vector2.ZERO) + Vector2(0,16)
+			var worker: Sprite2D = mehmet.get_node("SalesHelper")
+			worker.flip_h = city.helper.flip_h
+			worker.position = city.helper.position
 	if sude.visible:
-		var dest: Vector2 = roads[area].sample_baked(loc.t)
+		var dest: Vector2 = roads[area].sample_baked(loc.t) + loc.get("offset", Vector2.ZERO)
 		var image: Sprite2D = sude.get_node("CourierSprite")
 		if absf(dest.x-sude.position.x)>0.1:
 			image.flip_h = dest.x < sude.position.x
@@ -310,9 +423,10 @@ func _sync_actors() -> void:
 		var place := _project(rm.root.position,rm.path,rm.idx,rm.node_id)
 		actor.visible = place.key == area
 		if actor.visible:
-			var dest: Vector2 = roads[area].sample_baked(place.t)
+			var dest: Vector2 = roads[area].sample_baked(place.t) + place.get("offset", Vector2.ZERO)
 			var sprite: Sprite2D = actor.get_child(1)
-			sprite.flip_h = dest.x < actor.position.x
+			if absf(dest.x - actor.position.x) > 0.1:
+				sprite.flip_h = dest.x < actor.position.x
 			sprite.position = rm.sprite.position
 			actor.position = dest
 	if area == "meydan_iskele":
@@ -327,18 +441,31 @@ func _layout() -> void:
 	var xf := get_viewport().get_canvas_transform()
 	var used: Array[Rect2] = []
 	if resume.visible: used.append(resume.get_rect())
+	if cafe.visible: used.append(cafe.get_rect())
+	if main.hud.map_float_btn.is_visible_in_tree(): used.append(main.hud.map_float_btn.get_global_rect())
+	var gp: Control = main.hud.get_node_or_null("OnboardingGuide/GoalPill")
+	if is_instance_valid(gp) and gp.is_visible_in_tree() and gp.size.y > 4.0:
+		used.append(gp.get_global_rect())
 	var x := 12.0
+	var side := PlatformService.touch_minimum()
+	for b in buttons:
+		if b.custom_minimum_size.y!=side:
+			b.custom_minimum_size.y=side
+			b.reset_size()
+	var top: float = _hud_top_y()
 	for b in buttons.slice(0,2):
-		b.position = Vector2(x,68)
+		b.position = Vector2(x,top)
 		x += b.size.x + 6
 		used.append(b.get_rect())
-	var y := 122.0
+	var y := top+buttons[0].size.y+6
 	for b in options:
 		b.position = Vector2(12,y)
-		y += 52
+		y += b.size.y+5
 		b.visible = cam._follow_target != sude
 		if b.visible:
 			used.append(b.get_rect())
+	if mehmet.visible:
+		used.append(Rect2(xf * mehmet.position - Vector2(36,70),Vector2(72,84)))
 	if sude.visible:
 		used.append(Rect2(xf * sude.position - Vector2(42,86),Vector2(84,96)))
 	for id in pins:
@@ -356,6 +483,24 @@ func _layout() -> void:
 			break
 	city.sync_delivery_ui(sude,used)
 
+func _place_boulevard(vp: Vector2, top: float) -> void:
+	var occupied: Array[Rect2] = []
+	var home: Button = city._district_pins.get("ihlamurdere")
+	if is_instance_valid(home) and home.visible:
+		home.focus_neighbor_bottom = cafe.get_path()
+		cafe.focus_neighbor_top = home.get_path()
+		cafe.focus_neighbor_bottom = home.get_path()
+	for pin in city._district_pins.values()+[city._home_pin_btn,city._can_home_pin_btn]:
+		if is_instance_valid(pin) and pin.visible: occupied.append(pin.get_global_rect().grow(6))
+	for merchant in city._merchant_btns:
+		if is_instance_valid(merchant.btn) and merchant.btn.visible: occupied.append(merchant.btn.get_global_rect().grow(6))
+	var anchor := get_viewport().get_canvas_transform() * _world(Vector2(238,86))
+	var x := clampf(anchor.x-cafe.size.x*0.5,12,vp.x-cafe.size.x-12)
+	for i in 10:
+		var offset := ceili(i/2.0)*(1 if i%2 else -1)*(cafe.size.y+6)
+		cafe.position=Vector2(x,clampf(anchor.y+offset,top,vp.y-210-cafe.size.y)).round()
+		if not occupied.any(func(rect): return rect.intersects(cafe.get_rect())): break
+
 func _process(delta: float) -> void:
 	if not pending.is_empty():
 		_finish_tiles()
@@ -363,11 +508,27 @@ func _process(delta: float) -> void:
 		set_process(not pending.is_empty())
 		return
 	resume.visible = not main.hud.has_active_modal() and not GameState.partner_is_inside("sude") and cam._follow_target != sude
-	resume.position = Vector2(get_viewport().get_visible_rect().size.x-resume.size.x-12,122)
+	cafe.visible = area in ["","barbaros"] and not main.hud.has_active_modal() and cam._follow_target!=sude
+	var vp := get_viewport().get_visible_rect().size
+	var top: float = _hud_top_y()
+	resume.custom_minimum_size.y = PlatformService.touch_minimum()
+	resume.reset_size()
+	if cafe.visible:
+		cafe.custom_minimum_size.y = PlatformService.touch_minimum()
+		cafe.reset_size()
+		if area=="":
+			_place_boulevard(vp,top)
+		if area=="barbaros":
+			var door: Array = areas.barbaros.adeks_door
+			var p := get_viewport().get_canvas_transform() * _world(Vector2(door[0],door[1]))
+			cafe.position.x = clampf(p.x-cafe.size.x*0.5,12,vp.x-cafe.size.x-12)
+			cafe.position.y = clampf(p.y+12,top+4*(PlatformService.touch_minimum()+6),vp.y-cafe.size.y-112)
+			cafe.position = cafe.position.round()
+	resume.position = Vector2(vp.x-resume.size.x-12,top+PlatformService.touch_minimum()+8)
 	if area == "":
 		_update_tiles()
 		return
-	if GameState.simulation_active and not GameState.lesson_paused:
+	if GameState.simulation_active and not GameState.lesson_paused and not GameState.adeks.visiting:
 		clock += delta if GameState.game_speed > 0 else 0.0
 	_sync_actors()
 	_layout()

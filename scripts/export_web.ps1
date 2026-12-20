@@ -37,7 +37,7 @@ if (-not $SkipExport) {
 	$p = Start-Process -FilePath $GodotExe -ArgumentList $argStr -Wait -PassThru -WindowStyle Hidden
 	if ($p.ExitCode -ne 0) { Fail ("Export basarisiz (EXIT=" + $p.ExitCode + "). Log: " + $logFile) }
 	if (-not (Test-Path $indexHtml)) { Fail "builds\web\index.html olusmadi." }
-	if (Select-String -Path $logFile -Pattern 'SCRIPT ERROR|^ERROR: (?!Window 0 spawned at invalid position:)' -Quiet) { Fail "Export hatasi: $logFile" }
+	if (Select-String -Path $logFile -Pattern 'SCRIPT ERROR|^ERROR: (?!Window 0 spawned at invalid position:|Could not create child process:.*adb\.exe)' -Quiet) { Fail "Export hatasi: $logFile" }
 	if ((Split-Path -Parent $stage) -eq (Join-Path $root ".godot") -and (Split-Path -Leaf $stage) -match '^web-source-[0-9a-f-]{36}$') {
 		Remove-Item -LiteralPath $stage -Recurse -Force
 	}
@@ -68,7 +68,10 @@ foreach ($f in @($iconSrc, $ogSrc, $splashSrc)) {
 	if (-not (Test-Path $f)) { Fail ("Kaynak dosya eksik: " + $f) }
 }
 
-Copy-Item $ogSrc (Join-Path $outDir "og-image.png") -Force
+$ogDst = Join-Path $outDir "og-image.png"
+if (-not (Test-Path $ogDst) -or (Get-Item $ogDst).Length -gt (Get-Item $ogSrc).Length) {
+	Copy-Item $ogSrc $ogDst -Force
+}
 Copy-Item $splashSrc (Join-Path $outDir "pinset-splash.png") -Force
 Copy-Item $iconSrc (Join-Path $outDir "favicon.png") -Force
 Copy-Item $iconSrc (Join-Path $outDir "apple-touch-icon.png") -Force
@@ -128,15 +131,15 @@ foreach ($m in $scripts) {
 }
 
 foreach ($must in @(
-	"og:url"" content=""https://pinset.netlify.app/""",
-	"og:image"" content=""https://pinset.netlify.app/og-image.png""",
+	"og:url"" content=""https://pinsetmantar.com/game/""",
+	"og:image"" content=""https://pinsetmantar.com/game/og-image.png?v=4""",
 	"og:image:width"" content=""1200""",
 	"og:image:height"" content=""630""",
 	"og:locale"" content=""tr_TR""",
 	"twitter:card"" content=""summary_large_image""",
 	"theme-color"" content=""#24170E""",
-	"rel=""icon"" type=""image/png"" href=""favicon.png""",
-	"rel=""apple-touch-icon"" href=""apple-touch-icon.png"""
+	"rel=""icon"" type=""image/png"" href=""/game/favicon.png?v=4""",
+	"rel=""apple-touch-icon"" href=""/game/apple-touch-icon.png?v=4"""
 )) {
 	if ($html.IndexOf($must) -lt 0) { Fail ("Meta/etiket eksik: " + $must) }
 }

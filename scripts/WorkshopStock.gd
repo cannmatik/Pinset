@@ -21,9 +21,43 @@ const LINER_PRICES := [3,6]
 const MATERIALS := {
 	"wheat_straw":"Buğday samanı", "cotton_waste":"Pamuk kapçığı",
 	"clean_hull_straw_60_40":"Saman ve kapçık", "oak_sawdust_bran":"Meşe talaşı",
-	"masters_mix":"Odun bazlı harç","phase3_compost_casing":"Hazır kompost",
-	"brown_rice_liquid_media":"Pirinç bazlı harç"
+	"masters_mix":"Odun bazlı kompost","phase3_compost_casing":"Hazır kompost",
+	"brown_rice_liquid_media":"Pirinç bazlı kompost",
+	"tea_leaf":"Çay posası","grape_pomace":"Üzüm posası",
+	"olive_pomace":"Zeytin pirinası","corn_cob":"Mısır koçanı"
 }
+# Stable fictional contract ratings, independent of item names and localization.
+const RATINGS := {
+	"cotton_waste":42,"wheat_straw":62,"clean_hull_straw_60_40":70,"oak_sawdust_bran":78,
+	"masters_mix":88,"phase3_compost_casing":76,"brown_rice_liquid_media":84,
+	"tea_leaf":52,"grape_pomace":73,"olive_pomace":79,"corn_cob":64
+}
+const INTRO_TYPES := ["oyster","pink_yellow_oyster","king_oyster"]
+
+func mentor_available(mid: String, batch: bool) -> bool:
+	if GameState.guide_dismissed or mid not in INTRO_TYPES or drafts.has(mid): return false
+	return not GameState.progression.lessons.has(("mix_" if batch else "bag_")+mid)
+
+func mentor_base(mid: String) -> String:
+	# Pick the best shop rating within the player's current budget per bag.
+	var best := GameState.base_for(mid)
+	var budget := GameState.get_bag_cost_tl(best)
+	for id in choices(mid):
+		if GameState.get_bag_cost_tl(id)<=budget and RATINGS[id]>RATINGS[best]: best=id
+	return best
+
+func mentor_draft(mid: String) -> Dictionary:
+	var selected := mentor_base(mid)
+	var result := {selected:100}
+	for id in choices(mid):
+		if not result.has(id) and result.size()<3: result[id]=0
+	return result
+
+func offer(id: String) -> String:
+	var item: Dictionary = GameData.substrate_by_id[id]
+	var season: int = item.get("offer_season",-1)
+	if season < 0: return "Sabit fiyat"
+	return "Bugün indirimli" if GameState.season_index == season else ["İlkbahar","Yaz","Sonbahar","Kış"][season]+" indirimi"
 var liners := [0,0]
 var wipes := 0
 var expansions := 0
@@ -68,7 +102,7 @@ func blend_stats(mid: String, blend: Dictionary) -> Dictionary:
 		if main=="" or share>blend[main]: main=id
 		key += "|%s=%d" % [id,share]
 		value += share*GameState.get_bag_cost_tl(id)
-		score += share*(30+int((mid+"/"+id).hash()%66))
+		score += share*int(RATINGS[id])
 	return {"key":key,"base":main,"price":value/100.0,"score":roundi(score/100.0)}
 
 func request_report(mid: String, blend: Dictionary, service: String) -> bool:

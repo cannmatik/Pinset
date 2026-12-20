@@ -7,7 +7,7 @@ console.log(out)
 const requests=[], errors=[]
 let failOnce=process.argv.includes('--interrupt'), upgrade=false
 const server=http.createServer((req,res)=>{
-  const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html'
+  const name=new URL(req.url,'http://localhost').pathname.slice(1).replace(/^game\/$/,'game/index.html')||'index.html'
   const file=path.resolve(dir,name)
   if(!file.startsWith(dir+path.sep)||!fs.statSync(file,{throwIfNoEntry:false})?.isFile())return res.writeHead(404).end()
   requests.push(name)
@@ -17,7 +17,7 @@ const server=http.createServer((req,res)=>{
   }
   const type={'.wasm':'application/wasm','.ttf':'font/ttf','.js':'application/javascript','.html':'text/html','.png':'image/png','.webmanifest':'application/manifest+json'}
   res.setHeader('Content-Type',type[path.extname(file)]||'application/octet-stream')
-  if(upgrade && name==='index.html')return res.end(fs.readFileSync(file,'utf8').replace(/"id":"[a-f0-9]{64}"/,'"id":"changed"').replace('v1.5.1','test update'))
+  if(upgrade && name==='game/index.html')return res.end(fs.readFileSync(file,'utf8').replace(/"id":"[a-f0-9]{64}"/,'"id":"changed"').replace('v1.5.3','test update'))
   fs.createReadStream(file).pipe(res)
 })
 server.listen(0,'127.0.0.1',async()=>{
@@ -25,7 +25,7 @@ server.listen(0,'127.0.0.1',async()=>{
  try {
   browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader','--autoplay-policy=document-user-activation-required'],ignoreDefaultArgs:['--autoplay-policy=no-user-gesture-required']})
   const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
-  const url=remote?process.argv[2]:'http://127.0.0.1:'+server.address().port+'/'
+  const url=remote?process.argv[2]:'http://127.0.0.1:'+server.address().port+'/game/'
   await ctx.route('**/*',route=>route.request().url().startsWith(url) ? route.continue() : route.abort())
   const page=await ctx.newPage()
   page.setDefaultTimeout(60000)
@@ -59,22 +59,22 @@ server.listen(0,'127.0.0.1',async()=>{
   await page.waitForSelector('#download')
   await snap('gate')
   const before=await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>[r.name,r.transferSize]))
-  assert(!before.some(([n])=>/\/game\/|\.(pck|wasm|mp4)/.test(n)))
+  assert(!before.some(([n])=>/\.(bin|pck|wasm|mp4)/.test(n)))
   console.log('gate',before.reduce((n,r)=>n+r[1],0))
   await page.tap('#download')
   if(failOnce||process.argv.includes('--interrupt')){
     await page.waitForSelector('#download')
     const partial=await page.evaluate(async()=>(await (await caches.open('pinset-assets-v1')).keys()).filter(k=>k.url.endsWith('.bin')).length)
     assert.equal(partial,2)
-    assert(!await page.evaluate(async()=>!!await caches.match('/pinset-offline')))
+    assert(!await page.evaluate(async()=>!!await caches.match('/game/pinset-offline')))
     await page.reload()
     await page.tap('#download')
   }
   await start()
   await snap('intro')
-  const transfer=async()=>page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('/game/')).reduce((sum,e)=>sum+e.transferSize,0))
+  const transfer=async()=>page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/\/game\/[a-f0-9]{24}/.test(e.name)).reduce((sum,e)=>sum+e.transferSize,0))
   console.log('loaded',await transfer(),'cached',await page.evaluate(async()=>(await (await caches.open('pinset-assets-v1')).keys()).length))
-  assert(await page.evaluate(async()=>!!await caches.match('/pinset-offline')))
+  assert(await page.evaluate(async()=>!!await caches.match('/game/pinset-offline')))
   if(!remote) assert.equal(requests.filter(n=>n.endsWith('.bin')).length,await page.evaluate(()=>release.chunks.length)+(process.argv.includes('--interrupt')?1:0))
   for(const [off,on] of [['blur','focus'],['pagehide','pageshow'],['blur','pointerup']]){
     await page.evaluate(e=>window.dispatchEvent(new Event(e)),off)
@@ -92,7 +92,7 @@ server.listen(0,'127.0.0.1',async()=>{
   await page.reload()
   await start()
   assert.equal(await transfer(),0)
-  assert(!requests.some(n=>n.startsWith('game/')))
+  assert(!requests.some(n=>/^game\/[a-f0-9]{24}/.test(n)))
   console.log('warm start OK',requests)
   await ctx.setOffline(true)
   await page.reload()

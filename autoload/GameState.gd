@@ -68,7 +68,12 @@ const Layout = preload("res://scripts/EquipmentLayout.gd")
 var machine_placements: Dictionary = {}
 var progression := preload("res://scripts/ProgressionService.gd").new()
 var modal_open := false
-var lesson_paused := false
+# A window can close without releasing the first climate checkpoint.
+var lesson_paused := false:
+	get: return lesson_paused or climate_lesson_due()
+
+func climate_lesson_due() -> bool:
+	return facility_level==1 and guide_step==3 and not guide_dismissed
 var tour_cargo := {}
 
 var prepared_bags: int = 0
@@ -96,6 +101,10 @@ var guide_dismissed: bool = false
 var cloud_nudge_shown: bool = false
 var simulation_active: bool = true
 var last_saved_at: int = 0
+# A deliberate restart is a different campaign, even at day 1. The local
+# profile key never travels in the Firestore payload.
+var restart_ms := 0
+var local_profile := ""
 const AUTOSAVE_SECONDS := 30.0
 var _autosave_elapsed := 0.0
 var _visibility_save: JavaScriptObject
@@ -103,6 +112,7 @@ var _visibility_save: JavaScriptObject
 var unlocked_districts: Array[String] = ["ihlamurdere"]
 var inventory_kg: Dictionary = {}
 var inventory_age_days: Dictionary = {}
+var adeks := preload("res://scripts/Adeks.gd").new()
 var ledger := preload("res://scripts/WorkshopLedger.gd").new()
 var storehouse := preload("res://scripts/Storehouse.gd").new()
 var racks: Array[Dictionary] = []
@@ -132,6 +142,52 @@ var _last_period: String = "day"
 var _last_mood_id: String = "cozy"
 var _crisis_cooldown: float = 42.0
 var _worker_auto_timer: float = 0.0
+var _stock_timer := 0.0
+var _stock_cursor := 0
+var auto_sales := true
+var shop_call := -1
+var shop_plan := {}
+
+func shop_contract(id: int) -> Dictionary:
+	if not company_founded: return {}
+	for ct in GameData.besiktas_db.b2b_contracts:
+		if int(ct.get("target_node",-1))==id and is_district_unlocked(ct.district):
+			if id==18 and story.visits(18)<3: continue
+			return ct
+	return {}
+
+func call_from_shop(id: int) -> void:
+	if not shop_plan.is_empty() or not story.can_trade(id): return
+	var contract := shop_contract(id)
+	var deal := story.offer(id)
+	var mid: String = contract.get("mushroom",deal.kind)
+	var kg := float(contract.get("kg",deal.kg))
+	if float(inventory_kg.get(mid,0))>=kg: return
+	if shop_call>0 and not shop_contract(shop_call).is_empty() and contract.is_empty(): return
+	shop_call = id
+	EventBus.market_updated.emit()
+
+func reserve_order(id: int, mid: String, kg: float, contract: String) -> void:
+	shop_plan = {"node":id,"mid":mid,"kg":kg,"contract":contract}
+	shop_call = id
+	EventBus.market_updated.emit()
+	save_game()
+
+func release_order(id: int, contract: String) -> void:
+	if not shop_plan.is_empty():
+		if shop_plan.node!=id or shop_plan.contract!=contract: return
+		shop_plan = {}
+	if shop_call==id: shop_call = -1
+	EventBus.market_updated.emit()
+
+func reserved_for_shop(mid: String) -> float:
+	return float(shop_plan.kg) if shop_plan.get("mid","")==mid else 0.0
+
+# A consignment is removed from stock once, then paid only at the destination.
+var mehmet_trip: Dictionary = {}
+var last_auto_shop := -1
+const AUTO_RATE := 0.90
+const SUDE_RATE := 1.25
 var _auto_step_timer: float = 0.0
 var _auto_rack_cursor: int = 0
 var founder_boost_applied: bool = false
@@ -154,6 +210,33 @@ var sude_route_seconds := 0.0
 # Konum, açık ekrandan ve ortağın oda görevinden bağımsızdır.
 var partner_places: Dictionary = {}
 var errands := {}
+var shifts := {}
+
+func shift_caption(cid: String) -> String:
+	if not cid in ["can","doga","dogac"]: return ""
+	if shifts.get(cid,-1)==day:
+		return {"can":"Bugün elektrik -%20","doga":"Bugün hasat +%10","dogac":"Yolda" if errands.has(cid) else "İki poşet teslim edildi"}[cid]
+	if not partner_is_inside(cid): return "Dönüşünü bekle"
+	if cid=="dogac":
+		return "2 poşet getir  •  "+str(GameData.mushroom_by_id[selected_seed].ui.name)
+	return "Elektriği %20 azalt" if cid=="can" else "Hasadı %10 artır"
+
+func start_shift(cid: String) -> bool:
+	if not first_harvest_done or shift_caption(cid)=="" or not partner_is_inside(cid) or shifts.get(cid,-1)==day or ledger.closed(): return false
+	if cid=="dogac":
+		if not is_mushroom_unlocked(selected_seed): return false
+		errands[cid] = {"item":"bags","mid":selected_seed,"returning":false}
+		set_partner_place(cid,"street")
+		EventBus.partner_trip_requested.emit(cid)
+	shifts[cid] = day
+	AudioManager.play_voice("shift_"+cid)
+	EventBus.team_updated.emit()
+	save_game()
+	return true
+
+func errand_title(job: Dictionary) -> String:
+	if job.item=="bags": return "2 poşet "+str(GameData.mushroom_by_id[job.mid].ui.name)
+	return str(GameData.equipment_by_id[job.item].ui.name)
 const BUYERS := {"can":"Can", "doga":"Doğa", "dogac":"Doğaç"}
 const BATCH_TOOLS := {"compost_mixer":"Karıştırıcı","modular_cold_room_2c":"Soğuk depo","commercial_split_chiller":"Klima"}
 const BATCH_RECIPES := [
@@ -197,7 +280,7 @@ func _web_save(_args: Array) -> void:
 		save_game()
 
 func _notification(what: int) -> void:
-	if simulation_active and is_node_ready() and not OS.has_feature("web") and what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST]:
+	if simulation_active and is_node_ready() and not OS.has_feature("web") and is_inside_tree() and get_tree().current_scene != null and what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST]:
 		save_game()
 
 func _init_racks(total_slots: int) -> void:
@@ -302,6 +385,7 @@ func set_active_room(room_id: String) -> bool:
 	if active_room == room_id:
 		return true
 	active_room = room_id
+	progression.record("room_"+room_id)
 	EventBus.room_changed.emit(active_room)
 	return true
 
@@ -314,6 +398,8 @@ func place_machine_in_room(eq_id: String, room_id: String, slot: int = -1) -> bo
 	if GameData.equipment_by_id[eq_id].room_id != room_id:
 		return false
 	machine_placements[eq_id] = {"room":room_id,"slot":slot}
+	progression.record("machine_"+eq_id)
+	if progression.job_done("machines"): progression.record("machines")
 	progression.mark("installed")
 	EventBus.machine_placed.emit(room_id,eq_id)
 	_equipment_changed()
@@ -392,7 +478,7 @@ func batch_quote(recipe := 0, target := "oyster", tokens := [], chosen_base := "
 func get_own_compost_batch_cost_tl() -> int:
 	return batch_quote().cost
 
-func produce_own_compost_batch(recipe := 0, expected := {}, target := "oyster", tokens := [], chosen_base := "", blend := {}) -> int:
+func produce_own_compost_batch(recipe := 0, expected := {}, target := "oyster", tokens := [], chosen_base := "", blend := {}, automatic := false) -> int:
 	if recipe < 0 or recipe >= BATCH_RECIPES.size(): return 0
 	if not is_mushroom_unlocked(target) or not supplies.PATTERNS.has(target): return 0
 	if not tokens.is_empty() and (tokens.size()!=3 or tokens.any(func(n):return not n is int or n<1 or n>6)): return 0
@@ -411,7 +497,7 @@ func produce_own_compost_batch(recipe := 0, expected := {}, target := "oyster", 
 		return 0
 	var cost: int = quote.cost
 	if cash < cost:
-		EventBus.toast_requested.emit("Kompost harcı hazırlamak için " + str(cost) + " TL gerekli!", "warning")
+		EventBus.toast_requested.emit("Kompost hazırlamak için " + str(cost) + " TL gerekli!", "warning")
 		return 0
 	cash -= cost
 	supplies.liners[quote.liner]-=batch_sz
@@ -419,12 +505,13 @@ func produce_own_compost_batch(recipe := 0, expected := {}, target := "oyster", 
 	active_substrate = quote.base
 	prepared_bags += batch_sz
 	supplies.add(target,batch_sz,quote.grade,quote.base)
+	progression.record("batch")
 	if story.revealed():
 		story.state.own += 1
 	ready_bag_mode = false
 	EventBus.cash_changed.emit(cash, -cost, Vector2.ZERO)
 	EventBus.inventory_changed.emit()
-	EventBus.toast_requested.emit("%s   •   %d poşet   •   %s" % [GameData.mushroom_by_id[target].ui.name,batch_sz,supplies.GRADES[quote.grade]], "success")
+	if not automatic: EventBus.toast_requested.emit("%s   •   %d poşet   •   %s" % [GameData.mushroom_by_id[target].ui.name,batch_sz,supplies.GRADES[quote.grade]], "success")
 	AudioManager.play_sfx("batch")
 	PlatformService.trigger_light_haptic(18)
 	save_game()
@@ -433,14 +520,13 @@ func produce_own_compost_batch(recipe := 0, expected := {}, target := "oyster", 
 func has_packaging_bonus() -> bool:
 	if bool(is_equipment_active("auto_packaging_line")):
 		return true
-	var pk: Dictionary = hired_workers.get("packaging_clerk", {})
-	return bool(pk.get("hired", false)) and bool(pk.get("auto", true))
+	return is_worker_hired("packaging_clerk")
 
 func get_packaging_bonus_mult() -> float:
 	return 1.18 if has_packaging_bonus() else 1.0
 
 func get_courier_speed_mult() -> float:
-	return 1.333 if _is_worker_auto("packaging_clerk") else 1.0
+	return 1.333 if is_worker_hired("packaging_clerk") else 1.0
 
 func get_lab_sterile_level_tr() -> String:
 	if bool(is_equipment_active("ulpa_u15_filter")):
@@ -504,24 +590,18 @@ func hire_worker(wid: String) -> bool:
 		"auto": true,
 		"room": String(w.get("room_id", "fruiting_room"))
 	}
+	if wid=="harvest_worker" and not is_worker_hired("lab_technician"):
+		auto_settings.inoculate = true
+		EventBus.auto_settings_changed.emit(auto_settings.duplicate())
 	EventBus.cash_changed.emit(cash, -cost, Vector2.ZERO)
+	if cycle_count()==3: progression.record("lines")
 	EventBus.worker_hired.emit(wid)
 	EventBus.team_updated.emit()
 	EventBus.market_updated.emit()
-	EventBus.toast_requested.emit(String(w.get("name", wid)) + " ekibe katıldı (Otomasyon aktif)!", "success")
+	EventBus.toast_requested.emit(String(w.first_name) + " ekibe katıldı. İşe başladı!", "success")
 	PlatformService.trigger_light_haptic(20)
 	save_game()
 	return true
-
-func toggle_worker_auto(wid: String) -> bool:
-	if not is_worker_hired(wid):
-		return false
-	var cur: bool = bool(hired_workers[wid].get("auto", true))
-	hired_workers[wid]["auto"] = not cur
-	EventBus.team_updated.emit()
-	EventBus.market_updated.emit()
-	save_game()
-	return bool(hired_workers[wid]["auto"])
 
 func can_found_company() -> Dictionary:
 	if company_founded:
@@ -648,7 +728,24 @@ func _fmt_tl_short(val: int) -> String:
 			out = "." + out
 	return out + " TL"
 
-func upgrade_facility() -> bool:
+func facility_quote() -> Dictionary:
+	var nxt := get_next_facility_tier()
+	if nxt.is_empty(): return {}
+	var district := str(nxt.get("req_district",""))
+	var region := 0
+	if district != "" and not is_district_unlocked(district):
+		region = int(GameData.district_by_id[district].get("unlock_cost_tl",0))
+	var company := COMPANY_FOUND_COST_TL if nxt.get("req_company",false) and not company_founded else 0
+	var costs := daily_costs(false,nxt)
+	return {"level":int(nxt.lv),"name":str(nxt.short_name),"price":int(nxt.cost),
+		"total":int(nxt.cost)+company+region,"region":region,"district":district,"company":company,
+		"rep":int(nxt.req_rep),"bags":int(nxt.racks),"cash":cash,"after":cash-int(nxt.cost),
+		"bill":costs.facility,"wages":costs.wages,"ready":get_facility_upgrade_requirements(int(nxt.lv)).all_met}
+
+func upgrade_facility(expected := {}) -> bool:
+	if not expected.is_empty() and expected != facility_quote():
+		EventBus.toast_requested.emit("Taşınma koşulları değişti. Tekrar kontrol et.","warning")
+		return false
 	var nxt: Dictionary = get_next_facility_tier()
 	if nxt.is_empty():
 		return false
@@ -664,9 +761,11 @@ func upgrade_facility() -> bool:
 	var cost: int = int(req.get("cost", nxt.get("cost", 0)))
 	cash -= cost
 	facility_level = target_lv
+	ledger.grant_move(target_lv)
 	if facility_level >= 2:
 		ready_bag_mode = false
 	EventBus.cash_changed.emit(cash, -cost, Vector2.ZERO)
+	EventBus.inventory_changed.emit()
 	EventBus.facility_upgraded.emit(facility_level)
 	EventBus.toast_requested.emit(String(nxt.get("name", "Yeni Tesis")) + " açıldı!", "success")
 	PlatformService.trigger_light_haptic(28)
@@ -702,13 +801,16 @@ func get_current_room_climate() -> Dictionary:
 			continue
 		var sub_id: String = String(r.get("substrate_id", "wheat_straw"))
 		var sub_sim: Dictionary = GameData.substrate_by_id.get(sub_id, {}).get("sim", {})
-		base_temp += float(sub_sim.get("overheat_c_bonus", 0.0)) * 0.45
+		# İlk odadaki iki rafın toplam etkisini büyük odanın kapasitesine yay.
+		base_temp += float(sub_sim.get("overheat_c_bonus", 0.0)) * 0.9 / maxf(1,cap)
 
-	if is_equipment_active("evaporative_pet_panel"):
-		base_temp -= 4.5
-		base_rh += 5.5
-	if is_equipment_active("commercial_split_chiller"):
-		base_temp = clampf(base_temp - 5.0, 14.0, 20.0)
+	# Termostat soğuk odada çalışmaz. İki makine birbirini aşırı soğutmaz.
+	for cooler in ["evaporative_pet_panel","commercial_split_chiller"]:
+		if not is_equipment_active(cooler) or base_temp <= 18.5: continue
+		var power := absf(float(GameData.equipment_by_id[cooler].sim.cooling_delta_c))
+		var cooling := minf(power,base_temp - 18.5)
+		base_temp -= cooling
+		if cooler == "evaporative_pet_panel": base_rh += 5.5 * cooling / power
 	if is_equipment_active("diy_ultrasonic_humidifier"):
 		base_rh += 6.5
 	if is_equipment_active("hepa_fresh_air_fan"):
@@ -782,7 +884,7 @@ func _process(delta: float) -> void:
 	_autosave_elapsed += delta
 	if _autosave_elapsed >= AUTOSAVE_SECONDS:
 		save_game()
-	if lesson_paused or game_speed <= 0.0 or ledger.closed():
+	if adeks.visiting or lesson_paused or game_speed <= 0.0 or ledger.closed():
 		return
 	var dt: float = delta * game_speed
 	# Keep the street lighting stable while Sude travels.
@@ -949,9 +1051,70 @@ func _step_racks(dt: float) -> void:
 		if int(r["progress"]) != int(prev_p) or next_stage != prev_stage:
 			EventBus.rack_state_updated.emit(r["id"])
 
+# Minimum extra space to fit one of the ripe, healthy racks.
+func harvest_space_needed() -> float:
+	var smallest := INF
+	for i in get_active_rack_count():
+		var r: Dictionary = racks[i]
+		if r.mushroom_id != "" and r.mold_id == "" and r.progress >= 100.0:
+			smallest = minf(smallest,harvest_amount(r))
+	if is_inf(smallest): return 0.0
+	return maxf(0.0,snappedf(smallest+supplies.used()-supplies.capacity(),0.1))
+
+func harvest_worker_status() -> String:
+	if ledger.closed(): return "Kasayı aç"
+	if game_speed<=0 or lesson_paused: return "Oyun durdu"
+	var issue := false
+	var blocked := false
+	var needs_open := false
+	var growing := false
+	for i in get_active_rack_count():
+		var r: Dictionary = racks[i]
+		if r.mold_id!="":
+			issue = true
+		elif r.mushroom_id=="": continue
+		elif r.progress>=100.0:
+			if supplies.used()+harvest_amount(r)<=supplies.capacity()+0.001:
+				return "Hasada %d sn" % maxi(1,ceili((12.0-_worker_auto_timer)/game_speed))
+			blocked = true
+		elif r.progress>=55.0 and not r.fruiting_opened: needs_open = true
+		else: growing = true
+	if blocked: return "Depoda yer aç"
+	var target := stocking_target()
+	if target>=0: return "Raf %d doluyor" % (target+1)
+	if rack_step_active("inoculate") and not growing and not needs_open and not issue:
+		return "Poşet bekliyor" if not auto_buy_bags else "Bakiyeyi kontrol et"
+	if needs_open: return "Poşet açılacak" if rack_step_active("shock") else "Rafı şokla"
+	if issue: return "Karantinaya bak"
+	if growing: return "Ürün büyüyor"
+	if rack_step_active("inoculate"): return "Ekim bekliyor"
+	return "Boş rafa ek"
+
+func stocking_target() -> int:
+	if not is_worker_hired("harvest_worker") or not rack_step_active("inoculate"): return -1
+	if supplies.used()>=supplies.capacity(): return -1
+	var cap := get_active_rack_count()
+	for offset in cap:
+		var idx := (_stock_cursor+offset)%cap
+		var rack: Dictionary = racks[idx]
+		if rack.mushroom_id!="" or rack.mold_id!="": continue
+		if can_auto_sow(get_rack_auto_seed(idx+1)): return idx
+	return -1
+
+func _stock_shelves(dt: float) -> void:
+	_stock_timer += dt
+	var interval := 0.7 if is_worker_hired("lab_technician") else 1.5
+	if _stock_timer<interval: return
+	_stock_timer = 0.0
+	var idx := stocking_target()
+	if idx<0: return
+	if inoculate_rack(idx+1,get_rack_auto_seed(idx+1),false):
+		_stock_cursor = (idx+1)%get_active_rack_count()
+
 func _step_worker_automation(dt: float) -> void:
-	if hired_workers.is_empty():
+	if hired_workers.is_empty() and not story.can_delegate():
 		return
+	if is_worker_hired("harvest_worker"): _stock_shelves(dt)
 	_worker_auto_timer += dt
 	if _worker_auto_timer < 12.0:
 		return
@@ -963,25 +1126,28 @@ func _step_worker_automation(dt: float) -> void:
 		if target!="":
 			var blend := supplies.draft(target)
 			var q := batch_quote(0,target,[],"",blend)
-			if worker_can_make(q): produce_own_compost_batch(0,q,target,[],"",blend)
+			if worker_can_make(q): produce_own_compost_batch(0,q,target,[],"",blend,true)
 
 	var cap: int = mini(get_active_rack_count(), racks.size())
 	# 2. Hasat İşçisi -> olgunlaşan TÜM rafları toplu hasat eder
 	if _is_worker_auto("harvest_worker"):
+		var collected := 0.0
 		for i in range(cap):
 			var r: Dictionary = racks[i]
 			if String(r.get("mushroom_id", "")) != "" and String(r.get("mold_id", "")) == "" and (float(r.get("progress", 0.0)) >= 99.95 or String(r.get("stage", "")) == "harvest_ready"):
-				harvest_rack(i + 1,true,1.0,true)
+				collected += harvest_rack(i + 1,true,1.0,true)
+		if collected>0:
+			EventBus.worker_harvested.emit(collected)
 
 	# 3. Kuluçka & İklim Bakıcısı -> kuluçkası biten TÜM rafları otomatik şoklar
 	if _is_worker_auto("incubation_keeper"):
 		for i in range(cap):
 			var r: Dictionary = racks[i]
 			if String(r.get("stage", "")) == "ready_to_fruit" and String(r.get("mold_id", "")) == "":
-				open_rack_for_fruiting(i + 1)
+				open_rack_for_fruiting(i + 1, false)
 
 	# 4. Lab Aşılama Teknisyeni -> boş TÜM rafları raf bazlı hedef mantarla toplu steril aşılar
-	if _is_worker_auto("lab_technician"):
+	if _is_worker_auto("lab_technician") and not is_worker_hired("harvest_worker"):
 		for i in range(cap):
 			var r: Dictionary = racks[i]
 			if String(r.get("mushroom_id", "")) == "" and String(r.get("mold_id", "")) == "":
@@ -995,12 +1161,89 @@ func _step_worker_automation(dt: float) -> void:
 				AudioManager.play_sfx("pack")
 				break
 
+	# Oyuncu teklif seçerken Sude veya Mehmet aynı stoğu yola çıkarmasın.
+	if modal_open: return
+	story.arrange_deal()
+	if auto_sales and is_worker_hired("sales_helper") and mehmet_trip.is_empty():
+		start_auto_sale()
+
+func toggle_auto_sales() -> void:
+	if not is_worker_hired("sales_helper"): return
+	auto_sales = not auto_sales
+	EventBus.market_updated.emit()
+	save_game()
+
+func auto_destination() -> int:
+	return int(mehmet_trip.get("shop",-1)) if not mehmet_trip.get("returning",false) else -1
+
+func auto_sales_status() -> String:
+	if not mehmet_trip.is_empty():
+		if mehmet_trip.returning: return "Atölyeye dönüyor."
+		var shop := _sales_shop(int(mehmet_trip.shop))
+		return ("%s  •  %.1f kg" % [shop.get("shop","Teslimat"),mehmet_trip.kg]).replace(".",",")
+	if not auto_sales: return "Yeni satışlar kapalı."
+	if supplies.used() < 1.99: return "Depoda 2 kg bekliyor."
+	return "Hazırlanıyor."
+
+func _auto_shop(exclude := -1) -> int:
+	var choices: Array[int] = []
+	for node in GameData.besiktas_db.besiktas_street_network.nodes:
+		var id := int(node.id)
+		if id == exclude or id == 18 or id in _sude_stop_ids: continue
+		if node.has("shop") and story.can_trade(id): choices.append(id)
+	if choices.is_empty(): return -1
+	# Rotate customers independently of Sude's three-stop tour.
+	return choices[(choices.find(last_auto_shop)+1)%choices.size()]
+
+func start_auto_sale() -> bool:
+	if not auto_sales or not is_worker_hired("sales_helper") or not mehmet_trip.is_empty(): return false
+	if not sales_ready() or supplies.used() < 1.99 or ledger.closed(): return false
+	if not partner_is_inside("sude") and not sude_tour_active: return false
+	var shop := _auto_shop()
+	if shop < 0: return false
+	var district := get_best_direct_district()
+	var gross := 0
+	var kg := 0.0
+	var cargo := {}
+	for mid in inventory_kg:
+		var qty := floori((float(inventory_kg[mid])-reserved_for_shop(mid))*5.0+0.001)/10.0
+		if qty <= 0: continue
+		cargo[mid] = qty
+		kg += qty
+		gross += roundi(qty*get_mushroom_unit_price(mid,"b2b",district)*AUTO_RATE)
+	if gross <= 0: return false
+	for mid in cargo:
+		storehouse.take(mid,cargo[mid])
+	last_auto_shop = shop
+	mehmet_trip = {"shop":shop,"kg":snappedf(kg,0.1),"gross":gross,"returning":false,"elapsed":0.0}
+	EventBus.inventory_changed.emit()
+	EventBus.market_updated.emit()
+	save_game()
+	return true
+
+func finish_auto_leg(node_id: int) -> void:
+	if mehmet_trip.is_empty(): return
+	if mehmet_trip.returning:
+		if node_id != 0: return
+		mehmet_trip = {}
+	else:
+		if node_id != auto_destination(): return
+		var gross := int(mehmet_trip.gross)
+		mehmet_trip.returning = true
+		mehmet_trip.elapsed = 0.0
+		mehmet_trip.gross = 0
+		var net := receive_sale(gross)
+		story.credit(node_id)
+		EventBus.cash_changed.emit(cash,net,Vector2.ZERO)
+	EventBus.market_updated.emit()
+	save_game()
+
 func worker_batch_target() -> String:
 	var first := ""
 	var visited := {}
 	for i in get_active_rack_count():
 		var mid := get_rack_auto_seed(i+1)
-		if visited.has(mid) or supplies.count(mid)>=4: continue
+		if visited.has(mid) or available_bags(mid)>=4: continue
 		visited[mid]=true
 		if first=="": first=mid
 		if worker_can_make(batch_quote(0,mid,[],"",supplies.draft(mid))): return mid
@@ -1011,7 +1254,7 @@ func worker_can_make(q: Dictionary) -> bool:
 
 func can_auto_sow(mid: String) -> bool:
 	if supplies.used()>=supplies.capacity(): return false
-	return supplies.count(mid)>0 or (auto_buy_bags and cash>=get_bag_cost_tl(base_for(mid)))
+	return available_bags(mid)>0 or (auto_buy_bags and cash>=get_bag_cost_tl(base_for(mid)))
 
 func rack_step_active(step: String) -> bool:
 	var job: String = RACK_STEPS[step]
@@ -1028,7 +1271,7 @@ func set_rack_cycle(on: bool) -> void:
 	for step in RACK_STEPS:
 		var job: String=RACK_STEPS[step]
 		auto_settings[step]=on and not is_worker_hired(job)
-		if is_worker_hired(job): hired_workers[job].auto=on
+	if cycle_count()==3: progression.record("lines")
 	EventBus.auto_settings_changed.emit(auto_settings.duplicate())
 	EventBus.team_updated.emit()
 	save_game()
@@ -1069,8 +1312,7 @@ func disease_factor() -> float:
 	return maxf(0.2,1.0-(0.25 if partner_room("dogac")=="spawn_lab_room" else 0.15)*clampi(int(team_state.dogac.level),1,5))
 
 func _is_worker_auto(wid: String) -> bool:
-	var st: Dictionary = hired_workers.get(wid, {})
-	return bool(st.get("hired", false)) and bool(st.get("auto", true))
+	return is_worker_hired(wid)
 
 const MASTERY_TITLES := ["Çırak", "Kalfa", "Deneyimli", "Uzman", "Usta"]
 
@@ -1144,6 +1386,8 @@ func toggle_auto_setting(key: String) -> bool:
 	if not auto_settings.has(key):
 		return false
 	auto_settings[key] = not bool(auto_settings[key])
+	if key == "climate" and auto_settings[key]: _balance_room()
+	if cycle_count()==3: progression.record("lines")
 	EventBus.auto_settings_changed.emit(auto_settings.duplicate())
 	save_game()
 	return bool(auto_settings[key])
@@ -1158,24 +1402,15 @@ func get_rack_auto_seed(rack_id: int) -> String:
 		return selected_seed
 	return "oyster"
 
-func cycle_rack_auto_seed(rack_id: int) -> String:
-	var idx: int = rack_id - 1
-	if idx < 0 or idx >= racks.size():
-		return "oyster"
-	var unlocked: Array[String] = []
-	for m in GameData.mushrooms_db.get("list", []):
-		var mid: String = String(m.get("id", ""))
-		if mid != "" and is_mushroom_unlocked(mid):
-			unlocked.append(mid)
-	if unlocked.is_empty():
-		unlocked.append("oyster")
-	var cur: String = get_rack_auto_seed(rack_id)
-	var pos: int = unlocked.find(cur)
-	var nxt: String = unlocked[(pos + 1) % unlocked.size()]
-	racks[idx]["auto_seed"] = nxt
+func set_rack_auto_seed(rack_id: int, mid: String) -> bool:
+	if rack_id < 1 or rack_id > get_active_rack_count() or rack_id > racks.size(): return false
+	if mid != "" and (not GameData.mushroom_by_id.has(mid) or not is_mushroom_unlocked(mid)): return false
+	# Boş seçim genel türü izler. Büyüyen ürün ve poşet stoku değişmez.
+	racks[rack_id - 1]["auto_seed"] = mid
+	progression.record("auto_type")
 	EventBus.auto_settings_changed.emit(auto_settings.duplicate())
 	save_game()
-	return nxt
+	return true
 
 func _step_automation(dt: float) -> void:
 	var any_on: bool = false
@@ -1201,7 +1436,7 @@ func _step_automation(dt: float) -> void:
 	var start_cursor: int = _auto_rack_cursor % cap
 
 	# 1. Oto Aşıla (işçi varsa tüm boş raflar, yoksa round-robin 2 raf)
-	if bool(auto_settings.get("inoculate", false)) and not is_worker_hired("lab_technician"):
+	if bool(auto_settings.get("inoculate", false)) and not is_worker_hired("lab_technician") and not has_harvest_worker:
 		var max_inoc: int = cap if has_lab_worker else 2
 		var done_inoc: int = 0
 		for step in range(cap):
@@ -1272,45 +1507,30 @@ func _step_automation(dt: float) -> void:
 
 	_auto_rack_cursor = (start_cursor + 1) % cap
 
-	# 4. Oto İklim
-	if bool(auto_settings.get("climate", false)):
-		var target_t: float = 19.0
-		var target_rh: float = 85.0
-		var found_active: bool = false
-		var any_unsafe: bool = false
-		for i in range(cap):
-			var r: Dictionary = racks[i]
-			var mid: String = String(r.get("mushroom_id", ""))
-			if mid == "":
-				continue
-			found_active = true
-			if not bool(get_mushroom_mastery_info(mid).get("auto_safe", false)):
-				any_unsafe = true
-			var m_sim: Dictionary = GameData.mushroom_by_id.get(mid, {}).get("sim", {})
-			var t_arr: Array = m_sim.get("temp_c", [15, 21]) if bool(r.get("fruiting_opened", false)) else m_sim.get("incubation_temp_c", [19, 25])
-			var rh_arr: Array = m_sim.get("rh_pct", [82, 92])
-			if t_arr.size() >= 2:
-				target_t = (float(t_arr[0]) + float(t_arr[1])) * 0.5
-			if rh_arr.size() >= 2:
-				target_rh = (float(rh_arr[0]) + float(rh_arr[1])) * 0.5
-			break
-		if found_active:
-			var clim: Dictionary = get_current_room_climate()
-			var cur_t: float = float(clim.get("temp_c", 18.5))
-			var cur_rh: float = float(clim.get("rh_pct", 85.0))
-			var cur_co2: float = float(clim.get("co2_ppm", 780.0))
-			var deadband_t: float = 0.4 if has_inc_worker else (2.6 if any_unsafe else 1.4)
-			var deadband_rh: float = 1.5 if has_inc_worker else (7.0 if any_unsafe else 3.5)
-			if cur_t > target_t + deadband_t and climate_temp_trim > -3:
-				adjust_room_temp(-1)
-			elif cur_t < target_t - deadband_t and climate_temp_trim < 3:
-				adjust_room_temp(1)
-			if cur_rh > target_rh + deadband_rh and climate_rh_trim > -3:
-				adjust_room_rh(-1)
-			elif cur_rh < target_rh - deadband_rh and climate_rh_trim < 3:
-				adjust_room_rh(1)
-			if cur_co2 > 950.0 and fresh_air_timer <= 0.5:
-				trigger_fresh_air()
+	if auto_settings.get("climate",false): _balance_room()
+
+func _balance_room() -> void:
+	# Tüm sağlıklı rafların hedefini birlikte değerlendir. Ayarı tek seferde
+	# en yakın kademeye getir, iki komşu kademe arasında gidip gelme.
+	var total := Vector2.ZERO
+	var n := 0
+	for i in mini(get_active_rack_count(),racks.size()):
+		var r: Dictionary = racks[i]
+		if r.mushroom_id == "" or r.mold_id != "": continue
+		var sim: Dictionary = GameData.mushroom_by_id.get(r.mushroom_id,{}).get("sim",{})
+		var t: Array = sim.get("temp_c",[15,21]) if r.fruiting_opened else sim.get("incubation_temp_c",[19,25])
+		var h: Array = sim.get("rh_pct",[82,92])
+		total += Vector2((t[0]+t[1])*0.5,(h[0]+h[1])*0.5)
+		n += 1
+	var target := total / n if n>0 else Vector2(19,85)
+	var room := get_current_room_climate()
+	var next_t := clampi(roundi(climate_temp_trim + (clampf(target.x,16,21)-room.temp_c)/2.0),-3,3)
+	var next_h := clampi(roundi(climate_rh_trim + (clampf(target.y,83,89)-room.rh_pct)/4.5),-3,3)
+	if climate_temp_trim == next_t and climate_rh_trim == next_h: return
+	climate_temp_trim = next_t
+	climate_rh_trim = next_h
+	EventBus.climate_adjusted.emit(next_t,next_h,fresh_air_timer)
+	_emit_climate_mood_now()
 
 func set_game_speed(spd: float) -> void:
 	game_speed = clampf(spd, 0.0, 3.0)
@@ -1355,7 +1575,7 @@ func get_mushroom_requirements(m_id: String) -> Dictionary:
 			sub_hint = "Pamuk Kapçığı & Saman"
 		"white_button":
 			req_lv = 3
-			sub_hint = "Beyaz Şapka harcı"
+			sub_hint = "Beyaz Şapka kompostu"
 		"king_oyster":
 			req_lv = 3
 			eq_ids = ["industrial_cooker_120l", "diy_still_air_box"]
@@ -1367,7 +1587,7 @@ func get_mushroom_requirements(m_id: String) -> Dictionary:
 		"lions_mane":
 			req_lv = 4
 			eq_ids = ["liquid_culture_stirrer"]
-			sub_hint = "Şefin Altın Harcı"
+			sub_hint = "Şefin Altın Kompostu"
 		"chestnut_button":
 			req_lv = 5
 			eq_ids = ["phase3_tunnel_and_cookout"]
@@ -1375,11 +1595,11 @@ func get_mushroom_requirements(m_id: String) -> Dictionary:
 		"reishi":
 			req_lv = 4
 			eq_ids = ["autoclave_mixer_bagger", "hepa_h14_laminar_flow"]
-			sub_hint = "Şefin Altın Harcı"
+			sub_hint = "Şefin Altın Kompostu"
 		"maitake":
 			req_lv = 5
 			eq_ids = ["iso_cleanroom_cordyceps_led", "commercial_split_chiller"]
-			sub_hint = "Meşe & Şefin Altın Harcı"
+			sub_hint = "Meşe & Şefin Altın Kompostu"
 		"cordyceps":
 			req_lv = 5
 			eq_ids = ["autoclave_mixer_bagger", "iso_cleanroom_cordyceps_led"]
@@ -1419,13 +1639,17 @@ func set_active_substrate(sub_id: String) -> void:
 	if GameData.substrate_by_id.has(sub_id):
 		active_substrate = sub_id
 		var sub_name: String = String(GameData.substrate_by_id[sub_id].get("ui", {}).get("name", sub_id))
-		EventBus.toast_requested.emit("Aktif harç: " + sub_name, "info")
+		EventBus.toast_requested.emit("Aktif kompost: " + sub_name, "info")
 		save_game()
+
+func available_bags(mid: String) -> int:
+	return supplies.count(mid) + (ledger.move_bags if mid == "oyster" else 0)
 
 func get_bag_cost_tl(sub_id: String = "") -> int:
 	var sid: String = sub_id if sub_id != "" else active_substrate
 	var sub_def: Dictionary = GameData.substrate_by_id.get(sid, {})
 	var bag_cost: int = int(sub_def.get("sim", {}).get("cost_per_bag_tl", 58))
+	if sub_def.get("offer_season",-1) == season_index: bag_cost -= 12
 	if story.independent():
 		bag_cost = roundi(bag_cost * 0.85)
 	elif company_founded and story.state.supplier and not story.revealed():
@@ -1448,6 +1672,7 @@ func inoculate_rack(rack_id: int, mushroom_id: String = "", manual: bool = true,
 		return false
 
 	var using_own_bag := credit.is_empty() and supplies.count(m_id)>0
+	var from_move := not using_own_bag and credit.is_empty() and m_id=="oyster" and ledger.move_bags>0
 	var base := base_for(m_id)
 	var start_quality := 1.0
 	var spent_cost: int = 0
@@ -1458,6 +1683,9 @@ func inoculate_rack(rack_id: int, mushroom_id: String = "", manual: bool = true,
 		ledger.loan = credit.total
 		ledger.met = true
 		start_prog = 35.0
+	elif from_move:
+		ledger.move_bags -= 1
+		base = "wheat_straw"
 	elif using_own_bag:
 		prepared_bags -= 1
 		base = supplies.bags[m_id][0].base
@@ -1483,7 +1711,11 @@ func inoculate_rack(rack_id: int, mushroom_id: String = "", manual: bool = true,
 	racks[idx]["stage"] = start_stage
 	racks[idx]["quality"] = start_quality
 	racks[idx]["own_compost"] = using_own_bag
-	racks[idx]["receipt"] = story.register_bag(using_own_bag,not credit.is_empty())
+	if not manual: progression.record("auto_sow")
+	if rack_id == 2: progression.record("second")
+	if get_active_rack_count() >= 4 and racks.slice(0,get_active_rack_count()).filter(func(slot): return slot.mushroom_id!="").size() >= 4:
+		progression.record("four")
+	racks[idx]["receipt"] = story.register_bag(using_own_bag,not credit.is_empty(),from_move)
 	racks[idx]["mold_id"] = ""
 	if spent_cost > 0:
 		EventBus.cash_changed.emit(cash, -spent_cost, Vector2.ZERO)
@@ -1493,7 +1725,7 @@ func inoculate_rack(rack_id: int, mushroom_id: String = "", manual: bool = true,
 	EventBus.rack_conditioned.emit(rack_id)
 	if manual:
 		_add_mushroom_mastery_xp(m_id, 4)
-	PlatformService.trigger_light_haptic(15)
+	if manual: PlatformService.trigger_light_haptic(15)
 	if not credit.is_empty():
 		save_game()
 	return true
@@ -1508,6 +1740,7 @@ func open_rack_for_fruiting(rack_id: int, manual: bool = true) -> bool:
 	if bool(r.get("fruiting_opened", false)) or float(r.get("progress", 0.0)) < 55.0:
 		return false
 	r["fruiting_opened"] = true
+	if not manual: progression.record("auto_open")
 	progression.mark("opened")
 	r["progress"] = maxf(56.0, float(r.get("progress", 55.0)))
 	r["stage"] = "fruiting"
@@ -1515,8 +1748,8 @@ func open_rack_for_fruiting(rack_id: int, manual: bool = true) -> bool:
 	EventBus.rack_conditioned.emit(rack_id)
 	if manual:
 		_add_mushroom_mastery_xp(String(r.get("mushroom_id", "")), 4)
-	EventBus.toast_requested.emit("Raf #" + str(rack_id) + " çizilip soğuk şoklandı! Pin ve şapka gelişimi başladı.", "success")
-	PlatformService.trigger_light_haptic(16)
+		EventBus.toast_requested.emit("Raf #%d açıldı. Büyüme başladı." % rack_id, "success")
+		PlatformService.trigger_light_haptic(16)
 	save_game()
 	return true
 
@@ -1573,6 +1806,7 @@ func harvest_amount(r: Dictionary, quality_factor := 1.0) -> float:
 		lab_mult *= 1.15
 
 	own_mult *= story.quality_factor(r)
+	if shifts.get("doga",-1)==day: doga_bonus *= 1.10
 	return snappedf(base_kg * be_mult * doga_bonus * harvest_worker_mult * qual_mult * own_mult * lab_mult, 0.1)
 
 func harvest_rack(rack_id: int, manual: bool = true, quality_factor := 1.0, quiet := false) -> float:
@@ -1590,6 +1824,8 @@ func harvest_rack(rack_id: int, manual: bool = true, quality_factor := 1.0, quie
 		if not quiet: EventBus.toast_requested.emit("Depoda yer yok. Ürün rafta kaldı. Depoyu büyüt veya satış yap.", "warning")
 		return 0.0
 	storehouse.add(m_id,total_kg)
+	if quiet or not manual: progression.record("auto_harvest")
+	progression.record("picked_"+m_id)
 	if manual:
 		var xp_gain: int = int(get_mushroom_mastery_info(m_id).get("xp_per_harvest", 16))
 		_add_mushroom_mastery_xp(m_id, xp_gain)
@@ -1602,10 +1838,10 @@ func harvest_rack(rack_id: int, manual: bool = true, quality_factor := 1.0, quie
 	EventBus.inventory_changed.emit()
 	EventBus.market_updated.emit()
 	PlatformService.unlock_achievement("ACH_FIRST_FLUSH")
-	PlatformService.trigger_light_haptic(25)
+	if not quiet: PlatformService.trigger_light_haptic(25)
 	var m_name: String = String(m_def.get("ui", {}).get("name", m_id))
 	var q_note: String = " (Üstün Kalite!)" if qual_mult >= 1.10 else ""
-	EventBus.toast_requested.emit(m_name + " flaş hasadı: +" + str(total_kg) + " kg!" + q_note, "success")
+	if not quiet: EventBus.toast_requested.emit(m_name + " flaş hasadı: +" + str(total_kg) + " kg!" + q_note, "success")
 	save_game()
 	return total_kg
 
@@ -1868,12 +2104,12 @@ func resolve_crisis(choice_id: String) -> void:
 			if active_substrate == "cotton_waste":
 				cash = maxi(0, cash - 650)
 				EventBus.cash_changed.emit(cash, -650, Vector2.ZERO)
-				toast_msg = "Ucuz pamuk harcı uyarısı! -650 TL idari düzenleme gideri."
+				toast_msg = "Ucuz pamuk kompostu uyarısı! -650 TL idari düzenleme gideri."
 				toast_tone = "warning"
 			else:
 				reputation += 4
 				EventBus.reputation_changed.emit(reputation)
-				toast_msg = "Temiz harçla denetimden geçildi! +4 İtibar."
+				toast_msg = "Temiz kompostla denetimden geçildi! +4 İtibar."
 				toast_tone = "success"
 		"cold_audit_gold":
 			reputation += 10
@@ -1993,11 +2229,11 @@ func get_mushroom_unit_price(m_id: String, channel: String, district_id: String 
 		unit_price *= 1.12
 	var is_processed: bool = is_equipment_active("hot_air_dehydrator") or is_equipment_active("freeze_dry_lyophilizer") or is_equipment_active("dual_extraction_and_mycoleather")
 	if is_equipment_active("dual_extraction_and_mycoleather") and m_id in ["reishi", "truffle_isolate"]:
-		unit_price *= 1.65
+		unit_price *= 4.2
 	elif is_equipment_active("freeze_dry_lyophilizer"):
-		unit_price *= 2.5
+		unit_price *= 3.4 if m_id in ["reishi", "lions_mane"] else 2.85
 	elif is_equipment_active("hot_air_dehydrator"):
-		unit_price *= 1.75
+		unit_price *= 1.9
 	if channel != "hal" and (unlocked_districts.has("ortakoy") or district_id == "ortakoy") and (is_processed or district_id == "ortakoy"):
 		unit_price *= 1.25
 	if tasting_bonus_days > 0.0:
@@ -2027,7 +2263,7 @@ func sell_mushroom(m_id: String, channel: String, district_id: String = "") -> i
 	EventBus.inventory_changed.emit()
 	EventBus.market_updated.emit()
 	var m_name: String = String(GameData.mushroom_by_id.get(m_id, {}).get("ui", {}).get("name", m_id))
-	var ch_txt: String = "Doğrudan Beşiktaş" if channel == "b2b" else "Fulya Hal (-%12.6)"
+	var ch_txt: String = "Doğrudan Beşiktaş" if channel == "b2b" else "Fulya Hal (-%12,6)"
 	var target_node: int = get_district_center_node(target_dist)
 	story.credit(target_node)
 	EventBus.courier_dispatched.emit(target_dist, target_node, m_name + " (" + ch_txt + ")", earned)
@@ -2060,7 +2296,7 @@ func start_sude_sales_tour(research := false) -> Dictionary:
 		return {"ok": false, "reason": "busy"}
 	var shops: Array[int] = []
 	for node in GameData.besiktas_db["besiktas_street_network"]["nodes"]:
-		if node.has("shop") and story.can_trade(int(node.id)) and int(node.id) != 18:
+		if node.has("shop") and story.can_trade(int(node.id)) and int(node.id) != 18 and int(node.id) != auto_destination():
 			shops.append(int(node.id))
 	if shops.size() < sude_tour_stops_total:
 		return {"ok": false, "reason": "no_shops"}
@@ -2094,7 +2330,7 @@ func start_sude_sales_tour(research := false) -> Dictionary:
 			continue
 		total_kg += kg
 		var unit_p: float = float(get_mushroom_unit_price(m_id, "b2b", target_dist))
-		total_expected += int(round(kg * unit_p * 1.25))
+		total_expected += int(round(kg * unit_p * SUDE_RATE))
 	if total_kg <= 0.05 or total_expected <= 0:
 		return {"ok": false, "reason": "empty"}
 
@@ -2121,7 +2357,7 @@ func start_sude_sales_tour(research := false) -> Dictionary:
 	EventBus.inventory_changed.emit()
 	EventBus.market_updated.emit()
 	EventBus.sude_tour_started.emit(snappedf(total_kg, 0.1), total_expected)
-	EventBus.toast_requested.emit("İstediğin zaman atölyeye dönebilir veya Sude’nin satışlarını izleyebilirsin.", "info")
+	EventBus.toast_requested.emit("Sude turu sen dönsen de sürdürür.", "info")
 	save_game()
 	return {"ok": true, "total_kg": snappedf(total_kg, 0.1), "expected_tl": total_expected}
 
@@ -2130,6 +2366,7 @@ func complete_sude_tour_stop(node_id: int) -> int:
 	var shop := _sales_shop(node_id)
 	if shop.is_empty() or node_id != next_sude_stop():
 		return 0
+	call_from_shop(node_id)
 	if sude_research:
 		sude_tour_stops_done += 1
 		_update_sude_activity()
@@ -2137,9 +2374,11 @@ func complete_sude_tour_stop(node_id: int) -> int:
 		if sude_tour_stops_done == 3:
 			story.record_research(_sude_stop_ids)
 			sude_tour_active = false
+			sude_tour_activity = ""
 			sude_research = false
 			_sude_stop_ids.clear()
 			_sude_tour_stop_payouts.clear()
+			EventBus.progression_changed.emit()
 			EventBus.market_updated.emit()
 			EventBus.toast_requested.emit("Sude’nin bulduğu teklifler Siparişler’de.","success")
 		save_game()
@@ -2256,7 +2495,7 @@ func contract_payout(ct: Dictionary) -> int:
 func missing_kg(amount: float) -> String:
 	return ("%.1f kg eksik" % (ceilf(amount * 10) / 10)).replace(".",",")
 
-func deliver_contract(contract_id: String) -> bool:
+func deliver_contract(contract_id: String, automatic := false) -> bool:
 	if not _can_dispatch_sude():
 		return false
 	if not company_founded:
@@ -2284,8 +2523,10 @@ func deliver_contract(contract_id: String) -> bool:
 	if have_kg < req_kg:
 		EventBus.toast_requested.emit("Sepette yeterli mantar yok!", "warning")
 		return false
-	storehouse.take(m_id,req_kg)
+	if not storehouse.take(m_id,req_kg): return false
+	release_order(int(ct.get("target_node",-1)),contract_id)
 	var payout := contract_payout(ct)
+	if automatic: payout = roundi(payout * 0.9)
 	var rep_gain: int = int(ct.get("rep_reward", 5))
 	var net := receive_sale(payout)
 	reputation += rep_gain
@@ -2300,7 +2541,8 @@ func deliver_contract(contract_id: String) -> bool:
 	story.credit(int(ct.get("target_node", get_district_center_node(dist_id))))
 	PlatformService.unlock_achievement("ACH_BESIKTAS_COURIER")
 	story.competition()
-	EventBus.toast_requested.emit(client_name + " teslimatı: +" + str(net) + " TL!", "success")
+	if automatic: story.record_deal(str(int(ct.target_node)) if ct.has("target_node") else contract_id,net)
+	else: EventBus.toast_requested.emit(client_name + " teslimatı: +" + str(net) + " TL!", "success")
 	save_game()
 	return true
 
@@ -2474,6 +2716,17 @@ func buyer_for(eq_id: String) -> String:
 func finish_errand(cid: String) -> void:
 	if not errands.has(cid) or not errands[cid].returning: return
 	var id: String = errands[cid].item
+	if id=="bags":
+		var mid: String = errands[cid].mid
+		errands.erase(cid)
+		supplies.add(mid,2,1,base_for(mid))
+		prepared_bags += 2
+		set_partner_place(cid,"workshop")
+		EventBus.inventory_changed.emit()
+		EventBus.team_updated.emit()
+		AudioManager.play_sfx("arrival")
+		save_game()
+		return
 	errands.erase(cid)
 	owned_equipment[id] = true
 	set_partner_place(cid, "workshop")
@@ -2488,7 +2741,9 @@ func _restore_errands(raw: Variant) -> void:
 		var job: Variant = raw.get(cid) if raw is Dictionary else null
 		if job is Dictionary and job.get("item") is String:
 			var item: String = job.item
-			if GameData.equipment_by_id.has(item) and not item in Layout.PASSIVE and not owned_equipment.get(item,false) and buyer_for(item).is_empty():
+			if cid=="dogac" and item=="bags" and GameData.mushroom_by_id.has(job.get("mid","")):
+				errands[cid] = {"item":item,"mid":job.mid,"returning":job.get("returning",false)==true}
+			elif GameData.equipment_by_id.has(item) and not item in Layout.PASSIVE and not owned_equipment.get(item,false) and buyer_for(item).is_empty():
 				errands[cid] = {"item":item, "returning":job.get("returning",false) == true}
 		set_partner_place(cid,"street" if errands.has(cid) else "workshop")
 	EventBus.errands_loaded.emit()
@@ -2544,11 +2799,14 @@ func _advance_day() -> void:
 
 	ledger.close_day()
 	_apply_daily_spoilage()
+	if progression.allows("map") and not ledger.low() and (day-maxi(1,adeks.last_day))%4==0:
+		EventBus.toast_requested.emit("Bir mola iyi gelir. Harita’dan Barbaros Bulvarı’na uğra.","info")
 	save_game()
 
-func daily_costs() -> Dictionary:
+func daily_costs(closing := false, tier := {}) -> Dictionary:
+	if tier.is_empty(): tier = get_current_facility_tier()
 	var tariffs: Dictionary = GameData.crises_db.get("macro_economy_dec_2026", {}).get("epdk_electricity_tariffs_tl_per_kwh", {})
-	var base_bill: float = float(get_current_facility_tier().get("daily_bill", 25 * facility_level))
+	var base_bill: float = float(tier.get("daily_bill", 25 * facility_level))
 	var peak_rate: float = float(tariffs.get("three_time_peak_17_22", 7.0))
 	var night_rate: float = float(tariffs.get("three_time_night_22_06", 3.26))
 	var agri_rate: float = float(tariffs.get("agricultural_irrigation_production", 4.92))
@@ -2567,6 +2825,7 @@ func daily_costs() -> Dictionary:
 	if night_tariff_enabled:
 		base_bill *= 0.65
 
+	if shifts.get("can",-1)==day-(1 if closing else 0): base_bill *= 0.8
 	var wages: int = 0
 	for w in GameData.besiktas_db.get("hireable_workers", []):
 		var wid: String = String(w.get("id", ""))
@@ -2595,6 +2854,7 @@ func _apply_daily_spoilage() -> void:
 func export_save_dict() -> Dictionary:
 	return {
 		"updated_at": last_saved_at,
+		"restart_ms": restart_ms,
 		"cash": cash,
 		"rd_points": rd_points,
 		"reputation": reputation,
@@ -2616,6 +2876,10 @@ func export_save_dict() -> Dictionary:
 		"supplies": supplies.export_data(),
 		"ready_bag_mode": ready_bag_mode,
 		"hired_workers": hired_workers,
+		"shop_call":shop_call,"shop_plan":shop_plan.duplicate(),
+		"shifts":shifts.duplicate(),
+		"stock_cursor":_stock_cursor,
+		"auto_sales": auto_sales, "mehmet_trip": mehmet_trip.duplicate(), "last_auto_shop":last_auto_shop,
 		"auto_settings": auto_settings,
 		"auto_buy_bags": auto_buy_bags,
 		"company_founded": company_founded,
@@ -2632,6 +2896,7 @@ func export_save_dict() -> Dictionary:
 		"inventory_age_days": inventory_age_days,
 		"inventory_lots": storehouse.lots,
 		"ledger": ledger.snapshot(),
+		"adeks": adeks.snapshot(),
 		"racks": racks,
 		"team_state": team_state,
 		"equipment_errands": errands.duplicate(true),
@@ -2668,6 +2933,7 @@ func save_game(skip_cloud_queue: bool = false) -> bool:
 	var payload: Dictionary = export_save_dict()
 	var local := payload.duplicate()
 	local["local_write_ms"] = int(Time.get_unix_time_from_system()*1000)
+	local["local_profile"] = local_profile
 	var json := JSON.stringify(local)
 	var saved := _write_local(json)
 	if OS.has_feature("web"):
@@ -2685,6 +2951,7 @@ func apply_save_dict(parsed: Dictionary, emit_refresh: bool = true) -> bool:
 	if typeof(parsed) != TYPE_DICTIONARY or parsed.is_empty():
 		return false
 	last_saved_at = int(parsed.get("updated_at", last_saved_at))
+	restart_ms = maxi(0,int(parsed.get("restart_ms",0)))
 	cash = int(parsed.get("cash", cash))
 	rd_points = int(parsed.get("rd_points", rd_points))
 	reputation = int(parsed.get("reputation", reputation))
@@ -2723,14 +2990,22 @@ func apply_save_dict(parsed: Dictionary, emit_refresh: bool = true) -> bool:
 	if typeof(parsed.get("owned_equipment")) == TYPE_DICTIONARY:
 		owned_equipment = parsed["owned_equipment"]
 	_restore_placements(parsed.get("machine_placements"))
+	shifts = parsed.shifts.duplicate() if parsed.get("shifts") is Dictionary else {}
 	_restore_errands(parsed.get("equipment_errands"))
 	if typeof(parsed.get("hired_workers")) == TYPE_DICTIONARY:
-		hired_workers = parsed["hired_workers"]
-	auto_buy_bags = bool(parsed.get("auto_buy_bags",_is_worker_auto("lab_technician") or (parsed.get("auto_settings") is Dictionary and parsed.auto_settings.get("inoculate",false))))
+		hired_workers = parsed["hired_workers"].duplicate(true)
+	var had_auto_sow := is_worker_hired("lab_technician") and bool(hired_workers.lab_technician.get("auto",true))
+	auto_buy_bags = bool(parsed.get("auto_buy_bags",had_auto_sow or (parsed.get("auto_settings") is Dictionary and parsed.auto_settings.get("inoculate",false))))
+	for job in hired_workers:
+		if is_worker_hired(job): hired_workers[job].auto = true
 	if typeof(parsed.get("auto_settings")) == TYPE_DICTIONARY:
 		for ak in auto_settings.keys():
 			if parsed["auto_settings"].has(ak):
 				auto_settings[ak] = bool(parsed["auto_settings"][ak])
+	_stock_cursor = maxi(0,int(parsed.get("stock_cursor",0)))%get_active_rack_count()
+	_stock_timer = 0.0
+	if not parsed.has("stock_cursor") and is_worker_hired("harvest_worker") and not is_worker_hired("lab_technician"):
+		auto_settings.inoculate = true
 	if typeof(parsed.get("inventory_kg")) == TYPE_DICTIONARY:
 		inventory_kg = parsed["inventory_kg"]
 	if typeof(parsed.get("inventory_age_days")) == TYPE_DICTIONARY:
@@ -2739,11 +3014,27 @@ func apply_save_dict(parsed: Dictionary, emit_refresh: bool = true) -> bool:
 		inventory_age_days = {}
 	storehouse.restore(parsed.get("inventory_lots",{}))
 	ledger.restore(parsed.get("ledger",{}))
+	adeks.restore(parsed.get("adeks",{}))
 	if typeof(parsed.get("unlocked_districts")) == TYPE_ARRAY:
 		unlocked_districts.clear()
 		for d in parsed["unlocked_districts"]:
 			unlocked_districts.append(String(d))
 	story.restore(parsed.get("besiktas_v1", {}))
+	auto_sales = parsed.get("auto_sales",true) == true
+	last_auto_shop = int(parsed.get("last_auto_shop",-1))
+	mehmet_trip = {}
+	var trip = parsed.get("mehmet_trip")
+	if trip is Dictionary and is_worker_hired("sales_helper") and not _sales_shop(int(trip.get("shop",-1))).is_empty():
+		var returning := bool(trip.get("returning",false))
+		if returning or (float(trip.get("kg",0))>0 and int(trip.get("gross",0))>0):
+			mehmet_trip = {"shop":int(trip.shop),"returning":returning,"gross":int(trip.get("gross",0)),
+				"kg":float(trip.get("kg",0)),"elapsed":maxf(0,float(trip.get("elapsed",0)))}
+	shop_call = int(parsed.get("shop_call",-1))
+	if not story.can_trade(shop_call): shop_call=-1
+	shop_plan = {}
+	var plan = parsed.get("shop_plan")
+	if shop_call>0 and plan is Dictionary and int(plan.get("node",-1))==shop_call and GameData.mushroom_by_id.has(plan.get("mid","")):
+		shop_plan={"node":shop_call,"mid":plan.mid,"kg":maxf(0,float(plan.get("kg",0))),"contract":str(plan.get("contract",""))}
 	_restore_sude_tour(parsed.get("sude_tour"))
 	if typeof(parsed.get("team_state")) == TYPE_DICTIONARY:
 		for k in parsed["team_state"].keys():
@@ -2773,8 +3064,12 @@ func apply_save_dict(parsed: Dictionary, emit_refresh: bool = true) -> bool:
 					racks[i]["own_compost"] = false
 				racks[i]["stage"] = String(SimTranslator.get_rack_stage(racks[i]).get("id", "empty"))
 
+	active_crisis.clear()
 	dispatch_period = str(parsed.get("dispatch_period",get_time_period_id())) if sude_tour_active else ""
 	progression.restore(parsed.get("progression"))
+	ledger.migrate_business()
+	for key in ["four","lines","machines","second"]:
+		if progression.job_done(key): progression.record(key)
 	tour_cargo = parsed.get("tour_cargo",{}).duplicate() if sude_tour_active and parsed.get("tour_cargo") is Dictionary else {}
 	EventBus.progression_changed.emit()
 	EventBus.placement_changed.emit()
@@ -2809,21 +3104,32 @@ func load_game() -> bool:
 		var backup = JSON.parse_string(raw) if raw != "" else null
 		if backup is Dictionary and backup.get("racks") is Array and int(backup.get("local_write_ms",0)) > int(parsed.get("local_write_ms",0)):
 			parsed = backup
+	local_profile = str(parsed.get("local_profile",""))
 	return not parsed.is_empty() and apply_save_dict(parsed, false)
 
 func reset_save_for_debug() -> void:
+	start_new_game()
+
+func start_new_game() -> bool:
+	var previous := export_save_dict().duplicate(true)
+	var previous_profile := local_profile
+	var cloud = get_node_or_null("/root/CloudSaveService")
+	if cloud and cloud.uid!="": local_profile=cloud.uid.sha256_text()
+	restart_ms = maxi(restart_ms+1,int(Time.get_unix_time_from_system()*1000))
+	# Replace the old file atomically through save_game. A failed write must
+	# neither erase the checkpoint nor queue an empty campaign for upload.
 	_restore_errands({})
-	if OS.has_feature("web"):
-		var checkpoint = JavaScriptBridge.get_interface("pinsetCheckpoint")
-		if checkpoint != null: checkpoint.write("")
-	if FileAccess.file_exists(SAVE_PATH):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	game_speed = 1.0
+	dispatch_period = ""
+	_last_mood_id = "cozy"
+	_crisis_cooldown = 42.0
 	cash = 3500
 	rd_points = 10
 	reputation = 5
 	raisa_score = 15
 	day = 1
 	day_progress = 0.0
+	_last_period = get_time_period_id()
 	season_index = 0
 	facility_level = 1
 	active_room = "fruiting_room"
@@ -2838,6 +3144,12 @@ func reset_save_for_debug() -> void:
 	supplies.restore({},0)
 	ready_bag_mode = true
 	hired_workers = {}
+	shifts.clear()
+	shop_call = -1
+	shop_plan = {}
+	mehmet_trip = {}
+	last_auto_shop = -1
+	auto_sales = true
 	auto_settings = {"inoculate": false, "shock": false, "harvest": false, "climate": false}
 	auto_buy_bags = false
 	company_founded = false
@@ -2867,17 +3179,24 @@ func reset_save_for_debug() -> void:
 	mushroom_mastery = {"oyster": 20}
 	donated_mold_samples = 0
 	active_crisis.clear()
+	_stock_timer = 0.0
+	_stock_cursor = 0
 	_worker_auto_timer = 0.0
 	_auto_step_timer = 0.0
 	_auto_rack_cursor = 0
 	ozone_shield_days = 0.0
 	night_tariff_enabled = false
 	tasting_bonus_days = 0.0
-	ledger.restore({})
+	ledger.restore({"package_level":1})
+	adeks.restore({})
 	story.restore({})
 	_restore_sude_tour(null)
 	_init_racks(40)
-	save_game()
+	if not save_game(true):
+		local_profile = previous_profile
+		apply_save_dict(previous,false)
+		return false
+	if cloud: cloud.queue_new_game(export_save_dict())
 	EventBus.cash_changed.emit(cash, 0, Vector2.ZERO)
 	EventBus.reputation_changed.emit(reputation)
 	EventBus.rd_points_changed.emit(rd_points)
@@ -2891,6 +3210,7 @@ func reset_save_for_debug() -> void:
 	EventBus.rack_state_updated.emit(1)
 	EventBus.rack_state_updated.emit(2)
 	EventBus.guide_step_changed.emit(guide_step)
+	return true
 
 func set_guide_step(step: int) -> void:
 	var nxt: int = clampi(step, 0, 8)
@@ -3059,7 +3379,7 @@ func sow_quote(mid: String, rack_id := 0, choice := "") -> Dictionary:
 		if rack_id!=0 and i+1!=rack_id: continue
 		if racks[i].mushroom_id=="" and racks[i].mold_id=="": ids.append(i+1)
 	var base := choice if base_allowed(mid,choice) else base_for(mid)
-	var free := mini(supplies.count(mid),ids.size())
+	var free := mini(available_bags(mid),ids.size())
 	var price := get_bag_cost_tl(base)
 	var buy := mini(ids.size()-free,floori(maxi(cash,0)/float(price)))
 	return {"ids":ids,"base":base,"mid":mid,"free":free,"buy":buy,"cost":price*buy,"count":free+buy}
@@ -3082,7 +3402,7 @@ func batch_inoculate_all_empty() -> int:
 	for i in range(cap):
 		var r: Dictionary = racks[i]
 		if String(r.get("mushroom_id", "")) == "" and String(r.get("mold_id", "")) == "":
-			if supplies.count(get_rack_auto_seed(i+1)) <= 0 and cash < get_bag_cost_tl(base_for(get_rack_auto_seed(i+1))):
+			if available_bags(get_rack_auto_seed(i+1)) <= 0 and cash < get_bag_cost_tl(base_for(get_rack_auto_seed(i+1))):
 				continue
 			if inoculate_rack(i + 1, get_rack_auto_seed(i + 1), true):
 				count += 1
@@ -3117,6 +3437,7 @@ func batch_harvest_all_ready() -> int:
 			if harvest_rack(i + 1, true) > 0.0:
 				count += 1
 	if count > 0:
+		if count>=2: progression.record("bulk")
 		save_game()
 		EventBus.toast_requested.emit("%d olgun raf toplu hasat edildi!" % count, "success")
 	else:

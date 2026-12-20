@@ -24,7 +24,7 @@ const FloorPlan := preload("res://scripts/world/WorkshopFloor.gd")
 var _hold_timer: float = 0.0
 var _drag_guard: Callable = Callable()
 var _quote_idx: int = 0
-var tool := Sprite2D.new()
+var tool: Sprite2D = null
 var _work_time := 0.0
 var _rng := RandomNumberGenerator.new()
 
@@ -38,11 +38,13 @@ func setup(cid: String, tex: Texture2D, patrol_points: Array[Vector2], drag_guar
 	char_id = cid
 	_drag_guard = drag_guard_cb
 	var icons := {"can":"act_spray","doga":"act_harvest","dogac":"rd_flask","sude":"dock_market"}
+	if tool == null:
+		tool = Sprite2D.new()
+		tool.texture_filter = TEXTURE_FILTER_NEAREST
+		add_child(tool)
 	tool.texture = load("res://assets/ui/icons/icon_"+icons[cid]+".png")
 	tool.scale = Vector2.ONE*18.0/tool.texture.get_width()
-	tool.texture_filter = TEXTURE_FILTER_NEAREST
 	tool.hide()
-	add_child(tool)
 	set_waypoints(patrol_points)
 	if is_node_ready():
 		sprite.texture = tex
@@ -98,7 +100,8 @@ func _on_team_updated() -> void:
 
 func _process(delta: float) -> void:
 	if GameState.lesson_paused: return
-	tool.hide()
+	if tool != null:
+		tool.hide()
 	if is_selected and selection_ring.visible:
 		_ring_t += delta
 		selection_ring.modulate.a = 0.82 + 0.18 * sin(_ring_t * 5.0)
@@ -146,9 +149,10 @@ func _process(delta: float) -> void:
 		_work_time += delta
 		var beat := sin(_work_time*{"can":5.2,"doga":2.6,"dogac":7.1,"sude":3.3}[char_id])
 		var side := -1.0 if sprite.flip_h else 1.0
-		tool.position = Vector2(side*(19+roundf(beat*2)), -27+roundf(beat*4))
-		tool.rotation = side*beat*0.22
-		tool.visible = not is_selected
+		if tool != null:
+			tool.position = Vector2(side*(19+roundf(beat*2)), -27+roundf(beat*4))
+			tool.rotation = side*beat*0.22
+			tool.visible = not is_selected
 		sprite.position = Vector2(0.0, -34.0+roundf(1.5*beat))
 		return
 
@@ -193,6 +197,7 @@ func show_random_quote(forced_text: String = "") -> void:
 			txt = "Mantarlar şahane gidiyor!"
 		else:
 			txt = String(quotes[_quote_idx % quotes.size()])
+			AudioManager.play_voice(char_id+"_"+str(_quote_idx % quotes.size()))
 			_quote_idx += 1
 	var anchor: Vector2 = get_bubble_screen_anchor()
 	if EventBus.has_signal("partner_quote_requested"):

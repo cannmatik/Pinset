@@ -14,20 +14,25 @@ func _zoom_limit() -> float:
 		return map_zoom_limit
 	return minf(MAX_ZOOM, 1.0 / _bg_sprite.scale.x) if _bg_sprite != null else MAX_ZOOM
 var _follow_target: Node2D
+var _follow_lock_until_msec: int = 0
 
 func follow_actor(actor: Node2D) -> void:
 	_reset_gesture_state()
 	_follow_target = actor
+	_follow_lock_until_msec = Time.get_ticks_msec() + 500
 	zoom = Vector2.ONE * maxf(minf(1.2, _zoom_limit()), _compute_min_cover_zoom())
 	_track_actor()
 	reset_smoothing()
 
 func stop_following() -> void:
 	_follow_target = null
+	_follow_lock_until_msec = 0
 
 func _track_actor() -> void:
-	if not is_instance_valid(_follow_target) or not _follow_target.is_visible_in_tree():
+	if not is_instance_valid(_follow_target):
 		stop_following()
+		return
+	if not _follow_target.is_visible_in_tree():
 		return
 	var next := _follow_target.global_position + Vector2(0, -30)
 	var jumped := position.distance_to(next) > 150.0
@@ -93,6 +98,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _modal_blocker.is_valid() and bool(_modal_blocker.call()):
 		_reset_gesture_state()
 		return
+	if _follow_target != null and Time.get_ticks_msec() < _follow_lock_until_msec:
+		# Explicit wheel zoom remains responsive; guard stray touch/mouse pan, drag, and pinch gestures.
+		if not (event is InputEventMouseButton and (event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN)):
+			_reset_gesture_state()
+			return
 
 	if event is InputEventScreenTouch:
 		if event.pressed:

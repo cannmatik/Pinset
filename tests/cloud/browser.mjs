@@ -1,11 +1,11 @@
 import {chromium} from 'playwright-core'
-import {createReadStream,statSync} from 'node:fs'
+import {createReadStream,statSync,readFileSync} from 'node:fs'
 import {join,extname} from 'node:path'
 import assert from 'node:assert/strict'
 
 export function serve(dir){
   return (req,res)=>{
-    const file=(new URL(req.url,'http://localhost').pathname.slice(1)||'index.html').replace(/^admin\/$/,'admin/index.html')
+    const file=(new URL(req.url,'http://localhost').pathname.slice(1)||'index.html').replace(/^game\/$/,'game/index.html').replace(/^admin\/$/,'admin/index.html')
     if(file==='.netlify/functions/pinset-open')return res.writeHead(204).end()
     if(!/^(?:game\/(?:[a-f0-9]+\/)?|admin\/)?[\w.-]+$/.test(file)||!statSync(join(dir,file),{throwIfNoEntry:false})?.isFile())
       return res.writeHead(404).end()
@@ -56,7 +56,7 @@ export async function play({origin,web,owner,results,summary,minute}){
       const auth={currentUser:user,useDeviceLanguage(){},getRedirectResult:async()=>({}),onAuthStateChanged(fn){fn(user)}}
       window.firebase={apps:[{}],auth:()=>auth}
     },web)
-    await page.goto(origin)
+    await page.goto(origin+'/game/')
     await page.locator('#download').tap()
     await page.waitForFunction(()=>!document.querySelector('#status')||document.querySelector('#sound-start')?.offsetHeight,null,{timeout:90000})
     if(await page.locator('#sound-start').isVisible())await page.tap('#sound-start')
@@ -109,7 +109,8 @@ export async function play({origin,web,owner,results,summary,minute}){
     }
     assert.match(await dashboard.locator('#slots').textContent(),/Kayıt bulundu1/)
     assert.match(await dashboard.locator('#tracking').textContent(),/1 hesaptan 1/)
-    assert.match(await dashboard.locator('#stats').innerText(),/1\.5\.1/)
+    const version=readFileSync(new URL('../../project.godot',import.meta.url),'utf8').match(/^config\/version="([^"]+)"/m)[1]
+    assert((await dashboard.locator('#stats').innerText()).split('\n').includes(version))
     await dashboard.locator('#exit').click()
     assert.equal(await dashboard.locator('#active').textContent(),'')
     // A later pagehide checkpoint must win over the older IndexedDB snapshot.
@@ -126,7 +127,7 @@ export async function play({origin,web,owner,results,summary,minute}){
     revision=''
     record=null
     const reopen=await ctx.newPage()
-    await reopen.goto(origin)
+    await reopen.goto(origin+'/game/')
     await reopen.waitForFunction(()=>window.pinsetSave || document.querySelector('#download')?.offsetHeight,null,{timeout:90000})
     if(await reopen.locator('#download').isVisible())await reopen.locator('#download').tap()
     await reopen.waitForFunction(stamp=>{

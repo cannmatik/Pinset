@@ -26,13 +26,15 @@ size_flags_horizontal = 3
 theme_type_variation = &"WoodTitleLabel"
 text = "Beşiktaş Pazarı & Şef Siparişleri"
 clip_text = true
+text_overrun_behavior = 3
 
 [node name="CloseBtn" type="Button" parent="VBox/Header"]
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(92, 48)
 layout_mode = 2
+tooltip_text = "Kapat (Esc)"
 theme_type_variation = &"WoodButton"
+text = "Kapat"
 icon = ExtResource("2_close")
-icon_alignment = 1
 
 [node name="Scroll" type="ScrollContainer" parent="VBox"]
 layout_mode = 2
@@ -108,7 +110,7 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="SudeTourBtn" type="Button" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/ActionRow"]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"GreenButton"
@@ -116,19 +118,25 @@ text = "Sude'yi Tura Gönder (+%25)"
 autowrap_mode = 3
 
 [node name="SellAllBtn" type="Button" parent="VBox/Scroll/MainSplit/LeftCol/BaronCard/HBox/VBox/ActionRow"]
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"WoodButton"
 text = "Hızlı Satış (Anında)"
 autowrap_mode = 3
 
-[node name="CratesTitle" type="Label" parent="VBox/Scroll/MainSplit/LeftCol"]
+[node name="Stock" type="VBoxContainer" parent="VBox/Scroll/MainSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="CratesTitle" type="Label" parent="VBox/Scroll/MainSplit/Stock"]
+autowrap_mode = 3
 layout_mode = 2
 theme_type_variation = &"WoodTitleLabel"
 text = "Ahşap Mantar Kasaları"
 
-[node name="CratesGrid" type="GridContainer" parent="VBox/Scroll/MainSplit/LeftCol"]
+[node name="CratesGrid" type="GridContainer" parent="VBox/Scroll/MainSplit/Stock"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 6

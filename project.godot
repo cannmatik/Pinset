@@ -10,10 +10,12 @@ config_version=5
 
 [application]
 
-config/name="PINSET — Mushroom Empire"
+config/name="PİNSET — Mushroom Empire"
 config/description="Beşiktaş'ta bir balkondan doğan 2.5D piksel sanatlı mantar atölyesi ve mahalle ticareti oyunu."
-config/version="1.5.1"
+config/version="1.5.3"
 run/main_scene="res://scenes/TitleScreen.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/PINSET — Mushroom Empire"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.141176, 0.090196, 0.054902, 1)
 boot_splash/stretch_mode=0
@@ -44,6 +46,7 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=6
 mouse_cursor/custom_image="res://assets/ui/cursor_pinset_pixel.png"
+mouse_cursor/custom_image_hotspot=Vector2(2, 2)
 
 [editor_plugins]
 

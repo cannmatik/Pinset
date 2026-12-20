@@ -39,6 +39,10 @@ func setup(game) -> void:
 
 static func icon_for(id: String) -> Texture2D:
 	if art.has(id): return art[id]
+	var path := "res://assets/equipment/%s.png" % id
+	if ResourceLoader.exists(path):
+		art[id] = load(path)
+		return art[id]
 	var room: String = GameData.equipment_by_id[id].room_id
 	var base: Color = {"compost_room":Color("bf6933"),"fruiting_room":Color("588773"),"incubation_room":Color("b18a49"),"packing_cold_room":Color("5e87a4"),"spawn_lab_room":Color("76ada8")}[room]
 	var ink := Color("321e1a")
@@ -110,15 +114,22 @@ func refresh() -> void:
 	var eq: Dictionary = GameData.equipment_by_id[machine]
 	title.text = eq.ui.name
 	detail.text = GameState.equipment_help(machine)
+	detail.visible = not picking
 	var focus: Array[Button] = []
 	if picking:
-		if slot<0: title.text = "Parlayan bir yer seç"
+		var prev_slot := int(GameState.machine_placements.get(machine,{}).get("slot",-1))
+		if slot < 0:
+			slot = _first_available_slot(machine)
+		if slot < 0:
+			title.text = "Parlayan bir yer seç"
+			detail.visible = false
 		else:
+			title.text = "%s • Önizleme" % eq.ui.name
+			detail.visible = false
 			_sprite(machine,Layout.position(eq.room_id,slot),true)
 			focus.append(_button(row,"Kur",confirm,true))
-		var previous: Dictionary = GameState.machine_placements.get(machine,{})
 		for index in Layout.available(machine,GameState.machine_placements):
-			if index == previous.get("slot",-1): continue
+			if index == prev_slot: continue
 			var b := _button(self,"+" if index!=slot else "•",_pick.bind(index),index==slot)
 			choices[index] = b
 			widgets[b] = Layout.position(eq.room_id,index)
@@ -145,21 +156,30 @@ func _sprite(id: String, pos: Vector2, preview: bool) -> void:
 	b.tooltip_text = GameData.equipment_by_id[id].ui.name
 	var icon := TextureRect.new()
 	icon.texture = icon_for(id)
+	icon.texture_filter = TEXTURE_FILTER_NEAREST
 	icon.mouse_filter = MOUSE_FILTER_IGNORE
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.modulate.a = 0.72 if preview else 1.0
 	b.add_child(icon)
 	widgets[b] = pos
 
+func _first_available_slot(eq_id: String) -> int:
+	var prev_slot := int(GameState.machine_placements.get(eq_id,{}).get("slot",-1))
+	for index in Layout.available(eq_id,GameState.machine_placements):
+		if index != prev_slot:
+			return index
+	return -1
+
 func begin(id: String) -> void:
 	if not GameState.owned_equipment.get(id,false) or id in Layout.PASSIVE or main.hud.crisis_modal.visible: return
 	main.hud.close_all_modals()
+	main.hud.toast_banner.hide()
 	if main.showing_besiktas_map: EventBus.world_view_toggled.emit(false)
 	var room: String = GameData.equipment_by_id[id].room_id
 	if not GameState.set_active_room(room): return
 	machine = id
 	picking = not GameState.machine_placements.has(id)
-	slot = -1
+	slot = _first_available_slot(id) if picking else -1
 	main.actors_ysort.hide()
 	main.workers_layer.hide()
 	main.cam.reset_to_cover(main.floor_focus(room))
@@ -176,6 +196,7 @@ func _pick(index: int) -> void:
 
 func _move() -> void:
 	picking = true
+	slot = _first_available_slot(machine)
 	main.hud.lessons.complete("manage")
 	refresh()
 	main.hud.lessons.start("move",tray)
@@ -220,8 +241,12 @@ func _process(_delta: float) -> void:
 			icon.position = Vector2((48-icon.size.x)*0.5,48-icon.size.y).round()
 			b.position = (p-Vector2(24,48)).round()
 		else:
-			b.position = (p-Vector2(24,24)).round()
+			var side := PlatformService.touch_minimum()
+			b.size = Vector2(side,side)
+			b.position = (p-b.size*0.5).round()
 			b.modulate.a = 0.87+0.13*sin(Time.get_ticks_msec()*0.006)
 	if tray.visible:
 		tray.size = Vector2(minf(630,size.x-32),0)
-		tray.position = Vector2(roundf((size.x-tray.size.x)/2),76)
+		tray.position = Vector2(roundf((size.x-tray.size.x)/2),main.hud.top_bar.get_global_rect().end.y+4)
+		if picking and choices.values().any(func(b): return tray.get_rect().intersects(b.get_rect())):
+			tray.position.x=8 if main.floor_focus(GameState.active_room).x>=main.cam.position.x else size.x-tray.size.x-8

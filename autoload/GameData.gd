@@ -47,7 +47,7 @@ func _ready() -> void:
 	substrates_db = {"list": ms_data.get("substrates", [])}
 
 func mushroom_icon_path(mid: String) -> String:
-	return "res://assets/ui/mushrooms/%s.png" % ("chestnut_button" if mid=="white_button" else mid)
+	return "res://assets/ui/mushrooms/%s.png" % mid
 
 func _load_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):

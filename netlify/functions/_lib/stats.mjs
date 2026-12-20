@@ -41,9 +41,48 @@ export async function panel(sql,user,method,body){
       stats[key][value]=(stats[key][value]||0)+r.n
     }
   }
-  stats.opens={instagram:0,tiktok:0,home:0,other:0,unknown:0}
+  stats.opens={instagram:0,tiktok:0,home:0,site:0,other:0,unknown:0}
   const launches=await sql`SELECT source, launches FROM pinset_opens WHERE opened_on=(now() AT TIME ZONE 'Europe/Istanbul')::date`
   for(const r of launches)stats.opens[r.source]=r.launches
   stats.insights=await summary(sql)
+
+  // Marketing & funnel extras (defensive for pre-migration DBs and minimal mocks)
+  stats.campaigns=[]
+  stats.downloadsToday={starts:0,complete:0,played:0,cached:0}
+  stats.marketing={ga4_measurement_id:'G-0SJPHFD1Z8',meta_pixel_id:'',tiktok_pixel_id:''}
+  try{
+    const campRows=await sql`SELECT source, campaign, medium, sum(launches)::int AS launches
+      FROM pinset_campaign_opens
+      WHERE opened_on >= (now() AT TIME ZONE 'Europe/Istanbul')::date - 6
+      GROUP BY source, campaign, medium
+      ORDER BY launches DESC
+      LIMIT 25`
+    if(Array.isArray(campRows))stats.campaigns=campRows
+  }catch{}
+  try{
+    const dlRows=await sql`SELECT
+      count(*) FILTER (WHERE mode <> 'cached')::int AS starts,
+      count(*) FILTER (WHERE stage >= 2 AND mode <> 'cached')::int AS complete,
+      count(*) FILTER (WHERE stage = 3)::int AS played,
+      count(*) FILTER (WHERE mode = 'cached')::int AS cached
+      FROM pinset_downloads
+      WHERE (started AT TIME ZONE 'Europe/Istanbul')::date = (now() AT TIME ZONE 'Europe/Istanbul')::date`
+    if(dlRows?.[0])stats.downloadsToday={
+      starts:Number(dlRows[0].starts||0),
+      complete:Number(dlRows[0].complete||0),
+      played:Number(dlRows[0].played||0),
+      cached:Number(dlRows[0].cached||0)
+    }
+  }catch{}
+  try{
+    const mkRows=await sql`SELECT ga4_measurement_id, meta_pixel_id, tiktok_pixel_id
+      FROM pinset_marketing_settings WHERE id = 1`
+    if(mkRows?.[0])stats.marketing={
+      ga4_measurement_id:mkRows[0].ga4_measurement_id||'G-0SJPHFD1Z8',
+      meta_pixel_id:mkRows[0].meta_pixel_id||'',
+      tiktok_pixel_id:mkRows[0].tiktok_pixel_id||''
+    }
+  }catch{}
+
   return response(200,stats)
 }

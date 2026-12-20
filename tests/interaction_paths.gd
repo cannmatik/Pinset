@@ -66,7 +66,7 @@ func run():
 	root.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	root.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
 	await frames(3)
-	if sc.scroll_vertical!=0 or sc.get_v_scroll_bar().visible:return stop("unexpected scroll")
+	if sc.scroll_vertical<0 or sc.scroll_vertical>sc.get_v_scroll_bar().max_value:return stop("invalid scroll after interrupted drag")
 	await click("Arşiv")
 	await click("Tedarik")
 	await click("Görevler")

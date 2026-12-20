@@ -35,7 +35,7 @@ func run():
 	else:
 		if phase!="reload":
 			g.mark_intro_seen()
-		if phase=="layout":
+		if phase in ["layout","swipe"]:
 			g.unlock_everything_for_debug()
 			g.company_founded=true
 			g.guide_dismissed=true
@@ -57,7 +57,11 @@ func run():
 		await frames(55)
 		h=current_scene.hud
 		print("VIEWPORT ",root.size," logic=",root.get_visible_rect().size)
-		if phase=="layout":
+		if phase=="starter":
+			await starter()
+		elif phase=="lesson":
+			await climate_checkpoint()
+		elif phase in ["layout","swipe"]:
 			g.simulation_active=false
 			await layout()
 		elif phase=="seed":
@@ -165,7 +169,7 @@ func seed_check():
 	await frames(8)
 	var wheel=h.seed_wheel
 	var hit=find("",wheel.wheel_grid)
-	check(wheel.find_children("*","ScrollContainer",true,false).is_empty(),"scrolling seed")
+	check(wheel.list_scroll.get_meta("touch_scroll_helper").extent()<=1 and wheel.list_scroll.scroll_vertical==0,"single seed needs no scrolling")
 	check(hit and hit.size.y>=48 and wheel.get_global_rect().encloses(hit.get_global_rect()),"seed action clipped")
 	check(root.get_visible_rect().encloses(wheel.get_global_rect()),"seed outside viewport")
 	await photo("plant")
@@ -280,6 +284,58 @@ func cycles():
 		check(snapshot==[g.cash,ledger.snapshot(),store.lots.oyster],"save changed on "+str(expected))
 	print("CYCLES ",[g.day,closures,loans,sales,largest,ledger.snapshot()])
 
+func g_entry_label(tab,entry):
+	var data=root.get_node("GameData")
+	var entries={"mushrooms":data.mushrooms_db.list,"substrates":data.substrates_db.list,"crises":data.crises_db.molds_pests_and_crises}
+	for item in entries[tab]:
+		if item.id==entry.substr(2):return item.get("ui_title",item.get("ui",{}).get("name",item.id))
+	return ""
+
+func starter():
+	g.simulation_active=false
+	g.guide_dismissed=true
+	g.first_harvest_done=true
+	g.inventory_kg.clear()
+	g.storehouse.lots.clear()
+	g.progression.record("sale")
+	h.open_racks_modal("depot")
+	await measure("empty-depot",h.racks_modal)
+	h.close_all_modals()
+	h.open_drawer("market")
+	await measure("empty-market",h._drawers.market)
+	h.close_all_modals()
+	h.open_drawer("workshop")
+	var ws=h._drawers.workshop
+	ws._set_main_tab("facility")
+	await measure("balcony-move",ws)
+	h.close_all_modals()
+	g.cash=6000
+	g.reputation=50
+	check(g.upgrade_facility() and g.cash==0,"move for 6000")
+	await frames(15)
+	h.close_all_modals()
+	h.open_drawer("workshop")
+	ws._set_main_tab("automation")
+	await measure("first-hire",ws)
+	h.close_all_modals()
+	h.open_drawer("team")
+	h.team_drawer.set_section("workers")
+	await measure("first-workers",h.team_drawer)
+	h.close_all_modals()
+	g.company_founded=true
+	g.facility_level=4
+	h.open_drawer("market")
+	var market=h._drawers.market
+	market._select("contracts")
+	await measure("waiting-contracts",market)
+	if market.more_contracts.is_visible_in_tree():
+		await click(market.more_contracts)
+		await measure("locked-contracts",market)
+	h.close_all_modals()
+	h.open_drawer("codex")
+	h.codex_drawer.open_story(-7)
+	await measure("first-archive",h.codex_drawer)
+
 func layout():
 	for group in ["workshop","market","team","codex"]:
 		var tabs={"workshop":["equipment","facility","mushrooms","automation"],"market":["market","orders","contracts"],"team":["team","workers","npcs"],"codex":["home","history","library","shops","supply","raisa","mushrooms","substrates","crises"]}
@@ -299,8 +355,23 @@ func layout():
 						"library":drawer.open_story(-7)
 						"shops":drawer.open_story(-3)
 						"supply":drawer.open_story(-2)
+						"mushrooms","substrates","crises":
+							var data=root.get_node("GameData")
+							var entry={"mushrooms":"m_oyster","substrates":"s_wheat_straw","crises":"c_"+str(data.crises_db.molds_pests_and_crises[0].id)}[tab]
+							g.progression.discovered[entry]=true
+							drawer.open_story(-7)
+							drawer.expand(tab)
+							await frames(10)
+							var link=buttons(drawer.content).filter(func(b):return b.text==g_entry_label(tab,entry))
+							check(link.size()==1,tab+" archive entry")
+							if link.size()==1:await click(link[0])
+							check(drawer.entry_key_filter==entry and drawer.content.find_children("*","PanelContainer",true,false).size()>0,tab+" empty entry")
 						_:drawer.set_subtab(tab)
 			await measure(group+"-"+tab,drawer)
+			if group=="codex" and tab in ["mushrooms","substrates","crises"]:
+				await click("<  Arşive dön",drawer)
+				await frames(8)
+				check(drawer._story_id==-7 and drawer.expanded_group==tab,tab+" archive return")
 	for tag in ["racks","depot","climate","settings","rooms","cash","phone"]:
 		h.close_all_modals()
 		match tag:
@@ -320,6 +391,28 @@ func layout():
 				h.cashbook.open(tag=="phone")
 				await measure(tag,h.cashbook)
 
+func check_scroll(tag,sc):
+	var helper=sc.get_meta("touch_scroll_helper")
+	var bar=sc.get_v_scroll_bar()
+	helper.reset()
+	await frames(3)
+	check(not sc.get_parent().has_node("PageNavigation"),tag+" obsolete paging")
+	if bar.max_value<=bar.page+1: return
+	check(bar.is_visible_in_tree()!=root.get_node("PlatformService").mobile_ui,tag+" scrollbar policy")
+	# A card may cross the viewport during a gesture. Every card that fits
+	# must be revealable as a whole, including the very last row.
+	for item in sc.find_children("*","PanelContainer",true,false):
+		if not item.is_visible_in_tree() or item.is_queued_for_deletion() or item.size.y>sc.size.y: continue
+		helper.reveal(item)
+		await frames(3)
+		check(sc.get_global_rect().grow(1).encloses(item.get_global_rect()),tag+" cannot reveal "+str(item.get_path()))
+	sc.scroll_vertical=ceili(bar.max_value)
+	await frames(3)
+	check(abs(sc.scroll_vertical-(bar.max_value-bar.page))<=1,tag+" unreachable end")
+	await photo(tag+"-end")
+	helper.reset()
+	await frames(3)
+
 func measure(tag,panel):
 	await frames(18)
 	if not panel or not panel.is_visible_in_tree():
@@ -333,11 +426,16 @@ func measure(tag,panel):
 	var scrolls=panel.find_children("*","ScrollContainer",true,false)
 	for sc in scrolls:
 		if not sc.is_visible_in_tree():continue
+		check(sc.has_meta("touch_scroll_helper"),tag+" missing gesture support")
+		if phase=="swipe":
+			await swipe_test(tag,sc)
+		else: await check_scroll(tag,sc)
 		sc.scroll_vertical=0
 		var bar=sc.get_v_scroll_bar()
 		if bar.page>0:pages=maxf(pages,bar.max_value/bar.page)
 	await frames(4)
 	await photo(tag)
+	if phase=="swipe": return
 	var actions=[]
 	for b in panel.find_children("*","BaseButton",true,false):
 		if not b.is_visible_in_tree() or b.disabled or b.is_queued_for_deletion():continue
@@ -358,8 +456,11 @@ func measure(tag,panel):
 			check(false,tag+" rebuilt while probing")
 			continue
 		for sc in action[1]:
-			sc.ensure_control_visible(b)
-		if not action[1].is_empty():await frames(2)
+			if sc.has_meta("touch_scroll_helper"):
+				sc.get_meta("touch_scroll_helper").reveal(b)
+			else:
+				sc.ensure_control_visible(b)
+		if not action[1].is_empty():await frames(5)
 		if not is_instance_valid(b):
 			check(false,tag+" stale target")
 			continue
@@ -371,6 +472,192 @@ func measure(tag,panel):
 		if not ok: misses+=1
 		count+=1
 		var r=action[2]
+		check(roundi(r.size.x*factor.x)>=48 and roundi(r.size.y*factor.y)>=48,tag+" small touch target "+str(b.name)+" "+str(r.size*factor))
 		print("TARGET ",JSON.stringify([tag,b.text if b is Button else str(b.name),int(r.size.x),int(r.size.y),action[3],ok,roundi(r.size.x*factor.x),roundi(r.size.y*factor.y),str(m.position),str(hit.name) if hit else "none"]))
 	print("SCREEN ",JSON.stringify([tag,count,misses,snappedf(pages,0.01),str(panel.get_global_rect())]))
 	check(misses==0,tag+" unreachable centers "+str(misses))
+
+# Exercise the viewport's native touch dispatch, including button cancellation.
+func finger(point,down):
+	var e=InputEventScreenTouch.new()
+	e.position=point
+	e.index=0
+	e.pressed=down
+	root.push_input(e,true)
+
+func emulate_mouse(point,down):
+	var e=InputEventMouseButton.new()
+	e.device=InputEvent.DEVICE_ID_EMULATION
+	e.position=point
+	e.button_index=MOUSE_BUTTON_LEFT
+	e.pressed=down
+	root.push_input(e,true)
+
+func cancel_press(sc,button):
+	var offset=sc.scroll_vertical
+	var point=button.get_global_rect().get_center()
+	finger(point,true)
+	emulate_mouse(point,true)
+	await frames(1)
+	check(button.is_pressed(),"button not held "+str(button.name))
+	for dy in [-24,0]:
+		var drag=InputEventScreenDrag.new()
+		drag.relative=Vector2(0,-24 if dy else 24)
+		drag.position=point+Vector2(0,dy)
+		drag.index=0
+		root.push_input(drag,true)
+		await frames(1)
+	finger(point,false)
+	emulate_mouse(point,false)
+	await frames(3)
+	check(sc.scroll_vertical==offset,"return drag")
+
+func rotate_test(sc):
+	var original=root.size
+	var helper=sc.get_meta("touch_scroll_helper")
+	var has_offset=false
+	for shape in [Vector2i(original.y,original.x),original]:
+		var previous=helper.extent()
+		if previous>2:has_offset=true
+		sc.scroll_vertical=roundi(previous*0.61)
+		await frames(4)
+		root.size=shape
+		await frames(24)
+		var after=helper.extent()
+		check(h._drawers.workshop.visible and h._drawers.workshop._main_tab=="equipment","rotation lost tab")
+		check(root.get_visible_rect().grow(1).encloses(h._drawers.workshop.get_global_rect()),"rotated bounds")
+		if has_offset and after>2:
+			check(absf(sc.scroll_vertical-0.61*after)<3,"rotation lost position "+str([previous,after,sc.scroll_vertical]))
+		print("ROTATE ",shape," ",previous," ",after," ",sc.scroll_vertical)
+	helper.reset()
+	await frames(5)
+
+func swipe(sc,direction):
+	var rect=sc.get_global_rect()
+	var point=rect.position+rect.size*Vector2(0.45,0.82 if direction<0 else 0.18)
+	finger(point,true)
+	await frames(1)
+	for i in 8:
+		var drag=InputEventScreenDrag.new()
+		drag.relative=Vector2(0,rect.size.y*direction*0.08)
+		point+=drag.relative
+		drag.position=point
+		drag.index=0
+		root.push_input(drag,true)
+		await frames(1)
+	finger(point,false)
+	await frames(3)
+
+func swipe_test(tag,sc):
+	var helper=sc.get_meta("touch_scroll_helper")
+	helper.reset()
+	await frames(4)
+	var end=helper.extent()
+	var mobile=root.get_node("PlatformService").mobile_ui
+	if end<2:
+		if mobile and tag=="workshop-equipment":await rotate_test(sc)
+		return
+	check(sc.get_v_scroll_bar().is_visible_in_tree()!=mobile,tag+" scroll policy")
+	if mobile:check(helper.hint.visible,tag+" missing scroll hint")
+	else:
+		for code in [KEY_END,KEY_HOME]:
+			var key=InputEventKey.new()
+			key.keycode=code
+			key.pressed=true
+			root.push_input(key,true)
+			await frames(4)
+			check(abs(sc.scroll_vertical-(end if code==KEY_END else 0))<=1,tag+" keyboard "+str(code))
+	var before=[g.cash,g.inventory_kg.duplicate(true),g.hired_workers.duplicate(true),current_scene.cam.position]
+	var actions=[]
+	var observe=func(): actions.append(true)
+	for b in buttons(sc): b.pressed.connect(observe)
+	if mobile and tag=="workshop-equipment":
+		var found=false
+		for b in buttons(sc):
+			if b.toggle_mode or b.disabled:continue
+			helper.reveal(b)
+			await frames(5)
+			if sc.get_global_rect().encloses(b.get_global_rect()):
+				await cancel_press(sc,b)
+				found=true
+				break
+		check(found,"no button for drag")
+	for direction in [-1,1]:
+		var goal=end if direction<0 else 0
+		for i in 30:
+			if abs(sc.scroll_vertical-goal)<=1:break
+			var y=sc.scroll_vertical
+			await swipe(sc,direction)
+			if sc.scroll_vertical==y:break
+		check(abs(sc.scroll_vertical-goal)<=1,tag+" unreachable by touch "+str([direction,sc.scroll_vertical,end]))
+	if mobile:check(not helper.hint.visible,tag+" stale scroll hint")
+	for b in buttons(sc):
+		if b.pressed.is_connected(observe):b.pressed.disconnect(observe)
+	check(actions.is_empty() and sc.is_visible_in_tree(),tag+" pressed during drag")
+	check(before==[g.cash,g.inventory_kg,g.hired_workers,current_scene.cam.position],tag+" side effect during drag")
+	print("SWIPE ",tag," ",end)
+	if mobile and tag=="workshop-equipment":await rotate_test(sc)
+
+func climate_checkpoint():
+	g.set_game_speed(3)
+	var bus=root.get_node("EventBus")
+	await click(h.racks_float_btn)
+	await click("Şokla")
+	await close()
+	# Finish the first crop before even selecting the second bag.
+	g.racks[0].progress=100
+	g.racks[0].stage="harvest_ready"
+	check(g.harvest_rack(1)>0 and g.guide_step==2,"early harvest held")
+	await frames(5)
+	await click(h.racks_float_btn)
+	check(h.lessons.rack_action==h.racks_modal.grid.get_child(1).get_meta("guide_action"),"seed guidance")
+	var second=h.racks_modal.grid.get_child(1).get_meta("guide_action")
+	await click(second)
+	await click("",h.seed_wheel.wheel_grid)
+	check(g.climate_lesson_due() and g.lesson_paused,"pending climate")
+	var saved=g.export_save_dict().duplicate(true)
+	var before=[g.day_progress,g.racks[1].progress]
+	g._process(20.0)
+	check(before==[g.day_progress,g.racks[1].progress],"time frozen")
+	await click(h.racks_float_btn)
+	check(h.lessons.current_line=="help_4","climate cue before harvest")
+	var audio=root.get_node("AudioManager")
+	if DisplayServer.get_name()!="headless":
+		audio.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+		await frames(3)
+		check(audio._current_voice=="help_4" and audio._voice_player.playing,"spoken climate cue")
+		audio.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+		await frames(8)
+		check(audio._voice_player.stream_paused and not g.progression.seen.has("help_4"),"background interrupted")
+		audio.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+		await frames(3)
+		check(not audio._voice_player.stream_paused and audio._voice_player.playing,"foreground resume")
+	await photo("target")
+	await click(h.racks_modal.climate)
+	await photo("climate")
+	await click(h.climate_modal.close_btn)
+	check(g.guide_step==5 and not g.lesson_paused and g.progression.lessons.has("climate") and g.progression.flags.has("climate"),"close completes climate step and credits queued harvest")
+	g.apply_save_dict(saved.duplicate(true),true)
+	await frames(8)
+	check(g.climate_lesson_due(),"restore pending")
+	g.progression.deferred_lessons.climate=true # Interrupted older guide.
+	g.settings.sfx_vol=0
+	await click(h.racks_float_btn)
+	await click(h.racks_modal.climate)
+	check(audio._current_voice!="help_4","silent text")
+	await click("Anladım")
+	check(not g.progression.deferred_lessons.has("climate"),"old skip cleared")
+	check(g.guide_step==5 and not g.lesson_paused and g.progression.lessons.has("climate"),"silent acknowledgement and queued harvest")
+	var paid=g.cash
+	bus.lesson_action.emit("climate_reviewed")
+	check(g.cash==paid,"no duplicate")
+	await close()
+	await click(h.depot_float_btn)
+	check(g.progression.flags.has("depot_seen"),"depot visit")
+	h.close_all_modals()
+	g.apply_save_dict(saved.duplicate(true),true)
+	await frames(6)
+	await click(h.racks_float_btn)
+	await click(h.racks_modal.climate)
+	await click("Geç",h.climate_modal)
+	check(not g.lesson_paused and g.progression.deferred_lessons.has("climate") and not g.progression.lessons.has("climate"),"explicit skip")

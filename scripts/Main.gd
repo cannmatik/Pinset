@@ -7,8 +7,7 @@ const PARTNER_ACTOR_SCENE := preload("res://scenes/world/PartnerActor.tscn")
 const TEX_WORKSHOP_ICO := preload("res://assets/ui/icons/icon_dock_workshop.png")
 const TEX_MARKET_ICO := preload("res://assets/ui/icons/icon_dock_market.png")
 const TEX_COMFORT_ICO := preload("res://assets/ui/icons/icon_comfort_cozy.png")
-const TEX_WORKER_SPRITE := preload("res://assets/nano_banana_3/doga_chibi_sprite_hd.png")
-const TEX_WORKER_ALT := preload("res://assets/nano_banana_3/can_chibi_sprite_hd.png")
+const WORKER_ART := "res://assets/workers/%s.png"
 const TEX_LOCK_ICO := preload("res://assets/ui/icons/icon_lock_pixel.png")
 const ROOM_SPOTLIGHT_SHADER := """
 shader_type canvas_item;
@@ -23,7 +22,7 @@ void fragment() {
 }
 """
 const LOCKED_ROOM_DESCS := {
-	"compost_room": {"lv": 2, "unlock": "Sv.2 Külüstür Konteyner", "desc": "Hazır kompost masrafını bırakıp kendi harcını karıştırdığın ve otomatik poşetlediğin oda."},
+	"compost_room": {"lv": 2, "unlock": "Sv.2 Külüstür Konteyner", "desc": "Hazır kompost masrafını bırakıp kendi kompostunu karıştırdığın ve otomatik poşetlediğin oda."},
 	"packing_cold_room": {"lv": 2, "unlock": "Sv.2 Külüstür Konteyner", "desc": "Hasat edilen taze mantarları +2°C soğuk dolapta koruyup nefes alan paketlere doldurduğun oda."},
 	"spawn_lab_room": {"lv": 3, "unlock": "Sv.3 Mantar Çadırımız", "desc": "HEPA H14 ve ULPA U15 filtrelerle küfsüz steril aşılama ve sıvı misel üretimi yapılan temiz oda."},
 	"incubation_room": {"lv": 3, "unlock": "Sv.3 Mantar Çadırımız", "desc": "Aşılanan torbaların şoklama öncesi ılık ve sakin iklimde bembeyaz misel sardığı kuluçka odası."}
@@ -98,6 +97,12 @@ const ROOM_VIEW_CONFIG := {
 		"station_pos": Vector2(-480,-326)
 	}
 }
+const ROOM_USAGE_TOASTS := {
+	"compost_room": "Kompost Odası: Kendi kompostunu karıştırıp ekime hazır poşet üretirsin.",
+	"packing_cold_room": "Soğuk Depo & Paketleme: Hasadı serin tutar ve satışa paketlersin.",
+	"spawn_lab_room": "Misel & Steril Lab: Küfsüz steril aşılama ve misel üretimi yaparsın.",
+	"incubation_room": "Kuluçka Odası: Aşılanan torbalar şoklama öncesi burada misel sarar."
+}
 
 @onready var world_tint: CanvasModulate = $WorldRoot/WorldTint
 @onready var world_bg: Sprite2D = $WorldRoot/IsometricBg
@@ -118,6 +123,7 @@ const ROOM_VIEW_CONFIG := {
 var machines := preload("res://scripts/world/MachinePlacement.gd").new()
 var atlas := preload("res://scripts/world/NeighborhoodView.gd").new()
 var showing_besiktas_map: bool = false
+var _pending_watch_sude: bool = false
 var _active_room: String = "fruiting_room"
 var _previewing_locked: bool = false
 var _locked_preview_card: PanelContainer = null
@@ -128,8 +134,20 @@ var _worker_entries: Array[Dictionary] = []    # {root: Node2D, sprite: Sprite2D
 var _room_spotlight_rect: ColorRect = null
 var _room_spotlight_mat: ShaderMaterial = null
 var _worker_anim_t: float = 0.0
+var _harvest_message := ""
+var _harvest_until := 0.0
+var _status_tick := 0.0
 var _tint_tween: Tween = null
 var _marker_tween: Tween = null
+var _curtain_layer: CanvasLayer = null
+var _curtain_rect: ColorRect = null
+var _curtain_mat: ShaderMaterial = null
+var _curtain_badge: PanelContainer = null
+var _curtain_label: Label = null
+var _curtain_progress: float = 0.0
+var _transition_seq: int = 0
+var _curtain_tween: Tween = null
+var _cam_transition_tween: Tween = null
 var _last_actor_tap_msec: int = -1000
 var _last_floor_tap_msec: int = -1000
 var _scene_uptime: float = 0.0
@@ -140,7 +158,10 @@ var tex_home := preload("res://assets/nano_banana_3/ev_ve_balkon_cutout.png")
 var tex_complex := preload("res://assets/nano_banana_3/tesis_izometrik_cutout.png")
 var tex_besiktas := preload("res://assets/map/besiktas.png")
 
+var live_stock := preload("res://scripts/world/LiveStock.gd").new()
+
 func _ready() -> void:
+	racks_layer.add_child(live_stock)
 	# Direct game launches (including F6) also respect the story revision.
 	if get_tree().current_scene == self and GameState.needs_intro():
 		GameState.simulation_active = false
@@ -157,14 +178,23 @@ func _ready() -> void:
 	_spawn_partner_actors()
 	backdrop.scale = BACKDROP_SCALE
 	backdrop.position = Vector2.ZERO
+	_setup_transition_curtain()
 	_setup_room_spotlight()
 	cam.set_cover_sprite(backdrop)
-	cam.setup(world_bg, Callable(hud, "has_active_modal"))
+	cam.setup(world_bg, func() -> bool:
+		return hud.has_active_modal() or (_curtain_rect != null and _curtain_rect.visible)
+	)
 	EventBus.team_updated.connect(_refresh_partner_patrols)
 	EventBus.placement_changed.connect(func():
+		_rebuild_room_stations_and_workers()
 		for cid in _partner_actors:
 			_partner_actors[cid].set_waypoints(FloorPlan.patrol(cid),true))
-	EventBus.inventory_changed.connect(_rebuild_room_stations_and_workers)
+	EventBus.inventory_changed.connect(func():
+		if _active_room == "packing_cold_room": _rebuild_room_stations_and_workers())
+	EventBus.worker_harvested.connect(func(kg):
+		_harvest_message = ("+%.1f kg" % kg).replace(".",",")
+		_harvest_until = _worker_anim_t+3.0 if not showing_besiktas_map else 0.0
+		_status_tick = 0.0)
 	EventBus.time_period_changed.connect(func(pid: String, _lbl: String): _apply_time_tint(pid, true))
 	EventBus.facility_upgraded.connect(func(_lv):
 		_previewing_locked = false
@@ -173,34 +203,68 @@ func _ready() -> void:
 		_refresh_world_visuals()
 		_rebuild_room_stations_and_workers()
 		_apply_time_tint(GameState.get_time_period_id(), true)
+		if _lv == 2 and not GameState.progression.flags.has("sv2_rooms_welcomed"):
+			GameState.progression.record("sv2_rooms_welcomed")
+			EventBus.toast_requested.emit("2. Tesise geçtin! Odalar’dan Kompost ve Soğuk Depo odalarını gezerek kullanımı öğren.", "success")
+			GameState.save_game.call_deferred()
 	)
 	if EventBus.has_signal("room_changed"):
 		EventBus.connect("room_changed", _on_room_changed)
 	if EventBus.has_signal("machine_placed"):
 		EventBus.connect("machine_placed", func(_r, _e): _rebuild_room_stations_and_workers())
 	if EventBus.has_signal("worker_hired"):
-		EventBus.connect("worker_hired", func(_w): _rebuild_room_stations_and_workers())
+		EventBus.worker_hired.connect(func(_w):
+			_rebuild_room_stations_and_workers()
+			_refresh_partner_patrols())
 	EventBus.partner_place_changed.connect(_sync_partner_place)
 	EventBus.partner_place_changed.connect(func(id, place):
 		if showing_besiktas_map and id=="sude" and place=="workshop":
 			_apply_time_tint(GameState.get_time_period_id(),true))
 	EventBus.follow_sude_requested.connect(_watch_sude)
-	EventBus.sude_tour_started.connect(func(_kg, _tl): _watch_sude())
+	EventBus.sude_tour_started.connect(func(_kg, _tl):
+		if is_instance_valid(cloud_nudge_modal) and cloud_nudge_modal.visible:
+			cloud_nudge_modal.close_nudge()
+		_watch_sude())
 	EventBus.world_view_toggled.connect(func(is_map: bool):
+		if is_map and is_instance_valid(cloud_nudge_modal) and cloud_nudge_modal.visible:
+			cloud_nudge_modal.close_nudge()
+		var changed := (showing_besiktas_map != is_map)
 		showing_besiktas_map = is_map
 		cam.map_navigation = is_map
-		if not is_map and _previewing_locked:
-			# Haritadan Atölyeye dönünce kilitli oda önizlemesinde kalma; ana üretim odasına dön
-			_previewing_locked = false
-			_active_room = "fruiting_room"
-			if GameState.has_method("set_active_room"):
-				GameState.call("set_active_room", "fruiting_room")
-			if hud.has_method("set_active_room_visual"):
-				hud.call("set_active_room_visual", "fruiting_room")
-			_rebuild_room_stations_and_workers()
-		_deselect_partner()
-		hud.hide_partner_bubble()
-		_refresh_world_visuals()
+		if not is_map:
+			_pending_watch_sude = false
+		var apply_view := func():
+			if not is_map and _previewing_locked:
+				# Haritadan Atölyeye dönünce kilitli oda önizlemesinde kalma; ana üretim odasına dön
+				_previewing_locked = false
+				_active_room = "fruiting_room"
+				if GameState.has_method("set_active_room"):
+					GameState.call("set_active_room", "fruiting_room")
+				if hud.has_method("set_active_room_visual"):
+					hud.call("set_active_room_visual", "fruiting_room")
+				_rebuild_room_stations_and_workers()
+			_deselect_partner()
+			hud.hide_partner_bubble()
+			_refresh_world_visuals()
+			atlas.apply_map_view(is_map)
+			if is_map and _pending_watch_sude and not GameState.partner_is_inside("sude"):
+				atlas.track_sude()
+		if changed and not _instant_transitions():
+			var dest_label := "BEŞİKTAŞ HARİTASI" if is_map else "ATÖLYE"
+			play_pixel_transition(dest_label, apply_view, 0.12, 0.16, 0.94, func():
+				if showing_besiktas_map and _pending_watch_sude and not GameState.partner_is_inside("sude"):
+					atlas.track_sude()
+				_pending_watch_sude = false
+				if not showing_besiktas_map and hud.has_method("flush_pending_workshop_crisis"):
+					hud.flush_pending_workshop_crisis()
+			)
+		else:
+			apply_view.call()
+			if showing_besiktas_map and _pending_watch_sude and not GameState.partner_is_inside("sude"):
+				atlas.track_sude()
+			_pending_watch_sude = false
+			if not is_map and hud.has_method("flush_pending_workshop_crisis"):
+				hud.flush_pending_workshop_crisis()
 	)
 
 	add_child(atlas)
@@ -233,7 +297,7 @@ func _maybe_trigger_cloud_backup_nudge() -> void:
 		return
 	if _scene_uptime < 4.0:
 		return
-	if showing_besiktas_map or hud.has_active_modal() or not GameState.active_crisis.is_empty():
+	if showing_besiktas_map or GameState.sude_tour_active or hud.has_active_modal() or not GameState.active_crisis.is_empty():
 		return
 	if is_instance_valid(cloud_nudge_modal) and cloud_nudge_modal.visible:
 		return
@@ -253,6 +317,44 @@ func _maybe_trigger_cloud_backup_nudge() -> void:
 	elif is_instance_valid(cloud_nudge_modal) and cloud_nudge_modal.has_method("open_nudge"):
 		cloud_nudge_modal.open_nudge()
 
+func _move_harvester(we: Dictionary, dt: float) -> void:
+	var actor: Node2D = we.root
+	var sp: Sprite2D = we.sprite
+	var carry: Sprite2D = we.carry
+	if _status_tick<=0:
+		var target := GameState.stocking_target()
+		var loading := target>=0
+		var count := GameState.get_active_rack_count()
+		if target<0:
+			for i in count:
+				var rack: Dictionary = GameState.racks[i]
+				if rack.progress>=99.95 and rack.mold_id=="":
+					target=i
+					break
+		var delivering := _worker_anim_t<_harvest_until
+		# Walk the floor next to the assigned bay. Return with the basket after collection.
+		if target<0 and not delivering: target=int(_worker_anim_t/3.0)%count
+		var goal: Vector2 = we.foot
+		if target>=0 and target<live_stock.visits.size() and not delivering:
+			var face: Vector2 = live_stock.to_global(live_stock.visits[target])
+			var offset := Vector2(52,34) if FloorPlan.small(_active_room) else Vector2(16,32)
+			goal = FloorPlan._free_point(face+offset,_active_room,FloorPlan._machine_bounds(_active_room))
+		if goal.distance_to(we.dest)>1:
+			we.dest = goal
+			we.route = FloorPlan.route(actor.position,goal,_active_room,true)
+		carry.visible = loading or delivering
+		carry.texture = live_stock.items[10 if delivering else 0]
+	var path: PackedVector2Array = we.route
+	var moving := not path.is_empty()
+	if moving:
+		var dest := path[0]
+		if absf(dest.x-actor.position.x)>1: sp.flip_h = dest.x<actor.position.x
+		actor.position = actor.position.move_toward(dest,dt*132.0)
+		if actor.position.is_equal_approx(dest): we.route = path.slice(1)
+	var bob := roundf(absf(sin(_worker_anim_t*(10.0 if moving else 3.0)))*2.5)
+	sp.position.y = -64.0*sp.scale.y-bob
+	carry.position = Vector2(-15 if sp.flip_h else 15,sp.position.y*0.62)
+
 func _process(delta: float) -> void:
 	_scene_uptime += delta
 	_nudge_check_accum += delta
@@ -261,27 +363,200 @@ func _process(delta: float) -> void:
 		_maybe_trigger_cloud_backup_nudge()
 	if showing_besiktas_map:
 		return
-	_worker_anim_t += delta
+	var speed := 0.0 if GameState.lesson_paused or GameState.ledger.closed() else minf(GameState.game_speed,1.5)
+	_worker_anim_t += delta*speed
+	_status_tick -= delta
 	for we in _worker_entries:
 		var sp: Sprite2D = we.get("sprite", null)
 		if is_instance_valid(sp):
+			if we.badge:
+				_move_harvester(we,delta*speed)
 			var ph: float = float(we.get("phase", 0.0))
-			sp.position.y = -32.0 - absf(sin(_worker_anim_t * 3.8 + ph)) * 2.5
+			var phase := fmod(_worker_anim_t+ph,6.0)
+			var t := clampf(phase/2.0,0,1) if phase<3 else clampf((5.0-phase)/2.0,0,1)
+			var walking := phase<2.0 or (phase>=3.0 and phase<5.0)
+			var foot: Vector2 = we.foot
+			if not we.badge:
+				we.root.position = foot.lerp(we.dest,t).round()
+				sp.flip_h = (we.dest.x < foot.x) == (phase < 3.0)
+				sp.position.y = -64.0 * sp.scale.y - roundf(absf(sin(_worker_anim_t * (9.0 if walking else 3.0)))*2.5)
+			if we.badge and _status_tick<=0:
+				var note := _harvest_message if _worker_anim_t<_harvest_until else GameState.harvest_worker_status()
+				we.badge.text = "Hüseyin  •  "+note
+				we.badge.theme_type_variation = &"GreenButton" if _worker_anim_t<_harvest_until else &"WoodButton"
+				we.badge.reset_size()
+	if _status_tick<=0: _status_tick = 0.25
 	_sync_room_overlay_positions()
 
 func _on_room_changed(room_id: String) -> void:
 	if not ROOM_VIEW_CONFIG.has(room_id):
 		return
+	var prev_room := _active_room
+	var prev_pos := cam.position
 	var unlocked: bool = true
 	if GameState.has_method("is_room_unlocked"):
 		unlocked = bool(GameState.call("is_room_unlocked", room_id))
 	_previewing_locked = not unlocked
+	if unlocked:
+		var rflag := "room_" + room_id
+		if not GameState.progression.flags.has(rflag):
+			GameState.progression.record(rflag)
+			if ROOM_USAGE_TOASTS.has(room_id):
+				EventBus.toast_requested.emit(ROOM_USAGE_TOASTS[room_id], "info")
+			GameState.save_game.call_deferred()
 	_active_room = room_id
 	_refresh_partner_patrols()
 	_deselect_partner()
 	hud.hide_partner_bubble()
 	_refresh_world_visuals()
 	_rebuild_room_stations_and_workers()
+	if prev_room != room_id and not showing_besiktas_map:
+		_play_room_transition(prev_pos)
+
+func _instant_transitions() -> bool:
+	return DisplayServer.get_name() == "headless" or ("--isolated-test" in OS.get_cmdline_user_args()) or ("--isolated-test" in OS.get_cmdline_args())
+
+func _setup_transition_curtain() -> void:
+	if _curtain_layer != null:
+		return
+	_curtain_layer = CanvasLayer.new()
+	_curtain_layer.name = "TransitionCurtain"
+	_curtain_layer.layer = 9
+	_curtain_rect = ColorRect.new()
+	_curtain_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_curtain_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_curtain_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var sh := Shader.new()
+	sh.code = "shader_type canvas_item;\nuniform float progress : hint_range(0.0, 1.0) = 0.0;\nuniform vec4 curtain_color : source_color = vec4(0.11, 0.055, 0.025, 1.0);\nuniform vec2 grid_size = vec2(160.0, 90.0);\nvoid fragment() {\n\tvec2 cell = (floor(UV * grid_size) + 0.5) / grid_size;\n\tvec2 d = (cell - vec2(0.5)) * vec2(grid_size.x / grid_size.y, 1.0);\n\tfloat dist = length(d);\n\tfloat max_dist = length(vec2(0.5 * (grid_size.x / grid_size.y), 0.5)) + 0.04;\n\tfloat radius = mix(max_dist, -0.04, progress);\n\tCOLOR = (dist >= radius) ? curtain_color : vec4(0.0);\n}\n"
+	_curtain_mat = ShaderMaterial.new()
+	_curtain_mat.shader = sh
+	_curtain_mat.set_shader_parameter("progress", 0.0)
+	_curtain_rect.material = _curtain_mat
+	_curtain_rect.visible = false
+	_curtain_layer.add_child(_curtain_rect)
+	_curtain_badge = PanelContainer.new()
+	_curtain_badge.name = "TransitionSign"
+	_curtain_badge.theme = load("res://ui/themes/pinset_pixel_theme.tres")
+	_curtain_badge.theme_type_variation = &"ParchmentCard"
+	_curtain_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_curtain_badge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_curtain_badge.set_anchors_preset(Control.PRESET_CENTER)
+	_curtain_badge.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_curtain_badge.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_curtain_badge.visible = false
+	_curtain_label = Label.new()
+	_curtain_label.theme_type_variation = &"InkBoldLabel"
+	_curtain_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_curtain_label.text = ""
+	_curtain_badge.add_child(_curtain_label)
+	_curtain_layer.add_child(_curtain_badge)
+	add_child(_curtain_layer)
+
+func _set_curtain_progress(val: float) -> void:
+	_curtain_progress = clampf(val, 0.0, 1.0)
+	if _curtain_mat != null:
+		_curtain_mat.set_shader_parameter("progress", _curtain_progress)
+	if _curtain_badge != null:
+		_curtain_badge.visible = (_curtain_progress >= 0.42) and _curtain_label != null and _curtain_label.text != ""
+
+func play_pixel_transition(label_text: String, on_midpoint: Callable, close_dur: float = 0.12, open_dur: float = 0.16, zoom_from: float = 0.94, on_complete: Callable = Callable()) -> void:
+	if _instant_transitions() or _curtain_rect == null or _curtain_mat == null:
+		if on_midpoint.is_valid():
+			on_midpoint.call()
+		if on_complete.is_valid():
+			on_complete.call()
+		return
+	_transition_seq += 1
+	var seq := _transition_seq
+	if _curtain_tween and _curtain_tween.is_valid():
+		_curtain_tween.kill()
+	if _cam_transition_tween and _cam_transition_tween.is_valid():
+		_cam_transition_tween.kill()
+	_curtain_label.text = label_text
+	_curtain_rect.visible = true
+	var start_p := _curtain_progress
+	var pre_zoom := cam.zoom
+	_cam_transition_tween = create_tween()
+	_cam_transition_tween.tween_property(cam, "zoom", pre_zoom * 1.06, close_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_curtain_tween = create_tween()
+	_curtain_tween.tween_method(_set_curtain_progress, start_p, 1.0, close_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_curtain_tween.tween_callback(func():
+		if seq != _transition_seq:
+			return
+		if on_midpoint.is_valid():
+			on_midpoint.call()
+		AudioManager.play_sfx("switch")
+		var target_zoom := cam.zoom
+		if _cam_transition_tween and _cam_transition_tween.is_valid():
+			_cam_transition_tween.kill()
+		cam.zoom = target_zoom * zoom_from
+		_cam_transition_tween = create_tween()
+		_cam_transition_tween.tween_property(cam, "zoom", target_zoom, open_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	)
+	_curtain_tween.tween_method(_set_curtain_progress, 1.0, 0.0, open_dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_curtain_tween.tween_callback(func():
+		if seq != _transition_seq:
+			return
+		_curtain_rect.visible = false
+		_curtain_badge.visible = false
+		if cam._follow_target != null:
+			cam._track_actor()
+		if on_complete.is_valid():
+			on_complete.call()
+	)
+
+func _play_scene_transition(start_alpha: float, duration: float, zoom_ratio: float) -> void:
+	if _instant_transitions() or _curtain_rect == null or _curtain_mat == null:
+		return
+	_transition_seq += 1
+	var seq := _transition_seq
+	if _curtain_tween and _curtain_tween.is_valid():
+		_curtain_tween.kill()
+	if _cam_transition_tween and _cam_transition_tween.is_valid():
+		_cam_transition_tween.kill()
+	_curtain_label.text = ""
+	_curtain_badge.visible = false
+	_curtain_rect.visible = true
+	_curtain_tween = create_tween()
+	_curtain_tween.tween_method(_set_curtain_progress, clampf(start_alpha, 0.0, 1.0), 0.0, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_curtain_tween.tween_callback(func():
+		if seq == _transition_seq:
+			_curtain_rect.visible = false
+	)
+	var target_zoom := cam.zoom
+	cam.zoom = target_zoom * zoom_ratio
+	_cam_transition_tween = create_tween()
+	_cam_transition_tween.tween_property(cam, "zoom", target_zoom, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func _play_room_transition(prev_pos: Vector2) -> void:
+	if _instant_transitions() or _curtain_rect == null or _curtain_mat == null:
+		return
+	_transition_seq += 1
+	var seq := _transition_seq
+	if _curtain_tween and _curtain_tween.is_valid():
+		_curtain_tween.kill()
+	if _cam_transition_tween and _cam_transition_tween.is_valid():
+		_cam_transition_tween.kill()
+	_curtain_label.text = ""
+	_curtain_badge.visible = false
+	_curtain_rect.visible = true
+	_curtain_tween = create_tween()
+	_curtain_tween.tween_method(_set_curtain_progress, 0.55, 0.0, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_curtain_tween.tween_callback(func():
+		if seq == _transition_seq:
+			_curtain_rect.visible = false
+	)
+	var target_pos := cam.position
+	var delta_vec := prev_pos - target_pos
+	if delta_vec.length() > 4.0:
+		var nudge := delta_vec.normalized() * minf(delta_vec.length() * 0.25, 36.0)
+		cam.position = (target_pos + nudge).round()
+		_cam_transition_tween = create_tween()
+		_cam_transition_tween.tween_property(cam, "position", target_pos, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		_cam_transition_tween.tween_callback(func():
+			cam.position = target_pos.round()
+			cam.clamp_now()
+			cam.reset_smoothing())
 
 func _unhandled_input(event: InputEvent) -> void:
 	if showing_besiktas_map or hud.has_active_modal() or machines.machine != "":
@@ -307,6 +582,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	# Zemine tıklandığında mevcut konuşma balonunu anında kapat
 	hud.hide_partner_bubble()
+	var rack := live_stock.pick_rack(tap_pos)
+	if rack>0:
+		_deselect_partner()
+		EventBus.rack_clicked.emit(rack,tap_pos)
+		get_viewport().set_input_as_handled()
+		return
 
 	if _selected_partner != null and is_instance_valid(_selected_partner):
 		var world_pos: Vector2 = get_viewport().get_canvas_transform().affine_inverse() * tap_pos
@@ -366,6 +647,12 @@ func _sync_partner_place(cid: String, place: String) -> void:
 
 func _watch_sude() -> void:
 	if GameState.partner_is_inside("sude"):
+		return
+	_pending_watch_sude = true
+	hud.close_all_modals()
+	if showing_besiktas_map:
+		atlas.track_sude()
+		_pending_watch_sude = false
 		return
 	EventBus.world_view_toggled.emit(true)
 
@@ -504,16 +791,42 @@ func _rebuild_room_stations_and_workers() -> void:
 		var is_auto: bool = bool(wd.get("auto", true))
 		var wpos := FloorPlan.worker(_active_room,wi)
 		var wroot := Node2D.new()
+		wroot.name = wd.id
 		wroot.position = Vector2(roundf(wpos.x), roundf(wpos.y))
 		var sp := Sprite2D.new()
 		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sp.texture = TEX_WORKER_SPRITE if (wi % 2 == 0) else TEX_WORKER_ALT
-		sp.scale = Vector2(0.10, 0.10)
-		sp.position = Vector2(0.0, -32.0)
+		sp.texture = load(WORKER_ART % wd.id)
+		sp.scale = Vector2.ONE * (0.6875 if FloorPlan.small(_active_room) else 0.5)
+		sp.position = Vector2(0.0, -64.0 * sp.scale.y)
 		sp.modulate = Color(0.92, 1.0, 0.90) if is_auto else Color(0.82, 0.82, 0.82)
 		wroot.add_child(sp)
 		workers_layer.add_child(wroot)
-		_worker_entries.append({"root": wroot, "sprite": sp, "badge": null, "phase": float(wi) * 1.4})
+		var speak := Button.new()
+		speak.flat = true
+		speak.focus_mode = Control.FOCUS_NONE
+		speak.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		speak.tooltip_text = GameState.get_worker_def(wd.id).first_name + " ile konuş"
+		speak.pressed.connect(func():
+			if not cam.is_dragging_or_recent(): AudioManager.worker_line(wd.id))
+		room_stations_overlay.add_child(speak)
+		var badge: Button
+		var carry: Sprite2D
+		if wd.id=="harvest_worker":
+			carry = Sprite2D.new()
+			carry.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			carry.scale = Vector2.ONE*0.38*sp.scale.x
+			wroot.add_child(carry)
+			badge = _create_station_button("Hüseyin  •  "+GameState.harvest_worker_status(),&"WoodButton",null,Vector2(148,48))
+			badge.pressed.connect(func():
+				if cam.is_dragging_or_recent(): return
+				var job := GameState.harvest_worker_status()
+				if job == "Poşet bekliyor": EventBus.station_requested.emit("batch","worker")
+				elif job == "Depoda yer aç": hud.open_racks_modal("depot")
+				elif job == "Kasayı aç": EventBus.cashbook_requested.emit(false)
+				else: hud.open_racks_modal()
+			)
+		_worker_entries.append({"root":wroot,"sprite":sp,"badge":badge,"phase":float(wi)*1.4,
+			"foot":wpos,"speak":speak,"carry":carry,"route":PackedVector2Array(),"dest":FloorPlan.worker_lane(_active_room,wpos)})
 
 	_sync_room_overlay_positions()
 
@@ -557,9 +870,12 @@ func _sync_room_overlay_positions() -> void:
 	for we in _worker_entries:
 		var wroot: Node2D = we.get("root", null)
 		var badge: Button = we.get("badge", null)
-		if not is_instance_valid(wroot) or not is_instance_valid(badge):
-			continue
-		var spos: Vector2 = xf * wroot.global_position
+		if not is_instance_valid(wroot): continue
+		var height := maxf(48,128*we.sprite.scale.y*xf.get_scale().y)
+		we.speak.size = Vector2(maxf(48,height*0.60),height)
+		we.speak.position = (xf*wroot.position-Vector2(we.speak.size.x/2,height)).round()
+		if not is_instance_valid(badge): continue
+		var spos: Vector2 = xf * wroot.position
 		var bw: float = maxf(badge.size.x, badge.get_combined_minimum_size().x)
 		var bh: float = maxf(badge.size.y, 36.0)
 		var on_scr: bool = spos.x >= -bw * 0.4 and spos.x <= vp.x + bw * 0.4 and spos.y >= 40.0 and spos.y <= vp.y - 30.0
@@ -568,6 +884,10 @@ func _sync_room_overlay_positions() -> void:
 			var px: float = clampf(spos.x - bw * 0.5, 8.0, maxf(8.0, vp.x - bw - 8.0))
 			var py: float = clampf(spos.y + 8.0, top_safe, maxf(top_safe, bot_safe - bh))
 			badge.position = Vector2(roundf(px), roundf(py))
+			for item in [hud.rooms_float_btn,hud.racks_float_btn,hud.map_float_btn,hud.depot_float_btn,hud.toast_banner]:
+				if item.is_visible_in_tree() and item.get_global_rect().intersects(badge.get_global_rect()):
+					badge.position.y = maxf(top_safe,roundf(spos.y-100*cam.zoom.y-bh))
+					break
 	if is_instance_valid(_locked_preview_card):
 		var cw: float = minf(520.0, maxf(260.0, vp.x - 24.0))
 		_locked_preview_card.custom_minimum_size = Vector2(cw, 0.0)
@@ -701,6 +1021,7 @@ func _apply_time_tint(_period_id: String, animate: bool) -> void:
 	_tint_tween.tween_property(world_tint, "color", target_col, 0.65)
 
 func _refresh_world_visuals() -> void:
+	AudioManager.sync_rack_audio(_active_room,showing_besiktas_map)
 	var focus_pt := Vector2.ZERO
 	backdrop.visible = not showing_besiktas_map
 	if showing_besiktas_map:
@@ -737,7 +1058,8 @@ func _refresh_world_visuals() -> void:
 			world_bg.scale = COMPLEX_BG_SCALE
 			var atm: Dictionary = FACILITY_ATMOSPHERE.get(lv, FACILITY_ATMOSPHERE[1])
 			focus_pt = rcfg.get("focus_complex", atm.get("focus", Vector2.ZERO))
-		racks_layer.visible = show_racks
+		racks_layer.visible = not _previewing_locked
+		live_stock.configure(world_bg,world_bg.texture==tex_complex)
 		workshop_overlay.visible = show_racks
 		room_stations_layer.visible = not _previewing_locked
 		room_stations_overlay.visible = true
