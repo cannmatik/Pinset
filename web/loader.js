@@ -450,7 +450,7 @@
 			const sourceHtml = await html.text();
 			if (!html.ok || !sourceHtml.includes('"id":"' + release.id + '"')) return;
 			for (const url of release.static) {
-				const res = await fetch(url);
+				const res = await fetch(url, {cache:'reload'});
 				if (!res.ok) return;
 				await store(url, res);
 			}
