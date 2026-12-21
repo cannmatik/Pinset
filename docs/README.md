@@ -37,7 +37,8 @@
 | Okur | Belge | İçerik |
 |---|---|---|
 | Karakter ve ses | [Karakter profil ve ses rehberi](KARAKTER_PROFIL_VE_SES_REHBERI.md) | Tek kaynak karakter profilleri, TTS ayarları ve 6×4 = 24 poz varyantı |
-| Marka | [Sosyal logo rehberi](SOSYAL_LOGO_REHBERI.md) | Çift kimlik (`Firma ≠ Oyun`) ve onaylı `Aday 02 — Balkon Tabela` rozeti |
+| Arşiv | [Önceki v2 taslağı](MARKA_KIMLIGI_VE_TASARIM_SISTEMI_2026_V2.md) | Tarihsel tasarım araştırması |
+| Marka | [Güncel logo kılavuzu](SOSYAL_LOGO_REHBERI.md) · [Marka kitaplığı](../brand/index.html) | Sitede kısa PİNSET, tabelada ve ambalajda tam ad, sosyal profilde amblem |
 | Sanat ve ses | [Medya üretimi](MEDYA.md) | Kaynaklar, ses eşlemesi, intro, Story, Reels ve yeniden üretim |
 | Kanal optimizasyonu | [Kanal ve video optimizasyon raporu](KANAL_VE_VIDEO_OPTIMIZASYON_RAPORU.md) | Sezon 1 (7/7) başlık/etiket/açıklama optimizasyonu, IG bio ve öne çıkanlar |
 | Kanal temizliği (canlı) | [Kanal temizlik ve düzen raporu](KANAL_TEMIZLIK_VE_DUZEN_RAPORU.md) | Wave 4B YT/IG silme, yerinde optimizasyon, Meta Ads koruma ve gerçek izlenmeler |

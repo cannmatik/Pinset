@@ -6,7 +6,7 @@ Bu kılavuz [`data/mini_dizi_seed.json`](../data/mini_dizi_seed.json) ile birebi
 
 - **Hesaplar:** Instagram [`@pinset.mantar`](https://www.instagram.com/pinset.mantar/) · TikTok [`@pinset.mantar`](https://www.tiktok.com/@pinset.mantar) · YouTube [`Pinset Mantar`](https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg)
 - **Gerçek Durum:** Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu, Yüksek Ziraat Mühendisi **Raisa Kalkay** ([eğitmen profili](https://www.anadoluegitimakademisi.com/egitmen/raisa-kalkay)) ile 1 yıllık mantar eğitimini tamamladı ve Beşiktaş çevresinde tesis için yer bakıyor. Henüz kendi misel denemesi, rafı veya hasadı yoktur; dizideki gerçek dünya kesitleri yalnızca eğitim, tesis arayışı ve Beşiktaş sokaklarıdır, kendi üretimimiz varmış gibi sunulmaz.
-- **Oyun Kadrosu:** Dizide daima **4 arkadaş** (Can, Doğa, Doğaç, Sude) + Raisa Hoca denir; Doğa Arda gerçekte mantar işinde yer almaz, oyunda Can'ın özel dostudur.
+- **Ekip.** Can, Doğa, Doğaç ve Sude, Pinset Mantar ekibini oluşturur. Doğa Arda tesis hazırlıklarına genel destek verir. Oyunda ve oyun videolarında dört arkadaş (Can, Doğa, Doğaç ve Sude) ile mentor Raisa Hoca birlikte yer alır.
 - **Birebir Benzerlik Kilidi:** Hiçbir yeni yüz veya yeni çizim uydurulmaz; yalnızca aşağıdaki doğrulanmış oyun varlıkları kullanılır. **Turgut** ve **Kamil** yalnızca altyazı/ses konuşmacısıdır.
 
 | Kişi / Öğe | Statü | Doğrulanmış Varlık Yolları |
@@ -14,7 +14,7 @@ Bu kılavuz [`data/mini_dizi_seed.json`](../data/mini_dizi_seed.json) ile birebi
 | **Can** | Oyun + gerçek eğitim arkadaşı | `assets/nano_banana_3/can_chibi_sprite_hd.png`, `assets/nano_banana_3/can_buyuk_model_2k.png` |
 | **Doğaç** | Oyun + gerçek eğitim arkadaşı | `assets/nano_banana_3/dogac_chibi_sprite_hd.png`, `assets/nano_banana_3/dogac_buyuk_model_2k.png` |
 | **Sude** | Oyun + gerçek eğitim arkadaşı | `assets/nano_banana_3/sude_chibi_sprite_hd.png`, `assets/nano_banana_3/sude_buyuk_model_2k.png` |
-| **Doğa** | Yalnızca oyun (Can'ın özel dostu) | `assets/nano_banana_3/doga_chibi_sprite_hd.png`, `assets/nano_banana_3/doga_buyuk_model_2k.png` |
+| **Doğa** | Ekip üyesi · Tesis hazırlıkları | `assets/nano_banana_3/doga_chibi_sprite_hd.png`, `assets/nano_banana_3/doga_buyuk_model_2k.png` |
 | **Raisa Hoca** | Oyun mentoru (gerçek karşılığı eğitmen Raisa Kalkay) | `assets/nano_banana_3/raisa_hoca_stardew_portre_2k.jpg`, `assets/nano_banana_3/raisa_hoca_chibi_sprite_hd.png` |
 | **Kral Rıfkı** | Oyun içi rakip | `assets/ui/kral_rifki_portre_pixel.png`, `assets/ui/kral_rifki_truck_pixel.png`, `assets/ui/icons/icon_crown_rifki.png` |
 | **Misel Muhittin** | Sezon 2 gölge antagonisti | `assets/map/muhittin.png` |
@@ -53,7 +53,7 @@ Bu kılavuz [`data/mini_dizi_seed.json`](../data/mini_dizi_seed.json) ile birebi
   > [0.0-1.5s] KANCA | EKRAN: İKİ RAFLA MI? | RIFKI: Sizin paranız yok, bu iki rafla ne yapacaksınız?
   > [1.5-5.0s] ÇATIŞMA | EKRAN: TURGUT (Şoför - altyazı) | TURGUT: Abi Rıfkı Bey yolladı, bu balkondan çıkan mantarı çarşıya sokturmam dedi ama... kokusu mis gibi!
   > [5.0-8.5s] YANCI | EKRAN: KAMİL (Çırak - altyazı) | KAMİL: Patron duymasın, iki kasa kenara ayırır mısınız?
-  > [8.5-15.5s] İDDİA | EKRAN: rackgrown_0.png -> rackgrown_5.png hız kesiti | CAN: Beşiktaş'ta 4 arkadaş sıfırdan başladık. | DOĞAÇ: Temizlik bizde. | SUDE: Sepet bizde. | DOĞA (oyun): Hesap tuttu, iddia kabul!
+  > [8.5-15.5s] İDDİA | EKRAN: rackgrown_0.png -> rackgrown_5.png hız kesiti | CAN: Beşiktaş'ta 4 arkadaş sıfırdan başladık. | DOĞAÇ: Temizlik bizde. | SUDE: Sepet bizde. | DOĞA: Hesap tuttu, iddia kabul!
   > [15.5-20.5s] CLIFFHANGER | EKRAN: kral_rifki_truck_pixel.png sarsıntı | RIFKI: Haftaya Köyiçi'ne inin de göreyim.
   > [20.5-24.0s] CTA + DÖNGÜ | EKRAN: BÖLÜM 2 YARIN · ÜCRETSİZ OYNA (@pinset.mantar) | İlk kareye kamyon kornasıyla dön.
 - **Gönderi Açıklaması (Caption):**
@@ -78,7 +78,7 @@ Bu kılavuz [`data/mini_dizi_seed.json`](../data/mini_dizi_seed.json) ile birebi
   > [0.0-1.5s] KANCA | EKRAN: FİYAT YARIYA İNDİ! | RIFKI: İndir fiyatını Turgut! Bugün kimse onlardan bir kilo almayacak!
   > [1.5-5.5s] SABOTAJ | EKRAN: koyici.png + kırmızı fiyat etiketi | TURGUT (altyazı): Abi mal zaten zar zor çıktı, kamyon mazotunu çıkarmıyor...
   > [5.5-10.5s] KRİZ | EKRAN: Satılmamış sepet + kasa uyarısı | SUDE: Köyiçi'ndeki herkes Rıfkı'nın ucuz kasasına baktı, sepet elimde kaldı!
-  > [10.5-16.5s] TARTIŞMA | EKRAN: can / dogac / doga kesitleri | CAN: Fiyatı biz de kırarsak yarın elektrik bile ödeyemeyiz. | DOĞAÇ: Zararına satmak intihar! | DOĞA (oyun): Elde taze hasat var, başka kapı lazım.
+  > [10.5-16.5s] TARTIŞMA | EKRAN: can / dogac / doga kesitleri | CAN: Fiyatı biz de kırarsak yarın elektrik bile ödeyemeyiz. | DOĞAÇ: Zararına satmak intihar! | DOĞA: Elde taze hasat var, başka kapı lazım.
   > [16.5-21.5s] CLIFFHANGER | EKRAN: raisa_hoca_stardew_portre_2k.jpg gölge girişi | RAİSA HOCA: Fiyatla savaşmayın çocuklar. Yarın Akaretler'e gidin.
   > [21.5-25.0s] CTA + DÖNGÜ | EKRAN: BÖLÜM 3'TE KÖR TADIM · @pinset.mantar | Oyna ve tekelini kır.
 - **Gönderi Açıklaması (Caption):**
@@ -128,7 +128,7 @@ Bu kılavuz [`data/mini_dizi_seed.json`](../data/mini_dizi_seed.json) ile birebi
   > [0.0-1.5s] KANCA | EKRAN: KASALAR İADE! | RIFKI: Ne demek şefler geri gönderdi? Kim açtı bu kasaları?
   > [1.5-6.5s] İADE KRİZİ | EKRAN: fulya_hal.webp + İADE damgaları | TURGUT (altyazı): Abi naylon kutuda üç gün bekledi, su saldı. Vallahi ben bile taşımaya utanıyorum!
   > [6.5-11.5s] KOPUŞ | EKRAN: KAMİL (altyazı) + not defteri ikonu | KAMİL: Rıfkı Bey bağırıyor ama bizim istiridye diye verdiğimiz malı şef çöpe attı. Ben karşı tarafa geçiyorum.
-  > [11.5-18.0s] BİZİM CEPHE | EKRAN: dogac / can / sude + doga (oyun) | SUDE: Sabah kesilen kasa terlemedi bile. | DOĞAÇ: Fişler elimizde. | DOĞA (oyun): Kalite kazandırıyor!
+  > [11.5-18.0s] BİZİM CEPHE | EKRAN: dogac / can / sude + doga | SUDE: Sabah kesilen kasa terlemedi bile. | DOĞAÇ: Fişler elimizde. | DOĞA: Kalite kazandırıyor!
   > [18.0-22.5s] CLIFFHANGER | EKRAN: kral_rifki_portre_pixel.png karanlıkta telefon açar | RIFKI: Alo... Evet, yancılar da kaçıyor.
   > [22.5-26.0s] CTA + DÖNGÜ | EKRAN: BÖLÜM 5'TE TEKEL KIRILIYOR · @pinset.mantar | Oyunda Fulya Hal'i aç.
 - **Gönderi Açıklaması (Caption):**
@@ -153,7 +153,7 @@ Bu kılavuz [`data/mini_dizi_seed.json`](../data/mini_dizi_seed.json) ile birebi
   > [0.0-1.5s] KANCA | EKRAN: TEKEL KIRILIYOR: %95 -> %18 | RIFKI: Köyiçi'nde kimse mi kapıyı açmadı Turgut?
   > [1.5-5.5s] BOŞ KAMYON | EKRAN: kral_rifki_truck_pixel.png boş dönüş | TURGUT (altyazı): Abi herkes sabah gelen taze kese kâğıdını istedi. Kamyon Fulya'ya bomboş dönüyor!
   > [5.5-12.5s] BÖLGELER | EKRAN: koyici -> akaretler -> ortakoy hızlı vuruşlar | SUDE: Köyiçi bizde! Akaretler şefleri bizde! | CAN: Tekrar siparişler yağmaya başladı. | DOĞAÇ: Sıfır küf, tertemiz parti!
-  > [12.5-17.5s] KUTLAMA | EKRAN: rackgrown_5.png + rackgrown_11.png | DOĞA (oyun): Rıfkı'nın tekeli kırıldı, rozet açıldı!
+  > [12.5-17.5s] KUTLAMA | EKRAN: rackgrown_5.png + rackgrown_11.png | DOĞA: Rıfkı'nın tekeli kırıldı, rozet açıldı!
   > [17.5-21.5s] CLIFFHANGER | EKRAN: ev_ve_balkon_izometrik_hd.png -> tent.png | SUDE: Balkon artık yetmiyor... Çadıra mı geçiyoruz?
   > [21.5-25.0s] CTA + DÖNGÜ | EKRAN: SEZON FİNALİ BÖLÜM 6 · @pinset.mantar | Oyunda kendi tekelini kır.
 - **Gönderi Açıklaması (Caption):**
@@ -177,7 +177,7 @@ Bu kılavuz [`data/mini_dizi_seed.json`](../data/mini_dizi_seed.json) ile birebi
 - **Saniye Saniye Senaryo / Replik:**
   > [0.0-1.5s] KANCA | EKRAN: İMPARATORLUK ÇÖKTÜ! | RIFKI: Tamam... Bu mahallede işim bitti.
   > [1.5-6.0s] YENİLGİ | EKRAN: icon_crown_rifki.png düşer | RIFKI: İki rafla geldiniz, bütün çarşıyı aldınız.
-  > [6.0-13.5s] YENİ TESİS | EKRAN: tent.png + 4 arkadaş (Can, Doğaç, Sude, Doğa) | CAN: Balkondan çadıra çıktık! | DOĞAÇ: Kendi kompostumuzu yapıyoruz! | SUDE: Şimdi Beşiktaş sofrası bizde. | DOĞA (oyun): Sıradaki hedef daha büyük!
+  > [6.0-13.5s] YENİ TESİS | EKRAN: tent.png + 4 arkadaş (Can, Doğaç, Sude, Doğa) | CAN: Balkondan çadıra çıktık! | DOĞAÇ: Kendi kompostumuzu yapıyoruz! | SUDE: Şimdi Beşiktaş sofrası bizde. | DOĞA: Sıradaki hedef daha büyük!
   > [13.5-17.5s] HUZUR | EKRAN: raisa_hoca_stardew_portre_2k.jpg | RAİSA HOCA: Fırtına bitti sanmayın çocuklar...
   > [17.5-24.0s] SEZON 2 CLIFFHANGER | EKRAN: [Telefon çalar] · muhittin.png gölge reveal | MUHİTTİN: Alo... Rıfkı düştü demek. Sıra bende. | EKRAN: SEZON 2 YAKINDA
   > [24.0-28.0s] CTA + DÖNGÜ | EKRAN: HİKÂYEYİ KENDİN OYNA · @pinset.mantar | pinsetmantar.com/game

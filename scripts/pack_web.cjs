@@ -92,40 +92,7 @@ if (excludeHeavy && fs.existsSync(path.join(dest, 'intro', 'index.html'))) {
   fs.writeFileSync(path.join(dest, 'intro', 'index.html'), introHtml)
 }
 fs.mkdirSync(path.join(dest,'admin'),{recursive:true})
-const site=path.join(web,'../site')
-fs.mkdirSync(path.join(dest,'site'),{recursive:true})
-for(const file of fs.readdirSync(site)){
-  if(/^(?:field\.(?:js|css)|(?:newsreader|manrope)[a-z-]*\.(?:woff2|txt)|pinset-(?:mantar-paylasim|kurumsal-ikon)\.png|pinset-(?:salkim-logo|sosyal-rozet|oyun-logo)\.(?:jpg|png|webp)|ekip-(?:can|dogac|sude|doga|raisa)\.png|sahne-(?:balkon|besiktas|akaretler)\.webp|(?:logo-acik|logo-koyu|simge-acik|simge-koyu)\.svg|(?:mantar|oyun)\.webp)$/i.test(file))
-    fs.copyFileSync(path.join(site,file),path.join(dest,'site',file))
-}
-// Keep corporate OG & mobile touch icons at site root (/) so WhatsApp / Safari share sheets never pull game/YT badge icons.
-if (fs.existsSync(path.join(site, 'pinset-mantar-paylasim.png'))) {
-  fs.copyFileSync(path.join(site, 'pinset-mantar-paylasim.png'), path.join(dest, 'og-image.png'))
-}
-if (fs.existsSync(path.join(site, 'pinset-kurumsal-ikon.png'))) {
-  for (const rootIcon of ['apple-touch-icon.png', 'favicon.png', 'index.apple-touch-icon.png', 'index.icon.png']) {
-    fs.copyFileSync(path.join(site, 'pinset-kurumsal-ikon.png'), path.join(dest, rootIcon))
-  }
-}
-const home=fs.readFileSync(path.join(site,'index.html'),'utf8')
-for(const slug of ['','gunluk','uretim','urunler','tesisimiz']){
-  fs.mkdirSync(path.join(dest,slug),{recursive:true})
-  fs.writeFileSync(path.join(dest,slug,'index.html'),home)
-}
-fs.mkdirSync(path.join(dest,'gizlilik'),{recursive:true})
-fs.copyFileSync(path.join(site,'gizlilik.html'),path.join(dest,'gizlilik','index.html'))
-const linksSrc=path.join(site,'links')
-if (fs.existsSync(linksSrc)) {
-  fs.mkdirSync(path.join(dest,'links'),{recursive:true})
-  for (const file of fs.readdirSync(linksSrc)) {
-    const srcPath = path.join(linksSrc, file)
-    if (fs.statSync(srcPath).isFile()) {
-      fs.copyFileSync(srcPath, path.join(dest, 'links', file))
-    }
-  }
-}
-fs.copyFileSync(path.join(site,'robots.txt'),path.join(dest,'robots.txt'))
-fs.copyFileSync(path.join(site,'sitemap.xml'),path.join(dest,'sitemap.xml'))
+require('./pack_site.cjs')(dest)
 write('legacy-worker.js',script('legacy-worker.js'))
 fs.copyFileSync(path.join(out,'legacy-worker.js'),path.join(dest,'sw.js'))
 fs.mkdirSync(path.join(dest,'game/aktar'),{recursive:true})

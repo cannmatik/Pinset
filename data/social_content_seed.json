@@ -30,8 +30,8 @@
     "Doğaç Berk Erenoğlu",
     "Sude Erenoğlu"
   ],
-  "game_companion_note": "Doğa Arda gerçek hayatta mantar işinde yer almaz; Can Matik'in oyunda yanına koyduğu özel dostu olarak oyundaki 4 kişilik ekibi tamamlar.",
-  "notes": "Gerçek durum: Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu Raisa Kalkay (Yüksek Ziraat Mühendisi) ile 1 yıllık mantar yetiştiriciliği eğitimini tamamladı; şu an Beşiktaş çevresinde kendi tesisimiz için yer bakıyoruz (henüz misel denemesi, raf veya hasat yok; kurumsal bir işletme değiliz). Oyun kimliği ayrıdır: oyunda 4 arkadaş (Can, Doğa, Doğaç, Sude) ve mentor Raisa Hoca vardır; Doğa Arda gerçekte mantar işinde yer almaz, oyunda Can'ın özel dostudur. AD01-AD05 şablonları TikTok Spark Ads, Meta Reels Ads ve YouTube Shorts Ads için 15-24sn kurgu spec'leriyle hazırdır. Gerçek hesaplar: Instagram @pinset.mantar, TikTok @pinset.mantar, YouTube Pinset Mantar (X varsayılan kapalıdır). Maliyet ve plan rakamları [çekim notu] ile belirtilen alanlara çekim gününde gerçek teklif ve fatura bilgisiyle doldurulur. Sıfır OS emojisi, sıfır AI klişesi, sıfır ham mühendislik terimi.",
+  "game_companion_note": "Doğa Arda, Pinset Mantar ekibinde tesis hazırlıklarına genel destek verir. Oyunda ve oyun videolarında dört arkadaş (Can, Doğa, Doğaç ve Sude) ile mentor Raisa Hoca birlikte yer alır.",
+  "notes": "Gerçek durum: Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu Raisa Kalkay (Yüksek Ziraat Mühendisi) ile 1 yıllık mantar yetiştiriciliği eğitimini tamamladı; şu an Beşiktaş çevresinde kendi tesisimiz için yer bakıyoruz (henüz misel denemesi, raf veya hasat yok; kurumsal bir işletme değiliz). Oyun kimliği ayrıdır: oyunda 4 arkadaş (Can, Doğa, Doğaç, Sude) ve mentor Raisa Hoca vardır. Doğa Arda, Pinset Mantar ekibinde tesis hazırlıklarına genel destek verir. AD01-AD05 şablonları TikTok Spark Ads, Meta Reels Ads ve YouTube Shorts Ads için 15-24sn kurgu spec'leriyle hazırdır. Gerçek hesaplar: Instagram @pinset.mantar, TikTok @pinset.mantar, YouTube Pinset Mantar (X varsayılan kapalıdır). Maliyet ve plan rakamları [çekim notu] ile belirtilen alanlara çekim gününde gerçek teklif ve fatura bilgisiyle doldurulur. Sıfır OS emojisi, sıfır AI klişesi, sıfır ham mühendislik terimi.",
   "profiles_template": [
     {
       "platform": "instagram",
@@ -40,7 +40,7 @@
       "active": true,
       "bio_link": "https://pinsetmantar.com/game/?utm_source=instagram&utm_campaign=bio_link&utm_medium=bio",
       "bio_copy": "Raisa Kalkay ile 1 yıllık mantar eğitimini bitirdik, Beşiktaş'ta kendi tesisimiz için yer bakıyoruz. Yolculuk günlüğümüz ve ayrı oyun dünyamız profilde.",
-      "recommended_avatar": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png"
+      "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png"
     },
     {
       "platform": "tiktok",
@@ -49,7 +49,7 @@
       "active": true,
       "bio_link": "https://pinsetmantar.com/game/?utm_source=tiktok&utm_campaign=bio_link&utm_medium=bio",
       "bio_copy": "Mantar eğitimini bitirdik, Beşiktaş'ta tesis için yer bakıyoruz. Yolculuğumuz ve tarayıcıdan ücretsiz oynanan Pinset oyunumuz profilde.",
-      "recommended_avatar": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png"
+      "recommended_avatar": "brand/03-oyun-logo/v3/logo-game-pixel-512.png"
     },
     {
       "platform": "youtube",
@@ -58,7 +58,7 @@
       "active": true,
       "bio_link": "https://pinsetmantar.com/game/?utm_source=youtube&utm_campaign=bio_link&utm_medium=bio",
       "bio_copy": "Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu: Raisa Kalkay ile 1 yıllık eğitimi bitirdik, Beşiktaş'ta tesis arıyoruz. Mantar bilimi videoları ve Pinset oyunu burada.",
-      "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png"
+      "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png"
     },
     {
       "platform": "x",
@@ -67,7 +67,7 @@
       "active": false,
       "bio_link": "https://pinsetmantar.com/game/?utm_source=x&utm_campaign=bio_link&utm_medium=bio",
       "bio_copy": "",
-      "recommended_avatar": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png"
+      "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png"
     }
   ],
   "posts": [
@@ -102,7 +102,7 @@
       ],
       "duration_sec": 18,
       "hyperframes_spec": "1080x1920@30fps, split-50-50, #5A341C 8px divider, #FFF5DF text / #231209 stroke, captions y:880..950, opaque #24140B root, no blur",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "ÜCRETSİZ OYNA — Tarayıcıda ve mobilde hemen aç."
     },
     {
@@ -136,7 +136,7 @@
       ],
       "duration_sec": 0,
       "hyperframes_spec": "4:5 carousel 1080x1350, #0E2922/#F3EEDF/#F3BC74, no OS emoji",
-      "avatar_end_slate": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png",
+      "avatar_end_slate": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png",
       "cta": "Bir sonraki aşamayı görmek için kaydır ve kaydet."
     },
     {
@@ -172,7 +172,7 @@
       ],
       "duration_sec": 20,
       "hyperframes_spec": "1080x1920@30fps, Track0/1 ping-pong cutTheCurve(110px LEFT), Jersey20 56px, #FFF5DF parchment bubble #231209 4px border, opaque #1D2738->#24140B",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-ikon.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Balkonunu Kur, İlk Hasadını Al. Ücretsiz Oyna."
     },
     {
@@ -207,7 +207,7 @@
       ],
       "duration_sec": 18,
       "hyperframes_spec": "1080x1920@30fps, before-after-wipe #B5482A 6px, 0.35s stillness before climax, scale 0.92->1.0 + pop SFX",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Gerçek Mikolojiyi Oynayarak Öğren. Ücretsiz Oyna."
     },
     {
@@ -241,7 +241,7 @@
       ],
       "duration_sec": 15,
       "hyperframes_spec": "1080x1920@30fps, 80% mushroom frame area, y:230 top badge, y:1260 CTA pill, clipWipe(LEFT, 0.26s) at harvest cut",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Kendi Atölyeni Büyüt. Ücretsiz Oyna."
     },
     {
@@ -274,7 +274,7 @@
       ],
       "duration_sec": 0,
       "hyperframes_spec": "4-frame IG Story 9:16, native stickers added in-app",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Story'deki ankete katıl ve önerini yaz."
     },
     {
@@ -308,7 +308,7 @@
       ],
       "duration_sec": 22,
       "hyperframes_spec": "1080x1920@30fps, raw handheld feel, burned-in subtitles max 2 lines, y:220..1420 safe band",
-      "avatar_end_slate": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png",
+      "avatar_end_slate": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png",
       "cta": "Serinin devamını kaçırmamak için takip et."
     },
     {
@@ -346,7 +346,7 @@
       ],
       "duration_sec": 24,
       "hyperframes_spec": "1080x1920@30fps + 4:5 (1080x1350) variant, waterfallEntry gap 0.08s decay 0.84, warm wood map wipe",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "ÜCRETSİZ OYNA — pinsetmantar.com/game"
     },
     {
@@ -381,7 +381,7 @@
       ],
       "duration_sec": 0,
       "hyperframes_spec": "5-slide 4:5 (1080x1350) pixel-art wood #24170E / parchment #F6E7C1 / gold #FFC344, inline vector icons only",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-ikon.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Rehberi kaydet ve tarayıcıdan ana ekranına ekle."
     },
     {
@@ -415,7 +415,7 @@
       ],
       "duration_sec": 20,
       "hyperframes_spec": "1080x1920@30fps, raw workshop cuts, warm wood HUD crop overlay",
-      "avatar_end_slate": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png",
+      "avatar_end_slate": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png",
       "cta": "Oyundaki iklim dengesini profildeki bağlantıdan dene."
     },
     {
@@ -449,7 +449,7 @@
       ],
       "duration_sec": 19,
       "hyperframes_spec": "1080x1920@30fps, clean botanical card overlays, no tech abbreviations",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Diğer mantar türleri için kanala abone ol."
     },
     {
@@ -483,7 +483,7 @@
       ],
       "duration_sec": 16,
       "hyperframes_spec": "1080x1920@30fps, phone mockup frame + crisp SVG tap arrows, no blur, pixel badge outro",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-ikon.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Profildeki linki Safari veya Chrome'da aç ve kaydet."
     },
     {
@@ -517,7 +517,7 @@
       ],
       "duration_sec": 0,
       "hyperframes_spec": "4-frame IG Story quiz 9:16, native quiz sticker in-app",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Testi çöz ve Defter'deki notlara göz at."
     },
     {
@@ -552,7 +552,7 @@
       ],
       "duration_sec": 17,
       "hyperframes_spec": "1080x1920@30fps, map pan clip + crisp top prompt strip, cast locked",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "En sevdiğin Beşiktaş esnafını veya tabağını yorumda yaz."
     },
     {
@@ -586,7 +586,7 @@
       ],
       "duration_sec": 22,
       "hyperframes_spec": "1080x1920@30fps, split-50-50, #5A341C divider, crisp tap SFX",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Kuluçkayı tamamlayıp ilk şoklamanı oyunda yap."
     },
     {
@@ -621,7 +621,7 @@
       ],
       "duration_sec": 0,
       "hyperframes_spec": "6-slide 4:5 (1080x1350), clean diagram palette #0E2922/#F3EEDF/#F3BC74",
-      "avatar_end_slate": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png",
+      "avatar_end_slate": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png",
       "cta": "Atölye notlarını kaydet ve oyunda kendi düzenini kur."
     },
     {
@@ -656,7 +656,7 @@
       ],
       "duration_sec": 25,
       "hyperframes_spec": "1080x1920@30fps, clean handwritten ledger cards + real invoice slots",
-      "avatar_end_slate": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png",
+      "avatar_end_slate": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png",
       "cta": "Güncel günlük notlarını pinsetmantar.com üzerinden takip et."
     },
     {
@@ -690,7 +690,7 @@
       ],
       "duration_sec": 26,
       "hyperframes_spec": "1080x1920@30fps, side-by-side clean myth card, high contrast captions",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Bir sonraki mantar bilgisi için kanala abone ol."
     },
     {
@@ -725,7 +725,7 @@
       ],
       "duration_sec": 20,
       "hyperframes_spec": "1080x1920@30fps, split-50-50, ASMR peak -6dB, coin SFX pop",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "İlk hasadını tarayıcıda ücretsiz topla."
     },
     {
@@ -758,7 +758,7 @@
       ],
       "duration_sec": 0,
       "hyperframes_spec": "4-frame IG Story 9:16, native link sticker",
-      "avatar_end_slate": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png",
+      "avatar_end_slate": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png",
       "cta": "Linkten Ihlamurdere rotasını dene."
     },
     {
@@ -793,7 +793,7 @@
       ],
       "duration_sec": 24,
       "hyperframes_spec": "1080x1920@30fps, clean gastronomy/biology cards, no medical claims",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Aslan yelesini oyunda yetiştirmek için kanalı takip et."
     },
     {
@@ -828,7 +828,7 @@
       ],
       "duration_sec": 21,
       "hyperframes_spec": "1080x1920@30fps, clean A/B comparison frame, kraft #B5482A accent",
-      "avatar_end_slate": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png",
+      "avatar_end_slate": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png",
       "cta": "Oyunda paketleme ve soğuk oda bonusunu aç."
     },
     {
@@ -862,7 +862,7 @@
       ],
       "duration_sec": 0,
       "hyperframes_spec": "6-slide 4:5 (1080x1350), parchment notebook layout, no OS emoji",
-      "avatar_end_slate": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png",
+      "avatar_end_slate": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png",
       "cta": "Bu notu kaydet ve oyundaki Defter'i aç."
     },
     {
@@ -896,7 +896,7 @@
       ],
       "duration_sec": 22,
       "hyperframes_spec": "1080x1920@30fps, whip-cut real street to pixel map",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Beşiktaş haritasında kendi bölgeni oyunda aç."
     },
     {
@@ -931,7 +931,7 @@
       ],
       "duration_sec": 25,
       "hyperframes_spec": "1080x1920@30fps, clean parchment Q&A bubbles, single speaker per cut",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Bir sonraki bölüm için yorumlara tek bir soru bırak."
     },
     {
@@ -965,7 +965,7 @@
       ],
       "duration_sec": 20,
       "hyperframes_spec": "1080x1920@30fps, warm golden pan lighting + pixel delivery cut",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Sude ile Akaretler teslimatını oyunda başlat."
     },
     {
@@ -1000,7 +1000,7 @@
       ],
       "duration_sec": 0,
       "hyperframes_spec": "4-frame IG Story 9:16, native poll sticker",
-      "avatar_end_slate": "brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png",
+      "avatar_end_slate": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png",
       "cta": "Sıradaki deneme türünü ankette oyla."
     },
     {
@@ -1037,7 +1037,7 @@
       ],
       "duration_sec": 22,
       "hyperframes_spec": "1080x1920@30fps, rhythmic montage synced to 98 BPM cozy loop, opaque #24140B end-slate",
-      "avatar_end_slate": "brand/03-oyun-logo/pinset-oyun-salkim-logo.png",
+      "avatar_end_slate": "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
       "cta": "Ücretsiz oyna ve ikinci aya bizimle devam et."
     }
   ],

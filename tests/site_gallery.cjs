@@ -1,0 +1,231 @@
+// Run against "node scripts/preview_local.mjs 4176 --site-only".
+const assert = require('node:assert/strict')
+const { chromium, webkit } = require('playwright-core')
+const baseURL = 'http://127.0.0.1:' + Number(process.argv[2] || 4176)
+
+async function check(engine) {
+  const browser = await engine.launch(engine === chromium ? {channel:'chrome'} : {})
+  try {
+    const context = await browser.newContext({
+      baseURL, isMobile:true, hasTouch:true, reducedMotion:'reduce',
+      viewport:{width:390,height:844}, serviceWorkers:'block'
+    })
+    const errors = []
+    // Keep the test offline. The site must still work without the optional animation CDN.
+    await context.route('**/*', route => {
+      const req = route.request()
+      if (req.method() !== 'GET' || /googletagmanager|google-analytics/.test(req.url())) errors.push(req.url())
+      return new URL(req.url()).origin === baseURL ? route.continue() : route.abort()
+    })
+    const p = await context.newPage()
+    p.setDefaultTimeout(5000)
+    p.on('pageerror', err => errors.push(err.message))
+    p.on('response', r => { if (r.status() >= 400) errors.push(r.status()+' '+r.url()) })
+    const size = (width,height) => p.setViewportSize({width,height})
+    const fits = async () => assert(await p.evaluate(() =>
+      document.documentElement.scrollWidth <= innerWidth + 1 &&
+      [...document.querySelectorAll('dialog[open]')].every(d=>d.scrollWidth<=d.clientWidth+1)
+    ), 'horizontal overflow at '+JSON.stringify(p.viewportSize()))
+    async function frame(name,portrait) {
+      const suffix = portrait ? '-dikey.webp' : '.webp'
+      await p.waitForFunction(file => {
+        const i = document.querySelector('#viewer[open] img')
+        return i && i.currentSrc.endsWith(file) && i.complete && i.naturalWidth > 0
+      }, '/site/oyun-'+name+suffix)
+      const img = p.locator('#viewer img')
+      assert.deepEqual(await img.evaluate(i=>[i.naturalWidth,i.naturalHeight]),portrait?[540,960]:[1280,720])
+      const box = await img.boundingBox()
+      assert(Math.abs(box.width/box.height-(portrait ? 9/16 : 16/9))<.01, 'distorted game capture')
+      await fits()
+    }
+    async function checkTeam(){
+      const cards = p.locator('.team-grid .team-card:not(.team-card-mentor)')
+      assert.deepEqual(await cards.locator('h3').allTextContents(),['Can Matik','Doğaç Berk Erenoğlu','Sude Erenoğlu','Doğa Arda'])
+      const doga = cards.filter({hasText:'Doğa Arda'})
+      assert.equal(await doga.locator('.role-tag').textContent(),'Ekip üyesi · Tesis hazırlıkları')
+      assert.equal(await doga.locator('a').first().getAttribute('href'),'https://www.instagram.com/dogaarda_/')
+      const organization = await p.evaluate(()=>{
+        const data = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)
+        return data.mainEntity || data['@graph'].find(entry=>entry['@type']==='Organization')
+      })
+      assert.deepEqual(organization.founders.map(person=>person.name),['Can Matik','Doğaç Berk Erenoğlu','Sude Erenoğlu'])
+      assert.ok(organization.member.some(person=>person.name==='Doğa Arda'))
+    }
+    await p.goto('/?utm_source=qa&utm_campaign=galeri')
+    await checkTeam()
+    const teamScene = p.locator('.hero-team')
+    const sprites = teamScene.locator('img')
+    assert.equal(await sprites.count(),4)
+    assert.deepEqual(await sprites.evaluateAll(imgs=>imgs.map(i=>i.src.split('/').pop()).sort()),
+      ['kadro-can.png','kadro-doga.png','kadro-dogac.png','kadro-sude.png'])
+    assert(await sprites.evaluateAll(imgs=>imgs.every(i=>i.complete && i.naturalWidth===1024)))
+    for (const [width,height] of [[320,568],[375,667],[844,390],[1366,768],[390,844]]) {
+      await size(width,height)
+      const box = await teamScene.boundingBox()
+      const bottom = await p.locator('.chapters').evaluate(n=>getComputedStyle(n).position==='fixed' ? n.getBoundingClientRect().top : innerHeight)
+      assert(box && box.y+box.height<=bottom+1, 'characters obscured at '+width)
+      await fits()
+    }
+    for (const [n,href] of [[1,'#hedeflerimiz'],[2,'#prototipler'],[3,'/icerikler/#amblem'],[0,'#ekip']]) {
+      await p.tap('#plateNext')
+      assert.equal(await p.getAttribute('#plateLabel','href'),href)
+      assert.equal(await p.locator('.plate-slide[aria-hidden=false]').count(),1)
+      assert.equal(await p.locator('.plate-slide').nth(n).getAttribute('aria-hidden'),'false')
+    }
+    await p.tap('#plateNext')
+    await p.tap('#plateLabel')
+    assert.equal(await p.locator('#shops figure').count(),3)
+    await p.tap('#shops button')
+    await p.waitForFunction(()=>document.querySelector('#viewer img').currentSrc.includes('hedef-dukkan'))
+    await p.locator('#v-image').evaluate(img=>img.decode())
+    assert.equal(await p.getAttribute('#shops img','src'),await p.getAttribute('.plate-slide[data-link="#hedeflerimiz"] img','src'))
+    await p.tap('#v-zoom')
+    await p.waitForFunction(()=> {
+      const frame=document.getElementById('v-stage').getBoundingClientRect()
+      const img=document.getElementById('v-image').getBoundingClientRect()
+      // Both the first P and the far edge of the disc must be visible when zoomed.
+      return img.width>1.5*frame.width && img.left+img.width*.335>=frame.left &&
+        img.left+img.width*.755<=frame.right && img.top+img.height*.19>=frame.top &&
+        img.top+img.height*.36<=frame.bottom
+    })
+    await p.tap('#next-view')
+    await p.waitForFunction(()=>document.querySelector('#viewer img').currentSrc.includes('hedef-icmekan'))
+    await p.tap('#next-view')
+    await p.waitForFunction(()=>document.querySelector('#viewer img').currentSrc.includes('hedef-tabela'))
+    assert.equal(await p.textContent('#v-count'),'3 / 3')
+    await p.tap('#v-zoom')
+    assert.equal(await p.getAttribute('#v-zoom','aria-pressed'),'true')
+    await p.tap('#next-view')
+    await p.waitForFunction(()=>document.querySelector('#viewer img').currentSrc.includes('hedef-dukkan'))
+    assert.equal(await p.getAttribute('#v-zoom','aria-pressed'),'false')
+    await p.tap('#viewer form button')
+    await p.tap('[data-street-idx="3"]')
+    await p.waitForFunction(()=>document.querySelector('#street-label').textContent.includes('Akaretler'))
+    assert.equal(await p.locator('#street-walker').count(),0)
+    await p.tap('#street-fullscreen-btn')
+    await p.waitForFunction(()=>document.querySelector('#street-fullscreen-btn').getAttribute('aria-pressed')==='true')
+    await p.waitForFunction(()=>{const e=document.querySelector('#street-track');return e.scrollWidth>10*e.clientWidth})
+    await p.tap('#street-next')
+    await p.waitForFunction(()=>document.querySelector('#street-label').textContent.includes('Çırağan'))
+    await p.tap('#street-fullscreen-btn')
+    await p.waitForFunction(()=>document.querySelector('#street-fullscreen-btn').getAttribute('aria-pressed')==='false')
+    await p.tap('#anket summary')
+    for (const i of [0,1,2]) {
+      await p.locator('#topics button').nth(i).tap()
+      await p.locator('#choices button').first().tap()
+      await p.waitForFunction(()=>[...document.querySelectorAll('#choices img')].every(i=>i.naturalWidth>0))
+      assert.equal(await p.locator('#choices button[aria-pressed=true]').count(),1)
+    }
+    for (const width of [320,390,430,768]) {
+      await size(width,844)
+      await fits()
+      const gap=await p.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('footer')).paddingBottom))
+      assert(gap<12,'unexpected footer gap at '+width)
+    }
+    await size(390,844)
+    await p.tap('#anket summary')
+    await p.tap('.chapters a[href="#oyun"]')
+    assert.match(await p.getAttribute('.game-links a','href'),/utm_campaign=galeri/)
+    await p.tap('#shots button')
+    await frame('balkon',true)
+    await p.tap('#next-view')
+    await frame('harita',true)
+    await size(844,390)
+    await frame('harita',false)
+    await p.keyboard.press('ArrowRight')
+    await frame('sera',false)
+    await p.tap('#viewer form button')
+    await size(320,568)
+    await p.tap('#shots [data-selected] button')
+    await frame('sera',true)
+    await p.tap('#viewer form button')
+    await p.tap('#plateOpen')
+    await p.waitForSelector('#viewer[open]')
+    await p.tap('#v-zoom')
+    assert.equal(await p.getAttribute('#v-zoom','aria-pressed'),'true')
+    await p.tap('#next-view')
+    assert.equal(await p.getAttribute('#v-zoom','aria-pressed'),'false')
+    await p.tap('#viewer form button')
+    await p.tap('#ideas button')
+    await p.waitForFunction(()=>document.querySelector('#viewer img').currentSrc.includes('mockup-01-'))
+    await fits()
+    for(const id of ['prev-view','next-view','v-zoom']){
+      const aligned=await p.locator('#'+id).evaluate(b=>{
+        const a=b.getBoundingClientRect(),s=b.querySelector('svg').getBoundingClientRect()
+        return a.width>=48&&a.height>=48&&Math.abs(a.x+a.width/2-s.x-s.width/2)<1&&Math.abs(a.y+a.height/2-s.y-s.height/2)<1
+      })
+      assert(aligned,id+' alignment')
+    }
+    await p.tap('#v-stage')
+    assert.equal(await p.getAttribute('#v-zoom','aria-pressed'),'true')
+    await p.keyboard.press('0')
+    assert.equal(await p.getAttribute('#v-zoom','aria-pressed'),'false')
+    await p.keyboard.press('=')
+    assert.equal(await p.getAttribute('#v-zoom','aria-pressed'),'true')
+    await p.tap('#next-view')
+    assert.equal(await p.getAttribute('#v-zoom','aria-pressed'),'false')
+    await p.tap('#viewer form button')
+    await size(390,844)
+    await p.fill('#cf-name','Deneme')
+    await p.fill('#cf-email','qa@example.com')
+    await p.fill('#cf-message','Yerel önizleme')
+    await p.tap('#contact-submit')
+    await p.waitForSelector('#draft[open]')
+    await p.tap('#draft form button')
+    await p.tap('.bar .browse')
+    const links = await p.locator('.discover a').evaluateAll(as=>as.map(a=>a.hash))
+    assert.equal(links.length,12)
+    await Promise.all([p.waitForURL('**/icerikler/#urunler'),p.tap('.discover a[href$="#urunler"]')])
+    assert.deepEqual(await p.evaluate(ids=>ids.filter(id=>id && !document.querySelector(id)),links),[])
+    await checkTeam()
+    await p.tap('.product-card button')
+    await p.waitForSelector('#product-modal[open]')
+    await p.tap('#pm-media-zoom')
+    assert.equal(await p.getAttribute('#pm-media-zoom','aria-pressed'),'true')
+    await p.tap('#pm-next')
+    assert.equal(await p.getAttribute('#pm-media-zoom','aria-pressed'),'false')
+    await p.tap('#pm-close')
+    assert.equal(await p.locator('#oyun .game-cover-wrap .scene-gallery-wrap').count(),1)
+    assert.equal(await p.locator('#gallery-dots button').count(),3)
+    assert.doesNotMatch(await p.locator('body').innerText(), /Ayrı %20|Alt Markası|Brand Kit v3|Kurumsal Kimlik · %80/i)
+    await p.tap('#scene-next')
+    await p.waitForFunction(()=>document.querySelector('#gallery-counter').textContent==='2 / 3')
+    await p.tap('#gallery-dots button:first-child')
+    await p.waitForFunction(()=>document.querySelector('#scene-gallery').scrollLeft===0)
+    await p.tap('.scene-shot button')
+    await frame('balkon',true)
+    await p.tap('#prev-view')
+    await frame('sera',true)
+    await p.tap('#viewer form button')
+    await size(1366,768)
+    await p.tap('#gallery-dots button:first-child')
+    await p.tap('.scene-shot button')
+    await frame('balkon',false)
+    await p.tap('#viewer form button')
+    await size(360,740)
+    for (const url of ['/gunluk/','/links/','/gizlilik/','/']) {
+      await p.goto(url)
+      if (url==='/links/') await checkTeam()
+      await fits()
+    }
+    await p.tap('#renk')
+    assert.equal(await p.getAttribute('html','data-theme'),'light')
+    assert.equal(await p.locator('html.theme-reveal').count(),0)
+    await p.emulateMedia({reducedMotion:'no-preference'})
+    await p.reload()
+    await p.waitForSelector('#renk')
+    await p.tap('#renk')
+    await p.waitForSelector('html.theme-reveal,.theme-wash',{state:'attached',timeout:1500})
+    await p.waitForSelector('html.theme-reveal,.theme-wash',{state:'detached'})
+    assert.equal(await p.getAttribute('html','data-theme'),'dark')
+    assert.deepEqual(errors,[])
+    console.log('PASS',engine.name(),'screenshots, rotation, navigation, local preview')
+  } finally {
+    await browser.close()
+  }
+}
+
+;(async()=>{
+  await check(chromium)
+  if (process.argv.includes('--webkit')) await check(webkit)
+})().catch(error=>{console.error(error);process.exitCode=1})

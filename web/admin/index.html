@@ -4,7 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>PİNSET • Yönetim ve Sosyal Medya Panosu</title>
-<link rel="icon" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
+<link rel="icon" href="/favicon.ico?v=6" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <link rel="stylesheet" href="panel.css">
 <link rel="stylesheet" href="studio-app.css">
 <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -21,10 +23,11 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <div class="brand">
-      <img src="/icon-192.png" alt="Pinset" width="40" height="40">
+      <img class="brand-logo logo-dark" src="/site/logo-koyu-v3.webp" alt="Pinset Mantar" height="40" onerror="this.onerror=null;this.src='/site/logo-koyu.svg'">
+      <img class="brand-logo logo-light" src="/site/logo-acik-v3.webp" alt="Pinset Mantar" height="40" onerror="this.onerror=null;this.src='/site/logo-acik.svg'">
       <div class="brand-text">
         <div class="brand-row">
-          <h1>PİNSET</h1>
+          <h1 class="brand-title-sr">PİNSET</h1>
           <span id="active-page-badge" class="pill gold" hidden>Genel &amp; Huni</span>
         </div>
         <p id="notice" class="status-line" role="status">Yönetici veya editör hesabınla giriş yap.</p>
@@ -45,7 +48,8 @@
 <aside id="nav-drawer" class="mui-drawer" aria-label="Yönetim menüsü" aria-hidden="true">
   <div class="drawer-head">
     <div class="drawer-brand">
-      <img src="/icon-192.png" alt="" width="34" height="34">
+      <img class="logo-dark" src="/site/logo-mark-dark-v3.webp" alt="" width="34" height="34" onerror="this.onerror=null;this.src='/site/logo-koyu.svg'">
+      <img class="logo-light" src="/site/logo-mark-light-v3.webp" alt="" width="34" height="34" onerror="this.onerror=null;this.src='/site/logo-acik.svg'">
       <div>
         <strong>PİNSET</strong>
         <span>Atölye &amp; Sosyal Pano</span>
@@ -104,6 +108,10 @@
 
 <div class="shell">
   <section id="login-screen" class="login-card">
+    <div class="login-logo-wrap">
+      <img class="login-logo logo-dark" src="/site/logo-koyu-v3.webp" alt="Pinset Mantar" height="52" onerror="this.onerror=null;this.src='/site/logo-koyu.svg'">
+      <img class="login-logo logo-light" src="/site/logo-acik-v3.webp" alt="Pinset Mantar" height="52" onerror="this.onerror=null;this.src='/site/logo-acik.svg'">
+    </div>
     <div class="eyebrow">Beşiktaş · Pinset Mantar</div>
     <h2>Yönetim erişimi</h2>
     <p>Oyun istatistikleri, huni raporu, kuruluş günlüğü ve sosyal medya içerik takvimini yönetmek için yetkili Google hesabınla oturum aç.</p>

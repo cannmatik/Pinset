@@ -2,9 +2,11 @@
   "audited_at": "2026-12-20T14:08:14.000Z",
   "audit_source": "Official APIs ONLY (YouTube Data API v3 + Meta Graph API v23.0)",
   "branding_cdn": {
-    "profile_logo_1024x1024": "https://cdn.pinsetmantar.com/social/branding/01-profil-logo-1024x1024.png",
-    "youtube_banner_2048x1152": "https://cdn.pinsetmantar.com/social/branding/02-youtube-banner-2048x1152.png",
-    "youtube_watermark_150x150": "https://cdn.pinsetmantar.com/social/branding/03-youtube-watermark-150x150.png"
+    "version": "v3.0",
+    "updated_at": "2026-12-21T01:17:03.000Z",
+    "profile_logo_1024x1024": "https://cdn.pinsetmantar.com/social/branding/01-profil-logo-1024x1024.png?v=3",
+    "youtube_banner_2048x1152": "https://cdn.pinsetmantar.com/social/branding/02-youtube-banner-2048x1152.png?v=3",
+    "youtube_watermark_150x150": "https://cdn.pinsetmantar.com/social/branding/03-youtube-watermark-150x150.png?v=3"
   },
   "protected_meta_ads": {
     "campaign_id": "120252559679610189",

@@ -23,8 +23,8 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 
 > **Gerçek Durum (Yanlış Bilgi Yasağı):** Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu, Yüksek Ziraat Mühendisi **Raisa Kalkay** ([eğitmen profili](https://www.anadoluegitimakademisi.com/egitmen/raisa-kalkay)) ile **1 yıllık mantar yetiştiriciliği eğitimini tamamladı** ve şu an **Beşiktaş çevresinde kendi tesisleri için yer bakıyor**. Henüz kendi misel denemesi, rafı veya hasadı yoktur. Bu pakette "kendi balkonumuzda denedik, kendi hasadımız, kendi hatamız" gibi üretim iddiaları **yoktur**; gerçek tarafta yalnızca eğitim, tesis arayışı ve planlama anlatılır. Gerçek üretim görüntüsü gereken yerlerde `[çekim notu]` ile izinli üretici ya da lisanslı arşiv kullanılması istenir ve kendi üretimimiz gibi sunulmaz.
 
-- **Oyun Kadrosu ve Video Kuralı:** Oyunda ve oyun videolarında daima **4 arkadaş** (`Can`, `Doğa`, `Doğaç`, `Sude`) + mentor **Raisa Hoca** denir. **Doğa Arda** gerçekte mantar işinde yer almaz; oyunda Can'ın özel dostudur. Yeni karakter eklenmemiştir (`CAST-LOCK`).
-- **Çift Kimlik:** **Pinset Mantar** (3 arkadaşın eğitimden tesise gerçek yolculuğu) ile **PİNSET Oyunu** (ayrı piksel oyun kimliği) bilinçli olarak ayrı tutulur.
+- **Ekip.** Can, Doğa, Doğaç ve Sude, Pinset Mantar ekibini oluşturur. Doğa Arda tesis hazırlıklarına genel destek verir. Oyunda ve oyun videolarında dört arkadaş (Can, Doğa, Doğaç ve Sude) ile mentor Raisa Hoca birlikte yer alır.
+- **Çift Kimlik:** **Pinset Mantar** (dört arkadaşın tesis hazırlıkları) ile **PİNSET Oyunu** (ayrı piksel oyun kimliği) bilinçli olarak ayrı tutulur.
 - **Reklam Önceliği:** `AD01–AD05` (15–24 sn) TikTok Spark Ads, Meta Reels Ads ve YouTube Shorts Ads için HyperFrames kurgu spec'leriyle ilk 2 haftaya yerleştirilmiştir.
 - **PWA Rehberi:** 16 saniyelik Reels (`ORG03`) ve 5 slaytlık Carousel (`PWA01`) iOS `<26` / `26+`, Android Chrome `⋮` ve uygulama içi tarayıcıdan (`Tarayıcıda Aç`) geçiş adımlarını gösterir.
 
@@ -77,7 +77,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 | **Can** | `can` | Raisa Kalkay ile eğitimi bitiren 3 arkadaştan biri (Can Matik) | Sistem & İklim Ustası |
 | **Doğaç** | `dogac` | Raisa Kalkay ile eğitimi bitiren 3 arkadaştan biri (Doğaç Berk Erenoğlu) | Steril Aşılama & Kültür Ustası |
 | **Sude** | `sude` | Raisa Kalkay ile eğitimi bitiren 3 arkadaştan biri (Sude Erenoğlu) | Beşiktaş Satış & Marka Lideri |
-| **Doğa** | `doga` | Gerçek mantar işinde değil; Doğa Arda Can'ın oyundaki özel dostu | Verim & Düzen Mimarı |
+| **Doğa** | `doga` | Doğa Arda, ekip üyesi · Tesis hazırlıklarına genel destek | Verim & Düzen Mimarı |
 | **Raisa Hoca** | `raisa_hoca` | Gerçek karşılığı eğitmen Raisa Kalkay ([profil](https://www.anadoluegitimakademisi.com/egitmen/raisa-kalkay)) | Mikoloji Mentoru (Abbasağa Serası) |
 
 ## 4. Haftalık Özet Takvim (4 Hafta x 7 Gün)
@@ -140,7 +140,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Evet (Sitede Göster) | **Kadro:** Can
 - **Kanca (0–2/3 sn):** Üstte bir yıllık mantar eğitiminden defter notumuz. Altta aynı dersin Pinset oyunundaki hali.
 - **Görsel / Çekim Planı:** 9:16 (1080x1920), 30fps, split-50-50. Üst yarı (0..960px): eğitimden kendi çektiğimiz veya izinli kullanılan gerçek pembe istiridye nemlendirme görüntüsü ve kurs defteri sayfası [çekim notu: elinizdeki gerçek eğitim görüntüsünü koyun]. Alt yarı (960..1920px): Pinset balkon rafı animasyonu. Ortada 8px ahşap çizgi (#5A341C). Metin y:220..1420, sağ 180px boş. Sıfır logo girişi, ilk karede su püskürtme sesi.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, split-50-50, #5A341C 8px divider, #FFF5DF text / #231209 stroke, captions y:880..950, opaque #24140B root, no blur` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, split-50-50, #5A341C 8px divider, #FFF5DF text / #231209 stroke, captions y:880..950, opaque #24140B root, no blur` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] KANCA | EKRAN: Üstte eğitim defteri. Altta oyun. | SES: [Taze su püskürtme sesi] Bir yıl mantar eğitimi aldık, öğrendiklerimizi bir oyuna dönüştürdük.
   > [2.0-6.0s] MERAK | EKRAN: Can portre balonu | SES (CAN): Eğitimde en çok nem ve taze hava dengesini yazdık. Aynı uyarıyı oyuna da koyduk.
@@ -160,7 +160,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Evet (Sitede Göster) | **Kadro:** Raisa Hoca
 - **Kanca (0–2/3 sn):** Markamıza adını veren an mantarın henüz toplu iğne başı kadar olduğu ilk sabahtır.
 - **Görsel / Çekim Planı:** 6 slayt 4:5 (1080x1350), orman yeşili #0E2922 ve krem parşömen #F3EEDF paleti. Slayt 1: makro pinleme fotoğrafı + Newsreader başlık. Slayt 2-5: tek görsel + kısa metin (harç, kuluçka, şoklama, pinleme). Slayt 6: oyun kapağı + 03-besiktas-salkim-damga.png damga.
-- **HyperFrames / Format Spec:** `4:5 carousel 1080x1350, #0E2922/#F3EEDF/#F3BC74, no OS emoji` | **Kapanış Avatarı:** `brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png`
+- **HyperFrames / Format Spec:** `4:5 carousel 1080x1350, #0E2922/#F3EEDF/#F3BC74, no OS emoji` | **Kapanış Avatarı:** `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`
 - **Senaryo / Slayt Metni:**
   > Slayt 1 (Kapak): Pinset ne demek? Bir mantar üretiminde ilk beyaz başların göründüğü an.
   > Slayt 2: Her şey temiz harç ve misel ile başlar. Misel, mantarın beyaz kök ağıdır.
@@ -182,7 +182,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Evet (Sitede Göster) | **Kadro:** Can, Doğa, Sude
 - **Kanca (0–2/3 sn):** Gece 03:00. Balkondan bildirim geldi, gözüme uyku girmedi.
 - **Görsel / Çekim Planı:** 9:16 (1080x1920), 30fps, koyu mavi gece tonundan sıcak sabaha geçiş. Track 0/1 ping-pong cutTheCurve (distance 110px LEFT). 0-2s: Can piksel portresi + telefon titreme sesi. 2-6.5s: Oda Bunaldı uyarısı. 6.5-13.5s: Doğa çözümü. 13.5-17s: sabah hasat ve Sude tezgâhı. 17-20s: CTA.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, Track0/1 ping-pong cutTheCurve(110px LEFT), Jersey20 56px, #FFF5DF parchment bubble #231209 4px border, opaque #1D2738->#24140B` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-ikon.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, Track0/1 ping-pong cutTheCurve(110px LEFT), Jersey20 56px, #FFF5DF parchment bubble #231209 4px border, opaque #1D2738->#24140B` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] KANCA | EKRAN: Gece 03:00. Balkondan bildirim geldi. | SES: [Telefon titreme] Can gözünü açtı.
   > [2.0-6.5s] GERİLİM | EKRAN: Oda Bunaldı! | SES (CAN): Uyumuyorum, gidip balkona bakacağım!
@@ -203,7 +203,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Hayır | **Kadro:** Doğaç, Raisa Hoca
 - **Kanca (0–2/3 sn):** Bu beyazlık iyi mi, yoksa bütün poşeti çöpe mi atmalı?
 - **Görsel / Çekim Planı:** 9:16 (1080x1920), 30fps. before-after-wipe dikey çizgi (#B5482A, 6px). 0-2s: beyaz misel ile yeşil küf makro karşılaştırması [çekim notu: eğitimden izinli görüntü ya da lisanslı makro]. 2-6s: Doğaç portresi + kalkan ikonu. 6-12s: oyunda Karantina dairesel menü + Raisa Hoca notu. 12-15.5s: temiz altın istiridye salkımı (0.35s duraksama + pop). 15.5-18s: CTA.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, before-after-wipe #B5482A 6px, 0.35s stillness before climax, scale 0.92->1.0 + pop SFX` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, before-after-wipe #B5482A 6px, 0.35s stillness before climax, scale 0.92->1.0 + pop SFX` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] KANCA | EKRAN: Bu beyazlık iyi mi, küf mü? | SES: Yeni başlayanların yarısı bu anda panikliyor.
   > [2.0-6.0s] KOMEDİ | EKRAN: Doğaç + kalkan ikonu | SES (DOĞAÇ): Yıllarca ağ güvenliği kurdum. Küfün erişim izni yok!
@@ -224,7 +224,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Evet (Sitede Göster) | **Kadro:** Sude
 - **Kanca (0–2/3 sn):** 2. günden 4. güne. Sesi aç ve yaprakların açılışını izle.
 - **Görsel / Çekim Planı:** 9:16 (1080x1920), minimal metin (y:230px üst etiket + y:1260px CTA). Orta alanın %80'i sabit ışıklı 48 saatlik istiridye zaman atlamalı görüntüsü [çekim notu: izinle çekilmiş gerçek üretici görüntüsü ya da lisanslı timelapse kullanın; kendi üretimimiz gibi sunmayın]. Hasat çıtırtısında clipWipe (LEFT, 0.26s) ile 2 saniyelik Pinset piksel hasat kesiti + sikke uçuşu. İlk kareye su sesiyle döngü.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, 80% mushroom frame area, y:230 top badge, y:1260 CTA pill, clipWipe(LEFT, 0.26s) at harvest cut` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, 80% mushroom frame area, y:230 top badge, y:1260 CTA pill, clipWipe(LEFT, 0.26s) at harvest cut` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-1.5s] KANCA | EKRAN: 2. günden 4. güne... sesi aç. | SES: [Yumuşak nemlendirme ve büyüme ASMR]
   > [1.5-9.5s] HİPNOZ | EKRAN: Gün 2 -> Gün 3 -> Gün 4 piksel sayaç | SES: [48 saatlik açılım boyunca temiz ASMR doku]
@@ -244,7 +244,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Hayır | **Kadro:** Sude
 - **Kanca (0–2/3 sn):** Haritada 35 esnaf var. Tesisimizi açınca ilk taze teslimatı nereye götürelim?
 - **Görsel / Çekim Planı:** 4 kare 9:16 Story dizisi. Kare 1: Beşiktaş piksel harita ekran görüntüsü. Kare 2: Yerel soru çıkartması ('Hangi mahalle lezzetini/siparişini test listemize ekleyelim?'). Kare 3: Anket çıkartması (Köyiçi Çarşı / Akaretler). Kare 4: Doğrudan UTM'li /game link çıkartması.
-- **HyperFrames / Format Spec:** `4-frame IG Story 9:16, native stickers added in-app` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `4-frame IG Story 9:16, native stickers added in-app` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > Kare 1: Oyundaki Beşiktaş haritasında şu an 35 esnaf durağı var.
   > Kare 2: [Soru çıkartması] Beşiktaş'ta mantarlı tabağını en çok merak ettiğin esnaf veya sipariş fikri nedir?
@@ -262,7 +262,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Hayır | **Kadro:** Can
 - **Kanca (0–2/3 sn):** Bir yıllık mantar eğitimini bitirdik. Şimdi Beşiktaş'ta kendi tesisimiz için yer bakıyoruz.
 - **Görsel / Çekim Planı:** 9:16 ham telefon çekimi. 0-2s: eğitim defteri kapağı ve cep telefonundaki Beşiktaş haritası. 2-12s: Can'ın not defteri + gezilen bir mekânın kapısı ve kiralık tabelası [çekim notu: gerçekten gezdiğiniz yeri çekin]. 12-18s: telefon ekranında Pinset oyununun balkon açılışı. 18-22s: 'Bir sonraki durak' kancası.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, raw handheld feel, burned-in subtitles max 2 lines, y:220..1420 safe band` | **Kapanış Avatarı:** `brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, raw handheld feel, burned-in subtitles max 2 lines, y:220..1420 safe band` | **Kapanış Avatarı:** `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] SES (CAN): Raisa Hocamızla bir yıllık mantar eğitimini bitirdik. Şimdi sıra tesiste.
   > [2.0-11.0s] SES (CAN): Doğru mekânı arıyoruz: havalandırma, raf düzeni ve temiz akış için yeterli alan. Bugün yeni bir yere baktık.
@@ -284,7 +284,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Evet (Sitede Göster) | **Kadro:** Can, Doğa, Doğaç, Sude, Raisa Hoca
 - **Kanca (0–2/3 sn):** Oyunda balkonda iki raf. Gerçekte bir yıllık eğitimi bitirip Beşiktaş'ta tesis arıyoruz.
 - **Görsel / Çekim Planı:** 9:16 ana + 4:5 Meta Feed varyantı (1080x1350). 0-2.5s: Beşiktaş'tan Boğaz'a gerçek sokak çekimi -> piksel atölye dönüşümü. 2.5-8s: Can, Doğa, Doğaç, Sude waterfallEntry (gap 0.08s, 1.2s her biri). 8-15s: Raisa Hoca + Atölye->Harita geçişi + Pazar satışı. 15-20s: kraft kese kâğıdı + PWA 'Uygulama gibi ekle' rozeti. 20-24s: CTA.
-- **HyperFrames / Format Spec:** `1080x1920@30fps + 4:5 (1080x1350) variant, waterfallEntry gap 0.08s decay 0.84, warm wood map wipe` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps + 4:5 (1080x1350) variant, waterfallEntry gap 0.08s decay 0.84, warm wood map wipe` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.5s] KANCA | EKRAN: Oyunda 2 raf. Gerçekte tesis arıyoruz. | SES: Oyunda Beşiktaş'ta balkondaki iki rafla yola çıkıyorsun.
   > [2.5-8.0s] EKİP | SES: Can iklimi dengeler. Doğa israfı sıfırlar. Doğaç temizliği tutar. Sude şeflere taşır.
@@ -305,7 +305,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Hayır | **Kadro:** Can, Sude
 - **Kanca (0–2/3 sn):** Uygulama mağazası yok. Üç dokunuşta tam ekran ana ekranında açılıyor.
 - **Görsel / Çekim Planı:** 5 slayt 4:5 ahşap/parşömen tasarım. Slayt 1: telefon ekranında Pinset mantar ikonu. Slayt 2: Instagram/TikTok içi tarayıcı -> sağ üst üç nokta -> Tarayıcıda Aç (UTM korunur notu). Slayt 3: iPhone Safari (<26 alt Paylaş / 26+ menüden Paylaş -> Ana Ekrana Ekle -> Ekle). Slayt 4: Android Chrome (üç nokta -> Uygulamayı yükle -> Yükle). Slayt 5: İndirdikten sonra internetsiz de çalışır.
-- **HyperFrames / Format Spec:** `5-slide 4:5 (1080x1350) pixel-art wood #24170E / parchment #F6E7C1 / gold #FFC344, inline vector icons only` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-ikon.png`
+- **HyperFrames / Format Spec:** `5-slide 4:5 (1080x1350) pixel-art wood #24170E / parchment #F6E7C1 / gold #FFC344, inline vector icons only` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > Slayt 1 (Kapak): Mağaza indirmesi yok. Pinset'i telefonuna uygulama gibi ekle.
   > Slayt 2 (Instagram/TikTok içi): Linke uygulama içinden bastıysan sağ üstteki üç noktadan Tarayıcıda Aç seç.
@@ -326,7 +326,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Hayır | **Kadro:** Doğaç
 - **Kanca (0–2/3 sn):** Raisa Hoca'nın dersinde en çok tekrarlanan uyarı: nemi sonuna kadar açma.
 - **Görsel / Çekim Planı:** 9:16 dikey. 0-2s: eğitim defterinde 'nem ve taze hava' sayfası. 2-10s: Doğaç iki kart gösteriyor (Çok nem / Doğru denge) [çekim notu: ders notlarınızdan kart çizin]. 10-16s: düzenli taze hava akışı çizimi. 16-20s: oyundaki 'Ne Az Ne Çok' iklim dengesi göstergesi.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, raw workshop cuts, warm wood HUD crop overlay` | **Kapanış Avatarı:** `brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, raw workshop cuts, warm wood HUD crop overlay` | **Kapanış Avatarı:** `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] SES (DOĞAÇ): Eğitimde bize en çok tekrarlanan uyarıyı anlatayım.
   > [2.0-10.0s] SES (DOĞAÇ): Mantar nem sever diye cihazı sonuna kadar açarsan yüzeyde su birikir, hava durgunlaşır. Çok nem de az nem kadar sorun çıkarır.
@@ -346,7 +346,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Hayır | **Kadro:** Raisa Hoca
 - **Kanca (0–2/3 sn):** Balkonda yaz sıcağı bastığında klasik istiridye yorulur, bunlar coşar.
 - **Görsel / Çekim Planı:** 9:16 dikey. 0-2s: canlı pembe ve sarı istiridye salkım fotoğraf/görüntüsü. 2-12s: Raisa Hoca portresi + sade karşılaştırma kartı (Klasik vs Pembe/Sarı). 12-19s: 'Ama kestiğin gün ulaştırman şart' uyarısı + oyundaki Sv.2 raf kesiti.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, clean botanical card overlays, no tech abbreviations` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, clean botanical card overlays, no tech abbreviations` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] SES (RAİSA HOCA): Renkli mantar süs gibi durur ama yaz sıcağının gerçek kahramanıdır.
   > [2.0-11.0s] SES (RAİSA HOCA): Klasik istiridye serinlik isterken pembe ve altın istiridye sıcak havalarda bile hızlı büyür.
@@ -366,7 +366,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Evet (Sitede Göster) | **Kadro:** Sude
 - **Kanca (0–2/3 sn):** App Store'da arama. Üç dokunuşta tam ekran telefonuna geliyor.
 - **Görsel / Çekim Planı:** 9:16 ekran kaydı + el hareketi. 0-2s: pinsetmantar.com/game açılışı + 'Uygulama gibi ekle'. 2-8s: iPhone Safari Paylaş (yeni iOS sürümlerinde menü -> Paylaş) -> Ana Ekrana Ekle -> Ekle + altın yön oku. 8-13s: Android Chrome üç nokta -> Uygulamayı yükle -> Yükle. 13-16s: ana ekrandaki mantar simgesine dokunup tam ekran açılış.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, phone mockup frame + crisp SVG tap arrows, no blur, pixel badge outro` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-ikon.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, phone mockup frame + crisp SVG tap arrows, no blur, pixel badge outro` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] SES (SUDE): Uygulama mağazasında arama. Pinset üç dokunuşta telefonuna ekleniyor.
   > [2.0-8.0s] EKRAN: iPhone Safari: Paylaş -> Ana Ekrana Ekle -> Ekle. SES: iPhone'da Safari'den aç, Paylaş'a bas, Ana Ekrana Ekle seç.
@@ -386,7 +386,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Hayır | **Kadro:** Raisa Hoca, Doğaç
 - **Kanca (0–2/3 sn):** İlk sarı damlayı görüp poşeti çöpe atanlar el kaldırsın.
 - **Görsel / Çekim Planı:** 4 kare 9:16 Story quiz. Kare 1: sağlıklı beyaz poşet + Test (Misel / Küf). Kare 2: yüzeyde minik kehribar damlacık + Test (Zararsız Ter / Bozulma). Kare 3: Raisa Hoca ve Doğaç'ın tek cümlelik yanıtı. Kare 4: Defter ekran görüntüsü + UTM link.
-- **HyperFrames / Format Spec:** `4-frame IG Story quiz 9:16, native quiz sticker in-app` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `4-frame IG Story quiz 9:16, native quiz sticker in-app` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > Kare 1: Bu beyaz ağ sence ne? (A) Küf (B) Sağlıklı misel.
   > Kare 2: Peki yüzeydeki sarı damla? (A) Zehirlendi (B) Mantarın doğal teri.
@@ -404,7 +404,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `cekilecek` | **Sitede öne çıkan:** Hayır | **Kadro:** Sude, Can
 - **Kanca (0–2/3 sn):** Sırada hangi Beşiktaş lezzeti veya esnaf siparişi olsun? Yoruma yaz.
 - **Görsel / Çekim Planı:** 9:16 dikey. 0-2s: Sude ve Can elinde kese kâğıdı + ekran başlığı 'Test listesi açık'. 2-12s: oyundaki mevcut 35 esnaflı Beşiktaş haritası hızlı gezinti. 12-17s: 'Yorumda en çok beğeni alan öneriyi not alıyoruz' kapanışı. (Yeni oynanabilir karakter sözü verilmez!)
-- **HyperFrames / Format Spec:** `1080x1920@30fps, map pan clip + crisp top prompt strip, cast locked` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, map pan clip + crisp top prompt strip, cast locked` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] SES (SUDE): Beşiktaş haritamızda 35 esnaf durağı var ama mahalle hiç bitmiyor.
   > [2.0-11.0s] SES (CAN): İlerideki sipariş ve tadım rotamız için yorumları açtık. En çok istediğiniz börekçi, lokanta ya da mantarlı tabak hangisi?
@@ -423,7 +423,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Doğaç
 - **Kanca (0–2/3 sn):** Bembeyaz saran poşeti neden çizip serinletirler? Oyunda tek dokunuş, gerçekte titiz bir an.
 - **Görsel / Çekim Planı:** 9:16 split-50-50. Üstte: temiz bıçakla beyaz kuluçka poşetine yarık açılan gerçek şoklama görüntüsü [çekim notu: eğitimden veya izinli üretici görüntüsü]. Altta: Pinset oyununda 'Şokla!' uyarısı veren rafa dokunup Pinleme aşamasına geçiş.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, split-50-50, #5A341C divider, crisp tap SFX` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, split-50-50, #5A341C divider, crisp tap SFX` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.5s] EKRAN: Üst gerçek / Alt oyun. SES (DOĞAÇ): Hazır saran poşeti neden çizerler?
   > [2.5-11.0s] SES (DOĞAÇ): Kuluçkada içeride büyür. Çizip serin ve taze hava verince artık şapka verme zamanı geldiğini anlar. Buna şoklama denir.
@@ -443,7 +443,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Can, Doğaç
 - **Kanca (0–2/3 sn):** Kâğıtta güzel duran raf, elde dolu kasayla koridora sığmıyor. Yer bakarken bu 5 şeye bakıyoruz.
 - **Görsel / Çekim Planı:** 6 slayt 4:5 temiz çizim. Slayt 1: kontrol listesi kapağı. Slayt 2-5: koridor genişliği, odaların ayrımı, tek akış yönü, hasat sonrası serin köşe. Slayt 6: oyundaki Tesis Yükseltme ekran görüntüsü.
-- **HyperFrames / Format Spec:** `6-slide 4:5 (1080x1350), clean diagram palette #0E2922/#F3EEDF/#F3BC74` | **Kapanış Avatarı:** `brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png`
+- **HyperFrames / Format Spec:** `6-slide 4:5 (1080x1350), clean diagram palette #0E2922/#F3EEDF/#F3BC74` | **Kapanış Avatarı:** `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`
 - **Senaryo / Slayt Metni:**
   > Slayt 1 (Kapak): Tesis için yer bakarken elimizdeki 5 maddelik kontrol listesi.
   > Slayt 2: 1) Dönüş payı. Dolu kasayla koridordan rahat geçilmeli.
@@ -465,7 +465,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Can, Doğaç
 - **Kanca (0–2/3 sn):** Tesis için yer bakarken en çok hangi kalemden korkuyoruz? Defterimizi açtık.
 - **Görsel / Çekim Planı:** 9:16 dikey. Masada defter, kalem ve el çizelgesi. 0-3s: dört kalem başlığı yazılır. 3-18s: gerçek faturalar gösterilir (uydurma rakam yok, [kendi gerçek tutarınızı yazın]). 18-25s: oyundaki Kasa defteri kesiti.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, clean handwritten ledger cards + real invoice slots` | **Kapanış Avatarı:** `brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, clean handwritten ledger cards + real invoice slots` | **Kapanış Avatarı:** `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.5s] SES (CAN): Küçük mantar tesisi açarken bütçeyi ilk hangi kalem yiyecek?
   > [2.5-11.0s] SES (DOĞAÇ): Planımıza göre bir numara alan ve yalıtım. İki numara kolay silinen raf ve temizlik.
@@ -485,7 +485,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Raisa Hoca
 - **Kanca (0–2/3 sn):** Poşetin üstündeki o beyazlık bozulma değil, mantarın canlı olduğunun kanıtı.
 - **Görsel / Çekim Planı:** 9:16 dikey. 0-3s: beyaz sarmış poşet makro çekim + 'Küf mü?'. 3-15s: beyaz ağ yapısı yakın plan. 15-22s: yeşil küf ile temiz misel iki kartta kıyaslama. 22-26s: kapanış ve döngü.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, side-by-side clean myth card, high contrast captions` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, side-by-side clean myth card, high contrast captions` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.5s] SES (RAİSA HOCA): Bu bembeyaz iplik ağını görüp korkan çok öğrenci oldu.
   > [2.5-13.0s] SES (RAİSA HOCA): Oysa sağlıklı misel bembeyaz yürür ve taze orman toprağı gibi kokar. Mantarın asıl gövdesi burasıdır.
@@ -505,7 +505,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Doğaç, Sude
 - **Kanca (0–2/3 sn):** Salkımı koparırken çıkan o çıtırtıyı oyunda altın sikkeye çevirdik.
 - **Görsel / Çekim Planı:** 9:16 split-50-50. İlk 2 saniyede ham koparma ASMR sesi. Üstte: gerçek istiridye salkımını nazikçe koparma görüntüsü [çekim notu: izinle çekilmiş üretici görüntüsü ya da lisanslı arşiv; kendi hasadımız gibi sunmayın]. Altta: Pinset Hasat Et animasyonu ve depo artışı.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, split-50-50, ASMR peak -6dB, coin SFX pop` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, split-50-50, ASMR peak -6dB, coin SFX pop` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] SES: [Ham hasat çıtırtısı] Haftaların bekleyişi şu üç saniye.
   > [2.0-10.0s] SES (DOĞAÇ): Gerçekte salkım teraziye gelince hepimiz susup ekrana bakıyoruz.
@@ -525,7 +525,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Sude
 - **Kanca (0–2/3 sn):** Ihlamurdere'den Çarşı'ya yürürken oyundaki harita birebir canlandı.
 - **Görsel / Çekim Planı:** 4 kare 9:16 Story dizisi. Kare 1: nefes alan kraft kese kâğıdı fotoğrafı. Kare 2: gerçek Ihlamurdere / Köyiçi sokağı. Kare 3: oyunda Sude kurye rotası. Kare 4: /game link çıkartması.
-- **HyperFrames / Format Spec:** `4-frame IG Story 9:16, native link sticker` | **Kapanış Avatarı:** `brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png`
+- **HyperFrames / Format Spec:** `4-frame IG Story 9:16, native link sticker` | **Kapanış Avatarı:** `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`
 - **Senaryo / Slayt Metni:**
   > Kare 1: Tesisimizi açınca naylon poşet yerine nefes alan kraft kese kâğıdı kullanmayı planlıyoruz.
   > Kare 2: Gerçek rota: Ihlamurdere yokuşundan Köyiçi Çarşı'ya.
@@ -543,7 +543,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Raisa Hoca, Sude
 - **Kanca (0–2/3 sn):** Bembeyaz ponpon gibi duruyor ama döküm tavada bambaşka bir doku veriyor.
 - **Görsel / Çekim Planı:** 9:16 dikey. 0-3s: aslan yelesi yakın görsel + 'Çiçek değil, mantar'. 3-14s: havasız kalınca mercan gibi dallanma farkı. 14-24s: yüksek ateşte dilimleyip mühürleme (tıbbi iddia yok, yalnızca gastronomi ve biyoloji). Oyundaki kart kapanışı.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, clean gastronomy/biology cards, no medical claims` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, clean gastronomy/biology cards, no medical claims` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.5s] SES (RAİSA HOCA): Bu beyaz ponpon bir çiçek değil, aslan yelesi mantarı.
   > [2.5-13.0s] SES (RAİSA HOCA): Şapka yerine yumuşak saçaklarla büyür. Taze hava azalırsa yuvarlak kalmak yerine dallanıp mercana benzer.
@@ -565,7 +565,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Sude, Doğaç
 - **Kanca (0–2/3 sn):** Raisa Hoca'nın dersi: kesildikten sonra da mantar nefes almaya devam eder.
 - **Görsel / Çekim Planı:** 9:16 dikey. 0-3s: buğulanmış kapalı kutu vs delikli kraft kese kâğıdı çizimi/fotoğrafı [çekim notu: kendi basit denemenizi ya da çizimi kullanın]. 3-15s: Sude iki paketin farkını anlatıyor. 15-21s: oyundaki Paketleme & Soğuk Oda ekran görüntüsü.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, clean A/B comparison frame, kraft #B5482A accent` | **Kapanış Avatarı:** `brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, clean A/B comparison frame, kraft #B5482A accent` | **Kapanış Avatarı:** `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.5s] SES (SUDE): Eğitimde en çok aklımda kalan paketleme dersini anlatayım.
   > [2.5-13.0s] SES (DOĞAÇ): Mantar kesildikten sonra da nefes alıyor. Hava almayan kutuda terleyip çabuk yumuşuyor.
@@ -585,7 +585,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Raisa Hoca
 - **Kanca (0–2/3 sn):** Eğitimde Raisa Hoca'dan en çok duyduğumuz 5 uyarıyı defterimizden çıkardık.
 - **Görsel / Çekim Planı:** 6 slayt 4:5 parşömen defter estetiği. Raisa Hoca not defteri kapağı, her slaytta tek hata ve tek çözüm.
-- **HyperFrames / Format Spec:** `6-slide 4:5 (1080x1350), parchment notebook layout, no OS emoji` | **Kapanış Avatarı:** `brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png`
+- **HyperFrames / Format Spec:** `6-slide 4:5 (1080x1350), parchment notebook layout, no OS emoji` | **Kapanış Avatarı:** `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`
 - **Senaryo / Slayt Metni:**
   > Slayt 1 (Kapak): Yeni başlayanların düştüğü 5 mantar hatası. (Raisa Hoca'nın not defterinden)
   > Slayt 2: 1) Sarı damlayı küf sanmak. Koku normalse çoğu zaman doğal terdir.
@@ -605,7 +605,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Sude
 - **Kanca (0–2/3 sn):** Ihlamurdere, Köyiçi ve Akaretler'i gerçekten yürüyerek haritaya çizdik.
 - **Görsel / Çekim Planı:** 9:16 dikey hızlı zoom geçişleri. Gerçek Ihlamurdere -> oyun düğümü, Köyiçi Çarşı -> pazar, Akaretler sıraevler -> restoran bölgesi, Ortaköy sahil kapanışı.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, whip-cut real street to pixel map` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, whip-cut real street to pixel map` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] SES (SUDE): Yaşadığımız sokakları oyunun haritasına gerçekten çizdik.
   > [2.0-10.0s] EKRAN: Ihlamurdere ve Köyiçi gerçek vs oyun. SES: Oyundaki atölyemiz yukarıda, hemen aşağıda Köyiçi esnafı bekliyor.
@@ -623,7 +623,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Raisa Hoca, Doğaç
 - **Kanca (0–2/3 sn):** Bu hafta en çok sorulan üç soruyu yirmi beş saniyede netleştiriyoruz.
 - **Görsel / Çekim Planı:** 9:16 dikey. Raisa Hoca ve Doğaç portre kartları + ekranda sırayla 3 yorum balonu + tek cümlelik yanıtlar.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, clean parchment Q&A bubbles, single speaker per cut` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, clean parchment Q&A bubbles, single speaker per cut` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.5s] SES (RAİSA HOCA): Yorumlarda en çok gelen üç soruyu defterime yazdım.
   > [2.5-9.5s] SORU 1: Balkonda kokar mı? DOĞAÇ: Temiz harç ve taze havada sadece hafif toprak kokusu gelir.
@@ -642,7 +642,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Sude
 - **Kanca (0–2/3 sn):** Sabah kesilmiş taze mantarı kraft kese kâğıdıyla mutfağa bırakmanın hissi başka.
 - **Görsel / Çekim Planı:** 9:16 dikey. 0-3s: Sude elinde kraft kese kâğıdıyla oyundaki sokağa çıkar. 3-13s: döküm tavada su bırakmadan pişirilen taze istiridye (mutfak sesi) [çekim notu: mutfakta kendi pişirdiğiniz ya da lisanslı görüntü]. 13-20s: oyundaki Sude karakteri ve Akaretler teslimat animasyonu.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, warm golden pan lighting + pixel delivery cut` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, warm golden pan lighting + pixel delivery cut` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.5s] SES (SUDE): Oyunda Akaretler'e sabah kesilmiş sepetle indiğimde ilk bakılan şey tazelik oluyor.
   > [2.5-11.5s] EKRAN: Kızgın döküm tavada altın kenarlı istiridye. SES: Yıkamadan silip yüksek ateşte mühürleyince suyu kaçmıyor, et gibi çıtırlıyor.
@@ -661,7 +661,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Can, Doğaç, Sude
 - **Kanca (0–2/3 sn):** Bir ayda neler yaptık, tesis için nerelere baktık ve tesisimizde ilk hangi türü yetiştirelim, sen seç.
 - **Görsel / Çekim Planı:** 4 kare 9:16 Story. Kare 1: ayın bakılan mekânlarından kare. Kare 2: güncel durum ([çekim gününde tesis arayışının gerçek aşaması yazılır]). Kare 3: Anket çıkartması (Pembe İstiridye / Kral İstiridye / Aslan Yelesi). Kare 4: kuruluş günlüğü + oyun linki.
-- **HyperFrames / Format Spec:** `4-frame IG Story 9:16, native poll sticker` | **Kapanış Avatarı:** `brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png`
+- **HyperFrames / Format Spec:** `4-frame IG Story 9:16, native poll sticker` | **Kapanış Avatarı:** `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`
 - **Senaryo / Slayt Metni:**
   > Kare 1: 1. Ay Dürüst Özeti: Tesis arayışımız ve oyundaki gelişmeler.
   > Kare 2: Güncel aşama: [çekim tarihindeki gerçek tesis arayışı durumunu yazın].
@@ -679,7 +679,7 @@ Bu kılavuz [`data/social_content_seed.json`](../data/social_content_seed.json) 
 - **Durum:** `taslak` | **Sitede öne çıkan:** Hayır | **Kadro:** Can, Doğaç, Sude, Raisa Hoca
 - **Kanca (0–2/3 sn):** Bir yıllık eğitimi bitirdik, tesis arıyoruz. Oyunda ise iki raftan Beşiktaş haritasına çıktık.
 - **Görsel / Çekim Planı:** 9:16 hızlı montaj. 0-2s: eğitim defteri ve mekân kapısı. 2-12s: gezilen mekânlar, eğitimden notlar, oyunda ilk pinleme ve kese kâğıdı kesitleri. 12-18s: oyunda balkondan Çadır ve Ortaköy'e geçiş. 18-22s: 04-cift-kimlik-karakter.png + Ücretsiz Oyna.
-- **HyperFrames / Format Spec:** `1080x1920@30fps, rhythmic montage synced to 98 BPM cozy loop, opaque #24140B end-slate` | **Kapanış Avatarı:** `brand/03-oyun-logo/pinset-oyun-salkim-logo.png`
+- **HyperFrames / Format Spec:** `1080x1920@30fps, rhythmic montage synced to 98 BPM cozy loop, opaque #24140B end-slate` | **Kapanış Avatarı:** `brand/03-oyun-logo/v3/logo-game-pixel-512.png`
 - **Senaryo / Slayt Metni:**
   > [0.0-2.0s] SES (CAN): Raisa Hocamızla bir yıllık eğitimi bitirdik. Şimdi tesis arıyoruz.
   > [2.0-11.0s] SES (DOĞAÇ): Bu arada öğrendiklerimizi oyuna çizdik: nem dengesini, küfü ayırmayı ve ilk beyaz pinleri oyunda yaşıyorsun.

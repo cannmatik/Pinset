@@ -1,15 +1,437 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PİNSET · Beşiktaş’ta Bir Sabah</title><meta name="description" content="Dört arkadaş, iki raf ve bir balkon. PİNSET’in sesli açılışını izle."><meta property="og:image" content="https://pinsetmantar.com/game/og-image.png?v=3"><meta property="og:image:secure_url" content="https://pinsetmantar.com/game/og-image.png?v=3">
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PİNSET · Beşiktaş’ta Bir Sabah</title>
+<link rel="canonical" href="https://pinsetmantar.com/intro/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
+<link rel="icon" href="/favicon.ico?v=6" sizes="32x32">
+<link rel="icon" type="image/png" href="/game/favicon.png?v=6">
+<link rel="apple-touch-icon" href="/game/apple-touch-icon.png?v=6">
+<meta name="theme-color" content="#24170E">
+<meta name="description" content="Dört arkadaş, iki raf ve bir balkon. PİNSET’in sesli açılışını izle.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pinsetmantar.com/intro/">
+<meta property="og:title" content="PİNSET · Beşiktaş’ta Bir Sabah">
+<meta property="og:description" content="Dört arkadaş, iki raf ve bir balkon. PİNSET’in sesli açılışını izle.">
+<meta property="og:image" content="https://pinsetmantar.com/game/og-image.png?v=29fddb1b50">
+<meta property="og:image:secure_url" content="https://pinsetmantar.com/game/og-image.png?v=29fddb1b50">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pinset amblemi ve ince PİNSET yazısı, orman yeşili zemin üzerinde">
+<meta property="og:image" content="https://pinsetmantar.com/site/pinset-paylasim-kare.png?v=327ec2ca4b">
+<meta property="og:image:secure_url" content="https://pinsetmantar.com/site/pinset-paylasim-kare.png?v=327ec2ca4b">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Orman yeşili zemin üzerinde altın ve krem Pinset amblemi">
+<meta property="og:image" content="https://pinsetmantar.com/site/pinset-kurumsal-ikon.png?v=46c4e019ac">
+<meta property="og:image:secure_url" content="https://pinsetmantar.com/site/pinset-kurumsal-ikon.png?v=46c4e019ac">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Orman yeşili zemin üzerinde altın ve krem Pinset amblemi">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PİNSET · Beşiktaş’ta Bir Sabah">
+<meta name="twitter:description" content="Dört arkadaş, iki raf ve bir balkon. PİNSET’in sesli açılışını izle.">
+<meta name="twitter:image" content="https://pinsetmantar.com/game/og-image.png?v=29fddb1b50">
+<meta name="twitter:image:alt" content="Pinset amblemi ve ince PİNSET yazısı, orman yeşili zemin üzerinde">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SJPHFD1Z8"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0SJPHFD1Z8');</script>
 <style>
-@font-face{font-family:Pinset;src:url(../pinset-font.ttf)}
-body{background:#24170e;color:#ffe5b0;margin:0 auto;width:min(94%,1080px);font:24px Pinset,monospace;text-align:center}
-h1{font-size:32px}
-video{width:100%;background:#180e08;aspect-ratio:16/9;outline:3px solid #965223}
-a{display:inline-block;padding:15px;color:#341609;background:#ffbb39;margin:15px 4px;border:3px solid #763711;text-decoration:none}
-a:focus,a:hover{background:#ffdd83}
-</style><h1>PİNSET · Beşiktaş’ta Bir Sabah</h1><video controls playsinline preload="none" poster="../og-image.png" src="../Pinset-v1.5-intro.mp4"></video><a href="../Pinset-v1.5-intro.mp4" download>Yatay · 1080p indir</a>
-<a href="../Pinset-v1.5-Story.mp4" download>Story · 9:16 indir</a>
-<br><a href="../Rifki.mp3">Rıfkı</a>
-<a href="../Pinset-acilis.mp3">Açılış</a>
+@font-face {
+	font-family: 'Pinset';
+	src: url('../pinset-font.ttf') format('truetype');
+	font-display: swap;
+}
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	padding: 0 16px 40px;
+	background: #24170e;
+	color: #fff5df;
+	font-family: 'Pinset', monospace;
+	-webkit-font-smoothing: none;
+	text-align: center;
+	min-height: 100vh;
+}
+.page {
+	width: min(100%, 1040px);
+	margin: 0 auto;
+}
+.intro-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	padding: 18px 0 14px;
+	border-bottom: 2px solid #4a2f18;
+	flex-wrap: wrap;
+}
+.intro-brand {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+	min-height: 48px;
+}
+.intro-brand img {
+	display: block;
+	width: 210px;
+	max-width: 60vw;
+	height: auto;
+	aspect-ratio: 2046 / 339;
+	object-fit: contain;
+}
+.intro-nav {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.nav-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 48px;
+	padding: 0 14px;
+	color: #f5bf7b;
+	text-decoration: none;
+	font-size: 20px;
+	border: 2px solid #5e3818;
+	background: #1a100a;
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+	border-color: #f5bf7b;
+	color: #fff5df;
+	outline: none;
+}
+.nav-link.is-play {
+	background: #f5bf7b;
+	color: #0e2922;
+	border-color: #fff5df;
+	box-shadow: 0 3px 0 #8a4b08;
+}
+.nav-link.is-play:hover,
+.nav-link.is-play:focus-visible {
+	background: #ffd99a;
+	color: #0e2922;
+}
+h1 {
+	margin: 22px 0 8px;
+	font-size: clamp(28px, 4.4vw, 40px);
+	line-height: 1.1;
+	color: #f5bf7b;
+	text-shadow: 0 3px 0 #120b06;
+	letter-spacing: 0.5px;
+}
+.lead {
+	margin: 0 auto 20px;
+	max-width: 600px;
+	font-size: clamp(18px, 2.5vw, 22px);
+	line-height: 1.3;
+	color: #e8dec4;
+}
+.player-wrap {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	background: #0e2922;
+	border: 3px solid #f5bf7b;
+	box-shadow: 0 6px 0 #120b06, inset 0 0 0 2px #8a4b08;
+	overflow: hidden;
+}
+#intro-video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: #0e2922;
+	object-fit: cover;
+}
+.player-cover {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	background: #0e2922 url('/site/intro-poster.png') center / cover no-repeat;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: opacity 0.18s steps(3, end);
+}
+.player-cover::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: rgba(14, 41, 34, 0.38);
+}
+.player-cover.is-hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+.player-play-overlay {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-width: 168px;
+	min-height: 112px;
+	padding: 16px 26px;
+	background: #0e2922;
+	color: #fff5df;
+	border: 3px solid #f5bf7b;
+	box-shadow: 0 6px 0 #120b06;
+	font-family: 'Pinset', monospace;
+	font-size: 24px;
+	letter-spacing: 1px;
+	cursor: pointer;
+}
+.player-play-overlay:hover,
+.player-play-overlay:focus-visible {
+	background: #163d33;
+	border-color: #fff5df;
+	outline: none;
+}
+.player-play-overlay:active {
+	transform: translateY(2px);
+}
+.play-badge-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+}
+.play-badge-row img {
+	width: 44px;
+	height: 44px;
+	border: 2px solid #f5bf7b;
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+	display: block;
+}
+.play-tri {
+	width: 34px;
+	height: 34px;
+	display: block;
+	shape-rendering: crispEdges;
+}
+.player-brand-badge {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 3;
+	pointer-events: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 4px 10px 4px 5px;
+	background: rgba(14, 41, 34, 0.9);
+	border: 2px solid #f5bf7b;
+	color: #fff5df;
+	font-size: 16px;
+	line-height: 1;
+	letter-spacing: 1px;
+}
+.player-brand-badge img {
+	width: 22px;
+	height: 22px;
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+	display: block;
+}
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 12px;
+	margin: 22px 0 8px;
+}
+.action-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 52px;
+	padding: 10px 20px;
+	font-size: 22px;
+	text-decoration: none;
+	color: #24170e;
+	background: #f5bf7b;
+	border: 3px solid #8a4b08;
+	box-shadow: 0 4px 0 #120b06;
+}
+.action-btn:hover,
+.action-btn:focus-visible {
+	background: #ffd99a;
+	border-color: #fff5df;
+	outline: none;
+}
+.action-btn.is-secondary {
+	background: #3a2415;
+	color: #fff5df;
+	border-color: #7a5326;
+}
+.action-btn.is-secondary:hover,
+.action-btn.is-secondary:focus-visible {
+	background: #4e311d;
+	border-color: #f5bf7b;
+}
+.icon-arrow {
+	width: 16px;
+	height: 16px;
+	display: block;
+	flex: 0 0 16px;
+	shape-rendering: crispEdges;
+}
+@media (max-width: 600px) {
+	.intro-header {
+		justify-content: center;
+		padding: 14px 0 12px;
+	}
+	.intro-brand img {
+		width: 185px;
+	}
+	.player-brand-badge {
+		top: 8px;
+		right: 8px;
+		font-size: 14px;
+		padding: 3px 8px 3px 4px;
+	}
+	.player-brand-badge img {
+		width: 18px;
+		height: 18px;
+	}
+	.player-play-overlay {
+		min-width: 140px;
+		min-height: 92px;
+		padding: 12px 18px;
+		font-size: 20px;
+	}
+	.action-btn {
+		width: 100%;
+		font-size: 20px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.player-cover {
+		transition: none;
+	}
+}
+</style>
+</head>
+<body>
+<div class="page">
+	<header class="intro-header">
+		<a class="intro-brand" href="/" aria-label="Pinset Mantar ana sayfa">
+			<img src="/site/logo-koyu-v3.webp" width="2046" height="339" alt="Pinset Mantar">
+		</a>
+		<nav class="intro-nav" aria-label="Gezinti">
+			<a class="nav-link" href="/">&larr; Ana Sayfa</a>
+			<a class="nav-link is-play" href="/game/?from=intro">
+				<span>Ücretsiz Oyna</span>
+				<svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><rect x="6" y="2" width="8" height="2" fill="currentColor"/><rect x="12" y="2" width="2" height="8" fill="currentColor"/><rect x="10" y="4" width="2" height="2" fill="currentColor"/><rect x="8" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="8" width="2" height="2" fill="currentColor"/><rect x="4" y="10" width="2" height="2" fill="currentColor"/></svg>
+			</a>
+		</nav>
+	</header>
+
+	<main>
+		<h1>PİNSET · Beşiktaş’ta Bir Sabah</h1>
+		<p class="lead">Dört arkadaş, iki raf ve bir balkon. PİNSET’in sesli açılışını izle.</p>
+
+		<div class="player-wrap">
+			<video id="intro-video" controls playsinline preload="metadata" poster="/site/intro-poster.png" src="../Pinset-v1.5-intro.mp4#t=2.6"></video>
+
+			<div id="player-cover" class="player-cover">
+				<button id="player-play-btn" type="button" class="player-play-overlay" aria-label="Açılış videosunu oynat">
+					<span class="play-badge-row">
+						<img src="/game/favicon.png?v=6" width="44" height="44" alt="">
+						<svg class="play-tri" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="2" height="12" fill="#F5BF7B"/><rect x="5" y="3" width="2" height="10" fill="#F5BF7B"/><rect x="7" y="4" width="2" height="8" fill="#F5BF7B"/><rect x="9" y="5" width="2" height="6" fill="#F5BF7B"/><rect x="11" y="6" width="2" height="4" fill="#F5BF7B"/><rect x="13" y="7" width="1" height="2" fill="#F5BF7B"/></svg>
+					</span>
+					<span>Açılışı İzle</span>
+				</button>
+			</div>
+
+			<div class="player-brand-badge" aria-hidden="true">
+				<img src="/game/favicon.png?v=6" width="22" height="22" alt="">
+				<span>PİNSET</span>
+			</div>
+		</div>
+
+		<div class="actions">
+			<a class="action-btn" href="/game/?from=intro">
+				<span>Ücretsiz Oyunu Oyna</span>
+				<svg class="icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><rect x="6" y="2" width="8" height="2" fill="currentColor"/><rect x="12" y="2" width="2" height="8" fill="currentColor"/><rect x="10" y="4" width="2" height="2" fill="currentColor"/><rect x="8" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="8" width="2" height="2" fill="currentColor"/><rect x="4" y="10" width="2" height="2" fill="currentColor"/></svg>
+			</a>
+		</div>
+	</main>
+</div>
+
+<script>
+(function () {
+	var START_AT = 2.6;
+	var SHOW_FRAME_AT = 2.55;
+	var v = document.getElementById('intro-video');
+	var cover = document.getElementById('player-cover');
+	var playBtn = document.getElementById('player-play-btn');
+	if (!v || !cover || !playBtn) return;
+
+	function clampStart() {
+		if (v.currentTime < START_AT - 0.01) {
+			try { v.currentTime = START_AT; } catch (_) {}
+		}
+	}
+
+	function hideCoverIfReady() {
+		if (!v.paused && v.currentTime >= SHOW_FRAME_AT) {
+			cover.classList.add('is-hidden');
+		}
+	}
+
+	function showCover() {
+		cover.classList.remove('is-hidden');
+	}
+
+	v.addEventListener('loadedmetadata', clampStart);
+	v.addEventListener('seeking', clampStart);
+	v.addEventListener('seeked', function () {
+		clampStart();
+		hideCoverIfReady();
+	});
+	v.addEventListener('play', function () {
+		clampStart();
+		hideCoverIfReady();
+	});
+	v.addEventListener('playing', function () {
+		clampStart();
+		hideCoverIfReady();
+	});
+	v.addEventListener('timeupdate', function () {
+		if (v.currentTime < START_AT - 0.01) {
+			clampStart();
+			return;
+		}
+		hideCoverIfReady();
+	});
+	v.addEventListener('ended', function () {
+		showCover();
+		try { v.currentTime = START_AT; } catch (_) {}
+	});
+
+	playBtn.addEventListener('click', function () {
+		clampStart();
+		var p = v.play();
+		if (p && typeof p.then === 'function') {
+			p.then(hideCoverIfReady).catch(function () {});
+		}
+	});
+})();
+</script>
+</body>
 </html>

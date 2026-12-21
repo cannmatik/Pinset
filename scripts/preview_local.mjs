@@ -7,6 +7,7 @@
  * NOT: Bu dosya yalnızca yerel geliştirme/önizleme içindir; üretim kimlik doğrulaması
  * (web/admin/panel.js & netlify/functions/*) hiçbir şekilde değiştirilmez.
  */
+import {ballot,report} from '../netlify/functions/_lib/poll.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,9 +21,11 @@ const LOCAL_STATE_PATH = path.join(ROOT, '.secrets', 'local-social-state.json');
 const LIVE_INVENTORY_PATH = path.join(ROOT, 'data', 'social_live_inventory.json');
 const PORT = Number(process.argv[2] || process.env.PORT || 4173);
 const HOST = '127.0.0.1';
+const siteOnly = process.argv.includes('--site-only');
 
 // Silently load local .env into memory (NEVER log, print, or expose values)
 (function loadEnvSilently() {
+  if (siteOnly) return;
   const envPath = path.join(ROOT, '.env');
   if (!fs.existsSync(envPath)) return;
   try {
@@ -209,6 +212,9 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
+  '.ico': 'image/x-icon',
+  '.ogg': 'audio/ogg',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
@@ -575,7 +581,7 @@ function loadInitialSocialPosts() {
   return list;
 }
 
-const persistedState = loadLocalSocialState();
+const persistedState = siteOnly ? null : loadLocalSocialState();
 const previewState = {
   admins: ['pinsetmantar@gmail.com'],
   editors: [],
@@ -837,12 +843,58 @@ const LOCAL_PREVIEW_SCRIPT = `(() => {
   }
 })();`;
 
+// Local ballots stay under the ignored .godot folder and never use production services.
+const pollFile=path.join(ROOT,'.godot','local-poll-'+PORT+'.json')
+function localPoll(data) {
+  const state=fs.existsSync(pollFile)?JSON.parse(fs.readFileSync(pollFile,'utf8')):{secret:randomUUID(),entries:{}}
+  const input=ballot(data,state.secret)
+  if(!input)return {status:400}
+  const {id,owner,votes}=input
+  const saved=state.entries[id]
+  let mine=saved?.owner===owner?saved.votes:null
+  if(votes.some(v=>v!==null)){
+    if(saved&&!mine)return {status:409}
+    mine=votes.map((v,i)=>v??mine?.[i]??null)
+    state.entries[id]={owner,votes:mine}
+    fs.mkdirSync(path.dirname(pollFile),{recursive:true})
+    fs.writeFileSync(pollFile+'.tmp',JSON.stringify(state),{mode:0o600})
+    fs.renameSync(pollFile+'.tmp',pollFile)
+  }
+  const counts=[[0,0],[0,0],[0,0]]
+  for(const row of Object.values(state.entries)){
+    row.votes.forEach((v,i)=>{if(v!==null)counts[i][v]++})
+  }
+  return {status:200,result:report(mine,counts)}
+}
+
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url || '/', `http://${HOST}:${PORT}`);
   const p = u.pathname;
 
+  if (p==='/.netlify/functions/pinset-poll') {
+    if(req.method!=='POST'||!['http://127.0.0.1:'+PORT,'http://localhost:'+PORT].includes(req.headers.origin)
+      ||!req.headers['content-type']?.startsWith('application/json')||Number(req.headers['content-length'])>1024) {
+      res.writeHead(403).end();return
+    }
+    try {
+      const {status,result}=localPoll(JSON.parse((await readRawBody(req,1024)).toString('utf8')))
+      res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'}).end(JSON.stringify(result))
+    } catch {res.writeHead(400).end()}
+    return
+  }
+
+  if (siteOnly && (!['GET','HEAD'].includes(req.method) || p.startsWith('/admin') ||
+      (p.startsWith('/.netlify/') && p !== '/.netlify/functions/pinset-feed'))) {
+    res.writeHead(404).end();
+    return;
+  }
+  if (['/favicon.ico','/favicon.svg','/icon-192.png','/icon-512.png','/apple-touch-icon.png','/manifest.json'].includes(p)) {
+    sendFile(res, path.join(ROOT, 'site', p.slice(1)), 'no-cache', req);
+    return;
+  }
+
   // 1. Trailing-slash 302 redirects preserving query parameters
-  if (p === '/admin' || p === '/game' || p === '/intro') {
+  if (['/admin','/game','/intro','/icerikler','/links','/gunluk','/gizlilik'].includes(p)) {
     sendRedirect(res, `${p}/${u.search}`);
     return;
   }
@@ -858,7 +910,7 @@ const server = http.createServer(async (req, res) => {
     const mode = u.searchParams.get('bundle') === '1'
       ? 'bundle'
       : (u.searchParams.get('social') === '1' ? 'social' : null);
-    const published = previewState.journalPosts
+    const published = (siteOnly ? previewState.journalPosts.slice(0, 1) : previewState.journalPosts)
       .filter(post => post.published)
       .map(({ id, title, category, section, body, date, photos }) => ({ id, title, category, section, body, date, photos }));
     if (mode === 'social') return sendJson(res, 200, publicSocialPayload());
@@ -1512,8 +1564,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 5. Public website routes
-  if (['/','/gunluk','/gunluk/','/uretim','/uretim/','/urunler','/urunler/','/tesisimiz','/tesisimiz/'].includes(p)) {
+  if (p === '/' || p === '/index.html') {
     sendFile(res, path.join(ROOT, 'site', 'index.html'), 'no-cache', req);
+    return;
+  }
+  if (['/icerikler/','/icerikler.html','/gunluk','/gunluk/','/uretim','/uretim/','/urunler','/urunler/','/tesisimiz','/tesisimiz/'].includes(p)) {
+    sendFile(res, path.join(ROOT, 'site', 'icerikler.html'), 'no-cache', req);
     return;
   }
 

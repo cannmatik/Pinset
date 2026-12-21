@@ -15,6 +15,8 @@
 
 **Gerçeklik ve Kimlik Doğrulaması (`YT_DESC_FAKE_CLAIM=false`):**
 - Gerçek taraf yalnızca **3 arkadaş** (Can Matik, Doğaç Berk Erenoğlu, Sude Erenoğlu) + **Raisa Kalkay ile 1 yıllık tamamlanan mantar eğitimi** + **Beşiktaş çevresi tesis yeri arayışı** olarak ifade edilmiştir.
+
+> **Güncel ekip notu, 21 Aralık 2026.** Can, Doğa, Doğaç ve Sude, Pinset Mantar ekibini oluşturur. Doğa Arda tesis hazırlıklarına genel destek verir. Aşağıdaki kanal metinleri rapor tarihindeki durumu gösterir.
 - Balkon denemesi, gerçek hasat veya gerçek üretim iddiası **sıfırdır**.
 - Oyun içi anlatım ayrı paragrafta açıkça **4 arkadaş (Can, Doğa, Doğaç, Sude) ve mentor Raisa Hoca** olarak ayrılmıştır.
 
@@ -87,8 +89,8 @@
 - [x] **Karakter & Gerçeklik kilidi:** Tüm Sezon 1 oyun videolarında yalnızca **`4 arkadaş` + `mentor Raisa Hoca`** dili kullanıldı (`"3 arkadaş"` = **0 eşleşme**, `"OYUNDA DOĞA"` = **0 eşleşme**). Kanal açıklamasında gerçek taraf (**3 arkadaş + Raisa Kalkay eğitimi + Beşiktaş yer arayışı**) korundu, sahte hasat iddiası yok.
 - [x] **Sıfır yasaklı teknik terim & OS emojisi:** `%BE`, `CO2 ppm`, `%RH`, `VPD`, `15 PSI`, `WASM`, `Godot` = **0 eşleşme**; OS emojisi = **0 eşleşme**.
 - [x] **Belge temizliği (çıplak dosya adı düzeltmesi):**
-  - `docs/POPULER_KANAL_REVERSE_ENGINEERING.md` (satır 67, 88, 110): `brand/02-balkon-tabela-rozet.png` -> `brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png`.
-  - `docs/NETSHORT_TARZI_VIRAL_HOOK_VE_REKLAM_BANKASI.md` (satır 9): onaylı `brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png`, `brand/03-oyun-logo/pinset-oyun-salkim-logo.png` ve `brand/01-kurumsal-logo/pinset-kurumsal-logo-koyu.svg` yollarına güncellendi.
+  - `docs/POPULER_KANAL_REVERSE_ENGINEERING.md` (satır 67, 88, 110): `brand/02-balkon-tabela-rozet.png` -> `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`.
+  - `docs/NETSHORT_TARZI_VIRAL_HOOK_VE_REKLAM_BANKASI.md` (satır 9): onaylı `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`, `brand/03-oyun-logo/v3/logo-game-pixel-512.png` ve `brand/01-kurumsal-logo/v3/logo-horizontal-forest-dark-v3.svg` yollarına güncellendi.
 
 ---
 

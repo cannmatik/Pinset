@@ -17,6 +17,8 @@ const args = process.argv.slice(2)
 const force = args.includes('--force')
 const dryRun = args.includes('--dry-run')
 const onlyBranding = args.includes('--only-branding')
+const onlyBanner = args.includes('--only-youtube-banner')
+const bannerKey = 'social/branding/02-youtube-banner-2048x1152-v4.png'
 
 const ASSETS = [
   {
@@ -27,7 +29,7 @@ const ASSETS = [
   },
   {
     file: path.join(ROOT_DIR, 'brand', '02-sosyal-medya-logo', 'pinset-youtube-banner-2048x1152.png'),
-    key: 'social/branding/02-youtube-banner-2048x1152.png',
+    key: bannerKey,
     contentType: 'image/png',
     cacheControl: CACHE_CONTROL,
   },
@@ -200,9 +202,11 @@ async function main() {
   loadDotEnvIfNeeded(['R2_ACCOUNT_ID', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'R2_BUCKET'])
   const bucket = String(process.env.R2_BUCKET || 'pinset-game-assets').trim()
 
-  const selectedAssets = onlyBranding
-    ? ASSETS.filter(a => a.key.startsWith('social/branding/'))
-    : ASSETS
+  const selectedAssets = onlyBanner
+    ? ASSETS.filter(a => a.key === bannerKey)
+    : onlyBranding
+      ? ASSETS.filter(a => a.key.startsWith('social/branding/'))
+      : ASSETS
 
   for (const entry of selectedAssets) {
     if (!fs.existsSync(entry.file)) {

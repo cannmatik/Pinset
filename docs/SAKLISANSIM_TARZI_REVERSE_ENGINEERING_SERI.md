@@ -44,7 +44,7 @@
 > [!IMPORTANT]
 > **Kadro & Gerçek Durum Kuralları:**
 > - **Oyun Videoları (`SS01`–`SS03`, `kisa-filmler/`):** Kullanıcı override kararı uyarınca daima **"4 arkadaş"** (Can, Doğa, Doğaç, Sude + mentor Raisa Hoca + rakip Kral Rıfkı). **Doğa Arda** her bölümde doğal ekip üyesi olarak yer alır; `"3 arkadaş"` veya `"OYUNDA DOĞA"` ayrımı **yasaktır**.
-> - **Gerçek Hayat Ayrımı:** Gerçek dünyada (site, günlük, kurucu vlogları) 3 kurucu arkadaş (Can Matik, Doğaç Berk Erenoğlu, Sude Erenoğlu) **Raisa Kalkay** ([profil](https://www.anadoluegitimakademisi.com/egitmen/raisa-kalkay)) ile 1 yıllık eğitimi tamamladı ve şu an tesis yeri bakıyor; henüz gerçek misel denemesi/hasadı yapılmadı. `SS01–SS03` oyun-evreni mikro dramalarıdır.
+> - **Gerçek Hayat Ayrımı:** Gerçek dünyada (site, günlük, kurucu vlogları) 3 kurucu arkadaş (Can Matik, Doğaç Berk Erenoğlu, Sude Erenoğlu) **Raisa Kalkay** ([profil](https://www.anadoluegitimakademisi.com/egitmen/raisa-kalkay)) ile 1 yıllık eğitimi tamamladı ve şu an tesis yeri bakıyor; henüz gerçek misel denemesi/hasadı yapılmadı. Doğa Arda, Pinset Mantar ekibinde tesis hazırlıklarına genel destek verir. `SS01–SS03` oyun-evreni mikro dramalarıdır.
 
 ---
 

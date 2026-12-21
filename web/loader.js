@@ -40,7 +40,7 @@
 	const info = get('download-info'), progress = get('status-bar-wrap');
 	const links = document.querySelector('.shell-links');
 	const files = [...release.engine, ...release.chunks];
-	const appCache = 'pinset-assets-v1';
+	const appCache = 'pinset-assets-v2';
 	const pathOf = u => new URL(u, location.origin).pathname;
 	const COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000;
 	const INAPP_DISMISS_KEY = 'pinset.inapp_dismissed_at.v1';
@@ -353,7 +353,7 @@
 		install.hidden = !canShow;
 		install.classList.toggle('is-desktop-pill', !ios && !android);
 		if (installLabel) {
-			installLabel.textContent = ios || android ? 'Ana Ekrana Ekle (Uygulama)' : 'Masaüstüne Yükle (Uygulama)';
+			installLabel.textContent = 'Ana ekrana ekle';
 		}
 		if (!install.hidden) {
 			iosCard.hidden = true;
@@ -450,7 +450,7 @@
 			const sourceHtml = await html.text();
 			if (!html.ok || !sourceHtml.includes('"id":"' + release.id + '"')) return;
 			for (const url of release.static) {
-				const res = await fetch(url);
+				const res = await fetch(url, {cache:'reload'});
 				if (!res.ok) return;
 				await store(url, res);
 			}
@@ -541,7 +541,7 @@
 		}
 		if (needed) {
 			info.textContent = cache && !storageFailed ? 'İndirdikten sonra internetsiz de çalışır.' : 'Bu cihazda oynamak için internet gerekiyor.';
-			setDownloadButton(old ? 'Güncelle ve oyna' : 'Oyunu indir ve oyna', mb(needed));
+			setDownloadButton(old ? 'Güncelle ve oyna' : 'Oyunu oyna', mb(needed));
 			fallback.hidden = !old || old.headers.get('X-Release') === release.id;
 			info.hidden = false;
 			await new Promise(resolve => { download.onclick = resolve; });

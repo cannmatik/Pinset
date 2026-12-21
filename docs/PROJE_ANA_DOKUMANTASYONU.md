@@ -10,12 +10,13 @@ Bu el kitabı **Pinset Mantar** gerçek dünya projesi ile **PİNSET — Mushroo
 
 ## 1. Gerçeklik ve Kimlik Sözleşmesi (Zorunlu)
 
-> **Ton:** *"3 arkadaş sıfırdan başlıyoruz — kurumsal bir işletme değil, gerçek yolculuğumuz."*
+> *“Dört arkadaş, Beşiktaş’ta ilk mantar atölyemizi kurmak için birlikte çalışıyoruz.”*
 
 | Katman | Doğru Bilgi | Kesin Yasak |
 |---|---|---|
-| **Gerçek Kurucular (`Pinset Mantar`)** | **Can Matik**, **Doğaç Berk Erenoğlu**, **Sude Erenoğlu** — Yüksek Ziraat Mühendisi **Raisa Kalkay** ile **1 yıllık mantar yetiştiriciliği eğitimini tamamladı**; şu an Beşiktaş çevresinde **tesis yeri arıyor**. | "Balkonda denedik", "ilk gerçek hasadımız", "misel partimiz", "şu an satış yapıyoruz" gibi gerçek üretim iddiaları **yasaktır**. |
-| **Oyun (`PİNSET — Mushroom Empire`)** | Oyunda **4 arkadaş** (**Can**, **Doğa Arda**, **Doğaç**, **Sude**) ve mentor **Raisa Hoca** yer alır. **Doğa Arda** gerçekte mantar işinde değildir, yalnızca oyunda yer alır. | Oyun videolarında (`AD*`, `NS*`, `REK*`, Sezon 1) `"3 arkadaş"` veya `"OYUNDA DOĞA"` ayrım etiketi **kullanılmaz**; daima **"4 arkadaş" + Raisa Hoca** denir. |
+| **Pinset Mantar ekibi** | Can Matik, Doğaç Berk Erenoğlu, Sude Erenoğlu ve Doğa Arda tesis hazırlıklarını birlikte yürütür. Doğa ekibe genel destek verir. | Dört ekip üyesi birlikte tanıtılır. |
+| **Kurucular (`Pinset Mantar`)** | **Can Matik**, **Doğaç Berk Erenoğlu**, **Sude Erenoğlu** — Yüksek Ziraat Mühendisi **Raisa Kalkay** ile **1 yıllık mantar yetiştiriciliği eğitimini tamamladı**; şu an Beşiktaş çevresinde **tesis yeri arıyor**. | "Balkonda denedik", "ilk gerçek hasadımız", "misel partimiz", "şu an satış yapıyoruz" gibi gerçek üretim iddiaları **yasaktır**. |
+| **Oyun (`PİNSET — Mushroom Empire`)** | Oyunda **4 arkadaş** (**Can**, **Doğa Arda**, **Doğaç**, **Sude**) ve mentor **Raisa Hoca** yer alır. | Oyun videolarında (`AD*`, `NS*`, `REK*`, Sezon 1) dört arkadaş ve Raisa Hoca birlikte anlatılır. |
 | **Resmi Sosyal Hesaplar** | IG [`@pinset.mantar`](https://www.instagram.com/pinset.mantar/) · TikTok [`@pinset.mantar`](https://www.tiktok.com/@pinset.mantar) · YT [`Pinset Mantar`](https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg) | İzinsiz yeni karakter/yüz çizimi eklemek, işletim sistemi emojisi kullanmak veya ana HUD'da teknik mühendislik terimi göstermek **yasaktır**. |
 
 ---
@@ -65,10 +66,10 @@ flowchart LR
 ## 4. Kurumsal Web Sitesi (`site/`, `/gunluk/`, `/game/`)
 
 - **Canlı adresler:** `https://pinsetmantar.com/`, `/gunluk/`, `/game/`, `/gizlilik/`.
-- **Dosya yapısı (`site/`):** `index.html`, `gizlilik.html`, `field.css`, `field.js`, `logo-koyu.svg`, `logo-acik.svg`, `pinset-kurumsal-ikon.png`, `pinset-mantar-paylasim.png`, `pinset-oyun-logo.jpg`, `pinset-salkim-logo.jpg`, `pinset-sosyal-rozet.png`, `256×256` WebP logolar (`Wave 11`, `-910 KB`), `ekip-*.png`, `sahne-*.webp`, `mantar.webp` (LCP preload), `oyun.webp`, `skip-link`, ARIA `role="tab"`, `JSON-LD` (`Organization` + free `VideoGame`), Sezon 1 canlı bölüm vitrini, yerel WOFF2 fontlar (`Manrope`, `Newsreader`), `robots.txt`, `sitemap.xml`, `.gdignore`.
+- **Site kaynakları** · `index.html`, `icerikler.html`, `links/index.html`, `gizlilik.html`. Ortak menü `navigation.html` ile `navigation.css` dosyalarından gelir. Yerel WOFF2 dosyaları Newsreader ve Manrope içerir. [Önizleme ve test](SITE_YEREL_ONIZLEME.md).
 - **Web kabuğu (`web/`):** `pinset_shell.html` görünür `"Godot"` metni içermez; `loader.js` UTM ve harici tarayıcı geçişlerini (`x-safari-https:`, `intent://`) yönetir; `sw.js` `https://cdn.pinsetmantar.com` allowlist kullanır.
 - **Analitik ve atıf:** GA4 / Firebase Analytics (`G-0SJPHFD1Z8`), `pinset.attribution.v1` (`utm_*`, `fbclid`, `ttclid`, `gclid`, `referrer_host`, `source`, `browser_mode`), oyun içi köprü `scripts/AnalyticsBridge.gd` ve sunucu sayacı `netlify/functions/pinset-open.mjs`.
-- **OG / Paylaşım ayrımı:** Kurumsal (`/`) ve oyun (`/game/`) OG görselleri ve ikonları `scripts/render_site_og.cjs` ile üretilir (`v4`). Ayrıntı: [PINSET_MANTAR_WEB.md](PINSET_MANTAR_WEB.md).
+- [Bağlantı önizlemeleri](PINSET_MANTAR_WEB.md) site, oyun ve tanıtım filminde ortaktır. Yatay kartta amblem ve ince PİNSET, kare ve küçük kartlarda yalnız amblem kullanılır.
 
 ---
 
@@ -126,14 +127,16 @@ Paketleyici: `esbuild` ([netlify.toml](../netlify.toml)), paylaşılan kütüpha
 
 ## 8. Marka Klasörleri (`brand/`, `.gdignore` aktif)
 
-Dört düzenli Ultra-HD klasör (`brand/README.md` dizini ile):
+[Marka kitaplığı](../brand/index.html) ve [dosya rehberi](../brand/README.md) güncel yerel kaynakları gösterir. Dosya sayıları için [envanteri](../brand/envanter.json) kullanın.
 
-| Klasör | Dosya Sayısı | İçerik |
-|---|---|---|
-| `brand/01-kurumsal-logo/` | `21` | `pinset-kurumsal-logo-{koyu,acik,beyaz,siyah}.{svg,png,webp}` ve kurumsal ikonlar (3'lü botanik `İ` noktası) |
-| `brand/02-sosyal-medya-logo/` | `17` | Onaylı `@pinset.mantar` logosu **`Aday 02 — Balkon Tabela`**: `pinset-sosyal-rozet.{svg,png,webp}` & `pinset-sosyal-profil-1024.png` |
-| `brand/03-oyun-logo/` | `9` | `pinset-oyun-salkim-logo.{svg,png,webp}`, `pinset-oyun-ikon.{svg,png,webp}`, `pinset-oyun-reklam-kapak-9x16.*` |
-| `brand/04-karakter-varyantlari/` | `30` | 6 karakter × 4 poz = `24` PNG + `6` karakter paftası (JPG) |
+| Kullanım | Kaynak |
+|---|---|
+| Üst menü | `site/navigation.html` ve `site/logo-compact-{acik,koyu}.webp`. Amblemle birlikte tek satır ince PİNSET |
+| Kurumsal logo | `brand/01-kurumsal-logo/v3/`. Tam ad PİNSET MANTAR |
+| Tabela ve ambalaj | `brand/01-kurumsal-logo/kucuk-boy/` ve 05–06 klasörlerindeki taslaklar |
+| Sosyal profil | `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png` |
+| Oyun ve ekip | `brand/03-oyun-logo/` ve `brand/04-karakter-varyantlari/` |
+| Hareket ve ses | 00 klasöründe logo döngüleri, 08’de videolar, 09’da ses dosyaları |
 
 Rehberler: [SOSYAL_LOGO_REHBERI.md](SOSYAL_LOGO_REHBERI.md) · [KARAKTER_PROFIL_VE_SES_REHBERI.md](KARAKTER_PROFIL_VE_SES_REHBERI.md).
 

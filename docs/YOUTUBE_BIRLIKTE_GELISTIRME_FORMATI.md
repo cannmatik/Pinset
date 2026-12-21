@@ -7,7 +7,7 @@ Bu rehber **YouTube Shorts**, **Instagram Reels** ve **TikTok** bölümlerinin s
   - Instagram: **`@pinset.mantar`** — `https://www.instagram.com/pinset.mantar/`
   - TikTok: **`@pinset.mantar`** — `https://www.tiktok.com/@pinset.mantar`
 - **Gerçek Durum:** **Can Matik**, **Doğaç Berk Erenoğlu** ve **Sude Erenoğlu**, Yüksek Ziraat Mühendisi **Raisa Kalkay** ([eğitmen profili](https://www.anadoluegitimakademisi.com/egitmen/raisa-kalkay)) ile 1 yıllık mantar yetiştiriciliği eğitimini tamamladı ve Beşiktaş çevresinde tesis için yer bakıyor (kurumsal bir işletme değil, gerçek yolculuğumuz). Henüz kendi misel denemesi, rafı veya hasadı yoktur; oylamalar bu yüzden tesis planı, eğitim notu ve oyun kararları üzerine kurulur.
-- **Oyun Kadrosu:** Oyunda ve oyun videolarında daima **4 arkadaş** (Can, Doğa, Doğaç, Sude) + mentor Raisa Hoca vardır; **Doğa Arda** gerçekte mantar işinde yer almaz, oyunda Can'ın yanındaki özel dosttur.
+- **Ekip.** Can, Doğa, Doğaç ve Sude, Pinset Mantar ekibini oluşturur. Doğa Arda tesis hazırlıklarına genel destek verir. Oyunda ve oyun videolarında dört arkadaş (Can, Doğa, Doğaç ve Sude) ile mentor Raisa Hoca birlikte yer alır.
 - **Kapsam Kuralı:** Oylamalarda yeni oynanabilir karakter ekleme sözü verilmez; oyundaki mevcut sipariş, tür denemesi, olay/ekipman önceliği ve tesisimizi açarken vereceğimiz planlama kararları oylanır.
 
 ---
@@ -102,7 +102,7 @@ Her bölümde aynı 3 adımlı geri bildirim döngüsü izleyiciyi bir sonraki b
 > Kanal: `https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg` — Her anket yayınlandıktan sonra ilk yoruma UTM'li oyun linki sabitlenir: `https://pinsetmantar.com/game/?utm_source=youtube&utm_medium=community_poll&utm_campaign=oyla_anket`
 
 1. **Anket 1 — Tesisimizde İlk Yetiştirilecek Tür:**
-   - Metin: *"Raisa Kalkay ile eğitimi bitiren 3 arkadaş (Can Matik, Doğaç Berk Erenoğlu, Sude Erenoğlu) olarak Beşiktaş'ta açacağımız tesiste ilk hangi türü yetiştirelim? Sonucu bu hafta videoya alıyoruz."*
+   - *“Dört arkadaş Beşiktaş’ta ilk tesisimizi kurmaya hazırlanıyoruz. Sizce ilk hangi mantarı yetiştirelim? Bu hafta sonucu videoda paylaşacağız.”*
    - Seçenekler: `Pembe İstiridye` / `Altın İstiridye` / `Kral İstiridye` / `Şitake`
 2. **Anket 2 — Mini Dizi B2 Kararı:**
    - Metin: *"Beşiktaş Mantar Savaşları Bölüm 2'de Kral Rıfkı fiyatı yarıya kırdı. Bölüm 3'te bizimkiler nasıl cevap versin?"*
@@ -116,8 +116,8 @@ Her bölümde aynı 3 adımlı geri bildirim döngüsü izleyiciyi bir sonraki b
 5. **Anket 5 — Gerçek Maliyet & Ekipman:**
    - Metin: *"Önümüzdeki şeffaflık videosunda tesis planlamamızdan önce hangi defter sayfasını açalım?"*
    - Seçenekler: `Tesis için yer seçimi kriterleri` / `Nem ve hava dengesi planı` / `İlk fire ve temizlik bütçesi`
-6. **Anket 6 — Sezon 2 Yönü (Doğa Arda Notuyla):**
-   - Metin: *"Oyunda Doğa Arda ile 4 kişilik ekibimiz büyüyor. Sezon 2'de Misel Muhittin'e karşı ilk odak ne olsun?"*
+6. **Anket 6 — Sezon 2**
+   - *“İkinci sezonda Can, Doğa, Doğaç ve Sude, Misel Muhittin’e karşı ilk hangi adımı atsın?”*
    - Seçenekler: `Kendi kompostumuzu kurmak` / `Büyük şef kontratlarına girmek` / `Misel laboratuvarını büyütmek`
 
 ---

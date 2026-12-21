@@ -1,5 +1,5 @@
 // Only the game loader promotes a complete release to the offline entry point.
-const store = 'pinset-assets-v1';
+const store = 'pinset-assets-v2';
 const cdnOrigins = new Set([
 	'https://cdn.pinsetmantar.com',
 	'https://pub-ce2f421904ac4456a27124d45815f4be.r2.dev',
@@ -13,11 +13,18 @@ function fetchWithTimeout(req, ms) {
 	return fetch(req, {signal: controller.signal}).finally(() => clearTimeout(timer));
 }
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+// v2: unhashed static assets are never served from cache when a page asks for a fresh copy.
+self.addEventListener('activate', event => event.waitUntil((async () => {
+	for (const name of await caches.keys()) {
+		if (name !== store && name.startsWith('pinset-')) await caches.delete(name);
+	}
+	await self.clients.claim();
+})()));
 self.addEventListener('fetch', event => {
 	const req = event.request;
 	const url = new URL(req.url);
 	if (req.method !== 'GET' || req.headers.has('Range')) return;
+	if (req.cache === 'reload' || req.cache === 'no-store') return;
 	const sameOrigin = url.origin === location.origin;
 	const allowedCdn = cdnOrigins.has(url.origin);
 	if (!sameOrigin && !allowedCdn) return;

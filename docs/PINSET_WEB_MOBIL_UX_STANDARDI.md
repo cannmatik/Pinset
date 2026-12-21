@@ -182,7 +182,7 @@ Tüm **14+ modal, çekmece, popup ve diyalogda** tek kural uygulanır:
 
 ---
 
-## 7. Doğrulanan Uygulama Güncellemeleri (Godot Sude/Sv.2 & Web OG `v4`)
+## 7. Doğrulanan Uygulama Güncellemeleri (Godot Sude/Sv.2 ve web paylaşımı)
 
 ### 7.1. Sude Kamera Takibi, Atölye Kararma Kaldırma ve Tekrarlanmayan "Atölyeye Dön" Sözleşmesi
 - **Kamera takibi (`NeighborhoodView.gd`, `Main.gd`):** `EventBus.follow_sude_requested` ve `EventBus.sude_tour_started` doğrudan `Main._watch_sude()` üzerinden harita görünümüne geçip `atlas.track_sude()` çağırır; `cam.follow_actor(sude)` sokak değişimlerinde zoom ve takibi korur, `sude` görünmez olduğunda `cam.reset_to_cover()` ile sıfırlar.
@@ -203,9 +203,6 @@ Tüm **14+ modal, çekmece, popup ve diyalogda** tek kural uygulanır:
   6. `Adım 6/6`: Köyiçi'ni aç (`sv2_koyici`)
 - **Doğrulanan Test Sonuçları:** `guide_paths` (`CHECK_END 240 failures 0`) ve `flow_paths` Sude kontrolleri yeşil.
 
-### 7.3. Kurumsal vs Oyun OG ve Mobil Paylaşım İkonu Standardı (`v4`)
-- Kurumsal site paylaşım kartı ve ikonları oyun/sosyal rozetten tamamen ayrılmıştır (`?v=4`, canlıda **6/6 HTTP 200 tam bayt boyutu** doğrulandı; hiçbir HTML `<head>` içinde `pinset-sosyal-rozet` yok):
-  - **Kurumsal OG:** `site/pinset-mantar-paylasim.png` (`1200x630`, `140,995 B`, 256 renk `MEDIANCUT` + `FLOYDSTEINBERG`, WhatsApp `1:1` kırpma `x=285..915` içinde ortalı).
-  - **Kurumsal mobil/favicon ikonu:** `site/pinset-kurumsal-ikon.png` (`512x512`, `75,224 B`, koyu yeşil `#0E2922`).
-  - **Oyun OG:** `/game/og-image.png` (`275,094 B`, `assets/ui/pinset_thumbnail_og.png` kaynağından 48 renk `MEDIANCUT`).
+### 7.3. Bağlantı önizlemeleri
 
+Site, oyun ve tanıtım filmi için 1200 × 630 kartta ince PİNSET yazısı ile amblem kullanılır. 1024 ve 512 piksel karelerde yalnız amblem yer alır. Oyun içindeki piksel simgeleri ve tanıtım videosunun oynatıcı kapağı ayrı tutulur. [Dosyalar ve kullanım](PINSET_MANTAR_WEB.md).

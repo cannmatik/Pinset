@@ -60,7 +60,7 @@ Pinset Mantar | Yolculuk & Oyun
 ```
 
 ### Onaylı Avatar
-`brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png` (Aday 02 — Balkon Tabela, `@pinset.mantar` IG/TikTok/YouTube ortak logosu).
+`brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png` (Aday 02 — Balkon Tabela, `@pinset.mantar` IG/TikTok/YouTube ortak logosu).
 
 ### Yeni 3 Satırlık Bio (`@saklisansim` Formülü)
 ```text
@@ -130,7 +130,7 @@ Tüm gönderiler Pinset Admin **Sosyal Medya** sekmesinden `data/instagram_viral
 
 Her çekim ve yayın öncesi zorunlu doğrulama:
 
-- [ ] **Gerçek dünya içeriğinde (`Gerçek Tesis`, gerçek vlog, eğitim paylaşımları):** Yalnızca **3 arkadaş (Can Matik, Doğaç Berk Erenoğlu, Sude Erenoğlu)**'nun Yüksek Ziraat Mühendisi **Raisa Kalkay** ile **1 yıllık mantar yetiştiriciliği eğitimini tamamladığı** ve Beşiktaş çevresinde **kendi tesisleri için yer baktığı** anlatılıyor.
+- [ ] **Ekip ve eğitim.** Tesis hazırlıklarında Can, Doğa, Doğaç ve Sude birlikte tanıtılıyor. Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu, Raisa Kalkay ile bir yıllık mantar yetiştiriciliği eğitimini tamamladı. Doğa Arda, Pinset Mantar ekibinde tesis hazırlıklarına genel destek verir.
 - [ ] **Sıfır sahte üretim iddiası:** Hiçbir metin veya videoda *"balkonda denedik"*, *"kendi hasadımız"*, *"ilk mantarımızı kestik"*, *"kendi nem hatamız"*, *"kendi poşetimizden çıktı"* gibi yaşanmamış iddialar yok.
 - [ ] **Oyun ve mini dizi içeriğinde (`Karakter Skeçi`, oyun sahneleri, oyun reklamları):** Daima **"4 arkadaş (Can, Doğa, Doğaç, Sude) + mentor Raisa Hoca"** deniyor; oyun videolarının içinde `"3 arkadaş"` veya `"OYUNDA DOĞA"` ayrım etiketi bulunmuyor.
 - [ ] **Sıfır yeni karakter / yeni yüz:** Yalnızca `docs/KARAKTER_PROFIL_VE_SES_REHBERI.md` içindeki doğrulanmış piksel/portre varlıkları kullanılıyor. **Turgut** ve **Kamil** yalnızca ses ve altyazı balonu olarak görünüyor.

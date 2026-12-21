@@ -69,9 +69,8 @@ foreach ($f in @($iconSrc, $ogSrc, $splashSrc)) {
 }
 
 $ogDst = Join-Path $outDir "og-image.png"
-if (-not (Test-Path $ogDst) -or (Get-Item $ogDst).Length -gt (Get-Item $ogSrc).Length) {
-	Copy-Item $ogSrc $ogDst -Force
-}
+Copy-Item -LiteralPath $ogSrc -Destination $ogDst -Force
+$ogVersion = (Get-FileHash -LiteralPath $ogSrc -Algorithm SHA256).Hash.Substring(0,10).ToLowerInvariant()
 Copy-Item $splashSrc (Join-Path $outDir "pinset-splash.png") -Force
 Copy-Item $iconSrc (Join-Path $outDir "favicon.png") -Force
 Copy-Item $iconSrc (Join-Path $outDir "apple-touch-icon.png") -Force
@@ -132,14 +131,14 @@ foreach ($m in $scripts) {
 
 foreach ($must in @(
 	"og:url"" content=""https://pinsetmantar.com/game/""",
-	"og:image"" content=""https://pinsetmantar.com/game/og-image.png?v=4""",
+	"og:image"" content=""https://pinsetmantar.com/game/og-image.png?v=$ogVersion""",
 	"og:image:width"" content=""1200""",
 	"og:image:height"" content=""630""",
 	"og:locale"" content=""tr_TR""",
 	"twitter:card"" content=""summary_large_image""",
 	"theme-color"" content=""#24170E""",
-	"rel=""icon"" type=""image/png"" href=""/game/favicon.png?v=4""",
-	"rel=""apple-touch-icon"" href=""/game/apple-touch-icon.png?v=4"""
+	"rel=""icon"" type=""image/png"" href=""/game/favicon.png?v=6""",
+	"rel=""apple-touch-icon"" href=""/game/apple-touch-icon.png?v=6"""
 )) {
 	if ($html.IndexOf($must) -lt 0) { Fail ("Meta/etiket eksik: " + $must) }
 }

@@ -25,6 +25,7 @@ import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined'
 import CampaignIcon from '@mui/icons-material/Campaign'
 import HubOutlinedIcon from '@mui/icons-material/HubOutlined'
 import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined'
+import MailOutlinedIcon from '@mui/icons-material/MailOutlined'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import OverviewReportsTab from './components/OverviewReportsTab'
 import SeriesCatalogTab from './components/SeriesCatalogTab'
@@ -35,6 +36,7 @@ import ChannelsTab from './components/ChannelsTab'
 import ToolsTab from './components/ToolsTab'
 import AdsTab from './components/AdsTab'
 import FinanceQuotasTab from './components/FinanceQuotasTab'
+import MailTab from './components/MailTab'
 import {
   attachPinsetAuthListener,
   callSocial,
@@ -43,6 +45,7 @@ import {
   fetchComments,
   fetchFinanceOverview,
   fetchHubOverview,
+  fetchMailOverview,
   runSchedulerNow,
   setupYoutubeBranding,
   syncR2Catalog
@@ -122,7 +125,8 @@ export default function App() {
     const h = String(window.location.hash || '').toLowerCase()
     const qsTab = new URLSearchParams(window.location.search).get('tab')?.toLowerCase()
     if (h === '#finance' || h === '#social/finance' || qsTab === 'finance') return 'finance'
-    if (qsTab && ['reports', 'catalog', 'posts', 'comments', 'ads', 'channels', 'finance'].includes(qsTab)) {
+    if (h === '#mail' || h === '#social/mail' || qsTab === 'mail') return 'mail'
+    if (qsTab && ['reports', 'catalog', 'posts', 'comments', 'ads', 'channels', 'finance', 'mail'].includes(qsTab)) {
       return qsTab
     }
     return 'reports'
@@ -175,6 +179,11 @@ export default function App() {
           window.pinsetSelectView('social', false, false)
         }
         setActiveTab('finance')
+      } else if (h === '#mail' || h === '#social/mail') {
+        if (typeof window.pinsetSelectView === 'function') {
+          window.pinsetSelectView('social', false, false)
+        }
+        setActiveTab('mail')
       }
     }
     syncHashTab()
@@ -219,6 +228,12 @@ export default function App() {
     queryKey: ['finance'],
     enabled: Boolean(authUser),
     queryFn: () => fetchFinanceOverview()
+  })
+
+  const mailQuery = useQuery({
+    queryKey: ['mail'],
+    enabled: Boolean(authUser),
+    queryFn: () => fetchMailOverview()
   })
 
   const socialState = socialQuery.data || EMPTY_SOCIAL
@@ -302,9 +317,10 @@ export default function App() {
       hubQuery.refetch(),
       commentsQuery.refetch(),
       adsQuery.refetch(),
-      financeQuery.refetch()
+      financeQuery.refetch(),
+      mailQuery.refetch()
     ])
-  }, [mergeUpdatedPosts, socialQuery, hubQuery, commentsQuery, adsQuery, financeQuery])
+  }, [mergeUpdatedPosts, socialQuery, hubQuery, commentsQuery, adsQuery, financeQuery, mailQuery])
 
   // One-shot silent metrics sync on login when any published IG/YT post has missing or stale views
   useEffect(() => {
@@ -736,7 +752,8 @@ export default function App() {
     hubQuery.isFetching ||
     commentsQuery.isFetching ||
     adsQuery.isFetching ||
-    financeQuery.isFetching
+    financeQuery.isFetching ||
+    mailQuery.isFetching
 
   return (
     <Box sx={{ width: '100%', minWidth: 0 }}>
@@ -756,7 +773,7 @@ export default function App() {
           <Typography variant="overline" color="primary" sx={{ fontWeight: 800 }}>
             Pinset Komuta Merkezi v2 · MUI v9
           </Typography>
-          <Typography variant="h5">Raporlar, Diziler, Yayın, Yorum, Reklam &amp; Finans</Typography>
+          <Typography variant="h5">Raporlar, Diziler, Yayın, Yorum, Reklam, Finans &amp; E-Posta</Typography>
         </Box>
         <Button
           size="small"
@@ -773,7 +790,7 @@ export default function App() {
         </Button>
       </Stack>
 
-      {/* 6 Unified Scrollable Tabs */}
+      {/* 8 Unified Scrollable Tabs */}
       <Tabs
         value={activeTab}
         onChange={(_, v) => setActiveTab(v)}
@@ -840,6 +857,12 @@ export default function App() {
           }
           iconPosition="start"
           label="Finans & Limitler"
+        />
+        <Tab
+          value="mail"
+          icon={<MailOutlinedIcon fontSize="small" />}
+          iconPosition="start"
+          label="E-Posta"
         />
       </Tabs>
 
@@ -984,6 +1007,18 @@ export default function App() {
               error={financeQuery.error?.message || ''}
               isOwner={socialState.owner}
               onRefresh={() => financeQuery.refetch()}
+              onConfirm={setConfirmState}
+              onNotify={notify}
+            />
+          )}
+
+          {activeTab === 'mail' && (
+            <MailTab
+              data={mailQuery.data}
+              loading={mailQuery.isFetching}
+              error={mailQuery.error?.message || ''}
+              isOwner={socialState.owner}
+              onRefresh={() => mailQuery.refetch()}
               onConfirm={setConfirmState}
               onNotify={notify}
             />

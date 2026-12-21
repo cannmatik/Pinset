@@ -16,8 +16,9 @@ async function start(){
     return res.writeHead(r.status,{'Content-Type':'application/json'}).end(await r.text())
   }
   if(file.startsWith('.netlify/'))return res.writeHead(404).end()
-  if(['gunluk','uretim','tesisimiz','urunler','game','admin','intro','game/aktar'].includes(file))return res.writeHead(302,{Location:'/'+file+'/'}).end()
-  if(['','gunluk/','uretim/','tesisimiz/','urunler/'].includes(file))file='site/index.html'
+  if(['icerikler','gunluk','uretim','tesisimiz','urunler','game','admin','intro','game/aktar'].includes(file))return res.writeHead(302,{Location:'/'+file+'/'+url.search}).end()
+  if(file==='')file='site/index.html'
+  if(['icerikler/','gunluk/','uretim/','tesisimiz/','urunler/'].includes(file))file='site/icerikler.html'
   if(file.endsWith('/'))file+='index.html'
   if(!/^[a-z0-9_-]+(\/[a-z0-9_-]+)*\/[a-z0-9_.-]+$|^[\w.-]+$/i.test(file)||file.includes('..'))return res.writeHead(400).end()
   const target=path.join(file.startsWith('site/')?root:out,file)

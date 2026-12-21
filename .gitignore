@@ -13,6 +13,8 @@
 *.translation
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
 
 # Heavy native/mobile builds (Web export base stays tracked; generated pack/publish & R2 videos stay local)
 builds/steam_win/
@@ -23,8 +25,26 @@ builds/ios/
 builds/web/publish/
 builds/web/game/
 builds/web/*.mp4
+builds/web/*.mp3
+builds/web/*.import
+builds/web/index.pck
+builds/web/index.wasm
+builds/web/index.js
+builds/web/index.audio.worklet.js
+builds/web/index.audio.position.worklet.js
 builds/web/r2-upload-manifest.json
 builds/web/legacy-worker.js
 dist/
 node_modules/
 web/admin/social-studio/node_modules/
+
+# Heavy local brand media (kept locally, excluded from Git due to GitHub 100MB limit)
+brand/08-videolar/
+brand/09-sesler/
+brand/06-dukkan-konseptleri-v3/baski-zeminleri/
+brand/06-dukkan-konseptleri-v3/dukkan.png
+brand/06-dukkan-konseptleri-v3/tabela.png
+brand/06-dukkan-konseptleri-v3/icmekan.png
+brand/05-ambalaj-mockuplari-v3/*.png
+brand/07-marka-kilavuzu-v3/Pinset-Mantar-Marka-Kiti.pdf
+brand/Pinset-Mantar-Marka-Kiti.png

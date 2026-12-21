@@ -28,10 +28,10 @@ import {
   findPublishedIgStory
 } from './social-publishers.mjs'
 
-const DEFAULT_YOUTUBE_BANNER_URL = 'https://cdn.pinsetmantar.com/social/branding/02-youtube-banner-2048x1152.png?v=2'
-const DEFAULT_YOUTUBE_WATERMARK_URL = 'https://cdn.pinsetmantar.com/social/branding/03-youtube-watermark-150x150.png'
-const DEFAULT_YOUTUBE_DESCRIPTION = '3 arkadaş (Can Matik, Doğaç Berk Erenoğlu, Sude Erenoğlu) olarak Yüksek Ziraat Mühendisi Raisa Kalkay ile 1 yıllık mantar yetiştiriciliği eğitimimizi tamamladık; şimdi Beşiktaş çevresinde kendi tesisimiz için yer bakıyoruz.\n\nGerçek yolculuğumuz sürerken bu hikâyeyi tarayıcıda açılan ücretsiz piksel oyunumuza dönüştürdük! Oyunda 4 arkadaş (Can, Doğa, Doğaç, Sude) ve mentor Raisa Hoca ile balkondaki iki raftan başlayıp Beşiktaş esnafına ulaşıyor, Kral Rıfkı ve Misel Muhittin\'e karşı mücadele ediyorsun.\n\nBu kanalda neler var?\n- Beşiktaş Mantar Savaşları (6 bölümlük mini dizi & Shorts)\n- Mantar efsaneleri ve eğitimden öğrendiğimiz bilgiler\n- Oyun geliştirme ve birlikte karar alma anketleri\n\nÜcretsiz oyna: https://pinsetmantar.com/game\nYolculuk günlüğü: https://pinsetmantar.com/gunluk\nInstagram / TikTok: @pinset.mantar'
-const DEFAULT_YOUTUBE_KEYWORDS = '"pinset mantar" "beşiktaş mantar savaşları" beşiktaş "istiridye mantarı" "türkçe indie oyun" "piksel oyun" "raisa kalkay" "mantar yetiştiriciliği" "mini dizi" "tarayıcı oyunu" "cozy oyun" shorts'
+const DEFAULT_YOUTUBE_BANNER_URL = 'https://cdn.pinsetmantar.com/social/branding/02-youtube-banner-2048x1152-v4.png'
+const DEFAULT_YOUTUBE_WATERMARK_URL = 'https://cdn.pinsetmantar.com/social/branding/03-youtube-watermark-150x150.png?v=3'
+const DEFAULT_YOUTUBE_DESCRIPTION = 'Ücretsiz PİNSET oyunu ve Beşiktaş Mantar Savaşları mini dizisi yayında!\n\nBeşiktaş merkezli 3 arkadaş (Can Matik, Doğaç Berk Erenoğlu, Sude Erenoğlu) olarak Yüksek Ziraat Mühendisi Raisa Kalkay ile 1 yıllık mantar yetiştiriciliği eğitimimizi tamamladık; birkaç ay içinde ilk mantar tesisimizi kuracağız. Henüz ürün ve tesis açılmadığı için hikâyemizi ve mücadelemizi tarayıcıda indirmeden oynanan ücretsiz piksel oyunumuza dönüştürdük.\n\nGelecek vizyonumuz:\n- Faz 1: Sıfır plastik, nefes alan kraft kutularda taze gurme istiridye, kral istiridye ve şef tadım tedariki\n- Faz 2: %100 meyve gövdesi ve UV koyu kehribar eczane camında Aslan Yelesi ve Reishi konsepti\n\nÜcretsiz oyna: https://pinsetmantar.com/game\nResmi site ve marka hikâyemiz: https://pinsetmantar.com/\nTüm bağlantılar: https://pinsetmantar.com/links/\nInstagram & TikTok: @pinset.mantar\nİletişim: info@pinsetmantar.com'
+const DEFAULT_YOUTUBE_KEYWORDS = '"pinset mantar" "beşiktaş mantar savaşları" beşiktaş "gurme mantar" "tıbbi mikoloji" "istiridye mantarı" "kral istiridye" "aslan yelesi" "reishi" "raisa kalkay" "mantar yetiştiriciliği" "mini dizi" "türkçe indie oyun" "piksel oyun" shorts'
 export const DEFAULT_YOUTUBE_TAGS = [
   'Shorts',
   'pinset',

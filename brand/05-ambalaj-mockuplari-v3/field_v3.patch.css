@@ -1,0 +1,44 @@
+/* Pinset Mantar Brand Kit v3.0 — Forest Heritage & Brand Quarantine Patch */
+:root {
+  --bg: #0E2922;
+  --surface: #142B22;
+  --fg: #FFF5DF;
+  --muted: #B8CBBD;
+  --amber-cap: #F5BF7B;
+  --amber-sub: #F3BC74;
+  --paper: #F3EEDF;
+  --ink-on-paper: #0E2922;
+  --accent-on-paper: #8A4B08;
+  --muted-on-paper: #42574D;
+  --font-editorial: 'Newsreader', Georgia, serif; /* Tamamlayici Baslik — Logoda Kullanilmaz */
+  --font-ui: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+/* 1. Kurumsal Header: Her zaman harici v3.0 Bespoke SVG kullanir, piksel/balkon rozeti yasaktir */
+.site-header .brand-logo img {
+  height: 42px;
+  width: auto;
+  image-rendering: auto;
+}
+
+/* 2. Acik Parşömen Bantlarda WCAG 2.2 Kontrast Yamasi (#F3BC74 ve #B8CBBD acik zeminde yasaktir) */
+.paper-band {
+  background: var(--paper);
+  color: var(--ink-on-paper);
+}
+.paper-band .muted { color: var(--muted-on-paper); }
+.paper-band .accent { color: var(--accent-on-paper); }
+.paper-band .collab-btn.is-primary:hover {
+  background: var(--ink-on-paper);
+  color: var(--fg);
+}
+
+/* 3. %20 Oyun / Kampanya Karantina Siniri — Yalniz .quarantined-game-zone icinde piksel render */
+.quarantined-game-zone {
+  border: 1.5px dashed rgba(245, 191, 123, 0.38);
+  border-radius: 20px;
+  background: #11261F;
+}
+.quarantined-game-zone img.pixel-art {
+  image-rendering: pixelated;
+}

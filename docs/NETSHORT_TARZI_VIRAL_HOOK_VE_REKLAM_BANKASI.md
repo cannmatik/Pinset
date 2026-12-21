@@ -6,7 +6,7 @@
 > - **Instagram (`@pinset.mantar`):** `https://www.instagram.com/pinset.mantar/`
 > - **TikTok (`@pinset.mantar`):** `https://www.tiktok.com/@pinset.mantar`
 > - **YouTube (`Pinset Mantar`):** `https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg`
-> - *Kimlik Notu:* Onaylı sosyal medya rozeti olarak **`brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png`** (`Aday 02 — Balkon Tabela`), PİNSET oyun CTA kartlarında piksel oyun logosu (`brand/03-oyun-logo/pinset-oyun-salkim-logo.png`), kurumsal kullanımda şeffaf wordmark (`brand/01-kurumsal-logo/pinset-kurumsal-logo-koyu.svg`) kullanılır.
+> - *Kimlik Notu:* Onaylı sosyal medya rozeti olarak **`brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png`** (`Aday 02 — Balkon Tabela`), PİNSET oyun CTA kartlarında piksel oyun logosu (`brand/03-oyun-logo/v3/logo-game-pixel-512.png`), kurumsal kullanımda şeffaf wordmark (`brand/01-kurumsal-logo/v3/logo-horizontal-forest-dark-v3.svg`) kullanılır.
 >
 > **Kadro Kilidi (Zorunlu):** Yalnızca mevcut karakterler kullanılmıştır: **`Can`**, **`Doğa`**, **`Doğaç`**, **`Sude`**, **`Raisa Hoca`** ve oyun içi rakip **`Kral Rıfkı`**. Yeni karakter eklenmemiştir.
 >

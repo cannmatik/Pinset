@@ -4,13 +4,13 @@
   "brand": "Pinset Mantar",
   "tone_note": "4 arkadaş sıfırdan başlıyoruz — kurumsal işletme değil, samimi gerçek hikâye. Sosyal logo (02-sosyal-medya-logo) ile kurumsal (01-kurumsal-logo) ve oyun logosu (03-oyun-logo) ayrıdır; 01-kurumsal-logo yalnızca web başlığı, B2B/fatura/koli için ayrılmıştır.",
   "profiles_real": [
-    { "platform": "instagram", "handle": "@pinset.mantar", "url": "https://www.instagram.com/pinset.mantar/", "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png" },
-    { "platform": "tiktok", "handle": "@pinset.mantar", "url": "https://www.tiktok.com/@pinset.mantar", "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png" },
-    { "platform": "youtube", "handle": "Pinset Mantar", "url": "https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg", "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png" }
+    { "platform": "instagram", "handle": "@pinset.mantar", "url": "https://www.instagram.com/pinset.mantar/", "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png" },
+    { "platform": "tiktok", "handle": "@pinset.mantar", "url": "https://www.tiktok.com/@pinset.mantar", "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png" },
+    { "platform": "youtube", "handle": "Pinset Mantar", "url": "https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg", "recommended_avatar": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png" }
   ],
   "game_logo_assets": [
-    "brand/03-oyun-logo/pinset-oyun-ikon.png",
-    "brand/03-oyun-logo/pinset-oyun-salkim-logo.png"
+    "brand/03-oyun-logo/v3/logo-game-pixel-512.png",
+    "brand/03-oyun-logo/v3/logo-game-pixel-512.png"
   ],
   "site_url": "https://pinsetmantar.com",
   "game_url": "https://pinsetmantar.com/game/",

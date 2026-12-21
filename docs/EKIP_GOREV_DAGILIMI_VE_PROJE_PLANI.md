@@ -1,6 +1,6 @@
 # PİNSET — Ekip Görev Dağılımı, Toplantı Gündemi ve Genel Proje Planı
 
-**Tarih:** 20 Aralık 2026 · **Canlı Sürüm:** `v1.5.3+` (Deploy: `6b27ee3aa5d4d37a95e3a0f0`) · **Kurucu Ekip:** Can Matik · Doğaç Berk Erenoğlu · Sude Erenoğlu · **Mentor:** Yüksek Ziraat Mühendisi Raisa Kalkay
+**Tarih:** 20 Aralık 2026 · **Canlı Sürüm:** `v1.5.3+` (Deploy: `6b27ee3aa5d4d37a95e3a0f0`) · **Ekip** Can Matik · Doğaç Berk Erenoğlu · Sude Erenoğlu · Doğa Arda · **Mentor:** Yüksek Ziraat Mühendisi Raisa Kalkay
 
 Hızlı erişim: [Ana Site](https://pinsetmantar.com/) · [Ücretsiz Oyun](https://pinsetmantar.com/game/) · [Komuta Merkezi v2](https://pinsetmantar.com/admin/#social) · [Sonraki Adımlar Yol Haritası](SONRAKI_ADIMLAR_YOL_HARITASI.md) · [İçerik, Reklam & Gelir Stratejisi](ICERIK_REKLAM_VE_GELIR_STRATEJISI.md) · [Proje Ana Dokümantasyonu](PROJE_ANA_DOKUMANTASYONU.md)
 
@@ -20,13 +20,16 @@ Hızlı erişim: [Ana Site](https://pinsetmantar.com/) · [Ücretsiz Oyun](https
 
 ---
 
-## 2. 3 Kurucu Görev Dağılımı (Kim Neden Sorumlu?)
+## 2. Ekipte görev dağılımı
 
-| Kurucu | Ana Rol | Sahiplendiği Alanlar | Haftalık Ana Çıktı |
+Pinset Mantar ekibinde **Can Matik**, **Doğaç Berk Erenoğlu**, **Sude Erenoğlu** ve **Doğa Arda** yer alır. Can, Doğaç ve Sude kuruculardır. Doğa Arda tesis hazırlıklarına genel destek veren ekip üyesidir. Ekip tanıtımlarında dördü birlikte yer alır.
+
+| Ekip üyesi | Ana Rol | Sahiplendiği Alanlar | Haftalık Ana Çıktı |
 |---|---|---|---|
 | **Can Matik** | **Oyun Geliştirme, AI Video Fabrikası & Teknik Altyapı** | Godot 4.8 oyunu, Doğaç'ın QA bug/iyileştirme kayıtlarını kapatma, HyperFrames AI mini dizi üretimi (`pinset-video-factory`), canlı oynanış kayıtları (Sude'ye split-screen için), Komuta Merkezi v2 & bulut altyapı, `yapım kanıt klasörü`. | Oyun güncelleme/bug fixleri + Sezon 1 takip / Sezon 2 & yatay derleme kurgusu + Sude'ye temiz gameplay klipleri. |
 | **Sude Erenoğlu** | **Sosyal Medya Lideri, Kamera Karşısı Yüz & Genel Video Üreticisi** | `@pinset.mantar` (IG, TikTok, YT) günlük **gerçek insan** içerikleri (Temmuz 2026 ban kalkanımızın ana gücü!), pratik mantar bilimi çekimleri, Beşiktaş yer arayışı günlük videoları, `/admin/#social` yorum/DM yönetimi, TikTok manuel paylaşımları. | Haftada **`4–5` gerçek insan yüzlü dikey video** (market mantarı + Beşiktaş + split-screen) + günlük yorum/DM yanıtları. |
 | **Doğaç Berk Erenoğlu** | **Oyun QA / Bug Test Lideri, Tesis Operasyon & Birim Ekonomisi** | Gerçek telefon (iOS/Android) ve PC'de sıfırdan oyun QA testleri, bug/UX/denge raporları, Beşiktaş dükkân/kira/elektrik-nem karşılaştırma tablosu, Faz 2 Spunkram birim ekonomisi (ROAS/kargo/soğuk zincir) hesabı, Sude'nin çekimlerinde arka kamera & kurucu eş-anlatıcısı. | Haftalık öncelikli **Oyun Bug & İyileştirme Listesi** + **Beşiktaş Dükkân/Maliyet Tablosu** + çekim kamera/ses desteği. |
+| **Doğa Arda** | **Tesis hazırlıkları** | Hazırlık sürecinde ihtiyaç duyulan işlerde ekibe genel destek verir. | O hafta ekibin birlikte belirlediği ihtiyaçlara göre değişir. |
 
 ---
 
@@ -120,6 +123,10 @@ Her yeni sürümde ve ilk olarak **bu hafta (`20–24 Ara`)** aşağıdaki **10 
 #### Görev 3: Çekim & Belgesel Eş-Anlatıcısı
 - Sude'nin çekimlerinde **arka kamera & ışık/ses** desteği ver; 3 kurucu sohbetlerinde ve Beşiktaş dükkân inceleme videolarında **maliyet/operasyon yorumcusu** olarak kamera karşısına geç.
 
+### 3.4 DOĞA ARDA — Tesis hazırlıkları
+
+Doğa, tesis hazırlıklarında Can, Doğaç ve Sude ile birlikte çalışır. Ekibin ihtiyaçlarına göre farklı işlere katkı verir.
+
 ---
 
 ## 4. Bu Akşamki Buluşma Gündemi (45 Dakika — Hazır Akış)
@@ -127,7 +134,7 @@ Her yeni sürümde ve ilk olarak **bu hafta (`20–24 Ara`)** aşağıdaki **10 
 | Süre | Gündem | Çıktı |
 |---|---|---|
 | **0–10 dk** | **Durum Turu:** Site (`pinsetmantar.com`), Oyun (`/game/`), Komuta Merkezi (`/admin/#social`) yeni **Gerçek İnsan Koçu** ve `21–27 Ara` Anti-Ban `1/gün` Sezon 1 takvimini birlikte açıp inceleme. | Herkes canlı sistemin tam fotoğrafını görür. |
-| **10–20 dk** | **Rol & Sınır Onayı:** Can (Oyun + AI Video + Teknik), Sude (Sosyal Medya + Gerçek Kamera + Yorumlar), Doğaç (Oyun QA + Tesis/Maliyet + Çekim Desteği). Dürüstlük & ücretsiz oyun ilkelerini teyit. | 3 kurucunun sorumlulukları netleşir. |
+| **10–20 dk** | Can (oyun ve teknik işler), Sude (sosyal medya ve çekim), Doğaç (testler, tesis ve maliyet), Doğa (tesis hazırlıklarına genel destek) birlikte iş bölümünü gözden geçirir. | Ekibin sorumlulukları netleşir. |
 | **20–35 dk** | **Masada İlk 3 Hızlı Aksiyonu Bitir:** (1) Sude: IG'den eski `DhJFJt1oju8`'i siler + **3'ünüz yan yanayken ilk `40 sn` gerçek insan videosunu** (*"1 yıl eğitimde bizi en çok şaşırtan şey"*) çeker! (2) Can: `/admin/#social` -> `YouTube'u Yeniden Bağla` yapar. (3) Doğaç: Telefonundan `pinsetmantar.com/game/` açıp ilk 10 dakikalık QA turunu başlatır. | Toplantıdan sıfır teori, 3 somut sonuçla çıkılır! |
 | **35–45 dk** | **Haftalık Takvimi Kilitle (`21–27 Ara`):** Sezon 1 her akşam otomatik `1/gün` akarken Sude'nin çekeceği 2 market mantarı videosu + 1 Beşiktaş sokak videosunun gününü ve ilk yatay belgesel çekim gününü belirle. | `21–27 Ara` haftalık çekim & QA takvimi kilitlenir. |
 
@@ -147,7 +154,7 @@ Her yeni sürümde ve ilk olarak **bu hafta (`20–24 Ara`)** aşağıdaki **10 
 ## 6. Hepimizin Uyacağı 6 Değişmez Kural
 
 1. **Sıfır Sahte Üretim İddiası:** Gerçek videolarda yalnızca 1 yıllık Raisa Kalkay eğitimi, Beşiktaş yer arayışı ve marketten alınan gerçek mantar gösterilir (*"balkonda denedik / kendi hasadımız"* kesinlikle denmez).
-2. **Oyun = 4 Arkadaş, Gerçek = 3 Kurucu:** Gerçek dünya videolarında Can, Doğaç, Sude (+ Raisa Hoca); oyun/mini dizi videolarında daima **"4 arkadaş" (Can, Doğa, Doğaç, Sude) + mentor Raisa Hoca** denir.
+2. **Ekip tanıtımı.** Can, Doğa, Doğaç ve Sude, Pinset Mantar ekibini oluşturur. Doğa Arda tesis hazırlıklarına genel destek verir. Oyunda ve oyun videolarında dört arkadaş (Can, Doğa, Doğaç ve Sude) ile mentor Raisa Hoca birlikte yer alır.
 3. **Oyun `%100` Ücretsiz:** Oyunda paywall/kupon/satış baskısı yok; gerçek tesis açıldığında hazır topluluk ve marka ağımızdır.
 4. **Temmuz 2026 Ban Kalkanı:** İnsan yüzüsüz/animasyon dikey içeriklerde platform başı **maks. `1/gün`**; gerçek insan yüzlü videolarda sınır yok! Her gün `/admin/#social` **Gerçek İnsan Videosu Koçu**'nu yeşil tutmaya çalış.
 5. **Ödülsüz Cliffhanger Yok & `YT ≠ IG`:** Sorulan mantar bilimi sorusunun cevabını video içinde ver; YouTube'da *"gönderiyi kaydet / link profilde"* deme; müziği kurgu içinde göm (`-16,5..-20 dB`).

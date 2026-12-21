@@ -18,19 +18,31 @@
 		<meta property="og:url" content="https://pinsetmantar.com/game/">
 		<meta property="og:title" content="PİNSET — Mushroom Empire">
 		<meta property="og:description" content="Kendi evindeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine! 2.5D piksel sanatlı cozy mantar yetiştiriciliği ve mahalle ticareti oyunu.">
-		<meta property="og:image" content="https://pinsetmantar.com/game/og-image.png?v=4">
-		<meta property="og:image:secure_url" content="https://pinsetmantar.com/game/og-image.png?v=4">
+		<meta property="og:image" content="https://pinsetmantar.com/game/og-image.png?v=29fddb1b50">
+		<meta property="og:image:secure_url" content="https://pinsetmantar.com/game/og-image.png?v=29fddb1b50">
 		<meta property="og:image:type" content="image/png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
-		<meta property="og:image:alt" content="PİNSET — Beşiktaş Mantar Atölyesi piksel sanatı kapak görseli">
+		<meta property="og:image:alt" content="Pinset amblemi ve ince PİNSET yazısı, orman yeşili zemin üzerinde">
+		<meta property="og:image" content="https://pinsetmantar.com/site/pinset-paylasim-kare.png?v=327ec2ca4b">
+		<meta property="og:image:secure_url" content="https://pinsetmantar.com/site/pinset-paylasim-kare.png?v=327ec2ca4b">
+		<meta property="og:image:type" content="image/png">
+		<meta property="og:image:width" content="1024">
+		<meta property="og:image:height" content="1024">
+		<meta property="og:image:alt" content="Orman yeşili zemin üzerinde altın ve krem Pinset amblemi">
+		<meta property="og:image" content="https://pinsetmantar.com/site/pinset-kurumsal-ikon.png?v=46c4e019ac">
+		<meta property="og:image:secure_url" content="https://pinsetmantar.com/site/pinset-kurumsal-ikon.png?v=46c4e019ac">
+		<meta property="og:image:type" content="image/png">
+		<meta property="og:image:width" content="512">
+		<meta property="og:image:height" content="512">
+		<meta property="og:image:alt" content="Orman yeşili zemin üzerinde altın ve krem Pinset amblemi">
 		<meta property="og:locale" content="tr_TR">
 
 		<meta name="twitter:card" content="summary_large_image">
 		<meta name="twitter:title" content="PİNSET — Mushroom Empire">
 		<meta name="twitter:description" content="Kendi evindeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine! 2.5D piksel sanatlı cozy mantar yetiştiriciliği ve mahalle ticareti oyunu.">
-		<meta name="twitter:image" content="https://pinsetmantar.com/game/og-image.png?v=4">
-		<meta name="twitter:image:alt" content="PİNSET — Beşiktaş Mantar Atölyesi piksel sanatı kapak görseli">
+		<meta name="twitter:image" content="https://pinsetmantar.com/game/og-image.png?v=29fddb1b50">
+		<meta name="twitter:image:alt" content="Pinset amblemi ve ince PİNSET yazısı, orman yeşili zemin üzerinde">
 
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-0SJPHFD1Z8"></script>
 		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0SJPHFD1Z8');</script>
@@ -158,6 +170,7 @@ body {
 	object-fit: contain;
 	image-rendering: pixelated;
 	image-rendering: crisp-edges;
+	border-radius: 14px;
 }
 
 #hero-tagline {
@@ -773,8 +786,8 @@ body {
 }
 		</style>
 		$GODOT_HEAD_INCLUDE
-		<link rel="icon" type="image/png" href="/game/favicon.png?v=4">
-		<link rel="apple-touch-icon" href="/game/apple-touch-icon.png?v=4">
+		<link rel="icon" type="image/png" href="/game/favicon.png?v=6">
+		<link rel="apple-touch-icon" href="/game/apple-touch-icon.png?v=6">
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -789,7 +802,7 @@ body {
 			<div class="shell-stack">
 				<header class="hero">
 					<img id="status-splash" src="pinset-splash.png" alt="PİNSET — Beşiktaş Mantar Atölyesi" width="800" height="600" fetchpriority="high">
-					<p id="hero-tagline">Beşiktaş'ta kuracağımız mantar tesisinin yolculuğundan ilham alan atölye oyunu</p>
+					<p id="hero-tagline">Beşiktaş'ta kuracağımız mantar tesisinin yolculuğundan ilham alan ücretsiz atölye oyunu</p>
 				</header>
 
 				<div id="status-bar-wrap">
@@ -832,10 +845,15 @@ body {
 					<button type="button" id="stay" class="btn-stay">Şimdi Burada Oyna</button>
 				</section>
 
+				<button type="button" id="install" class="btn-green" hidden>
+					<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="8" fill="currentColor"/><rect x="4" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="8" width="4" height="2" fill="currentColor"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/><rect x="2" y="12" width="12" height="2" fill="currentColor"/><rect x="2" y="10" width="2" height="3" fill="currentColor"/><rect x="12" y="10" width="2" height="3" fill="currentColor"/></svg>
+					<span id="install-label">Ana ekrana ekle</span>
+				</button>
+
 				<div id="cta-block" class="cta-block" hidden>
 					<button type="button" id="download" class="btn-brass" hidden>
 						<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="2" height="12" fill="currentColor"/><rect x="5" y="3" width="2" height="10" fill="currentColor"/><rect x="7" y="4" width="2" height="8" fill="currentColor"/><rect x="9" y="5" width="2" height="6" fill="currentColor"/><rect x="11" y="6" width="2" height="4" fill="currentColor"/></svg>
-						<span id="download-label">Oyunu indir ve oyna</span>
+						<span id="download-label">Oyunu oyna</span>
 						<span id="download-size" class="size-badge" hidden></span>
 					</button>
 					<p id="download-info" class="meta-note" hidden></p>
@@ -845,11 +863,6 @@ body {
 				<button type="button" id="sound-start" class="btn-brass" hidden>
 					<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="2" height="12" fill="currentColor"/><rect x="5" y="3" width="2" height="10" fill="currentColor"/><rect x="7" y="4" width="2" height="8" fill="currentColor"/><rect x="9" y="5" width="2" height="6" fill="currentColor"/><rect x="11" y="6" width="2" height="4" fill="currentColor"/></svg>
 					<span>Oyuna başla</span>
-				</button>
-
-				<button type="button" id="install" class="btn-green" hidden>
-					<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="8" fill="currentColor"/><rect x="4" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="8" width="4" height="2" fill="currentColor"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/><rect x="2" y="12" width="12" height="2" fill="currentColor"/><rect x="2" y="10" width="2" height="3" fill="currentColor"/><rect x="12" y="10" width="2" height="3" fill="currentColor"/></svg>
-					<span id="install-label">Ana Ekrana Ekle (Uygulama)</span>
 				</button>
 
 				<section id="ios" class="wood-card" aria-labelledby="ios-title" hidden>

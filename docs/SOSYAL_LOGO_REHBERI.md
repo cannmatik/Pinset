@@ -1,99 +1,65 @@
-# Pinset — Marka, Sosyal Medya Logoları ve Çift Kimlik Rehberi
+# Pinset Mantar · Logo ve uygulama kılavuzu
 
-> **ONAYLANDI / SEÇİLEN SOSYAL MEDYA LOGOSU:** **`Aday 02 — Balkon Tabela Rozet`** ([pinset-sosyal-rozet.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-sosyal-rozet.svg) · [WebP](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-sosyal-rozet.webp)) — kullanıcı tarafından `@pinset.mantar` (Instagram, TikTok) ve `Pinset Mantar` (YouTube) için resmi sosyal medya profil rozeti olarak seçildi. *(Kurumsal `brand/01-kurumsal-logo/` yalnızca web başlığı, B2B/fatura/koli için ayrı tutulur.)*
+21 Aralık 2026 · Yerel marka kitaplığı
 
-> **Amaç:** **"3 arkadaş sıfırdan başlıyoruz — kurumsal bir işletme değiliz!"** duruşunu koruyarak, **Kurumsal Logo** (`01-kurumsal-logo/`), **Sosyal Medya Logosu** (`02-sosyal-medya-logo/`) ve **PİNSET Oyun Logosunu** (`03-oyun-logo/`) birbirinden net ayırmak ve tüm platformlara **Ultra-HD (4K / 4096px) `.svg` + `.png` + `.webp`** olarak sunmak.
->
-> **Gerçek Sosyal Medya Hesaplarımız:**
-> - **Instagram (`@pinset.mantar`):** `https://www.instagram.com/pinset.mantar/`
-> - **TikTok (`@pinset.mantar`):** `https://www.tiktok.com/@pinset.mantar`
-> - **YouTube (`Pinset Mantar`):** `https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg`
->
-> **Marka Klasör Haritası:** [brand/README.md](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/README.md)
+[Dosya kataloğu](../brand/index.html) · [Tek PNG](../brand/Pinset-Mantar-Marka-Kiti.png) · [PDF](../brand/07-marka-kilavuzu-v3/Pinset-Mantar-Marka-Kiti.pdf)
 
----
+## Amblem ve harfler
 
-## 1. Neden Yeni Sosyal Medya Avatarı Tercih Edildi?
+Pinset adını toplu iğne başı büyüklüğündeki ilk mantarların birlikte belirdiği andan alır. Kehribar yay mantarın şapkasını, alttaki açık form gövdesini gösterir. Aralarında kalan boşluk P harfini çizer. Spor biçimindeki oval, P’nin içindeki boşlukla PİNSET’in İ noktası arasında bağ kurar.
 
-Kurumsal **3'lü yan-filizlenen botanik `İ`** monogramı ([pinset-kurumsal-ikon-koyu.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-ikon-koyu.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-ikon-koyu.svg)), koyu orman yeşili `#0E2922` üzerinde şef restoran faturaları, B2B sunumlar ve web başlığı için son derece rafine bir duruş sergiler.
+**Pinset Bespoke Serif** yalnızca PİNSET MANTAR adı için çizilmiş harflerden oluşur. Tam alfabeli bir yazı tipi değildir. Hazır SVG’yi bütün olarak kullanın. Açık uçlu P, eğik İ noktası, A’nın eğimi ve harf aralıkları çizimin parçalarıdır. Harfleri elle yeniden dizmek, kontur eklemek, enini boyundan bağımsız değiştirmek veya üretken modele serbestçe yazdırmak marka adının görünümünü değiştirir.
 
-Ancak **48×48 px dairesel TikTok/Reels yorum ve akış balonlarında**:
-1. İnce dikey gövde **aşırı boşluk içinde mesafeli** ve kurumsal algılanır.
-2. Gülümseyen sıcak renk paleti ve kalın dış kontur taşımadığı için genç indie oyun kitlesinin *"kaydırmayı durdurma"* refleksini tetiklemez.
-3. Gerçek Beşiktaş atölyesindeki sıcak ahşap/terracotta/gün batımı ruhu ([icon.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/icon.png), [pinset_thumbnail_og.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/assets/ui/pinset_thumbnail_og.png)) kurumsal sade monogramda görünmez.
+Sitenin ortak üst menüsünde amblem ve özgün ince PİNSET çizimi tek satırda görünür. Ambalajda tam ad, vitrinin üzerinde ince PİNSET yazısı, yuvarlak tabelada yalnızca amblem kullanılır. Büyük yüzeylerde [orijinal vektörleri](../brand/01-kurumsal-logo/v3/) kullanın. Küçük baskılarda ince çizgileri kalınlaştırılmış tam adı seçin. Bu sürümde alt açıklama yoktur. Üst menü her ekran boyutunda ince P’yi ve eğik İ noktasını korur. SVG’nin çevresindeki boşluğu kırpmayın. Koyu zeminde `koyu`, açık zeminde `acik` dosyasını kullanın. Tek renk baskı için `siyah` ve `beyaz` çizimleri hazırdır.
 
----
+| Uygulama | Seçim |
+| --- | --- |
+| Site başlığı ve mobil menü | [Koyu zeminde PİNSET](../brand/01-kurumsal-logo/web/logo-compact-koyu.svg) ve [açık zeminde PİNSET](../brand/01-kurumsal-logo/web/logo-compact-acik.svg). İnce harfler, tek satır, 700 × 206 kayıpsız WebP |
+| Dükkân | [Sokağa dik tek yuvarlak tabela](../brand/06-dukkan-konseptleri-v3/tabela.png). Mat orman yeşili metalde amber ve krem kabartma amblem. [Vitrin üstündeki taş bantta](../brand/06-dukkan-konseptleri-v3/dukkan.png) koyu yeşil PİNSET yazısı yer alır. Camlar yazısız kalır. |
+| Ürünler | [Dikey çizim](../brand/01-kurumsal-logo/kucuk-boy/pinset-dikey-acik.svg). Yazı ve amblem aynı kalıpta. Çantada tek renk |
+| Profil ve kanal | [Profil görseli](../brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png), [YouTube kapağı](../brand/02-sosyal-medya-logo/pinset-youtube-banner-2560x1440.png), [filigran](../brand/02-sosyal-medya-logo/pinset-youtube-filigran-150x150.png) |
+| Oyun | [Piksel işaret](../brand/03-oyun-logo/v3/logo-game-pixel-512.png) ve gerçek oyun kareleri |
+| Hareketli logo | [Izgarasız döngü](../brand/00-hareketli-logo/pinset-p-logo-loop.svg). Aynı kökte GIF, kare, yatay ve dikey MP4 bulunur |
 
-## 2. Referans Cozy / Indie Oyun Avatar Analizi
+Sayfa ve bölüm başlıklarında Newsreader, metin ve açıklamalarda Manrope kullanılır. İnce yazıları küçük görsellerin içine gömmek yerine bilgi metnini görselin yanında sunun.
 
-| Referans Oyun | Küçük Boyutta (48 px) Başarı Sırrı | Pinset'e Uyarlanan İlke |
-| :--- | :--- | :--- |
-| **Stardew Valley** | Sade renkli piksel maskot + koyu kontur | Oyun ikonu: kalın konturlu gülen istiridye salkımı (`pinset-oyun-ikon`) |
-| **Good Pizza, Great Pizza** | Sıcak krem/fırın tonları, kalın yuvarlak hatlar | Sıcak krem/ahşap/pirinç renk dili |
-| **Dave the Diver** | Yüksek kontrastlı piksel + canlı vurgu rengi | **Balkon Tabela**: gün batımı turuncusu + parlak mantar salkımı |
-| **Cult of the Lamb** | Kalın koyu dış kontur ile açık/koyu akışta ayrışma | `#231209` kalın kontur, tüm akış modlarında net ayrışma |
-| **Cozy Grove / Coffee Talk** | Ahşap, parşömen, sıcak toprak el yapımı rozet | Kurumsal salkım amblemi ve kraft paket uyumu |
+## Bağlantı paylaşımları
 
----
+[Yatay kartta](../site/pinset-mantar-paylasim.png) amblemin yanında menüdeki ince PİNSET yazısı yer alır. [Kare kartta](../site/pinset-paylasim-kare.png) ve [küçük kartta](../site/pinset-kurumsal-ikon.png) yalnız amblem kullanılır. Zemin orman yeşilidir. Slogan, oyun adı ve ürün resmi kartlara eklenmez.
 
-## 3. Kurumsal ≠ Sosyal Medya ≠ Oyun (Net Ayrım Matrisi)
+## Baskı ve çekim
 
-| Kimlik Katmanı | Hesap / Kullanım Alanı | Klasör | Ana Dosyalar (`SVG + PNG + WebP`) |
-| :--- | :--- | :--- | :--- |
-| **Kurumsal & B2B** | Web başlığı, restoran/şef faturaları, toptan teklif PDF'leri, sevkiyat kolisi | `brand/01-kurumsal-logo/` | `pinset-kurumsal-logo-{koyu,acik,beyaz,siyah}`, `pinset-kurumsal-ikon-{koyu,acik}`, `pinset-kurumsal-salkim-amblem` |
-| **Sosyal Medya (`@pinset.mantar`)** | Instagram, TikTok, YouTube profil rozeti, banner ve filigran | `brand/02-sosyal-medya-logo/` | **`pinset-sosyal-rozet`** *(ONAYLANDI)*, `pinset-sosyal-profil-1024`, `pinset-youtube-banner`, `pinset-youtube-filigran`, `pinset-ekip-banner-16x9` |
-| **PİNSET Oyunu** | Oyun içi ikon, Steam / itch.io / Discord / oyun Reels & Shorts kapanış kartları, reklamlar | `brand/03-oyun-logo/` | `pinset-oyun-salkim-logo`, `pinset-oyun-ikon`, `pinset-oyun-reklam-kapak-9x16` |
-| **Karakter Poz Paketi** | Oyun videoları, mini dizi, karusel | `brand/04-karakter-varyantlari/` | 6 karakter × (`1` sheet + `4` poz) = **30 dosya** |
+Dükkân ve ambalaj görselleri yapay zekâ destekli taslaklardır. Üretim için orijinal vektörleri ve fiziksel baskı provasını kullanın. Model, referans çizimin ince ayrıntılarını değiştirebilir.
 
----
+- Kraft kuşak ve krem etiketlerde iki renkli çukur baskı. Kâğıdın lifleri mürekkep boyunca devam etmeli. Şişe ve kavanoz kendi çaplarına göre sarılmalı.
+- Şef kutusunda ve çay tenekesinde kabartma altın varak. Yüzeyin ışığı, dokusu ve ince kenar gölgesi birlikte görünmeli.
+- Ham bez çantada yeşil serigrafi. Dokuma ve kırışıklıklar amblem içinde de seçilmeli.
+- Cephedeki PİNSET yazısını açık zemin için hazırlanan ince çizimden alın. Vitrin eksenine ortalayın ve cam açıklığının yaklaşık %70’ine yayın. Özgün harf aralıklarını, P’nin açık kıvrımını ve İ’nin eğik noktasını koruyun. Mat orman yeşili (`#0E2922`) metal harflerde yaklaşık 20 mm derinlik, kısa temas gölgesi ve ince bir kenar parlaması hedefleyin. Ölçüler görsel taslak içindir.
+- Tabela provasını kaldırım hizasından inceleyin. Dairenin oranını, P harfinin boşluğunu ve oval parçayı kontrol edin. Açık taş yüzeyler, yeşil metal ve sıcak ışık iç mekânda da devam eder. [Çekim ve harf uygulama tarifi](../brand/07-marka-kilavuzu-v3/dukkan-cekimleri.txt) bu ayrıntıları içerir.
+- YouTube kapağında ince PİNSET ve “Pinset’ten ilk hasada.” sloganı solda, oyun ekibi sağda yer alır. 2048 × 1152 piksel panel dosyasının merkezindeki 1235 × 338 pikselde dört karakter ve metinler görünür kalmalıdır.
 
-## 4. Kurumsal Logo Paketi (`brand/01-kurumsal-logo/`)
+[Malzemeye göre üretim metinleri](../brand/07-marka-kilavuzu-v3/baski-referanslari.txt) Google’ın [ürün maketi kılavuzunu](https://ai.google.dev/gemini-api/docs/image-generation#4-product-mockups-commercial-photography) izler. İlk görsel yerleşim provası, ambalajlarda ikinci görsel optik marka çizimidir. Doku işlemi sonrası Türkçe yazımı, yüzey eğrisini, P ve İ şekillerini büyük boyda karşılaştırın.
 
-Tüm şeffaf kurumsal wordmark ve ikonlar **3'lü yan-filizlenen botanik `İ` noktası** taşır; PNG ve WebP çıktıları **alpha=0 şeffaf** ve **4096px** Ultra-HD'dir.
+## Kaynakları yenileme
 
-| Dosya | Boyut (PNG/WebP) | Format & Kullanım |
-| :--- | :---: | :--- |
-| [pinset-kurumsal-logo-koyu.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-logo-koyu.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-logo-koyu.svg) | `4096×1475` | Koyu zemin (`#FFF5DF` + `#F3BC74`, şeffaf) |
-| [pinset-kurumsal-logo-acik.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-logo-acik.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-logo-acik.svg) | `4096×1475` | Açık zemin (`#0E2922` + `#994C18`, şeffaf) |
-| [pinset-kurumsal-logo-beyaz.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-logo-beyaz.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-logo-beyaz.svg) | `4096×1475` | Tek renk beyaz (`#FFFFFF`, şeffaf) |
-| [pinset-kurumsal-logo-siyah.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-logo-siyah.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-logo-siyah.svg) | `4096×1475` | Tek renk siyah (`#111111`, şeffaf) |
-| [pinset-kurumsal-ikon-koyu.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-ikon-koyu.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-ikon-koyu.svg) | `4096×4096` | Tekil 3'lü botanik `İ` ikonu (koyu zemin, şeffaf) |
-| [pinset-kurumsal-ikon-acik.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-ikon-acik.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-ikon-acik.svg) | `4096×4096` | Tekil 3'lü botanik `İ` ikonu (açık zemin, şeffaf) |
-| [pinset-kurumsal-salkim-amblem.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/01-kurumsal-logo/pinset-kurumsal-salkim-amblem.svg) | `4096×4096` | Kurumsal orman yeşili istiridye salkımı amblemi |
+Yerel kurulumda Chrome, Node.js, Python ve `.godot/webqa/node_modules` altındaki Sharp ile Playwright kullanılır. Video ve sesleri eşitlemek için komşu `pinset-video-factory` ve yerel `builds/web` kaynakları gerekir.
 
----
+1. `node scripts/pinset_optical.mjs` ve `node scripts/export_site_brand.mjs` küçük boy SVG ve WebP ailesini üretir.
+2. `node scripts/brand_print.mjs` komutu yalnızca `.godot/brand-proof/` altında yerleşim provaları oluşturur. Mevcut fotoğraflara dokunmaz. Onaylı yeni doku çalışmasını `.godot/pinset-hedefler/03-baski.png` gibi kaydedip yalnızca ilgili görseli `node scripts/brand_print.mjs --accept 03` ile içeri alın. Bu komut ana PNG’yi değiştirir.
+3. `node scripts/brand_print.mjs --write` güncel PNG’lerden WebP dosyalarını çıkarır. Ürün kartları 760, büyük görseller 1600 piksel genişliğindedir. Bu adımlar ücretli API çağrısı yapmaz.
+4. `node scripts/render_brand_v3_social.cjs` sosyal medya görsellerini, `node scripts/render_brand_board.mjs` tek sayfalık PNG ve PDF’yi üretir.
+5. `python scripts/brand_catalog.py --sync` kopyaları ve envanteri günceller. `python scripts/brand_catalog.py --check` dosyaları ve tekrarları denetler.
 
-## 5. Sosyal Medya Kanal Paketi (`brand/02-sosyal-medya-logo/`) ve CDN Adresleri
+## Renkler
 
-Sosyal medya kanallarına doğrudan yüklenmek ve `setup_youtube_branding` API'si ile YouTube kanalına (`@PinsetMantar` / `UC4FJ3IXzpO-1_ZOP7TckNVg`) uygulanmak üzere hazırlanmış üretim paketidir. Tüm dosyalar **Cloudflare R2 (`https://cdn.pinsetmantar.com`)** üzerinden sunulur (`*.r2.dev` Türkiye ISP engeli nedeniyle kullanılmaz).
+Koyu temada sayfa zemini orman yeşili, logo gövdesi ve yazı kremdir. Açık temada sayfa zemini `#F3EEDF`, amblem şapkası `#8A4B08`, yazı orman yeşilidir. Paftadaki `#FFF5DF` koyu zemindeki açık mürekkep rengidir.
 
-| Dosya | Boyut / Ölçü | İçerik & Güvenli Alan | Aktif CDN URL (R2 key değişmedi) |
-| :--- | :--- | :--- | :--- |
-| [pinset-sosyal-rozet.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-sosyal-rozet.svg) | `4096×4096` | Onaylı `Aday 02 — Balkon Tabela` ana sosyal medya rozeti (4K + saf vektör) | — |
-| [pinset-sosyal-profil-1024.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png) | `1024×1024` | Kanal profil görseli (`R2` yükleme kaynağı) | `https://cdn.pinsetmantar.com/social/branding/01-profil-logo-1024x1024.png` |
-| [pinset-youtube-banner.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-youtube-banner.png) / [pinset-youtube-banner-2048x1152.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-youtube-banner-2048x1152.png) | `4096×2304` / `2048×1152` | Gerçek oyun içi piksel sanatı; **TV/Masaüstü güvenli alan `2048×338`**, **Mobil güvenli alan `1235×338`** | `https://cdn.pinsetmantar.com/social/branding/02-youtube-banner-2048x1152.png?v=2` |
-| [pinset-youtube-filigran.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-youtube-filigran.png) / [pinset-youtube-filigran-150x150.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-youtube-filigran-150x150.png) | `2048×2048` / `150×150` | Video köşe filigranı (`brandingSettings` / watermark) | `https://cdn.pinsetmantar.com/social/branding/03-youtube-watermark-150x150.png` |
-| [pinset-ekip-banner-16x9.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/02-sosyal-medya-logo/pinset-ekip-banner-16x9.png) | `3840×2160` | 4K `16:9` ekip sosyal medya / basın banner'ı | — |
-
-> **Önbellek Notu:** Banner güncellemelerinde Cloudflare kenar önbelleğinin geçici `404` dönmesini önlemek için URL sonuna `?v=2` sürüm parametresi eklenir (`setup_youtube_branding` varsayılanı bu şekilde tanımlıdır).
-
----
-
-## 6. Oyun Logo ve Tanıtım Paketi (`brand/03-oyun-logo/`)
-
-| Görsel | Dosya / Boyut | Format & Kullanım |
-| :--- | :--- | :--- |
-| **Oyun Salkım Logosu** | [pinset-oyun-salkim-logo.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/03-oyun-logo/pinset-oyun-salkim-logo.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/03-oyun-logo/pinset-oyun-salkim-logo.svg) · [WebP](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/03-oyun-logo/pinset-oyun-salkim-logo.webp) | `4096×4096` — Oyun logosu (Steam, web kartı, kapanış kartı) |
-| **Piksel Uygulama İkonu** | [pinset-oyun-ikon.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/03-oyun-logo/pinset-oyun-ikon.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/03-oyun-logo/pinset-oyun-ikon.svg) · [WebP](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/03-oyun-logo/pinset-oyun-ikon.webp) | `4096×4096` — Kök `icon.png` (`512×512`) **nearest-neighbor** piksel 4K |
-| **Oyun Reklam Kapağı (9:16)** | [pinset-oyun-reklam-kapak-9x16.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/03-oyun-logo/pinset-oyun-reklam-kapak-9x16.png) · [SVG](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/03-oyun-logo/pinset-oyun-reklam-kapak-9x16.svg) · [WebP](file:///c:/Users/Matik/Documents/GitHub/Pinset/brand/03-oyun-logo/pinset-oyun-reklam-kapak-9x16.webp) | `2160×3840` — Dikey `9:16` 4K Reels / TikTok / Shorts reklam kapağı |
-
----
-
-## 7. Web `v4` Kurumsal vs Oyun OG ve Mobil İkon Ayrımı
-
-Çift kimlik (`Firma ≠ Oyun`) kuralı, web paylaşım kartları (`og:image`, `twitter:image`) ve mobil ana ekran ikonlarında da `v4` sürüm parametresiyle birebir uygulanır:
-
-| Alan / Sayfa | Paylaşım Kartı (`1200×630` OG / Twitter) | Mobil / Favicon İkonu | Kimlik & Doğruluk Notu |
-| :--- | :--- | :--- | :--- |
-| **Kurumsal Site (`/` — [site/index.html](file:///c:/Users/Matik/Documents/GitHub/Pinset/site/index.html))** | [site/pinset-mantar-paylasim.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/site/pinset-mantar-paylasim.png) (`?v=4`) | [site/pinset-kurumsal-ikon.png](file:///c:/Users/Matik/Documents/GitHub/Pinset/site/pinset-kurumsal-ikon.png) (`?v=4`, `512×512`) | **Pinset Mantar** — Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu'nun gerçek yolculuğu (Raisa Kalkay ile 1 yıllık eğitim tamamlandı, Beşiktaş'ta tesis yeri aranıyor). |
-| **Oyun (`/game/` — [web/pinset_shell.html](file:///c:/Users/Matik/Documents/GitHub/Pinset/web/pinset_shell.html))** | `/game/og-image.png?v=4` | `/game/apple-touch-icon.png` | **PİNSET — Mushroom Empire** — Piksel oyun dünyası; **Doğa Arda** yalnızca oyun içi kadroda yer alır (`Can`, `Doğa`, `Doğaç`, `Sude` + mentor `Raisa Hoca`). |
+| Tema Adı | Zemin Hex | Vurgu / Şapka | Gövde / Metin |
+| :--- | :---: | :---: | :---: |
+| **Pinset Forest** | `#0E2922` | `#F5BF7B` | `#FFF5DF` |
+| **Pinset Cream** | `#F3EEDF` | `#A44A28` / `#8A4B08` | `#0E2922` |
+| **Pinset Dark** | `#1A1816` | `#C8A97E` | `#F2ECE1` |
+| **Pinset Linen** | `#F2ECE1` | `#C8A97E` | `#1A1816` |
+| **Pinset Gold** | `#0B1A15` | `#F3BC74` | `#F3BC74` |
+| **Pinset Terra** | `#A44A28` | `#F5BF7B` | `#FFF5DF` |
+| **Pinset Game** | `#24170E` | `#F5BF7B` | `#FFF5DF` |

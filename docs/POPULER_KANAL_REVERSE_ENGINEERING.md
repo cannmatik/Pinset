@@ -64,7 +64,7 @@
 | 10 | `21.2–23.8s` (`2.6s`) | `cast/variants/dogac_sevinc.png` şaşkın/meraklı aydınlanma kesiti | **YAYILMIYOR HOCAM!** | `reward.wav` | **Doğaç:** Hocam tertemiz duruyor, sadece yüzeyde inci gibi bekliyor! |
 | 11 | `23.8–26.2s` (`2.4s`) | `cast/variants/raisa_hoca_gururlu.png` muzip gülümseme zoom-in, arkada saat/duraksama | **CEVABI BİLİYOR MUSUN?** | `switch.wav` | **Raisa Hoca:** İşte! O düşündüğünüz şey hiç değil çocuklar... |
 | 12 | `26.2–28.2s` (`2.0s`) | Parşömen oylama kartı: `A) Küf` · `B) Doğal Sıvı` · `C) Susuzluk` + 4 arkadaş alt şeritte (`can`, `doga`, `dogac`, `sude`) | **A · B · C — YORUMA YAZ!** | `coin.wav` | **Sude:** Sence bu sarı damlalar ne? Tahminini yoruma bırak! |
-| 13 | `28.2–30.0s` (`1.8s`) | `brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png` + `ÜCRETSİZ OYNA · pinsetmantar.com/game` (hard-cut döngü) | **CEVAP OYUNDA & BÖLÜM 2'DE** | `harvest.wav` | **Can:** Cevabı sonraki bölümde ve tarayıcıdaki oyunda gör! |
+| 13 | `28.2–30.0s` (`1.8s`) | `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png` + `ÜCRETSİZ OYNA · pinsetmantar.com/game` (hard-cut döngü) | **CEVAP OYUNDA & BÖLÜM 2'DE** | `harvest.wav` | **Can:** Cevabı sonraki bölümde ve tarayıcıdaki oyunda gör! |
 
 ---
 
@@ -85,7 +85,7 @@
 | 8 | `16.5–18.8s` (`2.3s`) | `racks/rackgrown_11.png` parlak hasat kesiti | **TAM ZAMANINDA HASAT** | `harvest.wav` | **Doğa:** Üstelik şapka kenarı dönmeden alırsan taptaze kalır! |
 | 9 | `18.8–21.4s` (`2.6s`) | 4 arkadaş şerit (`can_sevinc`, `doga_sevinc`, `dogac_sevinc`, `sude_sevinc`) | **MİKOLOJİ DEFTERİ OYUNDA** | `coin.wav` | **Can:** Eğitimde not aldığımız tüm bu kurallar oyunun defterinde! |
 | 10 | `21.4–23.8s` (`2.4s`) | `cast/ev_ve_balkon_izometrik_hd.png` + hızlı raf geçişi | **SEN KAÇINI BİLİYORDUN?** | `click.wav` | **Doğaç:** Üçte kaç bildin? Yorumlara skorunu yaz. |
-| 11 | `23.8–26.0s` (`2.2s`) | `brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png` + `pinsetmantar.com/game` | **ÜCRETSİZ OYNA · KAYDET** | `reward.wav` | **Raisa Hoca:** Gönderiyi kaydet, balkondan başlamak için link profilde! |
+| 11 | `23.8–26.0s` (`2.2s`) | `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png` + `pinsetmantar.com/game` | **ÜCRETSİZ OYNA · KAYDET** | `reward.wav` | **Raisa Hoca:** Gönderiyi kaydet, balkondan başlamak için link profilde! |
 
 ---
 
@@ -107,7 +107,7 @@
 | 9 | `18.3–20.7s` (`2.4s`) | `map/meydan_iskele.webp` + vapur titreşim vurgu | **7. DURAK: İSKELE** | `switch.wav` | **Doğa:** Vapur düdüğü çalmadan son teslimatı yakaladık! |
 | 10 | `20.7–23.3s` (`2.6s`) | `cast/tesis_izometrik_2k.jpg` geniş plan zoom-out | **BALKONDAN ATÖLYEYE** | `reward.wav` | **Doğaç:** İki rafla başlayıp kendi atölyemizi kuruyoruz. |
 | 11 | `23.3–25.7s` (`2.4s`) | `cast/workshop_scenery_backdrop.jpg` + 4 arkadaş yan yana | **SIRADAKİ SEMT NE OLSUN?** | `click.wav` | **Sude:** Sıradaki güncellemede hangi semti açalım? Yorumlara yaz! |
-| 12 | `25.7–28.0s` (`2.3s`) | `brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png` + `pinsetmantar.com/game` (haritaya döngü) | **İNDİRMEDEN ÜCRETSİZ OYNA** | `harvest.wav` | **Can:** Tarayıcıda ücretsiz aç, sabah rotasına hemen katıl! |
+| 12 | `25.7–28.0s` (`2.3s`) | `brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png` + `pinsetmantar.com/game` (haritaya döngü) | **İNDİRMEDEN ÜCRETSİZ OYNA** | `harvest.wav` | **Can:** Tarayıcıda ücretsiz aç, sabah rotasına hemen katıl! |
 
 ---
 

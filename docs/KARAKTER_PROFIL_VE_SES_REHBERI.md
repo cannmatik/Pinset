@@ -4,12 +4,12 @@ Bu belge hem **oyun içi diyalog yazımı** hem **video/kısa film/TTS ses üret
 
 ---
 
-## 1. Gerçek Hayat vs Oyun Kuralı, Benzerlik Kilidi ve KVKK
+## 1. Pinset ekibi, oyun rolleri, benzerlik ve KVKK
 
 1. **Gerçek Durum (Yanlış Bilgi Yasağı):** **Can Matik**, **Doğaç Berk Erenoğlu** ve **Sude Erenoğlu**, Yüksek Ziraat Mühendisi **Raisa Kalkay** ile ([eğitmen profili](https://www.anadoluegitimakademisi.com/egitmen/raisa-kalkay)) **1 yıllık mantar yetiştiriciliği eğitimini tamamladı** ve şu an Beşiktaş çevresinde **kendi tesisleri için yer bakıyor**. Henüz kendi misel denemesi, rafı veya hasadı yoktur; hiçbir metinde "balkonda denedik, kendi hasadımız, kendi nem hatamız" gibi üretim iddiası kurulmaz. Gerçek tarafta yalnızca eğitim, tesis arayışı ve planlama anlatılır; kurumsal bir işletme vitrini yerine samimi bir yolculuk dili kullanılır.
-2. **Doğa Arda ve Oyun Videosu Kuralı:**
-   - **Gerçek tesis / kuruluş notları:** **Doğa Arda** gerçek hayatta mantar işinde yer almaz; Can Matik'in oyunda yanına koyduğu özel dostu olarak oyundaki 4 kişilik ekibi tamamlar.
-   - **Zorunlu oyun videosu override kuralı (kullanıcı kararı):** Oyunla ilgili **TÜM videolarda** (`AD01`, `AD02`, `NS01–NS04`, `REK01` ve gelecek oyun videoları) daima **"4 arkadaş"** (`Can`, `Doğa`, `Doğaç`, `Sude` + mentor `Raisa Hoca`) denir; `"3 arkadaş"`, `"3 kurucu + oyunda Doğa"` veya `"OYUNDA DOĞA"` ayrım etiketleri oyun videolarında kullanılmaz. **Doğa Arda** mevcut piksel varyantlarıyla (`doga_konusma.png`, `doga_not.png`, `doga_sevinc.png`, `doga_yurume.png`) her oyun videosunda doğal ekip üyesidir.
+2. **Pinset ekibi ve oyun kadrosu**
+   - Pinset Mantar ekibinde **Can Matik**, **Doğaç Berk Erenoğlu**, **Sude Erenoğlu** ve **Doğa Arda** yer alır. Can, Doğaç ve Sude kuruculardır. Doğa Arda tesis hazırlıklarına genel destek veren ekip üyesidir. Ekip tanıtımlarında dördü birlikte yer alır. Doğa’nın oyundaki “Verim ve Düzen” rolü karaktere aittir. Tesis tanıtımında katkısını “tesis hazırlıklarına genel destek” olarak anlatın.
+   - Oyun videolarında (`AD01`, `AD02`, `NS01–NS04`, `REK01` ve gelecek bölümler) **dört arkadaş** (Can, Doğa, Doğaç ve Sude) ile mentor Raisa Hoca birlikte yer alır. Doğa için mevcut `doga_konusma.png`, `doga_not.png`, `doga_sevinc.png` ve `doga_yurume.png` görsellerini kullanın.
 3. **Birebir Benzerlik Kilidi (Sıfır Yeni Yüz):** Hiçbir video, sosyal gönderi veya oyun içi ekranda yeni karakter ya da yeni yüz çizilmez. Yalnızca bu rehberde listelenen doğrulanmış `assets/...` sprite, portre ve mekân dosyaları kullanılır. **Turgut** ve **Kamil** yalnızca hikâye/altyazı/ses konuşmacısıdır.
 4. **KVKK & Gerçek Kişi Sesi:** `data/besiktas_characters_and_quests.json` uyarınca gerçek kişilerin (Raisa Hoca vb.) ses klonlaması veya özel portrelerinin ticari Steam/Mobil sürümde kullanımı açık rıza beyanına tabidir. Üretimde `gemini-3.8-flash-tts` sentetik sesleri kullanılır; API anahtarları hiçbir belgeye, koda veya sohbete yazılmaz.
 5. **Dil Disiplini:** İşletim sistemi emojisi kullanılmaz. Ham mühendislik kısaltmaları yerine doğal Türkçe mantarcılık dili (`misel`, `harç/kompost`, `kuluçka`, `şoklama`, `pinleme`, `flaş`, `hasat`) tercih edilir.
@@ -26,7 +26,7 @@ Bu belge hem **oyun içi diyalog yazımı** hem **video/kısa film/TTS ses üret
 | **Can Matik** (`can`) | Ortak | Gerçek kurucu (1/3) + Sistem & İklim | *(Ayrı oyuncu/yeni kayıt; şimdilik doğal kurucu sesi veya `Charon` anlatım)* | Pratik, meraklı, sıcak, gece yarısı heyecanlı | `"Can"` Türkçe erkek adı | `assets/nano_banana_3/can_chibi_sprite_hd.png` |
 | **Doğaç Berk Erenoğlu** (`dogac`) | Ortak | Gerçek kurucu (2/3) + Steril Kültür | `Fenrir` (`dogac_mold_save.mp3`) | Odaklı, güven veren, kuru mizahlı mühendis | İlk ses **D** (`Do-ğaç`) | `assets/nano_banana_3/dogac_chibi_sprite_hd.png` |
 | **Sude Erenoğlu** (`sude`) | Ortak | Gerçek kurucu (3/3) + Satış & Marka | `Aoede` (`sude_rifki_counter.mp3`) | Kıvrak, enerjik, doğal satış dili | `gracias / gratis` net ayrım | `assets/nano_banana_3/sude_chibi_sprite_hd.png` |
-| **Doğa Arda** (`doga`) | Ortak | **Yalnızca oyun** (Can'ın özel dostu) + Verim & Düzen | *(Mevcut `doga_0..2.mp3` / `shift_doga.mp3`)* | Ölçülü, hızlı düşünen, esprili planlayıcı | `Do-ğa` yumuşak `ğ` | `assets/nano_banana_3/doga_chibi_sprite_hd.png` |
+| **Doğa Arda** (`doga`) | Ekip üyesi | Tesis hazırlıklarına genel destek · Oyunda Verim ve Düzen | *(Mevcut `doga_0..2.mp3` / `shift_doga.mp3`)* | Ölçülü, hızlı düşünen, esprili planlayıcı | `Do-ğa` yumuşak `ğ` | `assets/nano_banana_3/doga_chibi_sprite_hd.png` |
 | **Raisa Hoca** (`raisa_hoca`) | Mentor | Oyun içi Mikoloji Mentoru (Abbasağa) | `Sulafat` | Sıcak, kararlı, hafif muzip kadın hoca | **3 hece:** `Ra-i-sa` | `assets/nano_banana_3/raisa_hoca_stardew_portre_2k.jpg` |
 | **Anlatıcı** (`narrator`) | Dış ses | Açılış, geçiş ve rehber anlatıcısı | `Charon` | Kadim, sakin, tok bas-bariton (~145 kelime/dk) | `"sabah ilk"` bitişik aksın | Yok (dış ses) |
 | **Kral Rıfkı** (`kral_rifki`) | Rakip | Fulya Hal toptancı baronu | `Orus` | Gür, ağırbaşlı, kibirli, alaycı bas | `"Hal"` **kısa a**, gülüş cümle sonunda | `assets/ui/kral_rifki_portre_pixel.png` |
@@ -47,7 +47,7 @@ Bu belge hem **oyun içi diyalog yazımı** hem **video/kısa film/TTS ses üret
 ### 3.1 Can Matik (`can`) — Sistem & İklim Ustası · Gerçek Kurucu (1/3)
 - **Kişilik & Arka Plan:** Kurumsal hayatta yıllarca ERP otomasyonuyla uğraştı; şimdi Raisa Kalkay ile 1 yıllık mantar eğitimini bitiren üç arkadaştan biri olarak Beşiktaş'ta tesis için yer arıyor. Oyunda balkondaki iki rafı ve iklim dengesini kurar, Doğa ile Dikilitaş'taki evi paylaşır.
 - **Güçlü / Komik Yönleri & Oyundaki İşlevi:** Sensör ve düzen takıntısı sayesinde gece 03:00'te uyanıp balkona bakması ekibin daimi şakasıdır. Bulunduğu odada büyümeyi hızlandırır, elektrik giderini düşürür; Sv.3'te yaz sıcağı ve klima arızalarını yarı maliyetle çözer.
-- **İlişki Haritası:** Doğaç ve Sude ile gerçek kurucu ortak. Doğa'nın oyundaki özel dostu ve ev arkadaşı. Raisa Hoca'nın gözde sistem öğrencisi. Kral Rıfkı'ya soğukkanlı ve rakamlarla karşılık verir.
+- **İlişki Haritası:** Doğaç ve Sude ile gerçek kurucu ortak. Doğa ile aynı ekipte çalışır. Oyunda Doğa ile ev arkadaşıdır. Raisa Hoca'nın gözde sistem öğrencisi. Kral Rıfkı'ya soğukkanlı ve rakamlarla karşılık verir.
 - **Konuşma Dili & Örnek Replikler:**
   - *"Gece 03:00'te telefonuma nem bildirimi gelmezse uyuyamıyorum, gidip balkona bakacağım!"*
   - *"Pano vidaları sıkı, sıcaklık ve nem sensörleri tıkır tıkır çalışıyor!"*
@@ -92,21 +92,21 @@ Bu belge hem **oyun içi diyalog yazımı** hem **video/kısa film/TTS ses üret
   - Mevcut ses dosyaları: `assets/audio/voice/sude_0.mp3`, `assets/audio/voice/sude_1.mp3`, `assets/audio/voice/sude_2.mp3`, `assets/audio/voice/sude_deals.mp3`, `assets/audio/voice/sude_rifki_counter.mp3`, `assets/audio/voice/call_sude.mp3`
 - **Görsel & Video Kullanım Kılavuzu:** `assets/nano_banana_3/sude_chibi_sprite_hd.png`, `assets/nano_banana_3/sude_buyuk_model_2k.png`, `assets/nano_banana_3/sude_portre.png`, `assets/nano_banana_3/3d-profiller/sude_3d_1_on_profil_2k.png`, `assets/nano_banana_3/3d-profiller/sude_3d_turnaround_4_aci_2k.png`. Harita teslimatları ve kraft kese kâğıdı açılışlarında ana odak karakteridir.
 
-### 3.4 Doğa Arda (`doga`) — Verim & Düzen Mimarı · Yalnızca Oyun Kadrosu (Özel Dost)
-- **Kişilik & Arka Plan:** **Önemli gerçek/oyun ayrımı:** Doğa Arda gerçek hayatta mantar işinde olmayacaktır; Can Matik'in oyunda yanına koyduğu özel dostu olarak oyundaki 4 kişilik ekibi tamamlar. Oyun dünyasında endüstri mühendisi gözüyle ilk hasatta adım sayan ve iki rafın yerini değiştirip yolu yarıya indiren düzen mimarıdır.
-- **Güçlü / Komik Yönleri & Oyundaki İşlevi:** Kronometreyle ölçüm yapıp sıfır israf savunur. Oyunda her raftan daha bol hasat çıkarır, harç masrafını düşürür ve Sv.3'te pazar krizlerinde taze mantarların yaşlanıp bozulmasını önler.
-- **İlişki Haritası:** Can ile Dikilitaş evini ve sıcak dostluğu paylaşır. Doğaç ve Sude'nin oyun içi operasyon arkadaşı.
+### 3.4 Doğa Arda (`doga`) — Ekip üyesi · Tesis hazırlıkları
+- **Pinset Mantar ekibindeki rolü.** Doğa, Can, Doğaç ve Sude ile birlikte ilk tesisin hazırlıklarında çalışır. İhtiyaç duyulan işlerde ekibe genel destek verir.
+- **Oyundaki rolü.** Doğa, ilk hasatta adımları sayar ve iki rafın yerini değiştirerek yürüdüğü yolu yarıya indirir. Kronometreyle ölçüm yapıp sıfır israf savunur. Oyunda her raftan daha bol hasat çıkarır, harç masrafını düşürür ve Sv.3'te pazar krizlerinde taze mantarların yaşlanıp bozulmasını önler.
+- **Ekip ilişkileri.** Doğa, Can, Doğaç ve Sude ile birlikte çalışır. Oyunda Can ile Dikilitaş’taki evi paylaşır.
 - **Konuşma Dili & Örnek Replikler:**
   - *"Balkon raflarının yerini iki karış kaydırdım, hava sirkülasyonu tam kıvamına oturdu!"*
   - *"Kronometre yalan söylemez gençler; sıfır israf, tam bereket!"*
   - *"On üç saydım. Şu kırmızı kasa bizim! Dün telefonla beraber kayboldu."*
   - *"Yok, yürüyerek de götürebilirsin. Hava güzel."*
-- **ASLA Söylemeyeceği Şeyler:** Gerçek tesisin fiziksel ortağı/işletmecisi olduğunu iddia eden cümleler; dağınık ve plansız acelecilik.
+- **Anlatım sınırı.** Doğa’yı ekip üyesi olarak tanıtın. Kuruculuk ve eğitim bilgilerini Can, Doğaç ve Sude ile ilişkilendirin.
 - **TTS Ses Profili:**
   - Model: `gemini-3.8-flash-tts` (mevcut `doga_0..2.mp3` ve `shift_doga.mp3` korunur; ek repliklerde sakin, net ve hafif alaycı esprili ton kullanılır).
   - İngilizce `style` direktifi: `"Act in native Istanbul Turkish. Dry studio dialogue only. Doga, a sharp, organized, friendly young industrial engineer with quick deadpan wit and warm camaraderie. Crisp conversational timing, zero arrogance. Speak only the transcript."`
   - Mevcut ses dosyaları: `assets/audio/voice/doga_0.mp3`, `assets/audio/voice/doga_1.mp3`, `assets/audio/voice/doga_2.mp3`, `assets/audio/voice/shift_doga.mp3`
-- **Görsel & Video Kullanım Kılavuzu:** `assets/nano_banana_3/doga_chibi_sprite_hd.png`, `assets/nano_banana_3/doga_buyuk_model_2k.png`, `assets/nano_banana_3/3d-profiller/doga_3d_1_on_profil_2k.png`, `assets/nano_banana_3/3d-profiller/doga_3d_turnaround_4_aci_2k.png`, `brand/04-karakter-varyantlari/doga_konusma.png`, `brand/04-karakter-varyantlari/doga_not.png`, `brand/04-karakter-varyantlari/doga_sevinc.png`, `brand/04-karakter-varyantlari/doga_yurume.png`. **Oyun videoları (`AD01`, `AD02`, `NS01–NS04`, `REK01`):** `"OYUNDA DOĞA"` / `"3 arkadaş"` ayrım etiketi **konulmaz**; 4 arkadaşın doğal ekip üyesi olarak her oyun videosunda yer alır. *(Yalnızca gerçek tesis kurumsal/kuruluş günlüğü metinlerinde gerçek durum ayrıca belirtilir.)*
+- **Görsel & Video Kullanım Kılavuzu:** `assets/nano_banana_3/doga_chibi_sprite_hd.png`, `assets/nano_banana_3/doga_buyuk_model_2k.png`, `assets/nano_banana_3/3d-profiller/doga_3d_1_on_profil_2k.png`, `assets/nano_banana_3/3d-profiller/doga_3d_turnaround_4_aci_2k.png`, `brand/04-karakter-varyantlari/doga_konusma.png`, `brand/04-karakter-varyantlari/doga_not.png`, `brand/04-karakter-varyantlari/doga_sevinc.png`, `brand/04-karakter-varyantlari/doga_yurume.png`. Ekip görsellerinde Doğa, diğer üç arkadaşla aynı düzende yer alır.
 
 ---
 
@@ -283,6 +283,6 @@ Tüm işçiler `data/besiktas_characters_and_quests.json` (`hireable_workers`) v
 | **Can Matik** | `brand/04-karakter-varyantlari/can_varyant_2x2.jpg` | `can_konusma.png` | `can_yurume.png` | `can_saskin.png` | `can_sevinc.png` |
 | **Doğaç Berk Erenoğlu** | `brand/04-karakter-varyantlari/dogac_varyant_2x2.jpg` | `dogac_konusma.png` | `dogac_yurume.png` | `dogac_inceleme.png` | `dogac_sevinc.png` |
 | **Sude Erenoğlu** | `brand/04-karakter-varyantlari/sude_varyant_2x2.jpg` | `sude_konusma.png` | `sude_yurume.png` | `sude_saskin.png` | `sude_sevinc.png` |
-| **Doğa Arda** *(oyunda)* | `brand/04-karakter-varyantlari/doga_varyant_2x2.jpg` | `doga_konusma.png` | `doga_yurume.png` | `doga_not.png` | `doga_sevinc.png` |
+| **Doğa Arda** | `brand/04-karakter-varyantlari/doga_varyant_2x2.jpg` | `doga_konusma.png` | `doga_yurume.png` | `doga_not.png` | `doga_sevinc.png` |
 | **Raisa Hoca** | `brand/04-karakter-varyantlari/raisa_hoca_varyant_2x2.jpg` | `raisa_hoca_konusma.png` | `raisa_hoca_yurume.png` | `raisa_hoca_uyari.png` | `raisa_hoca_gururlu.png` |
 | **Kral Rıfkı** | `brand/04-karakter-varyantlari/kral_rifki_varyant_2x2.jpg` | `kral_rifki_alayci.png` | `kral_rifki_yurume.png` | `kral_rifki_ofkeli.png` | `kral_rifki_sok.png` |

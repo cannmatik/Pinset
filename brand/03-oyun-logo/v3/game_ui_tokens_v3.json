@@ -1,0 +1,31 @@
+{
+  "$schema": "https://pinsetmantar.com/schemas/game-quarantine-v3.json",
+  "subBrandName": "Pinset Mantar Sunar — Pinset: İlk Filiz",
+  "allowedRoutePrefix": "/game/",
+  "brandArchitectureShare": "20% Engagement Sub-Brand (80% Corporate Master stays pixel-free)",
+  "quarantineRules": {
+    "allowedFontsInGame": [
+      "Jersey15",
+      "Jersey20",
+      "Pixeloid",
+      "Dogica",
+      "IBM Plex Mono"
+    ],
+    "forbiddenOutsideGame": [
+      "32x32 pixel emblem on Kraft boxes or UV Amber bottles",
+      "Pixel fonts in corporate headings or navigation",
+      "Fictional roommate character 'Doğa Arda' inside corporate #ekip section",
+      "Claiming commercial harvest occurs on an apartment balcony"
+    ],
+    "openGraphImage": "/game/og/game_og_image_v3_1200x630.png",
+    "corporatePresenterBadge": "logo-horizontal-forest-dark-v3.svg (top-left presenter endorsement)"
+  },
+  "godotPaletteTokens": {
+    "bg_room_dark": "#0E2922",
+    "panel_wood_dark": "#1A1816",
+    "hud_frame_amber": "#F5BF7B",
+    "hud_text_cream": "#FFF5DF",
+    "hud_shadow_copper": "#8A4B08",
+    "terrarium_mist_sage": "#B8CBBD"
+  }
+}

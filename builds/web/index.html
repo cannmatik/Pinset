@@ -18,19 +18,31 @@
 		<meta property="og:url" content="https://pinsetmantar.com/game/">
 		<meta property="og:title" content="PİNSET — Mushroom Empire">
 		<meta property="og:description" content="Kendi evindeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine! 2.5D piksel sanatlı cozy mantar yetiştiriciliği ve mahalle ticareti oyunu.">
-		<meta property="og:image" content="https://pinsetmantar.com/game/og-image.png?v=4">
-		<meta property="og:image:secure_url" content="https://pinsetmantar.com/game/og-image.png?v=4">
+		<meta property="og:image" content="https://pinsetmantar.com/game/og-image.png?v=29fddb1b50">
+		<meta property="og:image:secure_url" content="https://pinsetmantar.com/game/og-image.png?v=29fddb1b50">
 		<meta property="og:image:type" content="image/png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
-		<meta property="og:image:alt" content="PİNSET — Beşiktaş Mantar Atölyesi piksel sanatı kapak görseli">
+		<meta property="og:image:alt" content="Pinset amblemi ve ince PİNSET yazısı, orman yeşili zemin üzerinde">
+		<meta property="og:image" content="https://pinsetmantar.com/site/pinset-paylasim-kare.png?v=327ec2ca4b">
+		<meta property="og:image:secure_url" content="https://pinsetmantar.com/site/pinset-paylasim-kare.png?v=327ec2ca4b">
+		<meta property="og:image:type" content="image/png">
+		<meta property="og:image:width" content="1024">
+		<meta property="og:image:height" content="1024">
+		<meta property="og:image:alt" content="Orman yeşili zemin üzerinde altın ve krem Pinset amblemi">
+		<meta property="og:image" content="https://pinsetmantar.com/site/pinset-kurumsal-ikon.png?v=46c4e019ac">
+		<meta property="og:image:secure_url" content="https://pinsetmantar.com/site/pinset-kurumsal-ikon.png?v=46c4e019ac">
+		<meta property="og:image:type" content="image/png">
+		<meta property="og:image:width" content="512">
+		<meta property="og:image:height" content="512">
+		<meta property="og:image:alt" content="Orman yeşili zemin üzerinde altın ve krem Pinset amblemi">
 		<meta property="og:locale" content="tr_TR">
 
 		<meta name="twitter:card" content="summary_large_image">
 		<meta name="twitter:title" content="PİNSET — Mushroom Empire">
 		<meta name="twitter:description" content="Kendi evindeki 2 raftan Beşiktaş'ın en iyi mantar atölyesine! 2.5D piksel sanatlı cozy mantar yetiştiriciliği ve mahalle ticareti oyunu.">
-		<meta name="twitter:image" content="https://pinsetmantar.com/game/og-image.png?v=4">
-		<meta name="twitter:image:alt" content="PİNSET — Beşiktaş Mantar Atölyesi piksel sanatı kapak görseli">
+		<meta name="twitter:image" content="https://pinsetmantar.com/game/og-image.png?v=29fddb1b50">
+		<meta name="twitter:image:alt" content="Pinset amblemi ve ince PİNSET yazısı, orman yeşili zemin üzerinde">
 
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-0SJPHFD1Z8"></script>
 		<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0SJPHFD1Z8');</script>
@@ -158,6 +170,7 @@ body {
 	object-fit: contain;
 	image-rendering: pixelated;
 	image-rendering: crisp-edges;
+	border-radius: 14px;
 }
 
 #hero-tagline {
@@ -773,8 +786,8 @@ body {
 }
 		</style>
 		
-		<link rel="icon" type="image/png" href="/game/favicon.png?v=4">
-		<link rel="apple-touch-icon" href="/game/apple-touch-icon.png?v=4">
+		<link rel="icon" type="image/png" href="/game/favicon.png?v=6">
+		<link rel="apple-touch-icon" href="/game/apple-touch-icon.png?v=6">
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -789,7 +802,7 @@ body {
 			<div class="shell-stack">
 				<header class="hero">
 					<img id="status-splash" src="pinset-splash.png" alt="PİNSET — Beşiktaş Mantar Atölyesi" width="800" height="600" fetchpriority="high">
-					<p id="hero-tagline">Beşiktaş'ta kuracağımız mantar tesisinin yolculuğundan ilham alan atölye oyunu</p>
+					<p id="hero-tagline">Beşiktaş'ta kuracağımız mantar tesisinin yolculuğundan ilham alan ücretsiz atölye oyunu</p>
 				</header>
 
 				<div id="status-bar-wrap">
@@ -832,10 +845,15 @@ body {
 					<button type="button" id="stay" class="btn-stay">Şimdi Burada Oyna</button>
 				</section>
 
+				<button type="button" id="install" class="btn-green" hidden>
+					<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="8" fill="currentColor"/><rect x="4" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="8" width="4" height="2" fill="currentColor"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/><rect x="2" y="12" width="12" height="2" fill="currentColor"/><rect x="2" y="10" width="2" height="3" fill="currentColor"/><rect x="12" y="10" width="2" height="3" fill="currentColor"/></svg>
+					<span id="install-label">Ana ekrana ekle</span>
+				</button>
+
 				<div id="cta-block" class="cta-block" hidden>
 					<button type="button" id="download" class="btn-brass" hidden>
 						<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="2" height="12" fill="currentColor"/><rect x="5" y="3" width="2" height="10" fill="currentColor"/><rect x="7" y="4" width="2" height="8" fill="currentColor"/><rect x="9" y="5" width="2" height="6" fill="currentColor"/><rect x="11" y="6" width="2" height="4" fill="currentColor"/></svg>
-						<span id="download-label">Oyunu indir ve oyna</span>
+						<span id="download-label">Oyunu oyna</span>
 						<span id="download-size" class="size-badge" hidden></span>
 					</button>
 					<p id="download-info" class="meta-note" hidden></p>
@@ -845,11 +863,6 @@ body {
 				<button type="button" id="sound-start" class="btn-brass" hidden>
 					<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="2" height="12" fill="currentColor"/><rect x="5" y="3" width="2" height="10" fill="currentColor"/><rect x="7" y="4" width="2" height="8" fill="currentColor"/><rect x="9" y="5" width="2" height="6" fill="currentColor"/><rect x="11" y="6" width="2" height="4" fill="currentColor"/></svg>
 					<span>Oyuna başla</span>
-				</button>
-
-				<button type="button" id="install" class="btn-green" hidden>
-					<svg class="pix-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="8" fill="currentColor"/><rect x="4" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="8" width="4" height="2" fill="currentColor"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/><rect x="2" y="12" width="12" height="2" fill="currentColor"/><rect x="2" y="10" width="2" height="3" fill="currentColor"/><rect x="12" y="10" width="2" height="3" fill="currentColor"/></svg>
-					<span id="install-label">Ana Ekrana Ekle (Uygulama)</span>
 				</button>
 
 				<section id="ios" class="wood-card" aria-labelledby="ios-title" hidden>
@@ -1330,7 +1343,7 @@ body {
 
 		</script>
 		<script>
-const PINSET_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":55538960,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const PINSET_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":54508620,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 // IndexedDB may finish after the tab closes. Keep one synchronous local checkpoint.
 window.pinsetCheckpoint = {
 	read() {
@@ -1345,7 +1358,7 @@ window.pinsetCheckpoint = {
 		} catch { return false; }
 	}
 };
-const release = {"id":"1321795e0c3047847f6e70f279e022c53d5f026b85d3e6aaba8103d07d6edf9b","base":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index","engine":[{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.js","hash":"c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16","size":282807,"type":"application/javascript"},{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.wasm","hash":"ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0","size":32012415,"type":"application/wasm"},{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.audio.worklet.js","hash":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","size":7298,"type":"application/javascript"},{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.audio.position.worklet.js","hash":"9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9","size":2968,"type":"application/javascript"}],"chunks":[{"url":"https://cdn.pinsetmantar.com/game/4db9ea6242bf87df8a90e324150ada8eb01ca4f3b1e70cdef72cc469cb632211.bin","hash":"4db9ea6242bf87df8a90e324150ada8eb01ca4f3b1e70cdef72cc469cb632211","size":4073264,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/131afc2f461756ef8b857dcbd5460e5855eae119351aef684dbfbe734b47f555.bin","hash":"131afc2f461756ef8b857dcbd5460e5855eae119351aef684dbfbe734b47f555","size":4442896,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/4ab9510f4c2c58abf03ef53243a8b9d51fbd33c29ea26a2fdd42e3a7ac564c97.bin","hash":"4ab9510f4c2c58abf03ef53243a8b9d51fbd33c29ea26a2fdd42e3a7ac564c97","size":4147456,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/b0a521f2bf2a4f800a7549274463dbd3cd742f155f7163df72752c88e0f925ea.bin","hash":"b0a521f2bf2a4f800a7549274463dbd3cd742f155f7163df72752c88e0f925ea","size":4212048,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/59fbc80b09b9c5ef611dfcb5b7ea9ee2f9dda7ff086525f6d78c5e272961989a.bin","hash":"59fbc80b09b9c5ef611dfcb5b7ea9ee2f9dda7ff086525f6d78c5e272961989a","size":4070384,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/c1aee15382889f82df96b19dd774e077186d629828a66a502172f1f7045f7aec.bin","hash":"c1aee15382889f82df96b19dd774e077186d629828a66a502172f1f7045f7aec","size":4687184,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/1661cb2381f391940774dbaacd0f705346f9454b0d6b11108c0c19c652bd9d6d.bin","hash":"1661cb2381f391940774dbaacd0f705346f9454b0d6b11108c0c19c652bd9d6d","size":4771840,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/7c0cd5db4043cf95ced5be78cc5c624e1cb9dbb831e56354aa058be7cc1eabec.bin","hash":"7c0cd5db4043cf95ced5be78cc5c624e1cb9dbb831e56354aa058be7cc1eabec","size":4476976,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/6eb4722fed78bf7f4398de5e19733fe24f638ae93e98a8064853344e770a8a1d.bin","hash":"6eb4722fed78bf7f4398de5e19733fe24f638ae93e98a8064853344e770a8a1d","size":4846592,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/6bb6a178e7520229c2ce556d805b482be38b57a3cfdcafac88c5cc39cf0ae1fe.bin","hash":"6bb6a178e7520229c2ce556d805b482be38b57a3cfdcafac88c5cc39cf0ae1fe","size":4032800,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/9a180acf883a5cece65683b731da348cc5f10d283147f386b9b55898d9ff5e9b.bin","hash":"9a180acf883a5cece65683b731da348cc5f10d283147f386b9b55898d9ff5e9b","size":4568624,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/83beb8b29f4e859d4ba89f4fb04217ebf97c086c95d8d7d7582dcdf67ee4686f.bin","hash":"83beb8b29f4e859d4ba89f4fb04217ebf97c086c95d8d7d7582dcdf67ee4686f","size":4210768,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/5f9e85f21bdb3a1cdbba4b35de21281365606b7d5a52fed6f461d63a3bdc027b.bin","hash":"5f9e85f21bdb3a1cdbba4b35de21281365606b7d5a52fed6f461d63a3bdc027b","size":2998128,"type":"application/octet-stream"}],"static":["/game/manifest.webmanifest","/game/icon-192.png","/game/apple-touch-icon.png","/game/favicon.png","/game/pinset-button.png","/game/pinset-font.ttf","/game/pinset-splash.png","/game/index.icon.png","/game/index.apple-touch-icon.png"]};
+const release = {"id":"fb56852c5257a190b816df247c5909cacd71af2fbbba00e2c25a071e7d699b73","base":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index","engine":[{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.js","hash":"c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16","size":282807,"type":"application/javascript"},{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.wasm","hash":"ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0","size":32012415,"type":"application/wasm"},{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.audio.worklet.js","hash":"5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3","size":7298,"type":"application/javascript"},{"url":"https://cdn.pinsetmantar.com/game/91b9f6152236abc96d7c2392/index.audio.position.worklet.js","hash":"9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9","size":2968,"type":"application/javascript"}],"chunks":[{"url":"https://cdn.pinsetmantar.com/game/573b024b1383d793e788c635bfa6876cb951c046acd3b073de4f4c882892a7c5.bin","hash":"573b024b1383d793e788c635bfa6876cb951c046acd3b073de4f4c882892a7c5","size":4109504,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/f7e5b779563c671bf42f21fc2f91ceb246c0ee541639ab26046f8a37fc955017.bin","hash":"f7e5b779563c671bf42f21fc2f91ceb246c0ee541639ab26046f8a37fc955017","size":6122880,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/04b118ccc2fea3784f809d9020513228e67b2064d59794b3bfc8066e769056b3.bin","hash":"04b118ccc2fea3784f809d9020513228e67b2064d59794b3bfc8066e769056b3","size":6213360,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/7a761ae2537aef57e1664828006a2048de06245d81bdfe42b15f56688e583da0.bin","hash":"7a761ae2537aef57e1664828006a2048de06245d81bdfe42b15f56688e583da0","size":4082592,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/061762ca3fa9fd9c017f41d1d8213014b856b2ac7bee76126800c727e46d04f6.bin","hash":"061762ca3fa9fd9c017f41d1d8213014b856b2ac7bee76126800c727e46d04f6","size":4000768,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/f70a9c657eaf81040333a645f80e85fa3725dc2d0c51968a079435c34628c1fc.bin","hash":"f70a9c657eaf81040333a645f80e85fa3725dc2d0c51968a079435c34628c1fc","size":4501248,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/1a897f2a520a7237189b6731af14a7bcac61571b0a15d11ddf511715a35b9d37.bin","hash":"1a897f2a520a7237189b6731af14a7bcac61571b0a15d11ddf511715a35b9d37","size":4064336,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/36b638e32635868b47972f3b9df95a15e60dee88aa9668160191408019de82c8.bin","hash":"36b638e32635868b47972f3b9df95a15e60dee88aa9668160191408019de82c8","size":4228448,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/e5cf77b3c10e1b6e94a7557a7df739545ebfeb4e5f029d309c3d0266cd9061a4.bin","hash":"e5cf77b3c10e1b6e94a7557a7df739545ebfeb4e5f029d309c3d0266cd9061a4","size":4188192,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/45766864c0aebee527083e734baf9377c0945a0fe6e8ad027370f25c57bf8fc3.bin","hash":"45766864c0aebee527083e734baf9377c0945a0fe6e8ad027370f25c57bf8fc3","size":4191600,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/438c8cb2e08d19c4b97f38c89dcf1d3ffad6a2250af3c94cab9bfc5ed0ec3cef.bin","hash":"438c8cb2e08d19c4b97f38c89dcf1d3ffad6a2250af3c94cab9bfc5ed0ec3cef","size":4880288,"type":"application/octet-stream"},{"url":"https://cdn.pinsetmantar.com/game/a44ae76d727162749279dc850a0fe2903f5ff5dcf17db5a5f4da8bd213df58da.bin","hash":"a44ae76d727162749279dc850a0fe2903f5ff5dcf17db5a5f4da8bd213df58da","size":3925404,"type":"application/octet-stream"}],"static":["/game/manifest.webmanifest","/game/icon-192.png","/game/apple-touch-icon.png","/game/favicon.png","/game/pinset-button.png","/game/pinset-font.ttf","/game/pinset-splash.png","/game/index.icon.png","/game/index.apple-touch-icon.png"]};
 (() => {
 	const contexts = new Set();
 	const gate = document.getElementById('sound-start');
@@ -1474,7 +1487,7 @@ const release = {"id":"1321795e0c3047847f6e70f279e022c53d5f026b85d3e6aaba8103d07
 	const info = get('download-info'), progress = get('status-bar-wrap');
 	const links = document.querySelector('.shell-links');
 	const files = [...release.engine, ...release.chunks];
-	const appCache = 'pinset-assets-v1';
+	const appCache = 'pinset-assets-v2';
 	const pathOf = u => new URL(u, location.origin).pathname;
 	const COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000;
 	const INAPP_DISMISS_KEY = 'pinset.inapp_dismissed_at.v1';
@@ -1787,7 +1800,7 @@ const release = {"id":"1321795e0c3047847f6e70f279e022c53d5f026b85d3e6aaba8103d07
 		install.hidden = !canShow;
 		install.classList.toggle('is-desktop-pill', !ios && !android);
 		if (installLabel) {
-			installLabel.textContent = ios || android ? 'Ana Ekrana Ekle (Uygulama)' : 'Masaüstüne Yükle (Uygulama)';
+			installLabel.textContent = 'Ana ekrana ekle';
 		}
 		if (!install.hidden) {
 			iosCard.hidden = true;
@@ -1884,7 +1897,7 @@ const release = {"id":"1321795e0c3047847f6e70f279e022c53d5f026b85d3e6aaba8103d07
 			const sourceHtml = await html.text();
 			if (!html.ok || !sourceHtml.includes('"id":"' + release.id + '"')) return;
 			for (const url of release.static) {
-				const res = await fetch(url);
+				const res = await fetch(url, {cache:'reload'});
 				if (!res.ok) return;
 				await store(url, res);
 			}
@@ -1975,7 +1988,7 @@ const release = {"id":"1321795e0c3047847f6e70f279e022c53d5f026b85d3e6aaba8103d07
 		}
 		if (needed) {
 			info.textContent = cache && !storageFailed ? 'İndirdikten sonra internetsiz de çalışır.' : 'Bu cihazda oynamak için internet gerekiyor.';
-			setDownloadButton(old ? 'Güncelle ve oyna' : 'Oyunu indir ve oyna', mb(needed));
+			setDownloadButton(old ? 'Güncelle ve oyna' : 'Oyunu oyna', mb(needed));
 			fallback.hidden = !old || old.headers.get('X-Release') === release.id;
 			info.hidden = false;
 			await new Promise(resolve => { download.onclick = resolve; });

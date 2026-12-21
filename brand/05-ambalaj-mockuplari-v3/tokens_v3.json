@@ -1,0 +1,93 @@
+{
+  "$schema": "https://tr.designtokens.org/format/2025.10/",
+  "meta": {
+    "brand": "Pinset Mantar",
+    "version": "3.0.0-screentoucher-edition",
+    "date": "2026-12-21",
+    "primaryPalette": "forest-heritage",
+    "secondaryPalette": "apothecary-atelier",
+    "typographyLaw": "Pinset Bespoke Serif v3.0 is outline-only for the master logo wordmark. Never load or reuse the logo typeface for headings or body copy (anti-inflation rule). Use Newsreader + Manrope strictly as Complementary Typography.",
+    "architectureLaw": "80% Corporate Master Identity (Gourmet Faz 1 & Medicinal Faz 2) / 20% Quarantined Interactive Sub-Brand (Pinset Mantar Sunar: Piksel Hasat at /game/ only)."
+  },
+  "color": {
+    "forestHeritage": {
+      "forest-950": {
+        "$value": "#0E2922",
+        "role": "Ana koyu kurumsal zemin (Web & Intro)"
+      },
+      "forest-900": {
+        "$value": "#142B22",
+        "role": "Yükseltilmiş kart yüzeyi & buton metni"
+      },
+      "amber-300": {
+        "$value": "#F5BF7B",
+        "role": "Amblem mantar şapkası & birincil CTA dolgusu (9.02:1 AAA)"
+      },
+      "amber-400": {
+        "$value": "#F3BC74",
+        "role": "Koyu zeminde tamamlayıcı alt başlık & vurgu (9.02:1 AAA)"
+      },
+      "cream-50": {
+        "$value": "#FFF5DF",
+        "role": "Amblem hilal, spor tohumu ve özel logotype dolgusu (14.26:1 AAA)"
+      },
+      "parchment-100": {
+        "$value": "#F3EEDF",
+        "role": "Açık editoryal parşömen zemin"
+      },
+      "copper-700": {
+        "$value": "#8A4B08",
+        "role": "Açık zeminde amblem şapkası & vurgu (5.86:1 AA)"
+      },
+      "sage-600": {
+        "$value": "#42574D",
+        "role": "Açık zeminde ikincil metin & çizgi (6.70:1 AA)"
+      },
+      "sage-200": {
+        "$value": "#B8CBBD",
+        "role": "Yalnız koyu zeminde ikincil metin (9.06:1 AAA)"
+      }
+    },
+    "apothecaryAtelier": {
+      "espresso-950": {
+        "$value": "#1A1816",
+        "role": "Faz 2 kutu & koyu vitrin zemini"
+      },
+      "linen-100": {
+        "$value": "#F2ECE1",
+        "role": "Ham keten etiket kuşağı (15.06:1 AAA)"
+      },
+      "terracotta-600": {
+        "$value": "#A44A28",
+        "role": "Reishi terracotta şapka"
+      },
+      "brass-400": {
+        "$value": "#C8A97E",
+        "role": "Şampanya varak baskı (yalnız koyu zeminde 7.95:1 AAA)"
+      },
+      "sage-700": {
+        "$value": "#3D5245",
+        "role": "Botanik adaçayı ayırıcı"
+      }
+    }
+  },
+  "typography": {
+    "logoWordmark": {
+      "$value": "Pinset Bespoke Serif v3.0 (Vektör Outline — Font Olarak Kurulmaz)",
+      "traits": [
+        "Flared stipe dikey gövdeler (sıfır keskin slab tırnak, sıfır sarkık diş)",
+        "Açık botanik kavisli P ve R (4.6u negatif alan nefes boşluğu)",
+        "-28 derece eğimli badem spor tohumu noktalı İ (SEED_D ikizi, 7.6u kilitli açıklık)",
+        "Mantar şapkası alt kavisiyle yukarı kavislenen A orta kuşağı"
+      ]
+    },
+    "complementaryHeading": {
+      "$value": "'Newsreader', Georgia, serif",
+      "usage": "Editoryal başlıklar ve hikâye alıntıları (Logoda kullanılmaz)"
+    },
+    "complementaryUI": {
+      "$value": "'Manrope', system-ui, sans-serif",
+      "usage": "Arayüz, gövde metni, gramaj ve parti numarası (tabular-nums)"
+    }
+  }
+}

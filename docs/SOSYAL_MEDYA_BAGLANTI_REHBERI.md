@@ -34,10 +34,12 @@ PİNSET backend'i iki yayın motorunu destekler (`mode: 'auto' | 'postiz' | 'dir
 | Platform / Hesap | Kimlik | Durum | Kapsam / Notlar |
 | :--- | :--- | :--- | :--- |
 | **Instagram `@pinset.mantar`** | `17841447513795642` | **Bağlı (Aktif)** | Meta Login Config **`1031628896080164`** ile `instagram_manage_insights` kapsamı eklendi. Metrik çekiminde `views` -> `plays,reach` geri dönüşü (fallback) kullanılır. |
-| **YouTube `@PinsetMantar`** | `UC4FJ3IXzpO-1_ZOP7TckNVg` | **Bağlı (Aktif)** | `youtube` + `youtube.upload` kapsamları aktif. `setup_youtube_branding` API'si canlıda (varsayılan `https://cdn.pinsetmantar.com/social/branding/02-youtube-banner-2048x1152.png?v=2` gerçek piksel sanat banner ve `03-youtube-watermark-150x150.png`). **7/7** IG Reels <-> YouTube Shorts canlıda eşitlendi. |
+| **YouTube `@PinsetMantar`** | `UC4FJ3IXzpO-1_ZOP7TckNVg` | **Bağlı (Aktif)** | `youtube` + `youtube.upload` kapsamları aktif. `setup_youtube_branding` API'si canlıda (varsayılan `https://cdn.pinsetmantar.com/social/branding/02-youtube-banner-2048x1152-v4.png` ve `03-youtube-watermark-150x150.png?v=3`). **7/7** IG Reels <-> YouTube Shorts canlıda eşitlendi. |
 | **TikTok `@pinset.mantar`** | API env hazır | **OAuth Beklemede** | Ortam değişkenleri hazır; ancak Sandbox **`non_sandbox_target`** kısıtı ve **`https://cdn.pinsetmantar.com`** alan adı doğrulaması tamamlanana kadar OAuth engelli. |
 
-> **Önbellek İpucu (R2 -> Cloudflare Edge):** R2'ye yeni bir görsel veya banner yüklendikten hemen sonra Cloudflare kenar önbelleği geçici bir `404` tutabilir. `setup_youtube_branding` çağrısında veya CDN bağlantısında `?v=2` gibi sürüm parametresi kullanarak önbelleği yenileyin (aktif varsayılan banner bağlantısı zaten `?v=2` kullanır).
+21 Aralık 2026 tarihinde `6b28d635b6708be252272829` yayınıyla yalnızca `pinset-social` işlevinin varsayılan kapak adresi değişti. CDN’deki PNG, panelin 2048 × 1152 boyutlu dosyasıyla birebir eşleşti. YouTube’a gönderim panel sahibine bırakıldı.
+
+> **Kanal kapağı** bir yıl önbellekte kalır. Yeni tasarımda dosya adını sürümleyin ve `node scripts/upload_social_r2.mjs --only-youtube-banner` ile tek PNG yükleyin. CDN’deki dosyayı doğrulayıp panelin varsayılan adresini güncelleyin. Paneldeki toplu işlem kapakla birlikte filigran, açıklama, anahtar kelimeler ve ülke ayarını da gönderir.
 
 ---
 

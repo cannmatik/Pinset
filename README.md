@@ -1,6 +1,8 @@
 # PİNSET — Mushroom Empire
 
-Dört arkadaş (Can, Doğa, Doğaç, Sude), Beşiktaş'ta bir balkon ve iki raf. İlk hasadı Sude'yle mahalleye götür, esnafın güvenini kazan ve atölyeni büyüt. Gerçek tarafta ise üç kurucu arkadaş (**Can Matik**, **Doğaç Berk Erenoğlu**, **Sude Erenoğlu**), Yüksek Ziraat Mühendisi **Raisa Kalkay** ile 1 yıllık eğitimini tamamladı ve Beşiktaş'ta kendi tesisi için yer arıyor (henüz gerçek hasat/üretim yok).
+Dört arkadaş (Can, Doğa, Doğaç, Sude), Beşiktaş'ta bir balkon ve iki raf. İlk hasadı Sude'yle mahalleye götür, esnafın güvenini kazan ve atölyeni büyüt.
+
+Pinset Mantar ekibinde **Can Matik**, **Doğaç Berk Erenoğlu**, **Sude Erenoğlu** ve **Doğa Arda** yer alır. Can, Doğaç ve Sude kuruculardır. Doğa Arda tesis hazırlıklarına genel destek veren ekip üyesidir. Ekip tanıtımlarında dördü birlikte yer alır. Üç kurucu, Yüksek Ziraat Mühendisi **Raisa Kalkay** ile bir yıllık mantar yetiştiriciliği eğitimini tamamladı. Ekip Beşiktaş’ta tesis için yer arıyor. Henüz üretim başlamadı.
 
 **v1.5.3+** · Deploy `6b27d6534249cf6df18ae8f2` · [Ana Site](https://pinsetmantar.com/) · [Tarayıcıda oyna](https://pinsetmantar.com/game/) · [Günlük](https://pinsetmantar.com/gunluk/) · [Komuta Merkezi v2](https://pinsetmantar.com/admin/#social) · [CDN](https://cdn.pinsetmantar.com)
 

@@ -1,4 +1,4 @@
-# Pinset Mantar web yayını · 19 Aralık 2026
+# Pinset Mantar web yayını · 21 Aralık 2026
 
 [Site](https://pinsetmantar.com/) · [Günlük](https://pinsetmantar.com/gunluk/) · [Oyun](https://pinsetmantar.com/game/) · [Yönetim](https://pinsetmantar.com/admin/)
 
@@ -24,21 +24,25 @@ Site kaynakları `site/`, tarayıcı oyun kabuğu ve yönetim `web/`, sunucu iş
 
 | Tarih / Dağıtım | Netlify Deploy ID | Kapsam |
 |---|---|---|
-| **Güncel Canlı (`v4` OG & İkon Ayrımı)** | **`6b270d1699d64a2bd085b9da`** | Kurumsal vs oyun OG ve mobil paylaşım ikonu ayrımı (`?v=4`), 6/6 canlı HTTP 200 tam bayt doğrulaması |
+| 21 Aralık 2026 | `6b28e1b843bcbb660de3793b` | 10 sayfada yatay, kare ve küçük paylaşım kartları |
+| Önceki üretim (`v4`) | **`6b270d1699d64a2bd085b9da`** | Kurumsal vs oyun OG ve mobil paylaşım ikonu ayrımı (`?v=4`), 6/6 canlı HTTP 200 tam bayt doğrulaması |
 | Önceki Üretim | `6b26ff5daa36a577ef92ce0c` | Hibrit R2 / Sosyal Stüdyo ara yayını |
 | Önceki Üretim | `6b26fa820ea4ca6a857d6ca0` | Önceki üretim anlık görüntüsü |
 | İlk Yayın (19 Aralık, oyun `1.5.3`) | `6b2697f93f6df8d6ed3dd4d9` | Yerel paket `.godot/marka-153/publish`; `node scripts/site_preview.cjs .godot/marka-153/publish` bellek içi günlük örneği açar |
 
-## Kurumsal vs Oyun OG ve Mobil Paylaşım İkonu Ayrımı (`v4`)
+## Bağlantı önizlemeleri
 
-WhatsApp ve mobil tarayıcı paylaşım sayfalarında kurumsal site bağlantısının sosyal medya rozetini çekmesini önlemek için kurumsal site (`/`, `/gunluk/`, `/gizlilik/`, vb.) ile oyun (`/game/`) paylaşım varlıkları tamamen ayrılmıştır:
+Site, oyun ve tanıtım sayfaları aynı üç PNG dosyasını sunar. Sayfa başlığı ve açıklaması her bağlantıda ayrı kalır.
 
-- **Kurumsal OG görseli:** `site/pinset-mantar-paylasim.png` (`1200x630`, `140,995 B`, 256 renk `MEDIANCUT` + `FLOYDSTEINBERG`; logo WhatsApp `1:1` kırpma penceresi `x=285..915` içinde ortalı). `scripts/pack_web.cjs` bu dosyayı site köküne `/og-image.png` (`140,995 B`) olarak kopyalar.
-- **Kurumsal mobil / favicon ikonu:** `site/pinset-kurumsal-ikon.png` (`512x512`, `75,224 B`, koyu yeşil `#0E2922`). Site kökündeki `apple-touch-icon.png`, `favicon.png`, `index.apple-touch-icon.png` ve `index.icon.png` kopyaları bu kurumsal ikondan üretilir.
-- **Oyun OG görseli:** `/game/og-image.png` (`275,094 B`, `assets/ui/pinset_thumbnail_og.png` kaynağından 48 renk `MEDIANCUT`).
-- **Doğrulama:** Hiçbir HTML `<head>` etiketinde `pinset-sosyal-rozet` yer almaz; tüm OG/ikon URL'leri `?v=4` önbellek kırıcısına sahiptir (`site/index.html`, `site/gizlilik.html`, `web/pinset_shell.html`). Canlıda **6/6 HTTP 200 tam bayt boyutu** kontrolü geçmiştir.
+| Boyut | İçerik | Dosya |
+|---|---|---|
+| 1200 × 630 | Amblem ve ince PİNSET yazısı | `/site/pinset-mantar-paylasim.png`, `/game/og-image.png` ve `/og-image.png` |
+| 1024 × 1024 | Amblem | `/site/pinset-paylasim-kare.png` |
+| 512 × 512 | Amblem | `/site/pinset-kurumsal-ikon.png` |
 
-Bu varlıklar `scripts/render_site_og.cjs` ile yeniden üretilebilir (`NODE_PATH` için `.godot/webqa/node_modules` gerekir; ayrıntılar için [TEST_VE_YAYIN.md](TEST_VE_YAYIN.md)).
+İlk Open Graph görseli ve X kartı yataydır. Kare seçenekler ayrı boyut ve alternatif metinlerle tanımlanır. Hangi görselin kullanılacağına ve nasıl kırpılacağına paylaşım uygulaması karar verir. Dosya değiştiğinde içerik özetinden hesaplanan `?v=` değeri de değişir.
+
+Yatay kart `site/logo-compact-koyu.svg` çiziminden, kare kart onaylı 1024 piksel profil resminden gelir. Tanıtım filminin oynatıcı kapağı `site/intro-poster.png` olarak ayrı tutulur. [Üretim ve doğrulama adımları](TEST_VE_YAYIN.md).
 
 ## Cloudflare R2 CDN ve Sosyal Stüdyo (`/admin/#social`)
 

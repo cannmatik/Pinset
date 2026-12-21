@@ -43,7 +43,7 @@ pinset-video-factory/
 │   ├── tokens.css                   # Pinset ahşap/parşömen/terracotta palet + Jersey/Pixeloid yerel fontlar
 │   ├── seams.js                     # Opaque root guard + clipWipe + cutTheCurve (sıfır blur!)
 │   ├── captions-rail.js             # Güvenli alan (y=220..1420) sessiz-izleme altyazı şeridi
-│   └── brand-outro.js               # brand/02-sosyal-medya-logo/pinset-sosyal-rozet.png + brand/03-oyun-logo/pinset-oyun-ikon.png CTA kartı
+│   └── brand-outro.js               # brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png + brand/03-oyun-logo/v3/logo-game-pixel-512.png CTA kartı
 ├── assets/
 │   ├── game-captures/               # Godot 4.8 / gerçek telefon 60fps kareleri (f_0001.jpg...)
 │   ├── real-farm/                   # Beşiktaş gerçek tesis time-lapse + fısfıs/hasat ASMR ham klipleri
@@ -70,7 +70,7 @@ pinset-video-factory/
 - **`NO-OS-EMOJI`:** Altyazı ve overlay içinde `🍄`, `🔥`, `⚡`, `♥`, `⚙` vb. işletim sistemi emojisi yasak (`AGENTS.md` Yasa 1); piksel ikon PNG (`assets/ui/icons/*.png`) kullan.
 - **`NO-TECH-JARGON`:** Reklam kartlarında `%BE`, `CO2 ppm`, `%RH`, `VPD`, `15 PSI`, `WASM`, `Godot` yasak; `nem`, `taze hava`, `pinleme`, `ilk hasat`, `misel`, `kompost` gibi doğal Türkçe kullan.
 - **`CAST-LOCK`:** İsim/portre referansları yalnızca `can`, `doga`, `dogac`, `sude`, `raisa_hoca` (ve gerekiyorsa oyun içi rakip olarak yalnızca `kral_rifki`) olabilir; yeni karakter adı veya yüzü yakalanırsa `exit 1`.
-- **`GAME-VIDEO-4-FRIENDS-OVERRIDE` (Zorunlu Kullanıcı Kararı):** Oyunla ilgili **TÜM videolarda** (`AD01`, `AD02`, `NS01–NS04`, `REK01` ve gelecek oyun videoları) daima **"4 arkadaş"** (`Can`, `Doğa`, `Doğaç`, `Sude` + mentor `Raisa Hoca`) ifadesi kullanılır. `"3 arkadaş"`, `"3 kurucu + oyunda Doğa"` veya `"OYUNDA DOĞA"` ayrım etiketleri oyun videolarında **kesinlikle kullanılmaz**; **Doğa Arda** mevcut piksel varyantlarıyla (`doga_konusma.png`, `doga_not.png`, `doga_sevinc.png`, `doga_yurume.png`) her oyun videosunda doğal ekip üyesi olarak yer alır. *(Not: Doğa Arda'nın gerçek hayatta mantar işinde olmadığı bilgisi yalnızca kurumsal/gerçek tesis kuruluş notlarında geçerlidir, oyun videolarında override uygulanır.)*
+- **`GAME-VIDEO-4-FRIENDS-OVERRIDE` (Zorunlu Kullanıcı Kararı):** Oyunla ilgili **TÜM videolarda** (`AD01`, `AD02`, `NS01–NS04`, `REK01` ve gelecek oyun videoları) daima **"4 arkadaş"** (`Can`, `Doğa`, `Doğaç`, `Sude` + mentor `Raisa Hoca`) ifadesi kullanılır. `"3 arkadaş"`, `"3 kurucu + oyunda Doğa"` veya `"OYUNDA DOĞA"` ayrım etiketleri oyun videolarında **kesinlikle kullanılmaz**; **Doğa Arda** mevcut piksel varyantlarıyla (`doga_konusma.png`, `doga_not.png`, `doga_sevinc.png`, `doga_yurume.png`) her oyun videosunda doğal ekip üyesi olarak yer alır. Tesis ve ekip tanıtımlarında Doğa Arda, tesis hazırlıklarına genel destek veren ekip üyesi olarak yer alır.
 - **`NO-BLUR-AND-SAFE-ZONE`:** `filter: blur(` yasak; tüm metin/CTA blokları `x: 100..900` (sağ TikTok ikon sütunu boş) ve `y: 220..1420` güvenli bandında kalmalı.
 - **`AUDIO-GUARD`:** `silenceremove` ve `<3s` `loudnorm` tespit edilirse render bloklanır; toplam master çıkış **`-14.0 LUFS ±1`**, **`TP <= -1.2 dBTP`**.
 - **`UTM-REQUIRED`:** End-slate ve açıklama metinlerindeki her linkte `utm_source` ve `utm_campaign` zorunludur.

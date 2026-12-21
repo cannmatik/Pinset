@@ -1051,6 +1051,65 @@ export async function mutateFinance(body) {
   return null
 }
 
+export async function callMail(body, query = null) {
+  const token = await requireToken()
+  let qs = ''
+  if (query && typeof query === 'object') {
+    const params = new URLSearchParams()
+    for (const [k, v] of Object.entries(query)) {
+      if (v !== undefined && v !== null && String(v).trim() !== '') {
+        params.set(k, String(v))
+      }
+    }
+    const str = params.toString()
+    if (str) qs = `?${str}`
+  }
+  const hasBody = body !== undefined && body !== null
+  const r = await fetch(`/.netlify/functions/pinset-mail${qs}`, {
+    method: hasBody ? 'POST' : 'GET',
+    cache: 'no-store',
+    headers: {
+      Authorization: 'Bearer ' + token,
+      ...(hasBody ? { 'Content-Type': 'application/json' } : {})
+    },
+    body: hasBody ? JSON.stringify(body) : undefined
+  })
+  if (!r.ok) {
+    const err = await r.json().catch(() => ({}))
+    throw new Error(err.error || 'E-posta işlemi tamamlanamadı.')
+  }
+  if (r.status !== 204) return r.json()
+  return null
+}
+
+export async function fetchMailOverview(params = null) {
+  return callMail(null, params)
+}
+
+export async function fetchMailMessage(id) {
+  return callMail(null, { messageId: id })
+}
+
+export async function sendMail(payload) {
+  return callMail({ action: 'send', ...(payload || {}) })
+}
+
+export async function upsertMailAlias(payload) {
+  return callMail({ action: 'upsert_alias', ...(payload || {}) })
+}
+
+export async function deleteMailAlias(address) {
+  return callMail({ action: 'delete_alias', address })
+}
+
+export async function syncInboundMail() {
+  return callMail({ action: 'sync_inbound' })
+}
+
+export async function sendTestForwardMail(address) {
+  return callMail({ action: 'test_forward', address })
+}
+
 export function attachPinsetAuthListener(onAuth) {
   const notify = (account) => {
     setAuthUser(account)

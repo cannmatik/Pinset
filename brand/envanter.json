@@ -1,0 +1,1466 @@
+[
+  {
+    "path": "00-hareketli-logo/pinset-p-logo-dikey.mp4",
+    "bytes": 889425,
+    "sha256": "627ccbf1ee73758cc85f8c86928a69d259d7de60a3cedce8a339068876a884ea",
+    "source": "brand/00-hareketli-logo/pinset-p-logo-dikey.mp4"
+  },
+  {
+    "path": "00-hareketli-logo/pinset-p-logo-loop-dikey.mp4",
+    "bytes": 348961,
+    "sha256": "ec3bce06cac879bddeb4992a82fc01eb78a8d8f13edac7623e2c480012395e1b",
+    "source": "brand/00-hareketli-logo/pinset-p-logo-loop-dikey.mp4"
+  },
+  {
+    "path": "00-hareketli-logo/pinset-p-logo-loop-yatay.mp4",
+    "bytes": 357192,
+    "sha256": "537a62654b85e195a62081789df6c00cbeab3c83156e01d0b994bd0b593e3653",
+    "source": "brand/00-hareketli-logo/pinset-p-logo-loop-yatay.mp4"
+  },
+  {
+    "path": "00-hareketli-logo/pinset-p-logo-loop.gif",
+    "bytes": 1089582,
+    "sha256": "e57c36f15565d678084c20c045b338905ff22e32b8019a580fda952856e601c4",
+    "source": "brand/00-hareketli-logo/pinset-p-logo-loop.gif"
+  },
+  {
+    "path": "00-hareketli-logo/pinset-p-logo-loop.mp4",
+    "bytes": 357800,
+    "sha256": "a5e7a66c6e2f7e6c5a30e6f945c2aaabbc24376e44a4b99b1bdc458393c200f3",
+    "source": "brand/00-hareketli-logo/pinset-p-logo-loop.mp4"
+  },
+  {
+    "path": "00-hareketli-logo/pinset-p-logo-loop.svg",
+    "bytes": 223762,
+    "sha256": "d50575f1b8e0a5d76721bffcbd0bf309a6b7c8300dae53cf8e40f9af8e25c149",
+    "source": "brand/00-hareketli-logo/pinset-p-logo-loop.svg"
+  },
+  {
+    "path": "00-hareketli-logo/pinset-p-logo.gif",
+    "bytes": 2679614,
+    "sha256": "f72bc577585e6dc17ee5b3e540797d8294c7298f6dd4082bc2264f0452106ffe",
+    "source": "brand/00-hareketli-logo/pinset-p-logo.gif"
+  },
+  {
+    "path": "00-hareketli-logo/pinset-p-logo.mp4",
+    "bytes": 753457,
+    "sha256": "9aaef7ede9b54e5a7e8520d91600c819b82d19c5551126d0d5682b1651411693",
+    "source": "brand/00-hareketli-logo/pinset-p-logo.mp4"
+  },
+  {
+    "path": "00-hareketli-logo/pinset-p-logo.svg",
+    "bytes": 165101,
+    "sha256": "022827d2fa5e21e22629c8f3c8743a717339e2c365a3c218f078db807b2f5982",
+    "source": "brand/00-hareketli-logo/pinset-p-logo.svg"
+  },
+  {
+    "path": "00-hareketli-logo/studyo.html",
+    "bytes": 3559306,
+    "sha256": "52b0820e824aeecb7cdd5cf332f0eaaed6514a175841dca49a5584215efba18a",
+    "source": "brand/00-hareketli-logo/studyo.html"
+  },
+  {
+    "path": "01-kurumsal-logo/fontlar/manrope-latin-ext-wght-normal.woff2",
+    "bytes": 15160,
+    "sha256": "2f7335119075b2079f1d882530bbc18728461612bf90743203d73a74a48f4d9b",
+    "source": "site/manrope-latin-ext-wght-normal.woff2"
+  },
+  {
+    "path": "01-kurumsal-logo/fontlar/manrope-latin-wght-normal.woff2",
+    "bytes": 24532,
+    "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e",
+    "source": "site/manrope-latin-wght-normal.woff2"
+  },
+  {
+    "path": "01-kurumsal-logo/fontlar/manrope-LICENSE.txt",
+    "bytes": 4386,
+    "sha256": "638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21",
+    "source": "site/manrope-LICENSE.txt"
+  },
+  {
+    "path": "01-kurumsal-logo/fontlar/newsreader-latin-ext-wght-italic.woff2",
+    "bytes": 39684,
+    "sha256": "d8c263970d52e0b94b3d5d4250d5962fe39f8f3b6fa9ad13b406d73ff3f4b036",
+    "source": "site/newsreader-latin-ext-wght-italic.woff2"
+  },
+  {
+    "path": "01-kurumsal-logo/fontlar/newsreader-latin-ext-wght-normal.woff2",
+    "bytes": 36244,
+    "sha256": "ac6fa9ed533278f4c8fd3ae44a1fc78c7df736040237ab86fc1160d020af0af2",
+    "source": "site/newsreader-latin-ext-wght-normal.woff2"
+  },
+  {
+    "path": "01-kurumsal-logo/fontlar/newsreader-latin-wght-italic.woff2",
+    "bytes": 64520,
+    "sha256": "48bc8861b9b2ca9300747cad4fd6a3b4ac3028d364df00bd1b72097baa75e509",
+    "source": "site/newsreader-latin-wght-italic.woff2"
+  },
+  {
+    "path": "01-kurumsal-logo/fontlar/newsreader-latin-wght-normal.woff2",
+    "bytes": 58084,
+    "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757",
+    "source": "site/newsreader-latin-wght-normal.woff2"
+  },
+  {
+    "path": "01-kurumsal-logo/fontlar/newsreader-LICENSE.txt",
+    "bytes": 4520,
+    "sha256": "26028ec4e13b650065fa525a09532176f8a668b76ff849ea01c564a7480f91e7",
+    "source": "site/newsreader-LICENSE.txt"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-dikey-acik.svg",
+    "bytes": 3535,
+    "sha256": "cd1e1717115075a8d33bc30e150c88aed59da285fdb81f2fc8879438ef9175e1",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-dikey-acik.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-dikey-beyaz.svg",
+    "bytes": 3536,
+    "sha256": "a4e85f25be5bdcddbbe4104d28d8741b18a928634fdeec76ddb310dc8592d474",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-dikey-beyaz.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-dikey-koyu.svg",
+    "bytes": 3535,
+    "sha256": "950bb679fdac90d323ee242f5b84813f36fbb85958b8ef979ee2d6e50f0fba6d",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-dikey-koyu.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-dikey-siyah.svg",
+    "bytes": 3536,
+    "sha256": "1a771eb78c6cf3e81207a9241cb9f0e2ef3d709b732823b77e5311e95c27c1d6",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-dikey-siyah.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-iki-satir-acik.svg",
+    "bytes": 3636,
+    "sha256": "04cb64bc3b7f6b7701f0e34ca79a469287185dce1ad885204ca7adb1962c3a7e",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-iki-satir-acik.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-iki-satir-beyaz.svg",
+    "bytes": 3637,
+    "sha256": "9cc24a539a48e3f6bcc78d5f8a18d3eea70153f9c4f2f855ec1186a5960fdc27",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-iki-satir-beyaz.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-iki-satir-koyu.svg",
+    "bytes": 3636,
+    "sha256": "85a4e2ee1288821b787221af383b870e092a1c3f984ccd2ea4f4f32916805ed7",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-iki-satir-koyu.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-iki-satir-siyah.svg",
+    "bytes": 3637,
+    "sha256": "e63c3d4c8d361e40cbf07b3986173abdb441312439cb2f979e98d5193debefab",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-iki-satir-siyah.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-yatay-acik.svg",
+    "bytes": 3543,
+    "sha256": "bdcf65e961350ec63098f71fc00f423b977ee8e6a8c51dd2b0d682373216883e",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-yatay-acik.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-yatay-beyaz.svg",
+    "bytes": 3544,
+    "sha256": "63dd073d6ef2d879ffbd858ba87f7a83981b25b2a84314e442ca9872edfc777e",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-yatay-beyaz.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-yatay-koyu.svg",
+    "bytes": 3543,
+    "sha256": "a2f70c8cf8fa07d4fe76db263e14ce286b53aad5e83b217386b39460c8b41655",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-yatay-koyu.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-yatay-siyah.svg",
+    "bytes": 3544,
+    "sha256": "fa69962e4f50e7068d6b981935129f498904b08d23bbd468167044cd0285527a",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-yatay-siyah.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-yazi-acik.svg",
+    "bytes": 2352,
+    "sha256": "5bac7f2ed809ce8e5388651dd2d8c0eda33d404cf72682d3ae05de505149f039",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-yazi-acik.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-yazi-beyaz.svg",
+    "bytes": 2353,
+    "sha256": "e708d8d5b6c8a01ccdb6b51caf51e7cacffc7bd3c1f834e1735103f57e651b92",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-yazi-beyaz.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-yazi-koyu.svg",
+    "bytes": 2352,
+    "sha256": "ca8be98c0018f9ad59277bf15c97f431e5bfc30ffbe3b0c76c99b0ca81c690ed",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-yazi-koyu.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/kucuk-boy/pinset-yazi-siyah.svg",
+    "bytes": 2353,
+    "sha256": "097c8640139283c6e62b809f69a55ddf11f8395825e48c8bd70b8f46d4a139b9",
+    "source": "brand/01-kurumsal-logo/kucuk-boy/pinset-yazi-siyah.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-avatar-social-forest-v3.svg",
+    "bytes": 1449,
+    "sha256": "78bba2f2640cb90a09f77d1300390c0fb3d2a60cd67e69e3921657e39949f912",
+    "source": "brand/01-kurumsal-logo/v3/logo-avatar-social-forest-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-horizontal-forest-dark-v3.svg",
+    "bytes": 16797,
+    "sha256": "9c30d628e7c6c9516f81202437204582df9002503d2b3c4a4fb4c984606fd39a",
+    "source": "brand/01-kurumsal-logo/v3/logo-horizontal-forest-dark-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-horizontal-forest-light-v3.svg",
+    "bytes": 16799,
+    "sha256": "242670435825193edad236af2c00843fd8259beb168ff419b6a44ff489c66054",
+    "source": "brand/01-kurumsal-logo/v3/logo-horizontal-forest-light-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-monogram-bespoke-p-v3.svg",
+    "bytes": 1013,
+    "sha256": "002a7521ad2fb17a10ff6488c39fd4a29839f7efb5c55675d43044ffdffe2db6",
+    "source": "brand/01-kurumsal-logo/v3/logo-monogram-bespoke-p-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-seal-circular-forest-v3.svg",
+    "bytes": 17492,
+    "sha256": "58446bed364a38bd2ab7f3e8d4575e7f0fcc3a452123213f3b74a2cbc07eb310",
+    "source": "brand/01-kurumsal-logo/v3/logo-seal-circular-forest-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-stacked-apothecary-dark-v3.svg",
+    "bytes": 17384,
+    "sha256": "1df3310896abf0bdb56e173a7dc3e7713ff26decce78c8832f0cf773aae96b8a",
+    "source": "brand/01-kurumsal-logo/v3/logo-stacked-apothecary-dark-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-stacked-apothecary-light-v3.svg",
+    "bytes": 17372,
+    "sha256": "72359fbe94128bf63bdbaa7adde029a302a33b6f9c0b66d173fb6081eb7bce93",
+    "source": "brand/01-kurumsal-logo/v3/logo-stacked-apothecary-light-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-stacked-forest-dark-v3.svg",
+    "bytes": 17393,
+    "sha256": "d823ce3bb11350efd970e7434c8c015b2c58af249bf0319367062b488253ac41",
+    "source": "brand/01-kurumsal-logo/v3/logo-stacked-forest-dark-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-stacked-forest-light-v3.svg",
+    "bytes": 17385,
+    "sha256": "3d0ac34738b8c96c70b6da6a5559a8702dfee3ef4a6147a0a757295e26e8e2e3",
+    "source": "brand/01-kurumsal-logo/v3/logo-stacked-forest-light-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-stacked-gold-foil-v3.svg",
+    "bytes": 17378,
+    "sha256": "32d9206089a3019411503e9a85e3b85e9af538f08ecb0c36b634555b52c4a78f",
+    "source": "brand/01-kurumsal-logo/v3/logo-stacked-gold-foil-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/logo-wordmark-bespoke-v3.svg",
+    "bytes": 7802,
+    "sha256": "5dda4211dc61c5c4c4ed20df250bc6d45eaeb9b7a96ac4c53b3887f920ac3862",
+    "source": "brand/01-kurumsal-logo/v3/logo-wordmark-bespoke-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/pinset-p-to-logo-v3.svg",
+    "bytes": 224007,
+    "sha256": "6df3adb3556d76bf209b513fa8f0c744e01b997b8b3fe8d550cc3fb6620318c9",
+    "source": "brand/01-kurumsal-logo/v3/pinset-p-to-logo-v3.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/png/logo-horizontal-forest-dark-v3-2400.png",
+    "bytes": 65712,
+    "sha256": "584253c9fd190535511c031892cdc323b1cba1ffdfea0723cb8a869e57eefbce",
+    "source": "brand/01-kurumsal-logo/v3/png/logo-horizontal-forest-dark-v3-2400.png"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/png/logo-horizontal-forest-light-v3-2400.png",
+    "bytes": 66393,
+    "sha256": "0fdcea1c999ec3c16857968423635195cc8ef0a381a6b25056346ea869e239e7",
+    "source": "brand/01-kurumsal-logo/v3/png/logo-horizontal-forest-light-v3-2400.png"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/png/logo-seal-circular-forest-v3-1024.png",
+    "bytes": 199251,
+    "sha256": "fdbc9d6c6f76e2b8b493d66b31e2880cd8fa4bea019b3f40cba6b609a1223543",
+    "source": "brand/01-kurumsal-logo/v3/png/logo-seal-circular-forest-v3-1024.png"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/png/logo-stacked-apothecary-dark-v3-2048.png",
+    "bytes": 95787,
+    "sha256": "737175b16153cd51f79a152bcd091fcef32decc6ac6d989aab2a1937f1e9a8cd",
+    "source": "brand/01-kurumsal-logo/v3/png/logo-stacked-apothecary-dark-v3-2048.png"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/png/logo-stacked-apothecary-light-v3-2048.png",
+    "bytes": 94631,
+    "sha256": "8e5c6cab3a5aae98f2292658c46e616fb687b15793835f09e4264b1717e8012f",
+    "source": "brand/01-kurumsal-logo/v3/png/logo-stacked-apothecary-light-v3-2048.png"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/png/logo-stacked-forest-dark-v3-2048.png",
+    "bytes": 95577,
+    "sha256": "372918ee9d54be7e3ff95c3d4fd097044a138db575f91102e5c928d415aac96c",
+    "source": "brand/01-kurumsal-logo/v3/png/logo-stacked-forest-dark-v3-2048.png"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/png/logo-stacked-forest-light-v3-2048.png",
+    "bytes": 95739,
+    "sha256": "cbf8b201d473f554d13c8c13faff83b4ab09aa5f7b2eae81ca0d7d2f57f12479",
+    "source": "brand/01-kurumsal-logo/v3/png/logo-stacked-forest-light-v3-2048.png"
+  },
+  {
+    "path": "01-kurumsal-logo/v3/png/logo-stacked-gold-foil-v3-2048.png",
+    "bytes": 95658,
+    "sha256": "4ef718d7f1971783fa61e867a05117affee6a8213b93b7c67d1864927dbfd8b1",
+    "source": "brand/01-kurumsal-logo/v3/png/logo-stacked-gold-foil-v3-2048.png"
+  },
+  {
+    "path": "01-kurumsal-logo/web/apple-touch-icon.png",
+    "bytes": 5064,
+    "sha256": "345391768a2cafb6be0ea87b189f92a9dbf7a857ff75915e5944ca464bcf13ae",
+    "source": "site/apple-touch-icon.png"
+  },
+  {
+    "path": "01-kurumsal-logo/web/favicon.ico",
+    "bytes": 5255,
+    "sha256": "bf0f08453e95818bba363dfeb124ffc0120f574d3c2d7aeab409c480bf5e5eb4",
+    "source": "site/favicon.ico"
+  },
+  {
+    "path": "01-kurumsal-logo/web/favicon.svg",
+    "bytes": 1513,
+    "sha256": "525edc005b7b49911bc22dcd6db43d49f72b817f83eb48221c80a6527744f062",
+    "source": "site/favicon.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/web/icon-192.png",
+    "bytes": 5727,
+    "sha256": "b800c987dab39f719d2451fc974ffdc24dee8f82328363415057e4d0b51c7880",
+    "source": "site/icon-192.png"
+  },
+  {
+    "path": "01-kurumsal-logo/web/icon-512.png",
+    "bytes": 16325,
+    "sha256": "5e0bd11bba0b8b7410aacdfbe22d1e058c1309896314c177b3570b239e5a7c66",
+    "source": "site/icon-512.png"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-acik-v3.webp",
+    "bytes": 26508,
+    "sha256": "be59a79958dba5dd3898e07e9e89cef62ebba8393fbf17527d38c23f493426f7",
+    "source": "site/logo-acik-v3.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-compact-acik.svg",
+    "bytes": 6129,
+    "sha256": "f76db449598bc33ba4cdde15323bf73826ee41b6782074373ae38a01dc80e893",
+    "source": "site/logo-compact-acik.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-compact-acik.webp",
+    "bytes": 8098,
+    "sha256": "c1c485eeae794f71526728b5262b5da1a19c8b3b9bde2f2949efbcc3e2a3f648",
+    "source": "site/logo-compact-acik.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-compact-koyu.svg",
+    "bytes": 6129,
+    "sha256": "7b4971a8ca992d41eca810eed79545474d3e40c4647ebbee8f37b6b05d8e3f38",
+    "source": "site/logo-compact-koyu.svg"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-compact-koyu.webp",
+    "bytes": 7616,
+    "sha256": "fa80c496147e22bcdc4cd030accd72a99a2c7db50183063f7494e1a6b3ee412f",
+    "source": "site/logo-compact-koyu.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-koyu-v3.webp",
+    "bytes": 32582,
+    "sha256": "ffdac0eae8208fbff92ec1cc90df6869e18d39b3470ee06c5ab020c1ba3b349a",
+    "source": "site/logo-koyu-v3.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-mark-dark-v3.webp",
+    "bytes": 20120,
+    "sha256": "7bbbc75a1933972a34d9fba782e76cd3411982abd57ba1f71b5054424d368a36",
+    "source": "site/logo-mark-dark-v3.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-mark-light-v3.webp",
+    "bytes": 17860,
+    "sha256": "a3c9fd0afc8637cd263eb19693895ffc6c19a72f63805a50928f78e7cb225dc1",
+    "source": "site/logo-mark-light-v3.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-stacked-apothecary-dark-v3.webp",
+    "bytes": 36094,
+    "sha256": "76b015363fd02afef98f1c3c43ebb4cf84c04c6ad5c3da5fd90b4f56ff9f3c02",
+    "source": "site/logo-stacked-apothecary-dark-v3.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-stacked-apothecary-light-v3.webp",
+    "bytes": 36282,
+    "sha256": "a13225b79d5852d1e41238802d5535d1dd053983a14c78a2a06ea62fc361a975",
+    "source": "site/logo-stacked-apothecary-light-v3.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-stacked-forest-dark-v3.webp",
+    "bytes": 35558,
+    "sha256": "5443eb92f3eed4aeefde5f7b1b05fa7d583cb0d36663747024cff6e6dfa57985",
+    "source": "site/logo-stacked-forest-dark-v3.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-stacked-forest-light-v3.webp",
+    "bytes": 36024,
+    "sha256": "e5a015d48edbe16c76cde2f8747ba125ccf4e5be5c8de7e22ce12c73ec806ddf",
+    "source": "site/logo-stacked-forest-light-v3.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/logo-stacked-gold-foil-v3.webp",
+    "bytes": 36920,
+    "sha256": "947e67e44ef1eb0f74c505091931a4f17d88cb76ddd55b27cdadc2f327776c4b",
+    "source": "site/logo-stacked-gold-foil-v3.webp"
+  },
+  {
+    "path": "01-kurumsal-logo/web/pinset-kurumsal-ikon.png",
+    "bytes": 28873,
+    "sha256": "46c4e019ac3f98df0adf245190f7dd2922d08a84802c6d24c45bd7d78d2dec25",
+    "source": "site/pinset-kurumsal-ikon.png"
+  },
+  {
+    "path": "02-sosyal-medya-logo/ig_post_01_faz1_sef_hasadi_1080x1350.png",
+    "bytes": 1320828,
+    "sha256": "5a84649dd2981f33966e19d45089825e3f7e24c122ca6c7c5a7d994aeaa23396",
+    "source": "brand/02-sosyal-medya-logo/ig_post_01_faz1_sef_hasadi_1080x1350.png"
+  },
+  {
+    "path": "02-sosyal-medya-logo/ig_post_02_faz2_fonksiyonel_mikoloji_1080x1350.png",
+    "bytes": 1053405,
+    "sha256": "a9b4b2354b6fd0b19b28032b3a8650e423030d41078ad11a04a5b1faa8baa259",
+    "source": "brand/02-sosyal-medya-logo/ig_post_02_faz2_fonksiyonel_mikoloji_1080x1350.png"
+  },
+  {
+    "path": "02-sosyal-medya-logo/ig_post_03_pinset_nedir_hikaye_1080x1350.png",
+    "bytes": 77335,
+    "sha256": "ccd8bf6973f33ec7a7707e48db6592f04f2b9d452a167a498f446e5e3f25a4ca",
+    "source": "brand/02-sosyal-medya-logo/ig_post_03_pinset_nedir_hikaye_1080x1350.png"
+  },
+  {
+    "path": "02-sosyal-medya-logo/ig_story_reels_kapak_1080x1920.png",
+    "bytes": 1332697,
+    "sha256": "7552a2dd77d181f78022f5cae9d20e4ee89284423849a747491c0e240e8b6b60",
+    "source": "brand/02-sosyal-medya-logo/ig_story_reels_kapak_1080x1920.png"
+  },
+  {
+    "path": "02-sosyal-medya-logo/pinset-sosyal-profil-1024.png",
+    "bytes": 62298,
+    "sha256": "327ec2ca4bf593f86983d81d662b1f257ed17284eaa60c5e6434b718e053a597",
+    "source": "brand/02-sosyal-medya-logo/pinset-sosyal-profil-1024.png"
+  },
+  {
+    "path": "02-sosyal-medya-logo/pinset-youtube-banner-2048x1152.png",
+    "bytes": 3296850,
+    "sha256": "d0029aa7fbbbf690ae926433b8f87f5039c1624c6fba0a526203eacc2de5f9c6",
+    "source": "brand/02-sosyal-medya-logo/pinset-youtube-banner-2048x1152.png"
+  },
+  {
+    "path": "02-sosyal-medya-logo/pinset-youtube-banner-2560x1440.png",
+    "bytes": 4604534,
+    "sha256": "3f587adf49bf6811086b04f6249824bed8b4d8faab0c435d796272e3044ae508",
+    "source": "brand/02-sosyal-medya-logo/pinset-youtube-banner-2560x1440.png"
+  },
+  {
+    "path": "02-sosyal-medya-logo/pinset-youtube-filigran-150x150.png",
+    "bytes": 10171,
+    "sha256": "f58e5f27a0fd5868cb9d46a9f5968a75fa7f29d2d8155860551a9eb85478fc75",
+    "source": "brand/02-sosyal-medya-logo/pinset-youtube-filigran-150x150.png"
+  },
+  {
+    "path": "02-sosyal-medya-logo/web/pinset-mantar-paylasim.png",
+    "bytes": 43362,
+    "sha256": "29fddb1b50dc623586d342bd11cfd1650c8a4873a7a354d3269d902fe3389bbe",
+    "source": "site/pinset-mantar-paylasim.png"
+  },
+  {
+    "path": "02-sosyal-medya-logo/web/pinset-v3-avatar.png",
+    "bytes": 14016,
+    "sha256": "c2a9b12f14a700a9c31811425f6ee8644294700d209c20b6e8298886c78c2bf4",
+    "source": "site/pinset-v3-avatar.png"
+  },
+  {
+    "path": "03-oyun-logo/besiktas/sokak-akaretler-full.webp",
+    "bytes": 1767852,
+    "sha256": "081f72c8b29bd0f5ae58af7ab61e5b4c162b1bdf7f6a63410baaadaefc3f40f3",
+    "source": "site/sokak-akaretler-full.webp"
+  },
+  {
+    "path": "03-oyun-logo/besiktas/sokak-ciragan-full.webp",
+    "bytes": 1823122,
+    "sha256": "cbfa38c3654526a3c1254c568786c02129123ffa3e3f5b77853f25611e13ef50",
+    "source": "site/sokak-ciragan-full.webp"
+  },
+  {
+    "path": "03-oyun-logo/besiktas/sokak-ihlamurdere-full.webp",
+    "bytes": 1743900,
+    "sha256": "43c7d1d7239b4bc53a6a93499fb451fbe5424e90db016fc3223f93fdcba0b5ad",
+    "source": "site/sokak-ihlamurdere-full.webp"
+  },
+  {
+    "path": "03-oyun-logo/besiktas/sokak-koyici-full.webp",
+    "bytes": 873800,
+    "sha256": "d8818e24153b6e79c1709ad3ff4e46c1ce6acc828b96eb8e30c3caab67ba7d94",
+    "source": "site/sokak-koyici-full.webp"
+  },
+  {
+    "path": "03-oyun-logo/besiktas/sokak-meydan-full.webp",
+    "bytes": 1890356,
+    "sha256": "ea24009c89c8e43f1f41070e7452a15bc9169be40e0c86e9ac59bb4b642bfa99",
+    "source": "site/sokak-meydan-full.webp"
+  },
+  {
+    "path": "03-oyun-logo/besiktas/sokak-ortakoy-full.webp",
+    "bytes": 894916,
+    "sha256": "12bdb836898298880eb904f42e3662e0758109feca688499178760607f6c567b",
+    "source": "site/sokak-ortakoy-full.webp"
+  },
+  {
+    "path": "03-oyun-logo/sahneler/oyun-balkon-dikey.webp",
+    "bytes": 208508,
+    "sha256": "46730872d027f083bd9b7d20f3c60d909b44075d7f5785a871350286f9997eb1",
+    "source": "site/oyun-balkon-dikey.webp"
+  },
+  {
+    "path": "03-oyun-logo/sahneler/oyun-balkon.webp",
+    "bytes": 368588,
+    "sha256": "5efa3cd17bf66a8ab945ed02d5ce63e6eee0ba348db73db4762ebd09eea4b090",
+    "source": "site/oyun-balkon.webp"
+  },
+  {
+    "path": "03-oyun-logo/sahneler/oyun-harita-dikey.webp",
+    "bytes": 270952,
+    "sha256": "cbf500a6b223416c7ebfe2aa1d930185590d85f07c8a49844d390f844988622d",
+    "source": "site/oyun-harita-dikey.webp"
+  },
+  {
+    "path": "03-oyun-logo/sahneler/oyun-harita.webp",
+    "bytes": 446950,
+    "sha256": "4c127ffca3594aae2b337a593e8800dae0a790caff1da79b588a0729bd6d78e9",
+    "source": "site/oyun-harita.webp"
+  },
+  {
+    "path": "03-oyun-logo/sahneler/oyun-sera-dikey.webp",
+    "bytes": 238364,
+    "sha256": "94a1570410ed56be6c58f7b3003b52516853483bb28b14464d0b1386985b4884",
+    "source": "site/oyun-sera-dikey.webp"
+  },
+  {
+    "path": "03-oyun-logo/sahneler/oyun-sera.webp",
+    "bytes": 440236,
+    "sha256": "67bdc2b48437bd5970a70290a0bcdf16c7861fc2d8e40292f8ca5640b8159e13",
+    "source": "site/oyun-sera.webp"
+  },
+  {
+    "path": "03-oyun-logo/v3/game_ui_tokens_v3.json",
+    "bytes": 1131,
+    "sha256": "5ed69d4fc61d897fd111f1f100a3b2aff9cf43f41fb9cfa45fa4cb5c59d6ee28",
+    "source": "brand/03-oyun-logo/v3/game_ui_tokens_v3.json"
+  },
+  {
+    "path": "03-oyun-logo/v3/logo-game-pixel-512.png",
+    "bytes": 2890,
+    "sha256": "04804c420d0e609f8b784106153e236d0005002acfdf868d5ef4755fae237e29",
+    "source": "brand/03-oyun-logo/v3/logo-game-pixel-512.png"
+  },
+  {
+    "path": "03-oyun-logo/v3/logo-game-pixel-v3.svg",
+    "bytes": 23186,
+    "sha256": "3158360f3b816928b626cac9846ef1680c79b8b1ebd0c4874fa9e1593de5b0ce",
+    "source": "brand/03-oyun-logo/v3/logo-game-pixel-v3.svg"
+  },
+  {
+    "path": "04-karakter-varyantlari/can_konusma.png",
+    "bytes": 214403,
+    "sha256": "dcb16a707654bb696f9a7670b5d1535ba6d2f05ef98945bdd95c0fc9b3bbf38f",
+    "source": "brand/04-karakter-varyantlari/can_konusma.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/can_saskin.png",
+    "bytes": 220051,
+    "sha256": "e3817c5d1ad15d5ed117556c4b8fae36753cbbb7d8d4e241f0c0323b58872cf1",
+    "source": "brand/04-karakter-varyantlari/can_saskin.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/can_sevinc.png",
+    "bytes": 230594,
+    "sha256": "40677ddfd83a27b23d0b2d73b04b6c19f512309d33d931b4f1476d1e2c102c83",
+    "source": "brand/04-karakter-varyantlari/can_sevinc.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/can_varyant_2x2.jpg",
+    "bytes": 475035,
+    "sha256": "51e82d03f4b3d8d51b1224006c7333bd7b1fcee48be690d34ab872786defcf02",
+    "source": "brand/04-karakter-varyantlari/can_varyant_2x2.jpg"
+  },
+  {
+    "path": "04-karakter-varyantlari/can_yurume.png",
+    "bytes": 218561,
+    "sha256": "c7aad93907df97d59767153f8be01c47bfde19e2f882544631b07cd084dd2d6e",
+    "source": "brand/04-karakter-varyantlari/can_yurume.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/doga_konusma.png",
+    "bytes": 192458,
+    "sha256": "ceaaec6b65358ebeb8c7d4d33dbf236994bbd149a1ccf154af648d51ba7e20be",
+    "source": "brand/04-karakter-varyantlari/doga_konusma.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/doga_not.png",
+    "bytes": 189897,
+    "sha256": "7e8507625062a5db7bc3f3557927973d34bef183376892bb80d3abb14823a1ab",
+    "source": "brand/04-karakter-varyantlari/doga_not.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/doga_sevinc.png",
+    "bytes": 189635,
+    "sha256": "aa232f0f08e875771a9f141f3aa840ce35873112d87cdef9464c28073f2bf172",
+    "source": "brand/04-karakter-varyantlari/doga_sevinc.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/doga_varyant_2x2.jpg",
+    "bytes": 400258,
+    "sha256": "81ff0bdddad8d4d58823a531f8a17a2bfe418e0bc05a7c1e5a512e5b194c761e",
+    "source": "brand/04-karakter-varyantlari/doga_varyant_2x2.jpg"
+  },
+  {
+    "path": "04-karakter-varyantlari/doga_yurume.png",
+    "bytes": 191294,
+    "sha256": "cf578439e7a8833397eb9230cda79cb44d7cd7c4a68da72919640c8c02114bde",
+    "source": "brand/04-karakter-varyantlari/doga_yurume.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/dogac_inceleme.png",
+    "bytes": 205914,
+    "sha256": "541407842de03c43976b17764ab386952b997f63c28c109c1870af3e9930ad5b",
+    "source": "brand/04-karakter-varyantlari/dogac_inceleme.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/dogac_konusma.png",
+    "bytes": 214000,
+    "sha256": "208de76d2baf1d78b854b01b85af41f8cfb7950795d11370662d9350d11d83f4",
+    "source": "brand/04-karakter-varyantlari/dogac_konusma.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/dogac_sevinc.png",
+    "bytes": 220936,
+    "sha256": "17c29fcf27903ba815b5b5681040ad1ca2867b91190d9c09af1139529dbf51e8",
+    "source": "brand/04-karakter-varyantlari/dogac_sevinc.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/dogac_varyant_2x2.jpg",
+    "bytes": 448069,
+    "sha256": "5a3ffa27bca23b0c1e4fabb90efcbf3e2c1fb751ba9120ab49059bb270ef17fa",
+    "source": "brand/04-karakter-varyantlari/dogac_varyant_2x2.jpg"
+  },
+  {
+    "path": "04-karakter-varyantlari/dogac_yurume.png",
+    "bytes": 212334,
+    "sha256": "b442d200d9cd2462ab2e7bb1163ddbfb57f1c0d19538e038aa5d1fffdb7fbe98",
+    "source": "brand/04-karakter-varyantlari/dogac_yurume.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/kadro/kadro-can.png",
+    "bytes": 252503,
+    "sha256": "5dd04617fd0809f9345d422235ea8570a07843ba62b1fb74b169a85916b9ac8d",
+    "source": "site/kadro-can.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/kadro/kadro-doga.png",
+    "bytes": 188280,
+    "sha256": "9bda4af425bb005ea9682937fe15b451c4071d76dc6b7012f570467482e96cf7",
+    "source": "site/kadro-doga.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/kadro/kadro-dogac.png",
+    "bytes": 215085,
+    "sha256": "f9ad13464174228c1b0418d5c31a224dd16711d7d6f8439a1a71b9db03be7213",
+    "source": "site/kadro-dogac.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/kadro/kadro-sude.png",
+    "bytes": 288093,
+    "sha256": "68c4551a242599e5f74bb880c1f5b2805228ddbd3140d99197e9104e59424656",
+    "source": "site/kadro-sude.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/kral_rifki_alayci.png",
+    "bytes": 246676,
+    "sha256": "12d021e7d144013836cb043cfd7c0820bd26e670340b7dd27f758bc638530687",
+    "source": "brand/04-karakter-varyantlari/kral_rifki_alayci.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/kral_rifki_ofkeli.png",
+    "bytes": 253476,
+    "sha256": "1c72916126096cceef938d219b56d776a34ef788605a8f0cdae2ce7595c310cc",
+    "source": "brand/04-karakter-varyantlari/kral_rifki_ofkeli.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/kral_rifki_sok.png",
+    "bytes": 255737,
+    "sha256": "4a8e86d790f290e9ac7e32c2d61cb20d6fd8ad769de797df90026307aabf8c3a",
+    "source": "brand/04-karakter-varyantlari/kral_rifki_sok.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/kral_rifki_varyant_2x2.jpg",
+    "bytes": 512608,
+    "sha256": "2770bd33d9ff9ea040c863a86ca3cf60f0ed7a59c48b24aa6786ec1639f6bb91",
+    "source": "brand/04-karakter-varyantlari/kral_rifki_varyant_2x2.jpg"
+  },
+  {
+    "path": "04-karakter-varyantlari/kral_rifki_yurume.png",
+    "bytes": 245954,
+    "sha256": "ecadd7ae1e9debfa7c64ec30e9b1af3fce1db41b6de5fc77b29834927a5a6aee",
+    "source": "brand/04-karakter-varyantlari/kral_rifki_yurume.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/portre/ekip-can.png",
+    "bytes": 21442,
+    "sha256": "3119abb2c03bcfc970b59ee4261a83def4d57b56770b9bb085fc279269078eb2",
+    "source": "site/ekip-can.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/portre/ekip-doga.png",
+    "bytes": 16956,
+    "sha256": "9fb1865414d2df825f90e74e31781448443371875e0e63f40edbfcaac2c8d015",
+    "source": "site/ekip-doga.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/portre/ekip-dogac.png",
+    "bytes": 18457,
+    "sha256": "9f2742d0b692e0f3f4758f38149fc878964733cced92095173ee4042905acba7",
+    "source": "site/ekip-dogac.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/portre/ekip-raisa.png",
+    "bytes": 55374,
+    "sha256": "d3f091f846b7ae3d4d5335732ad2c4c982b1f9d610052b163a6e6fe370979031",
+    "source": "site/ekip-raisa.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/portre/ekip-sude.png",
+    "bytes": 21839,
+    "sha256": "8d179572dda0d6656b2dd0195eedbf38968a2e6f3deb5667f4ca0b257a7b013a",
+    "source": "site/ekip-sude.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/raisa_hoca_gururlu.png",
+    "bytes": 207577,
+    "sha256": "f52b794db172937a4f9b49ea444243c26be83bb502f61ff7684ce10b4a027682",
+    "source": "brand/04-karakter-varyantlari/raisa_hoca_gururlu.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/raisa_hoca_konusma.png",
+    "bytes": 229167,
+    "sha256": "03586107a27dda51fedc3cc0b0a991e12061f1764fa04c6806639f5b450015ca",
+    "source": "brand/04-karakter-varyantlari/raisa_hoca_konusma.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/raisa_hoca_uyari.png",
+    "bytes": 222390,
+    "sha256": "b230ee23ebf73f511b6690e4bd9382776994951902face8615180eae8ae81503",
+    "source": "brand/04-karakter-varyantlari/raisa_hoca_uyari.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/raisa_hoca_varyant_2x2.jpg",
+    "bytes": 459413,
+    "sha256": "377b3b293e381815a2a8d1ff1e1b001d9271cb034c645db461bf2284b75a791e",
+    "source": "brand/04-karakter-varyantlari/raisa_hoca_varyant_2x2.jpg"
+  },
+  {
+    "path": "04-karakter-varyantlari/raisa_hoca_yurume.png",
+    "bytes": 221025,
+    "sha256": "83403cd0975f0b596ad34fb31827d59cb0e7d84b0d72c3b5d9404e07c84d0a68",
+    "source": "brand/04-karakter-varyantlari/raisa_hoca_yurume.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/sude_konusma.png",
+    "bytes": 213664,
+    "sha256": "c766c40c921c789cec2f7b8cebb04ac68d4af474f1d4c3b7d929ca17474dbf90",
+    "source": "brand/04-karakter-varyantlari/sude_konusma.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/sude_saskin.png",
+    "bytes": 214425,
+    "sha256": "570ca045224bb111907a68fb8a3b4cd4c90e485b32de5a04ad75ea9cd27dc76a",
+    "source": "brand/04-karakter-varyantlari/sude_saskin.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/sude_sevinc.png",
+    "bytes": 223510,
+    "sha256": "0f42503313282d71529c970003a01a61b5cfd2b8d9a6ca3fd8a82075903be94f",
+    "source": "brand/04-karakter-varyantlari/sude_sevinc.png"
+  },
+  {
+    "path": "04-karakter-varyantlari/sude_varyant_2x2.jpg",
+    "bytes": 483084,
+    "sha256": "d6263a53ca241acbbffaef3a295df91a30adf8b8600f9b4e7636b55572b9deb0",
+    "source": "brand/04-karakter-varyantlari/sude_varyant_2x2.jpg"
+  },
+  {
+    "path": "04-karakter-varyantlari/sude_yurume.png",
+    "bytes": 225144,
+    "sha256": "646027c1cca5cf60f1e06539845d42283831489d66ecc20fbe1bd55f45e26207",
+    "source": "brand/04-karakter-varyantlari/sude_yurume.png"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/field_v3.patch.css",
+    "bytes": 1352,
+    "sha256": "719e8cf8f090be5ad436fe0eff8aacb3738bfe0a64c00a0003a14220a2b54ade",
+    "source": "brand/05-ambalaj-mockuplari-v3/field_v3.patch.css"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/mockup-01-faz1-kraft-kutu.png",
+    "bytes": 7677111,
+    "sha256": "c318de3ddb4c43634c06a023f4168ad145148f5b81227731483d50cebf1b817c",
+    "source": "brand/05-ambalaj-mockuplari-v3/mockup-01-faz1-kraft-kutu.png"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/mockup-02-faz2-amber-seri.png",
+    "bytes": 6355821,
+    "sha256": "019683aa5ad88352ab49241fdb7cb5d76437f02a0fae9ecc53193041ca27dd84",
+    "source": "brand/05-ambalaj-mockuplari-v3/mockup-02-faz2-amber-seri.png"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/mockup-03-sef-tadim-kutusu.png",
+    "bytes": 7373884,
+    "sha256": "f01670ec1c9567998f8f02e8a8aa43c501488fcaf8cff782fb3d77d614115de5",
+    "source": "brand/05-ambalaj-mockuplari-v3/mockup-03-sef-tadim-kutusu.png"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/mockup-04-acik-gurme-seti.png",
+    "bytes": 7072308,
+    "sha256": "6f3af7ebf9b59ce0345dbcf68d8a96f8fff9ad6608e1edad5a7a67d77d5a5577",
+    "source": "brand/05-ambalaj-mockuplari-v3/mockup-04-acik-gurme-seti.png"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/mockup-05-reishi-cayi-kutu.png",
+    "bytes": 6563853,
+    "sha256": "1076133d4ab258e4b20d7ae60aea65ca2f5e6a17cb9dfb9a7d96090ed775ba65",
+    "source": "brand/05-ambalaj-mockuplari-v3/mockup-05-reishi-cayi-kutu.png"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/mockup-06-keten-canta.png",
+    "bytes": 9799846,
+    "sha256": "db247e37c1b130462bb8f4e50955a696cf6e77aaa1a4557ba0f7fad5069b27d9",
+    "source": "brand/05-ambalaj-mockuplari-v3/mockup-06-keten-canta.png"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/tokens_v3.json",
+    "bytes": 3346,
+    "sha256": "f5418db23e8d44978f5a72f52538ebf728fe78d9ec077f07d466b760500247d9",
+    "source": "brand/05-ambalaj-mockuplari-v3/tokens_v3.json"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-01-faz1-kraft-760w.webp",
+    "bytes": 73978,
+    "sha256": "c5c51938ad9b66f2c2758eaaa96fce8d38ab5470e904520acdfb7b4234c5a86f",
+    "source": "site/mockup-01-faz1-kraft-760w.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-01-faz1-kraft.webp",
+    "bytes": 498964,
+    "sha256": "9ae4bee8afb993651a487dd928809331147e88076a51260324d09b054046f92f",
+    "source": "site/mockup-01-faz1-kraft.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-02-faz2-amber-seri-760w.webp",
+    "bytes": 45532,
+    "sha256": "685cc2eae298a33a9a576b9954031f70a009b9ac749b1d6673a753c69daae5b2",
+    "source": "site/mockup-02-faz2-amber-seri-760w.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-02-faz2-amber-seri.webp",
+    "bytes": 263054,
+    "sha256": "a6babdff4247ae5251691861c7351e0b438be37dda2b084fab2db8843e7204cc",
+    "source": "site/mockup-02-faz2-amber-seri.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-03-sef-tadim-760w.webp",
+    "bytes": 70154,
+    "sha256": "f525f94c0594f421bd5dd055a758eeec1327478fbf0db34bd530fe6df441527d",
+    "source": "site/mockup-03-sef-tadim-760w.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-03-sef-tadim.webp",
+    "bytes": 416126,
+    "sha256": "50c33a8627448297c33ea7692e53b14ab32dc6620db0a87f089f8b421128106b",
+    "source": "site/mockup-03-sef-tadim.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-04-gurme-seti-760w.webp",
+    "bytes": 68852,
+    "sha256": "88f0be929cb22b22c4afc955c38cf3e1a639d7010b692df60c4dba117ce9c330",
+    "source": "site/mockup-04-gurme-seti-760w.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-04-gurme-seti.webp",
+    "bytes": 382558,
+    "sha256": "1f4d85bb7eca1d4401271337b9f2c7a8bc151bac00361d18c7819aa713d4b189",
+    "source": "site/mockup-04-gurme-seti.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-05-reishi-cayi-760w.webp",
+    "bytes": 40052,
+    "sha256": "855f78aaa47f7d0732fa23992c2df8b2f3216ddc281f202f6e816ef5af4f6035",
+    "source": "site/mockup-05-reishi-cayi-760w.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-05-reishi-cayi.webp",
+    "bytes": 246836,
+    "sha256": "198e547aecf5b62088580edea394f3b72ea2708cc5b7d8d224d7a7cd80afe573",
+    "source": "site/mockup-05-reishi-cayi.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-06-keten-canta-760w.webp",
+    "bytes": 77814,
+    "sha256": "b287bc15f343dc83d56f3846cedf67b3aa05abfe99fc19825af34ba3d56c24b4",
+    "source": "site/mockup-06-keten-canta-760w.webp"
+  },
+  {
+    "path": "05-ambalaj-mockuplari-v3/web/mockup-06-keten-canta.webp",
+    "bytes": 704804,
+    "sha256": "d9f27092c4fef144ecbb59a17dd7862c045580e8cf152d446378932d4901356f",
+    "source": "site/mockup-06-keten-canta.webp"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/anket/ambalaj-a.png",
+    "bytes": 1659739,
+    "sha256": "1e54c610aaf521ec811d644a40387b0a20ac48d5ab904d8fe8264b34d9e72d4a",
+    "source": "brand/06-dukkan-konseptleri-v3/anket/ambalaj-a.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/anket/ambalaj-b.png",
+    "bytes": 1620741,
+    "sha256": "dd835dfe7605f3d9a14886f941d9c6a256a92bc7f8dd2e9d0cfa9611ba1c81b5",
+    "source": "brand/06-dukkan-konseptleri-v3/anket/ambalaj-b.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/anket/mantar-a.png",
+    "bytes": 2140636,
+    "sha256": "b6e378af19d86e4d5c173548caca862a8d755502c1832cd5d13650e2d48fa95f",
+    "source": "brand/06-dukkan-konseptleri-v3/anket/mantar-a.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/anket/mantar-b.png",
+    "bytes": 2223183,
+    "sha256": "14ce3082db34e877faf6e205c298030b97834e9ce48d5126eb376427f029b20c",
+    "source": "brand/06-dukkan-konseptleri-v3/anket/mantar-b.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/anket-cekimi.txt",
+    "bytes": 3613,
+    "sha256": "fd1b89d22e9578577fd79d79279d00bb6300b1074409cb152a0a2884d60e3e98",
+    "source": "brand/06-dukkan-konseptleri-v3/anket-cekimi.txt"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/01-bos.png",
+    "bytes": 7611414,
+    "sha256": "fbebc358379858188c76a65079be815bc7b9dae8af67ce56b6677df4d2330960",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/01-bos.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/02-bos.png",
+    "bytes": 6474541,
+    "sha256": "fd98c393ffba2044afcb953a0a4429953c993687f7aa04406b11bb97a38c8f3d",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/02-bos.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/03-bos.png",
+    "bytes": 7457279,
+    "sha256": "12986b8fc859eb0d94413aeff31266baa81a8edeadfb4c32a00ffc1850e1cdfa",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/03-bos.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/04-bos.png",
+    "bytes": 7131803,
+    "sha256": "b87da73ba8958139e9c34bf5aae1a3cf9cdee6d0596b67c3344b30e73a4c0c3d",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/04-bos.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/05-bos.png",
+    "bytes": 6518602,
+    "sha256": "b14e3acaa90710a46e5f48371d9312009c33a981f7c30d98339f7fea2db8cd93",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/05-bos.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/06-bos.png",
+    "bytes": 9793571,
+    "sha256": "11b04220e630824220ea9017703657bc80d539342ca444f5b5648e5ab9f5ab96",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/06-bos.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/ambalaj-a-bos.png",
+    "bytes": 1649741,
+    "sha256": "0bcc9867fd724f3df84edfae9fe2e4d421b0c4c6985fcff6e1c1dbee0c5ac2c8",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/ambalaj-a-bos.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/ambalaj-b-bos.png",
+    "bytes": 1640188,
+    "sha256": "dcaa556e6072c4dbbba21404473e091d6251a09f35b380362da45a380f150048",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/ambalaj-b-bos.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/cephe-yazisiz.png",
+    "bytes": 28773466,
+    "sha256": "83e3895102214250b23459a5460d53b96ec37028adef1adc63799ccca5f87995",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/cephe-yazisiz.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/icmekan-bos.png",
+    "bytes": 6374640,
+    "sha256": "ea3dde45c7a20bf646837c80906df1c4f02afca1cd440d37e445a34193d02c99",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/icmekan-bos.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/baski-zeminleri/tabela-bos.png",
+    "bytes": 7652405,
+    "sha256": "ba0179eec2f598e88857a49192134673e48bbe7be389845640a432bd4f6dd718",
+    "source": "brand/06-dukkan-konseptleri-v3/baski-zeminleri/tabela-bos.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/dukkan.png",
+    "bytes": 46913103,
+    "sha256": "36aa6292e604de7799a26ffd6b5801da583cc0f4b32c76e0fe4745d1c6e5c85d",
+    "source": "brand/06-dukkan-konseptleri-v3/dukkan.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/icmekan.png",
+    "bytes": 26905199,
+    "sha256": "223b94ca01df560ef309508d7ed5ad9241e6e0df7a369c2940c4d61f5f2503ca",
+    "source": "brand/06-dukkan-konseptleri-v3/icmekan.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/tabela.png",
+    "bytes": 27655992,
+    "sha256": "f5a24bbaec4d1337b1b1349b0155731ba025ed76e02b10858713a0e0bcc38e77",
+    "source": "brand/06-dukkan-konseptleri-v3/tabela.png"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/web/anket-ambalaj-a.webp",
+    "bytes": 49390,
+    "sha256": "181311d5f6c1b2009e31faabde1f802cc7b3c0cccef45d1ba498be01eefafb24",
+    "source": "site/anket-ambalaj-a.webp"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/web/anket-ambalaj-b.webp",
+    "bytes": 47674,
+    "sha256": "becbeb84c5bfd3ea3f11dab483e1dd5be46887208445f2bc2fbfe16db4458364",
+    "source": "site/anket-ambalaj-b.webp"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/web/anket-mantar-a.webp",
+    "bytes": 80516,
+    "sha256": "ec224a4a361540c229b19f6a58104d507a26dda3dae0e49938a38401b45caead",
+    "source": "site/anket-mantar-a.webp"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/web/anket-mantar-b.webp",
+    "bytes": 80134,
+    "sha256": "57d74a7db3ed4469a685c51663e961027c0280d5e60595ec1ab10f4b2a298182",
+    "source": "site/anket-mantar-b.webp"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/web/hedef-dukkan.webp",
+    "bytes": 455864,
+    "sha256": "a8c44fe532b0e65b77aba1f57c88b51ad3425e89b281797992aa2b530b48b1da",
+    "source": "site/hedef-dukkan.webp"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/web/hedef-icmekan.webp",
+    "bytes": 258234,
+    "sha256": "6114325e74c1d527077f1b267ab85cf7464de832a120463be309b820cf67a5a2",
+    "source": "site/hedef-icmekan.webp"
+  },
+  {
+    "path": "06-dukkan-konseptleri-v3/web/hedef-tabela.webp",
+    "bytes": 323384,
+    "sha256": "a0c24d8c70a535078ae5b1ddd78300debeee791a3447293c1dc614bb08d9db9e",
+    "source": "site/hedef-tabela.webp"
+  },
+  {
+    "path": "07-marka-kilavuzu-v3/baski-referanslari.txt",
+    "bytes": 7787,
+    "sha256": "7efbd46c2e2f10801e06633df05f1060fa4fea50d040f811701ad56907655680",
+    "source": "brand/07-marka-kilavuzu-v3/baski-referanslari.txt"
+  },
+  {
+    "path": "07-marka-kilavuzu-v3/dukkan-cekimleri.txt",
+    "bytes": 9596,
+    "sha256": "b82a0fa2cf441513b830d727573df3679769e2d2adf0c1686c8e1108158e4a1e",
+    "source": "brand/07-marka-kilavuzu-v3/dukkan-cekimleri.txt"
+  },
+  {
+    "path": "07-marka-kilavuzu-v3/Pinset-Mantar-Marka-Kiti.pdf",
+    "bytes": 60769652,
+    "sha256": "d3d09bae1e9ac9beb095486f5b3d07ab2667a44ba7b8f055ebed9cd6e4cea17f",
+    "source": "brand/07-marka-kilavuzu-v3/Pinset-Mantar-Marka-Kiti.pdf"
+  },
+  {
+    "path": "08-videolar/besiktas/Pinset-Besiktas-Reels.mp4",
+    "bytes": 71371756,
+    "sha256": "c615d1d1ca77879826496bbba93238deecc749e3b0fd251ac6f2e2ce14a87747",
+    "source": "brand/08-videolar/besiktas/Pinset-Besiktas-Reels.mp4"
+  },
+  {
+    "path": "08-videolar/besiktas/pinset_besiktas_tanitim.mp4",
+    "bytes": 23439025,
+    "sha256": "9b66a322b730bc5b3ec389f4aa23926b1884d736c3674c0efe4bc9d0b2434e00",
+    "source": "brand/08-videolar/besiktas/pinset_besiktas_tanitim.mp4"
+  },
+  {
+    "path": "08-videolar/diziler/besiktas-mantar-savaslari/sezon-01/s01e00-intro-story.mp4",
+    "bytes": 53733850,
+    "sha256": "28c06e1aab2f41519d52390632cb097479ad5d19d3c73012e314d07681cb08ef",
+    "source": "../pinset-video-factory/renders/diziler/besiktas-mantar-savaslari/sezon-01/s01e00-intro-story.mp4"
+  },
+  {
+    "path": "08-videolar/diziler/besiktas-mantar-savaslari/sezon-01/s01e01-tesis-acildi.mp4",
+    "bytes": 84421170,
+    "sha256": "6572f52f204a77f8c6f431cc6c39d93b54d7c2eadc9fe2887c09d2639c9376a1",
+    "source": "../pinset-video-factory/renders/diziler/besiktas-mantar-savaslari/sezon-01/s01e01-tesis-acildi.mp4"
+  },
+  {
+    "path": "08-videolar/diziler/besiktas-mantar-savaslari/sezon-01/s01e02-yari-fiyatina-sabotaj.mp4",
+    "bytes": 72209761,
+    "sha256": "e6da9627fcddbed37ec370f3b3c79e1188971a6d2d0da76a47a355f7e708bb76",
+    "source": "../pinset-video-factory/renders/diziler/besiktas-mantar-savaslari/sezon-01/s01e02-yari-fiyatina-sabotaj.mp4"
+  },
+  {
+    "path": "08-videolar/diziler/besiktas-mantar-savaslari/sezon-01/s01e03-sef-masasi.mp4",
+    "bytes": 63027007,
+    "sha256": "711598ab4602d433613b1e7c72cd8fc131a3cfd222e2b976f49c8c8b813264c9",
+    "source": "../pinset-video-factory/renders/diziler/besiktas-mantar-savaslari/sezon-01/s01e03-sef-masasi.mp4"
+  },
+  {
+    "path": "08-videolar/diziler/besiktas-mantar-savaslari/sezon-01/s01e04-kamyondan-sizan.mp4",
+    "bytes": 74173269,
+    "sha256": "d10cc57d2ee6fcd3a859e1f396d170c514561a0755d90af47dd6bfd3b364bb3e",
+    "source": "../pinset-video-factory/renders/diziler/besiktas-mantar-savaslari/sezon-01/s01e04-kamyondan-sizan.mp4"
+  },
+  {
+    "path": "08-videolar/diziler/besiktas-mantar-savaslari/sezon-01/s01e05-tekel-kiriliyor.mp4",
+    "bytes": 72648738,
+    "sha256": "8e1465011b0ae0d2c7e9231da3638a677c8f7ec69e5a73a90cd378df415efcc4",
+    "source": "../pinset-video-factory/renders/diziler/besiktas-mantar-savaslari/sezon-01/s01e05-tekel-kiriliyor.mp4"
+  },
+  {
+    "path": "08-videolar/diziler/besiktas-mantar-savaslari/sezon-01/s01e06-imparatorluk-coker.mp4",
+    "bytes": 72824434,
+    "sha256": "054a61f64224ac51461d6a2f24cf78134eab27d6bd34e56e9963d678dcc748dd",
+    "source": "../pinset-video-factory/renders/diziler/besiktas-mantar-savaslari/sezon-01/s01e06-imparatorluk-coker.mp4"
+  },
+  {
+    "path": "08-videolar/kapaklar/AD01-oyun-ici-tanitim-9x16.jpg",
+    "bytes": 76887,
+    "sha256": "2b819a6a41e15e49beeaa878ba5ce66646658eb33523c3f342ca6b389f1ae66d",
+    "source": "brand/08-videolar/kapaklar/AD01-oyun-ici-tanitim-9x16.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/AD02-besiktas-tanitim-9x16.jpg",
+    "bytes": 57941,
+    "sha256": "e9943d5b5a157284e18a61462e82bd9dd2227e7b67fbfb5e9de1d59d250d22bd",
+    "source": "brand/08-videolar/kapaklar/AD02-besiktas-tanitim-9x16.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/ns03-viral-uyarlama.jpg",
+    "bytes": 40891,
+    "sha256": "f0811856b01f318f91f252f694fec5857a9646a3d43d185c4fd82fab25b08aed",
+    "source": "brand/08-videolar/kapaklar/ns03-viral-uyarlama.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/ns05-viral-efsane.jpg",
+    "bytes": 61960,
+    "sha256": "b00d801497ec9b1a4fff13a94e53a520463cad403cc681bd14036b2bdb7e7d44",
+    "source": "brand/08-videolar/kapaklar/ns05-viral-efsane.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/ns06-viral-pov-besiktas.jpg",
+    "bytes": 53959,
+    "sha256": "a00e95cf8973a437fac1cba4f35b9680a4b2f7e7d49929dc185ea08bafc2f676",
+    "source": "brand/08-videolar/kapaklar/ns06-viral-pov-besiktas.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/Pinset-Besiktas-Reels.jpg",
+    "bytes": 100484,
+    "sha256": "826fb0884f93471a14a379d7324f1a259add6d1fa89e20bb597a8ecd2bc78fa1",
+    "source": "brand/08-videolar/kapaklar/Pinset-Besiktas-Reels.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/pinset-p-logo-dikey.jpg",
+    "bytes": 12241,
+    "sha256": "c16cfe15c5672e78e173cec8e46e694529afcc496054c3bde93ed4cbc157c2db",
+    "source": "brand/08-videolar/kapaklar/pinset-p-logo-dikey.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/pinset-p-logo.jpg",
+    "bytes": 11996,
+    "sha256": "d41c22403ce5cc7240c0c51ded30f55c2ff9bb9df41a4af3cae78a72daf3b464",
+    "source": "brand/08-videolar/kapaklar/pinset-p-logo.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/Pinset-v1.5-intro.jpg",
+    "bytes": 16899,
+    "sha256": "c1b7d7653cf6c0e881058e801e04f3899dae9691cc5d07ce4727401ae10179ac",
+    "source": "brand/08-videolar/kapaklar/Pinset-v1.5-intro.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/Pinset-v1.5-Story.jpg",
+    "bytes": 8624,
+    "sha256": "826ef4cd2d61bbbdd1c45ebe8515c46b9ada4009767642001d231df4abf2af9d",
+    "source": "brand/08-videolar/kapaklar/Pinset-v1.5-Story.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/pinset_besiktas_tanitim.jpg",
+    "bytes": 27633,
+    "sha256": "4647a4140cb6afb19e13f210f30d0e0b306d05d1074543d2b45969e501e93eb0",
+    "source": "brand/08-videolar/kapaklar/pinset_besiktas_tanitim.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/pinset_v3_custom_p_to_logo_16x9.jpg",
+    "bytes": 6408,
+    "sha256": "0611432d1303faa8b4bafb499e1e4b5d4541d0cba672a42c4d1e161798721da6",
+    "source": "brand/08-videolar/kapaklar/pinset_v3_custom_p_to_logo_16x9.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/pinset_v3_screentoucher_shorts_9x16.jpg",
+    "bytes": 7733,
+    "sha256": "500441bef0aaa36a2a41f15965c9212364053e9e568b8b45a1d1f0d5217a4c04",
+    "source": "brand/08-videolar/kapaklar/pinset_v3_screentoucher_shorts_9x16.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/REK01-iki-raf-reklam-9x16.jpg",
+    "bytes": 43783,
+    "sha256": "ea8b9454a72b0e5fd5d8ce30f04785b8375ded5c8d8590a661b0133af6594c08",
+    "source": "brand/08-videolar/kapaklar/REK01-iki-raf-reklam-9x16.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/rek02-rifki-gizli-gorev.jpg",
+    "bytes": 54818,
+    "sha256": "1726f649067ba94e0f53fc579213dbfa806b63c2eedbb31bfe58c7c11d286785",
+    "source": "brand/08-videolar/kapaklar/rek02-rifki-gizli-gorev.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/s01e00-intro-story.jpg",
+    "bytes": 70848,
+    "sha256": "69f74e9068ee4739917639aa4ede665fe46616497dd0db117e14322682fc499d",
+    "source": "brand/08-videolar/kapaklar/s01e00-intro-story.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/s01e01-tesis-acildi.jpg",
+    "bytes": 70049,
+    "sha256": "bc8aeba869621feb9e816c8165cc448a800b6522a9421f5f2bc1ad7931b33aa1",
+    "source": "brand/08-videolar/kapaklar/s01e01-tesis-acildi.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/s01e02-yari-fiyatina-sabotaj.jpg",
+    "bytes": 71298,
+    "sha256": "60e63a05dfe21c725cf5e1dd0cc6b909dd8f3a6046ca773c4ca65c29dc048a44",
+    "source": "brand/08-videolar/kapaklar/s01e02-yari-fiyatina-sabotaj.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/s01e03-sef-masasi.jpg",
+    "bytes": 61757,
+    "sha256": "cb4fb8e2429631e4cfbd569c4ecfc1ee0f25507125cdedf816259dce94317be2",
+    "source": "brand/08-videolar/kapaklar/s01e03-sef-masasi.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/s01e04-kamyondan-sizan.jpg",
+    "bytes": 53899,
+    "sha256": "6d663ff1ff810ae7b3a2253163d6faad63ca07e4ae9c5a9c93fee8c5b88dd9a3",
+    "source": "brand/08-videolar/kapaklar/s01e04-kamyondan-sizan.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/s01e05-tekel-kiriliyor.jpg",
+    "bytes": 62752,
+    "sha256": "ff526553fc4aad2bf6fe842ce3f97a6f7449cb573e19c7e894c24ae522720d2e",
+    "source": "brand/08-videolar/kapaklar/s01e05-tekel-kiriliyor.jpg"
+  },
+  {
+    "path": "08-videolar/kapaklar/s01e06-imparatorluk-coker.jpg",
+    "bytes": 56217,
+    "sha256": "34dc95c4c5b09a03504d3958bcd3cff13ac74a333d9f868854f4c1c91d8295b4",
+    "source": "brand/08-videolar/kapaklar/s01e06-imparatorluk-coker.jpg"
+  },
+  {
+    "path": "08-videolar/oyun/Pinset-v1.5-intro.mp4",
+    "bytes": 110170452,
+    "sha256": "2084c376b70f8fa1015016fe2c571400f20b370b66206497deb7b6682c89d533",
+    "source": "builds/web/Pinset-v1.5-intro.mp4"
+  },
+  {
+    "path": "08-videolar/oyun/Pinset-v1.5-Story.mp4",
+    "bytes": 74888728,
+    "sha256": "473ebfa36fcfeec752fb79a0efc6b2aee6bc21cf9fc29d71009944f3cb8a844c",
+    "source": "builds/web/Pinset-v1.5-Story.mp4"
+  },
+  {
+    "path": "08-videolar/reklamlar/REK01-iki-raf-reklam-9x16.mp4",
+    "bytes": 90604196,
+    "sha256": "52b4cc8a1740585739caf56c235d5c830fae3b12dbf819dc269e4dd671b912b5",
+    "source": "../pinset-video-factory/renders/reklamlar/REK01-iki-raf-reklam-9x16.mp4"
+  },
+  {
+    "path": "08-videolar/reklamlar/rek02-rifki-gizli-gorev.mp4",
+    "bytes": 63360663,
+    "sha256": "ac22cd8636dc6129b7ad691a18d091da251a70bbd1023ef9a1a3c7d39d36a4e5",
+    "source": "../pinset-video-factory/renders/reklamlar/rek02-rifki-gizli-gorev.mp4"
+  },
+  {
+    "path": "08-videolar/tanitimlar/AD01-oyun-ici-tanitim-9x16.mp4",
+    "bytes": 62789189,
+    "sha256": "b0e507aec3eaa4ab117bd461a34f7d56531b6338b726b13758666a5a04c12e06",
+    "source": "../pinset-video-factory/renders/tanitimlar/AD01-oyun-ici-tanitim-9x16.mp4"
+  },
+  {
+    "path": "08-videolar/tanitimlar/AD02-besiktas-tanitim-9x16.mp4",
+    "bytes": 70070032,
+    "sha256": "7d6f4b11c43cf833a908f7360ae643d244d09ff9fdf4a2bedd2b10f311da49e0",
+    "source": "../pinset-video-factory/renders/tanitimlar/AD02-besiktas-tanitim-9x16.mp4"
+  },
+  {
+    "path": "08-videolar/tekil-kisalar/ns03-viral-uyarlama.mp4",
+    "bytes": 59961569,
+    "sha256": "8d63951843f3a8d30f46c07b80c144b576815877e552539473eaa58c84c66ab2",
+    "source": "../pinset-video-factory/renders/tekil-kisalar/ns03-viral-uyarlama.mp4"
+  },
+  {
+    "path": "08-videolar/tekil-kisalar/ns05-viral-efsane.mp4",
+    "bytes": 57541975,
+    "sha256": "27ede9dfd2dd7608513effd760b2120cce7c7275ecc3d0a76c11b76dab1d2f30",
+    "source": "../pinset-video-factory/renders/tekil-kisalar/ns05-viral-efsane.mp4"
+  },
+  {
+    "path": "08-videolar/tekil-kisalar/ns06-viral-pov-besiktas.mp4",
+    "bytes": 52073191,
+    "sha256": "8f2f0abb13099f5556f90e40f175a858f927265fa18ace3fbcd955b8c8172f0f",
+    "source": "../pinset-video-factory/renders/tekil-kisalar/ns06-viral-pov-besiktas.mp4"
+  },
+  {
+    "path": "09-sesler/miksler/ad01_v3_mix.wav",
+    "bytes": 8889678,
+    "sha256": "3a5e28fd7dad9853df1d05c90ef5febc4b66b41755a54320fd26fdeaeb51e7c5",
+    "source": "../pinset-video-factory/assets/audio/mixed/ad01_v3_mix.wav"
+  },
+  {
+    "path": "09-sesler/miksler/ad02_v3_mix.wav",
+    "bytes": 11904078,
+    "sha256": "22bba9fbe6e42e581ddaec31bd40c2e6bb98ff5a840935f49bb5903d349bc751",
+    "source": "../pinset-video-factory/assets/audio/mixed/ad02_v3_mix.wav"
+  },
+  {
+    "path": "09-sesler/miksler/ns03-viral-mix.wav",
+    "bytes": 8601678,
+    "sha256": "3d6b2ce4051d267574b94940c4d1b928f3ce3d1c1a0e48ed7f19d86cb92f4a60",
+    "source": "../pinset-video-factory/assets/audio/ns03-viral-mix.wav"
+  },
+  {
+    "path": "09-sesler/miksler/ns05-efsane-mix.wav",
+    "bytes": 8140878,
+    "sha256": "39551910f0f975904a76afb37736bd2685dd19f9e312c9de636009b27bf1a69b",
+    "source": "../pinset-video-factory/assets/audio/ns05-efsane-mix.wav"
+  },
+  {
+    "path": "09-sesler/miksler/ns06-pov-mix.wav",
+    "bytes": 7334478,
+    "sha256": "3c888e4951d9452e997546fb2aaa6500c00b2467b01cb4dab8280d69a5ef7ee0",
+    "source": "../pinset-video-factory/assets/audio/ns06-pov-mix.wav"
+  },
+  {
+    "path": "09-sesler/miksler/rek01_mix.wav",
+    "bytes": 8793678,
+    "sha256": "321bba32544adf7caa8e2086870c2a3e5a795a27ac56deda4eeb2d802a3417c9",
+    "source": "../pinset-video-factory/assets/audio/voice/rek01_mix.wav"
+  },
+  {
+    "path": "09-sesler/miksler/rek02-v2-mix.wav",
+    "bytes": 6528078,
+    "sha256": "ce335bc62be6603df0d68859a3f94d35a1fc2e7d0388e64b5a27b78ea89f5f25",
+    "source": "../pinset-video-factory/assets/audio/rek02-v2/rek02-v2-mix.wav"
+  },
+  {
+    "path": "09-sesler/oyun/besiktas-sokak-loop.mp3",
+    "bytes": 739629,
+    "sha256": "52e3ca8fe418e4c6823a3bbf010d2ad800ad6ca99f04dc0102b53769d3f724d4",
+    "source": "site/besiktas-sokak-loop.mp3"
+  },
+  {
+    "path": "09-sesler/oyun/Pinset-acilis.mp3",
+    "bytes": 185805,
+    "sha256": "859faa3920f692f98fb6840005cddf37dcc9ec61a56bad193e947ab856976fd4",
+    "source": "builds/web/Pinset-acilis.mp3"
+  },
+  {
+    "path": "09-sesler/oyun/Rifki.mp3",
+    "bytes": 168237,
+    "sha256": "84f88f655a8084147ee4b5514c5b05eacc374b8b9e2eeed46c51b415ff8390bf",
+    "source": "builds/web/Rifki.mp3"
+  },
+  {
+    "path": "09-sesler/sezon-01/md-s01-b1-tesis-acildi-mix.wav",
+    "bytes": 8140878,
+    "sha256": "fdb2bee4e80eeaf4134e02695ee283492076cce13098d10b93dbb873baed663b",
+    "source": "../pinset-video-factory/assets/audio/md-s01/md-s01-b1-tesis-acildi-mix.wav"
+  },
+  {
+    "path": "09-sesler/sezon-01/md-s01-b2-yari-fiyatina-sabotaj-mix.wav",
+    "bytes": 7372878,
+    "sha256": "f0ded259de9d4e70bbfc10692632d1f33619d276047014311f856b3c6953c83b",
+    "source": "../pinset-video-factory/assets/audio/md-s01/md-s01-b2-yari-fiyatina-sabotaj-mix.wav"
+  },
+  {
+    "path": "09-sesler/sezon-01/md-s01-b3-sef-masasi-mix.wav",
+    "bytes": 7680078,
+    "sha256": "bdbc7a690a70568f413dfa97f03b9b251c73abd50368d0495134dab5f742a6e0",
+    "source": "../pinset-video-factory/assets/audio/md-s01/md-s01-b3-sef-masasi-mix.wav"
+  },
+  {
+    "path": "09-sesler/sezon-01/md-s01-b4-kamyondan-sizan-mix.wav",
+    "bytes": 7641678,
+    "sha256": "859e8a231d769ea1c511f1280b481f2f47209f7e021746359b6d4ab38a2557a4",
+    "source": "../pinset-video-factory/assets/audio/md-s01/md-s01-b4-kamyondan-sizan-mix.wav"
+  },
+  {
+    "path": "09-sesler/sezon-01/md-s01-b5-tekel-kiriliyor-mix.wav",
+    "bytes": 7411278,
+    "sha256": "926d4e9b32f9907bafa8a26047e2dc42d58375c55638cf742516da5a933720b0",
+    "source": "../pinset-video-factory/assets/audio/md-s01/md-s01-b5-tekel-kiriliyor-mix.wav"
+  },
+  {
+    "path": "09-sesler/sezon-01/md-s01-b6-imparatorluk-coker-mix.wav",
+    "bytes": 8659278,
+    "sha256": "30726461dec6151a12275c7af744cd30637a5373e324da027ef19e4f037b0830",
+    "source": "../pinset-video-factory/assets/audio/md-s01/md-s01-b6-imparatorluk-coker-mix.wav"
+  },
+  {
+    "path": "09-sesler/sezon-01/md-s01-intro-story-mix.wav",
+    "bytes": 4819278,
+    "sha256": "cc2a04a72c827396b4c0a60b9740cd18c0e425f4e56a326fde0173fc805641c5",
+    "source": "../pinset-video-factory/assets/audio/md-s01/md-s01-intro-story-mix.wav"
+  },
+  {
+    "path": "Pinset-Mantar-Marka-Kiti.png",
+    "bytes": 11181802,
+    "sha256": "100dfd40660f9b24dfa6a852f2de250aae52d806a155d3b90116bd4650fa2146",
+    "source": "brand/Pinset-Mantar-Marka-Kiti.png"
+  }
+]

@@ -157,19 +157,18 @@ netlify deploy --no-build --dir="$out/publish" --functions=netlify/functions --s
 
 Üretim paketlemesi her zaman **`https://cdn.pinsetmantar.com`** (`pinset-game-assets`) hibrit CDN yapısıyla yapılır. `*.r2.dev` Türkiye ISP engeli nedeniyle canlıda kesinlikle kullanılmaz. API anahtarı, OAuth token'ı veya R2 gizli anahtarları HTML'e, Git'e veya dokümanlara yazılmaz (yalnızca ortam değişkenleri / yerel `.env` kullanılır).
 
-### 1. Kurumsal OG ve İkonları Yeniden Üretme (gerektiğinde)
+### 1. Paylaşım kartları
 
-`scripts/render_site_og.cjs` `playwright-core` kullanır ve `NODE_PATH` olarak `.godot/webqa/node_modules` gerektirir:
+`sharp` modülünü `.godot/webqa/node_modules` altından kullanan üretici, web ve oyun kartlarını aynı logo çiziminden hazırlar. Kaynakları değiştirdikten sonra paketlemeden önce aşağıdaki komutları çalıştırın.
 
 ```powershell
-$before = $env:NODE_PATH
-try {
-    $env:NODE_PATH = (Resolve-Path '.godot/webqa/node_modules').Path
-    node scripts/render_site_og.cjs
-} finally {
-    $env:NODE_PATH = $before
-}
+node scripts/render_site_og.cjs
+node scripts/render_site_og.cjs --check
+python -X utf8 scripts/brand_catalog.py
+python -X utf8 scripts/brand_catalog.py --check
 ```
+
+Web paketini hazırladıktan sonra `node tests/site_og.cjs`, yayından sonra `node tests/site_og.cjs https://pinsetmantar.com` çalıştırın. Test HTML içindeki Open Graph ve X etiketlerini, PNG boyutlarını ve sunulan dosyaları denetler. Yönetim paneli ve kayıt aktarımı paylaşım kartı içermez.
 
 ### 2. Sosyal Stüdyo (`/admin/#social`) Derleme ve Yayın Senkronizasyonu
 

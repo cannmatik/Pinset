@@ -1,0 +1,24 @@
+{
+  "name": "Pinset Mantar",
+  "short_name": "Pinset Mantar",
+  "description": "Beşiktaş merkezli girişim ve ücretsiz PİNSET tarayıcı oyunu — Raisa Kalkay ile 1 yıllık eğitimi tamamladık, birkaç ay içinde ilk mantar tesisimizi kuracağız.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0E2922",
+  "background_color": "#0E2922",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/site/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/site/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

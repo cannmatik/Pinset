@@ -38,7 +38,7 @@ Aşağıdaki tüm yıldız sayıları, `pushed_at` tarihleri ve lisans bilgileri
 3. **Mevcut Kimlik Doğrulama Sözleşmesi (`_lib/access.mjs`):**
    - Tüm admin/hub uçları `protect(methods, handler, { limit })` sarmalayıcısını kullanır: `Authorization: Bearer <Firebase ID Token>` (RS256, `pinset-mushroom-empire`), `POST` için `verifyRequestOrigin`, JSON `Content-Type` ve boyut limiti. İçerde `authorizeEditor(sql, user)` çağrılır; mutasyonlarda (veya `hide_ig` / reklam değişikliğinde) `auth.owner === true` kontrolü zorunludur.
 4. **R2 Yükleme Kapsamı (`scripts/upload_social_r2.mjs`):**
-   - Script **17 varlık** içerir: **3 markalama PNG** (`01-profil-logo-1024x1024.png`, `02-youtube-banner-2048x1152.png`, `03-youtube-watermark-150x150.png`) + **14 MP4 video**.
+   - Script **17 varlık** içerir: **3 markalama PNG** (`01-profil-logo-1024x1024.png`, `02-youtube-banner-2048x1152-v4.png`, `03-youtube-watermark-150x150.png`) + **14 MP4 video**.
    - `pinset-video-factory/renders/` altında **18 MP4** vardır; aşağıdaki **4 yerel/arşiv video** R2 yükleme listesinde değildir (`cdn_url: null` olarak ele alınmalıdır): `REK01-iki-raf-reklam-9x16.mp4` (`83 / REVISE`), `AD02-besiktas-tanitim-9x16.mp4` (`77 / REVISE`), `NS03-bolum3-gece-kuf-sabotaji-9x16.mp4`, `NS04-bolum4-rifkinin-imparatorlugu-9x16.mp4`.
 
 ### 2.2 Doğrulanmış 18 Videoluk Katalog ve Virality Raporu (`pinset-video-factory/reports/`)
@@ -268,7 +268,7 @@ Yetki: `protect(['GET', 'POST'], commentsHandler, { limit: 16384 })` + `authoriz
     {
       "id": "real-journey",
       "label": "Gerçek Yolculuk",
-      "text": "Gerçekte 3 arkadaş (Can, Doğaç, Sude) olarak Raisa Kalkay ile 1 yıllık eğitimimizi bitirdik, Beşiktaş'ta tesis yeri bakıyoruz. Oyunumuz da bu yolculuğun hikâyesi."
+      "text": "Dört arkadaş Beşiktaş’ta ilk mantar atölyemiz için yer arıyoruz. Bu süreci bir oyuna dönüştürdük."
     },
     {
       "id": "thanks-feedback",
@@ -373,7 +373,7 @@ Yetki: Mevcut `adsHandler` korunur (`GET` editör/sahip, `POST` yalnızca sahip 
 ## 4. Kanal ve Video Optimizasyon Şartnamesi (`@channel-video-optimizer` İçin)
 
 ### 4.1 Zorunlu Gerçeklik ve Kimlik Kuralları
-- **Gerçek taraf (kanal bio, kanal açıklaması, kurumsal metin):** **3 arkadaş (Can Matik, Doğaç Berk Erenoğlu, Sude Erenoğlu)** Yüksek Ziraat Mühendisi **Raisa Kalkay** ile **1 yıllık mantar yetiştiriciliği eğitimini tamamladı**; şu an Beşiktaş çevresinde **kendi tesisleri için yer bakıyor**. Henüz gerçek misel denemesi, balkon rafı veya gerçek hasat **yoktur**; bu tür üretim iddiaları kesinlikle yazılmaz.
+- **Kanal açıklaması ve marka metinleri.** Can, Doğa, Doğaç ve Sude, Pinset Mantar ekibini oluşturur. Doğa Arda tesis hazırlıklarına genel destek verir. Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu, Raisa Kalkay ile bir yıllık mantar yetiştiriciliği eğitimini tamamladı. Ekip Beşiktaş’ta tesis için yer arıyor. Henüz üretim veya hasat yapılmadı.
 - **Oyun içi / mini dizi videoları (Sezon 1 tamamı):** Daima **"4 arkadaş" (Can, Doğa, Doğaç, Sude) + mentor Raisa Hoca** denir. Oyun videolarının başlık, açıklama, etiket veya yorumlarında **`"3 arkadaş"`** veya **`"OYUNDA DOĞA"`** ayrım etiketleri **kullanılmaz**.
 - **Sıfır OS emojisi**, sıfır `"X değil, Y"` yapay zekâ kalıbı, tüm Shorts başlıkları **`<= 68` karakter** (mobil ekran kesilmesine karşı), etiketler **`10–14` adet ve toplam `<= 380` karakter**.
 
@@ -381,7 +381,7 @@ Yetki: Mevcut `adsHandler` korunur (`GET` editör/sahip, `POST` yalnızca sahip 
 
 - **Kanal Açıklaması (`825 / 1000` karakter):**
 ```text
-3 arkadaş (Can Matik, Doğaç Berk Erenoğlu, Sude Erenoğlu) olarak Yüksek Ziraat Mühendisi Raisa Kalkay ile 1 yıllık mantar yetiştiriciliği eğitimimizi tamamladık; şimdi Beşiktaş çevresinde kendi tesisimiz için yer bakıyoruz.
+Beşiktaş’ta ilk mantar atölyemizi dört arkadaş birlikte hazırlıyoruz. Can Matik, Doğaç Berk Erenoğlu ve Sude Erenoğlu, Raisa Kalkay ile bir yıllık mantar yetiştiriciliği eğitimini tamamladı. Doğa Arda, Pinset Mantar ekibinde tesis hazırlıklarına genel destek verir.
 
 Gerçek yolculuğumuz sürerken bu hikâyeyi tarayıcıda açılan ücretsiz piksel oyunumuza dönüştürdük! Oyunda 4 arkadaş (Can, Doğa, Doğaç, Sude) ve mentor Raisa Hoca ile balkondaki iki raftan başlayıp Beşiktaş esnafına ulaşıyor, Kral Rıfkı ve Misel Muhittin'e karşı mücadele ediyorsun.
 
@@ -404,7 +404,7 @@ Instagram / TikTok: @pinset.mantar
 
 - **Instagram Biyografi (`137 / 150` karakter):**
 ```text
-3 arkadaş · Raisa Kalkay ile 1 yıl mantar eğitimi aldık
+Dört arkadaş · Beşiktaş’ta ilk atölyemizi kuruyoruz
 Beşiktaş'ta tesis yeri ararken hikâyemizi oyun yaptık
 Ücretsiz oyna (tarayıcıda):
 ```

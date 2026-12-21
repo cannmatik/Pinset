@@ -46,7 +46,7 @@ node scripts/pinset-agent-cli.mjs posts recent --limit 10 --json
 node scripts/pinset-agent-cli.mjs posts create `
   --slug "kurucu-besiktas-01" `
   --title "Beşiktaş'ta Dükkan Gezdik" `
-  --caption "3 arkadaş eğitim sonrası ilk yer arayışımız." `
+  --caption "Dört arkadaş Beşiktaş’ta atölyemiz için yer arıyoruz." `
   --platforms instagram_reels,youtube_shorts `
   --media-url "https://cdn.pinsetmantar.com/social/kurucu-besiktas-01.mp4" `
   --scheduled-at "2026-12-23T16:30:00Z" `

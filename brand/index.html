@@ -1,0 +1,85 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinset Mantar · Marka kitaplığı</title>
+<link rel="icon" href="01-kurumsal-logo/web/favicon.svg">
+<style>
+@font-face{font-family:manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(01-kurumsal-logo/fontlar/manrope-latin-wght-normal.woff2) format('woff2');}
+@font-face{font-family:manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(01-kurumsal-logo/fontlar/manrope-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+0304,U+0308,U+0329,U+1E00-1EFF,U+20BA;}
+@font-face{font-family:newsreader;font-style:normal;font-weight:200 800;font-display:swap;src:url(01-kurumsal-logo/fontlar/newsreader-latin-wght-normal.woff2) format('woff2');}
+@font-face{font-family:newsreader;font-style:normal;font-weight:200 800;font-display:swap;src:url(01-kurumsal-logo/fontlar/newsreader-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+0304,U+0308,U+0329,U+1E00-1EFF,U+20BA;}
+@font-face{font-family:newsreader;font-style:italic;font-weight:200 800;font-display:swap;src:url(01-kurumsal-logo/fontlar/newsreader-latin-wght-italic.woff2) format('woff2');}
+@font-face{font-family:newsreader;font-style:italic;font-weight:200 800;font-display:swap;src:url(01-kurumsal-logo/fontlar/newsreader-latin-ext-wght-italic.woff2) format('woff2');unicode-range:U+0100-024F,U+0304,U+0308,U+0329,U+1E00-1EFF,U+20BA;}
+*{box-sizing:border-box}
+:root{--green:#0e2922;--cream:#fff5df;--amber:#f5bf7b;--line:#0e292238;--serif:newsreader,Georgia,serif}
+body{margin:0;background:#f3eedf;color:var(--green);font:530 1rem/1.55 manrope,sans-serif}
+.wrap{width:min(91%,1280px);margin:auto}
+header{color:var(--cream);background:var(--green)}
+.bar,.row,.files,nav,.stats{display:flex;align-items:center;gap:18px}
+.bar{min-height:86px;justify-content:space-between;border-bottom:1px solid #f5bf7b66}
+.bar img{width:clamp(156px,18vw,238px);display:block}
+a{color:inherit;text-decoration:none;font-weight:700}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+header a{color:var(--amber)}
+.eyebrow{font-size:.79rem;text-transform:uppercase;font-weight:760;letter-spacing:.13em;color:var(--amber)}
+.hero{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;padding:30px 0 40px;gap:12px}
+h1,h2,p,figure{margin:0}
+h1{font:420 clamp(3.2rem,6.5vw,6rem)/1 var(--serif);letter-spacing:-.04em;margin:22px 0}
+i{color:var(--amber)}.hero p{max-width:44ch;color:#d1dfd4;font-size:1.06rem}
+.hero .files{flex-wrap:wrap;margin-top:24px;gap:8px 22px}
+.files a{display:flex;align-items:center;min-height:48px}
+.files a:first-child{color:var(--green);background:var(--amber);padding:0 18px;border-radius:7px}
+.demo{position:relative;margin:auto;width:min(100%,420px);display:grid;justify-items:center}
+.demo img{display:block;width:min(100%,360px);aspect-ratio:1}
+.demo figcaption{font-size:.88rem;letter-spacing:.04em}
+.demo button{font-size:.86rem;color:var(--amber);margin-left:12px}
+button,input,select{font:inherit;color:inherit;background:none;border:none}
+button,select{cursor:pointer}
+button{min-height:48px;font-weight:720}
+nav{overflow-x:auto;scrollbar-width:thin;gap:25px;border-bottom:1px solid var(--line);padding:8px 0}
+nav button{flex:none;white-space:nowrap;padding:0 1px}
+nav button[aria-pressed=true]{color:#8a4b08;box-shadow:inset 0 -3px #8a4b08}
+.row{margin:35px 0 24px;justify-content:space-between;flex-wrap:wrap}
+h2{font:470 clamp(2rem,3vw,3rem)/1.15 var(--serif);letter-spacing:-.025em}
+#count{font-weight:600;color:#42574d}
+input,select{border:1px solid #51726888;border-radius:6px;min-height:48px;padding:7px 12px;max-width:100%}
+input{min-width:0}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,266px),1fr));gap:32px 20px;padding:4px 0 72px}
+.card{min-width:0}
+.preview{background:#133128;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:8px}
+.preview img,.preview video{width:100%;height:100%;min-height:0;object-fit:contain}
+.preview img{max-height:100%;padding:8px}
+.preview audio{width:92%}
+.preview.video{background:#101d16}
+.preview.light{background:#fffaf0}
+.preview.photo img{object-fit:cover;padding:0}
+.preview span{font:460 2.5rem var(--serif);color:#f5bf7b}
+.card h3{font-size:1rem;line-height:1.45;overflow-wrap:anywhere;margin:12px 0 3px}
+.card .info{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#405a4c;font-size:.88rem}
+.card a[download]{color:#8a4b08;padding:8px 0}
+.stats{gap:8px}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:34px 0 22px}.demo img{width:min(80vw,265px)}
+ .bar{min-height:66px}.bar a{font-size:.83rem}
+ .hero .files{gap:4px 16px;font-size:.95rem}
+ .stats{max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) 112px}
+ nav{gap:16px}.row{margin:22px 0 18px}
+}
+</style>
+<header><div class="wrap"><div class="bar"><img src="01-kurumsal-logo/web/logo-compact-koyu.svg" alt="PİNSET"><a href="Pinset-Mantar-Marka-Kiti.png">Tek PNG aç ↗</a></div>
+<div class="hero"><div><span class="eyebrow">Beşiktaş · Marka kiti V3</span>
+<h1>Marka <i>kitaplığı.</i></h1>
+<p>Amblemin hikâyesi, renkler, yazı karakterleri ve kullanım örnekleri tek paftada. P harfinden logoya geçişi GIF, MP4 veya SVG olarak indirebilirsin.</p>
+<div class="files">
+<a href="Pinset-Mantar-Marka-Kiti.png" download>Marka kitini indir</a>
+<a href="00-hareketli-logo/pinset-p-logo-loop.gif" download>GIF ↓</a>
+<a href="00-hareketli-logo/pinset-p-logo-loop.mp4" download>MP4 ↓</a>
+<a href="00-hareketli-logo/pinset-p-logo-loop.svg" download>SVG ↓</a>
+</div></div>
+<figure class="demo"><img id="loop" src="00-hareketli-logo/pinset-p-logo-loop.svg" alt="P harfinden Pinset logosuna dönüşüm">
+<figcaption>Izgarasız döngü · 4,2 sn <button id="motion">Durdur</button></figcaption></figure></div>
+</div></header>
+<main class="wrap"><nav aria-label="Dosya türleri"></nav>
+<div class="row"><div><h2 id="title">Öne çıkanlar</h2><p id="count" role="status"></p></div>
+<div class="stats"><input type="search" id="query" aria-label="Kitaplıkta ara" placeholder="Dosya veya konu ara"><select id="format" aria-label="Dosya biçimi"><option value="">Tüm biçimler</option></select></div></div>
+<div id="cards"></div></main>
+<script src="dosyalar.js"></script><script src="katalog.js"></script>
+</html>

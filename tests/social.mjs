@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { mock } from 'node:test'
 import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import socialFn from '../netlify/functions/pinset-social.mjs'
@@ -502,9 +503,11 @@ try {
 
 // 11. Ensure no banned new character names leaked into site/ or web/admin/editor.js and wizard exists
 const siteHtml = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8')
+const detailsHtml = readFileSync(new URL('../site/icerikler.html', import.meta.url), 'utf8')
 const adminHtml = readFileSync(new URL('../web/admin/index.html', import.meta.url), 'utf8')
 const adminEditor = readFileSync(new URL('../web/admin/editor.js', import.meta.url), 'utf8')
 for (const banned of ['Ece', 'Şef Kerem', 'Zeynep']) {
+  assert.equal(detailsHtml.includes(banned), false, `site/icerikler.html must not contain ${banned}`)
   assert.equal(siteHtml.includes(banned), false, `site/index.html must not contain ${banned}`)
 }
 for (const banned of ['Ece', 'Şef Kerem', 'Zeynep', 'Kral Rıfkı']) {
@@ -521,19 +524,35 @@ for (const realUrl of [
   'https://www.tiktok.com/@pinset.mantar',
   'https://www.youtube.com/channel/UC4FJ3IXzpO-1_ZOP7TckNVg'
 ]) {
+  assert.equal(detailsHtml.includes(realUrl), true, `site/icerikler.html missing real URL ${realUrl}`)
   assert.equal(siteHtml.includes(realUrl), true, `site/index.html missing real URL ${realUrl}`)
   assert.equal(adminEditor.includes(realUrl), true, `web/admin/editor.js missing real URL ${realUrl}`)
 }
 assert.equal(adminEditor.includes('@pinsetmantar'), false, 'web/admin/editor.js should use @pinset.mantar')
-assert.equal(siteHtml.includes('sıfırdan kendi mantar tesisimizi kuran 3 arkadaşız'), true)
-assert.equal(siteHtml.includes('23–27 Aralık (Her akşam 19:30 TRT)'), true)
-for (const founder of ['Can Matik', 'Doğaç Berk Erenoğlu', 'Sude Erenoğlu', 'Doğa Arda']) {
-  assert.equal(siteHtml.includes(founder), true, `site/index.html missing founder/friend ${founder}`)
+assert.match(siteHtml, /href="\/icerikler\/#urunler"/)
+assert.match(siteHtml, /id="directory"/)
+assert.equal(detailsHtml.includes('birkaç ay içinde ilk mantar tesisimizi kuracağız'), true)
+assert.equal(detailsHtml.includes('23–27 Aralık (Her akşam 19:30 TRT)'), true)
+for (const teammate of ['Can Matik', 'Doğaç Berk Erenoğlu', 'Sude Erenoğlu', 'Doğa Arda']) {
+  assert.equal(detailsHtml.includes(teammate), true, `site/icerikler.html missing team member ${teammate}`)
+  assert.equal(siteHtml.includes(teammate), true, `site/index.html missing team member ${teammate}`)
 }
-for (const asset of ['pinset-salkim-logo.webp', 'pinset-sosyal-rozet.png', 'pinset-oyun-logo.webp', 'ekip-can.png', 'ekip-dogac.png', 'ekip-sude.png', 'ekip-doga.png', 'ekip-raisa.png', 'sahne-balkon.webp']) {
-  assert.equal(siteHtml.includes(asset), true, `site/index.html missing new brand asset ${asset}`)
+for (const asset of ['logo-seal-circular-forest-v3.svg', 'pinset-v3-avatar.png', 'pinset-oyun-v3-512.png']) {
+  assert.ok(detailsHtml.includes(asset), `site/icerikler.html missing brand asset ${asset}`)
 }
-assert.equal(siteHtml.includes('pinset-ekip-banner.jpg'), false, 'fake balcony banner must stay removed')
+for (const html of [siteHtml, detailsHtml]) {
+  for (const asset of ['mockup-01-faz1-kraft.webp', 'ekip-can.png', 'ekip-dogac.png', 'ekip-sude.png', 'ekip-doga.png', 'ekip-raisa.png']) {
+    assert.ok(html.includes(asset), `Missing brand asset ${asset}`)
+  }
+  assert.doesNotMatch(html, /pinset-ekip-banner\.jpg|sahne-(?:balkon|besiktas|akaretler)\.webp/)
+  for (const scene of ['balkon', 'harita', 'sera']) {
+    for (const suffix of ['', '-dikey']) {
+      const file = `oyun-${scene}${suffix}.webp`
+      assert.ok(html.includes('/site/' + file), `Missing game capture ${file}`)
+      assert.equal(readFileSync(new URL('../site/' + file, import.meta.url)).toString('ascii', 8, 12), 'WEBP')
+    }
+  }
+}
 assert.equal(seed.posts.length, 28)
 
 // 12. AES-256-GCM encryption/decryption & tamper rejection
@@ -1149,7 +1168,7 @@ const okYtAction = await (await social(sql, owner, 'POST', { action: 'setup_yout
       return new Response(JSON.stringify({ items: [{ id: 'UC123', brandingSettings: { channel: { title: 'Pinset' }, image: {} } }] }), { status: 200 })
     }
     if (url.startsWith('https://cdn.pinsetmantar.com/social/branding/')) {
-      if (url.includes('02-youtube-banner-2048x1152.png')) defaultBannerFetchedUrl = url
+      if (url.includes('02-youtube-banner-')) defaultBannerFetchedUrl = url
       return new Response(new Uint8Array([137, 80, 78, 71]), { status: 200 })
     }
     if (url.includes('channelBanners/insert')) return new Response(JSON.stringify({ url: 'https://yt3.ggpht.com/b' }), { status: 200 })
@@ -1161,7 +1180,7 @@ const okYtAction = await (await social(sql, owner, 'POST', { action: 'setup_yout
 assert.equal(okYtAction.ok, true)
 assert.equal(okYtAction.banner_updated, true)
 assert.equal(okYtAction.watermark_updated, true)
-assert.equal(defaultBannerFetchedUrl, 'https://cdn.pinsetmantar.com/social/branding/02-youtube-banner-2048x1152.png?v=2')
+assert.equal(defaultBannerFetchedUrl, 'https://cdn.pinsetmantar.com/social/branding/02-youtube-banner-2048x1152-v4.png')
 
 // Action sync_r2_catalog: owner check + idempotent upsert preserving publish_results & yayimlandi status
 assert.equal((await social(sql, editor, 'POST', { action: 'sync_r2_catalog' })).status, 403)
@@ -2463,7 +2482,10 @@ const s1Conns = {
 }
 
 // Tick 1: runs cleanup strictly on ns01/ns02, upserts 7 md-s01-* rows, pre-schedules at most 1 YT video (30s timeout safe)
-const setup1 = await ensureSeason1ReleaseSetup(s1Sql, { now: '2026-12-20T12:00:00Z', connections: s1Conns, apiEnv: {}, fetch: s1FetchTick1 })
+// The mocked release tick and the publisher's Date.now() must use the same clock.
+const releaseTick = '2026-12-20T12:00:00Z'
+mock.timers.enable({ apis: ['Date'], now: Date.parse(releaseTick) })
+const setup1 = await ensureSeason1ReleaseSetup(s1Sql, { now: releaseTick, connections: s1Conns, apiEnv: {}, fetch: s1FetchTick1 })
 assert.equal(setup1.ok, true)
 assert.equal(setup1.cleanup_ran, true)
 assert.deepEqual(deletedYtIds, ['6PlWL-lBFoM', '8TqlojiWBOM'])
@@ -2514,6 +2536,8 @@ assert.equal(setup2.yt_quota_hit, true)
 assert.equal(setup2.yt_prescheduled.length, 0)
 const b1AfterQuota = [...s1Store.values()].find(r => r.slug === 'md-s01-b1-tesis-acildi')
 assert.equal(b1AfterQuota.publish_results.youtube_shorts, undefined)
+
+mock.timers.reset()
 
 // 26. Hardened IG Stories/Insights/meta_admin_token fallback, YouTube tags/status/errors, run_scheduler_now & delete_remote_video
 // 26a) getPublisherApiEnv + GET api_env never leaks pinset_meta_admin_api_key
