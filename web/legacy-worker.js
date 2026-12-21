@@ -10,6 +10,6 @@ self.addEventListener('fetch',e=>{
       try{return await fetch(e.request)}catch{return await caches.match('/game/pinset-offline')?Response.redirect(location.origin+'/game/',302):await caches.match('/pinset-offline')||Response.error()}
     })())
   }else if(u.pathname.startsWith('/game/')||/\.(ttf|png|webmanifest)$/.test(u.pathname)){
-    e.respondWith(caches.match(e.request,{cacheName:'pinset-assets-v1'}).then(r=>r||fetch(e.request)))
+    e.respondWith(caches.match(e.request,{cacheName:'pinset-assets-v2'}).then(r=>r||fetch(e.request)))
   }
 })

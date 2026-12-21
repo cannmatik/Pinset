@@ -132,14 +132,14 @@ foreach ($m in $scripts) {
 
 foreach ($must in @(
 	"og:url"" content=""https://pinsetmantar.com/game/""",
-	"og:image"" content=""https://pinsetmantar.com/game/og-image.png?v=4""",
+	"og:image"" content=""https://pinsetmantar.com/game/og-image.png?v=5""",
 	"og:image:width"" content=""1200""",
 	"og:image:height"" content=""630""",
 	"og:locale"" content=""tr_TR""",
 	"twitter:card"" content=""summary_large_image""",
 	"theme-color"" content=""#24170E""",
-	"rel=""icon"" type=""image/png"" href=""/game/favicon.png?v=4""",
-	"rel=""apple-touch-icon"" href=""/game/apple-touch-icon.png?v=4"""
+	"rel=""icon"" type=""image/png"" href=""/game/favicon.png?v=5""",
+	"rel=""apple-touch-icon"" href=""/game/apple-touch-icon.png?v=5"""
 )) {
 	if ($html.IndexOf($must) -lt 0) { Fail ("Meta/etiket eksik: " + $must) }
 }

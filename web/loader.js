@@ -40,7 +40,7 @@
 	const info = get('download-info'), progress = get('status-bar-wrap');
 	const links = document.querySelector('.shell-links');
 	const files = [...release.engine, ...release.chunks];
-	const appCache = 'pinset-assets-v1';
+	const appCache = 'pinset-assets-v2';
 	const pathOf = u => new URL(u, location.origin).pathname;
 	const COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000;
 	const INAPP_DISMISS_KEY = 'pinset.inapp_dismissed_at.v1';

@@ -1,5 +1,5 @@
 // Only the game loader promotes a complete release to the offline entry point.
-const store = 'pinset-assets-v1';
+const store = 'pinset-assets-v2';
 const cdnOrigins = new Set([
 	'https://cdn.pinsetmantar.com',
 	'https://pub-ce2f421904ac4456a27124d45815f4be.r2.dev',

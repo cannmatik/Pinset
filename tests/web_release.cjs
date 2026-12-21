@@ -64,7 +64,7 @@ server.listen(0,'127.0.0.1',async()=>{
   await page.tap('#download')
   if(failOnce||process.argv.includes('--interrupt')){
     await page.waitForSelector('#download')
-    const partial=await page.evaluate(async()=>(await (await caches.open('pinset-assets-v1')).keys()).filter(k=>k.url.endsWith('.bin')).length)
+    const partial=await page.evaluate(async()=>(await (await caches.open('pinset-assets-v2')).keys()).filter(k=>k.url.endsWith('.bin')).length)
     assert.equal(partial,2)
     assert(!await page.evaluate(async()=>!!await caches.match('/game/pinset-offline')))
     await page.reload()
@@ -73,7 +73,7 @@ server.listen(0,'127.0.0.1',async()=>{
   await start()
   await snap('intro')
   const transfer=async()=>page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/\/game\/[a-f0-9]{24}/.test(e.name)).reduce((sum,e)=>sum+e.transferSize,0))
-  console.log('loaded',await transfer(),'cached',await page.evaluate(async()=>(await (await caches.open('pinset-assets-v1')).keys()).length))
+  console.log('loaded',await transfer(),'cached',await page.evaluate(async()=>(await (await caches.open('pinset-assets-v2')).keys()).length))
   assert(await page.evaluate(async()=>!!await caches.match('/game/pinset-offline')))
   if(!remote) assert.equal(requests.filter(n=>n.endsWith('.bin')).length,await page.evaluate(()=>release.chunks.length)+(process.argv.includes('--interrupt')?1:0))
   for(const [off,on] of [['blur','focus'],['pagehide','pageshow'],['blur','pointerup']]){
