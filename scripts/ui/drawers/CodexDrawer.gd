@@ -400,7 +400,16 @@ func _build_mushrooms_codex() -> void:
 		if is_read:
 			var note_lbl := Label.new()
 			note_lbl.theme_type_variation = &"InkMutedLabel"
-			note_lbl.text = "Bilim Notu: " + String(ui_d.get("codex_note", ui_d.get("tagline", "")))
+			if ui_d.has("fruiting_voice"):
+				var voice_btn := Button.new()
+				voice_btn.custom_minimum_size = Vector2(0, 48)
+				voice_btn.theme_type_variation = &"GreenButton"
+				voice_btn.text = "Raisa Hoca'yı Dinle"
+				var voice_id := String(ui_d["fruiting_voice"])
+				voice_btn.pressed.connect(func(): AudioManager.play_voice(voice_id))
+				vbox.add_child(voice_btn)
+				btns.append(voice_btn)
+			note_lbl.text = "Bilim Notu: " + String(ui_d.get("codex_note", ui_d.get("tagline", ""))) + (("\n\nKesik / delik: " + String(ui_d["fruiting_hint"])) if ui_d.has("fruiting_hint") else "")
 			note_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			vbox.add_child(note_lbl)
 
@@ -506,7 +515,16 @@ func _build_substrates_codex() -> void:
 		if is_read:
 			var note_lbl := Label.new()
 			note_lbl.theme_type_variation = &"InkMutedLabel"
-			note_lbl.text = "Bilim Notu: " + String(ui_d.get("codex_note", ui_d.get("tagline", "")))
+			if ui_d.has("fruiting_voice"):
+				var voice_btn := Button.new()
+				voice_btn.custom_minimum_size = Vector2(0, 48)
+				voice_btn.theme_type_variation = &"GreenButton"
+				voice_btn.text = "Raisa Hoca'yı Dinle"
+				var voice_id := String(ui_d["fruiting_voice"])
+				voice_btn.pressed.connect(func(): AudioManager.play_voice(voice_id))
+				vbox.add_child(voice_btn)
+				btns.append(voice_btn)
+			note_lbl.text = "Bilim Notu: " + String(ui_d.get("codex_note", ui_d.get("tagline", ""))) + (("\n\nKesik / delik: " + String(ui_d["fruiting_hint"])) if ui_d.has("fruiting_hint") else "")
 			note_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			vbox.add_child(note_lbl)
 		else:

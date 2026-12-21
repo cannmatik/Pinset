@@ -257,7 +257,9 @@
           "ease": 5
         },
         "unlock_req_ui": "Başlangıçta Açık",
-        "codex_note": "Pleurotus ostreatus: %75-150 Biyolojik Verim verir. Havasız kalırsa sapı uzar; yoğun spor döktüğü için zamanında hasat edilmelidir."
+        "codex_note": "Pleurotus ostreatus: %75-150 Biyolojik Verim verir. Havasız kalırsa sapı uzar; yoğun spor döktüğü için zamanında hasat edilmelidir.",
+        "fruiting_hint": "Kompost tamamen bembeyaz olunca (yaklaşık 14–21 gün) poşetin yanlarına 2–3 cm'lik X kesikler ya da yuvarlak delikler açılır.",
+        "fruiting_voice": "raisa_hole_oyster"
       }
     },
     {
@@ -295,7 +297,9 @@
           "ease": 3
         },
         "unlock_req_ui": "Külüstür Kiralık Konteyner (Sv.2)",
-        "codex_note": "Pleurotus djamor / citrinopileatus: 18-30°C sıcağı sever ve yazın soğutma faturasını kurtarır; ancak taze raf ömrü yalnızca 12-24 saattir!"
+        "codex_note": "Pleurotus djamor / citrinopileatus: 18-30°C sıcağı sever ve yazın soğutma faturasını kurtarır; ancak taze raf ömrü yalnızca 12-24 saattir!",
+        "fruiting_hint": "Kompost tamamen bembeyaz olunca (yaklaşık 14–21 gün) poşetin yanlarına 2–3 cm'lik X kesikler ya da yuvarlak delikler açılır.",
+        "fruiting_voice": "raisa_hole_oyster"
       }
     },
     {
@@ -336,7 +340,9 @@
           "ease": 3
         },
         "unlock_req_ui": "120L Kazan + Durgun Hava Kutusu",
-        "codex_note": "Pleurotus eryngii: Diğer türlerin aksine 1000-2000 ppm kontrollü yüksek CO2 altında küçük şapkalı, dev ve etli gövde oluşturur; 10-14 gün raf ömrüyle firesi en düşük gurme türdür."
+        "codex_note": "Pleurotus eryngii: Diğer türlerin aksine 1000-2000 ppm kontrollü yüksek CO2 altında küçük şapkalı, dev ve etli gövde oluşturur; 10-14 gün raf ömrüyle firesi en düşük gurme türdür.",
+        "fruiting_hint": "Beyaz sarım bitince yanlardan delinmez; gövde dikey büyüdüğü için poşetin üstü tamamen kesilip açılır.",
+        "fruiting_voice": "raisa_hole_king_oyster"
       }
     },
     {
@@ -378,7 +384,9 @@
           "ease": 3
         },
         "unlock_req_ui": "15L Düdüklü + Kendi Mantar Çadırımız",
-        "codex_note": "Lentinula edodes: Misel sarımı sonrası blok dış yüzeyinin kahverengileşmesi (browning) ve 10-15°C soğuk şoklama ile yüksek kaliteli şapka verir."
+        "codex_note": "Lentinula edodes: Misel sarımı sonrası blok dış yüzeyinin kahverengileşmesi (browning) ve 10-15°C soğuk şoklama ile yüksek kaliteli şapka verir.",
+        "fruiting_hint": "Sadece beyazlaması yetmez; yüzeyin kabuk bağlayıp kahverengileşmesi beklenir (2–3 ay). Delik açılmaz, poşet soyulur ve bloğa soğuk şoklama yapılır.",
+        "fruiting_voice": "raisa_hole_shiitake"
       }
     },
     {
@@ -416,7 +424,8 @@
           "ease": 2
         },
         "unlock_req_ui": "Sıvı Kültür Kavanozu + Ranzalı Sera",
-        "codex_note": "Hericium erinaceus: Master's Mix kompostunda harikalar yaratır. CO2 1000 ppm üstüne çıkarsa top yerine mercan/boynuz gibi dallanır; kurutulmuşu ~8.250 TL/kg değerindedir."
+        "codex_note": "Hericium erinaceus: Master's Mix kompostunda harikalar yaratır. CO2 1000 ppm üstüne çıkarsa top yerine mercan/boynuz gibi dallanır; kurutulmuşu ~8.250 TL/kg değerindedir.",
+        "fruiting_hint": "Tam sarım sonrası (2–3 hafta) ya da ilk beyaz pinler görününce, pinlerin çıktığı yere veya yanlara küçük X kesikler atılır."
       }
     },
     {
@@ -455,7 +464,8 @@
           "ease": 3
         },
         "unlock_req_ui": "Kompost Tüneli & Örtü Toprağı",
-        "codex_note": "Agaricus bisporus (Kahverengi Kestane): Işığa ihtiyaç duymaz (0 lux), yalnızca Faz II/III kompost ve torf örtü toprağı üzerinde meyve bağlar."
+        "codex_note": "Agaricus bisporus (Kahverengi Kestane): Işığa ihtiyaç duymaz (0 lux), yalnızca Faz II/III kompost ve torf örtü toprağı üzerinde meyve bağlar.",
+        "fruiting_hint": "Kompost tamamen beyaz miselle sarılınca delik açılmaz; kompostun üstüne torf örtü toprağı serilir."
       }
     },
     {
@@ -494,7 +504,8 @@
           "ease": 3
         },
         "unlock_req_ui": "Otoklav + Steril Hava Perdesi + Kurutma/Özüt",
-        "codex_note": "Ganoderma lucidum: Taze yemeklik değildir; kurutma (8.000-9.000 TL/kg) ve çift yönlü ekstraksiyon tozu/tentürü (~19.180 TL/kg) ile en yüksek katma değerli tıbbi türdür."
+        "codex_note": "Ganoderma lucidum: Taze yemeklik değildir; kurutma (8.000-9.000 TL/kg) ve çift yönlü ekstraksiyon tozu/tentürü (~19.180 TL/kg) ile en yüksek katma değerli tıbbi türdür.",
+        "fruiting_hint": "Tam beyaz sarım bitince şapkalı form için üstten açılır; geyik boynuzu formu için poşet ağzı dar tutulur veya geç açılır."
       }
     },
     {

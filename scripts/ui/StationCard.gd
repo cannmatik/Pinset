@@ -206,7 +206,7 @@ func _incubation() -> void:
 		elif r.stage=="ready_to_fruit": ready+=1
 		elif r.mushroom_id!="" and not r.fruiting_opened: waiting+=1
 	_line("Kuluçkada %d   •   Şoklamaya hazır %d" % [waiting,ready],&"InkBoldLabel")
-	_line("Aşılanan raf burada bekler. Şoklama sonrası üretime geçer.")
+	_line("Aşılanan raf burada bekler. Delik/kesik zamanı türe göre değişir; Defter'e bak.")
 	if sick: _line("Kontrol bekleyen raf   •   %d" % sick,&"DangerLabel")
 	_line("Otomatik şoklama   •   "+("Açık" if GameState.rack_step_active("shock") else "Kapalı"))
 	if ready: _action("Hazırları şokla",GameState.batch_shock_all_ready,true,true)
