@@ -225,6 +225,7 @@ export default function FinanceQuotasTab({
   loading = false,
   error = '',
   isOwner = false,
+  chartsReady = true,
   onRefresh,
   onConfirm,
   onNotify
@@ -1054,22 +1055,26 @@ export default function FinanceQuotasTab({
                 </Typography>
               ) : (
                 <Box sx={{ width: '100%', height: 260, minWidth: 0 }}>
-                  <ResponsiveContainer width="100%" height="100%">
-                    <ComposedChart data={chartSeries} margin={CHART_MARGIN}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="var(--mui-palette-divider)" />
-                      <XAxis dataKey="label" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
-                      <YAxis
-                        stroke="var(--mui-palette-text-secondary)"
-                        fontSize={12}
-                        tickFormatter={(v) => (displayCurrency === 'USD' ? `$${v}` : `₺${v}`)}
-                      />
-                      <RechartsTooltip contentStyle={TOOLTIP_STYLE} />
-                      <Legend wrapperStyle={{ fontSize: 12 }} />
-                      <Bar dataKey="income" name="Gelir" fill="#78ad52" radius={[4, 4, 0, 0]} />
-                      <Bar dataKey="expense" name="Gider" fill="#d97d38" radius={[4, 4, 0, 0]} />
-                      <Line type="monotone" dataKey="net" name="Net" stroke="#f3bc74" strokeWidth={2.5} dot={{ r: 3 }} />
-                    </ComposedChart>
-                  </ResponsiveContainer>
+                  {chartsReady !== false ? (
+                    <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={260}>
+                      <ComposedChart data={chartSeries} margin={CHART_MARGIN}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--mui-palette-divider)" />
+                        <XAxis dataKey="label" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
+                        <YAxis
+                          stroke="var(--mui-palette-text-secondary)"
+                          fontSize={12}
+                          tickFormatter={(v) => (displayCurrency === 'USD' ? `$${v}` : `₺${v}`)}
+                        />
+                        <RechartsTooltip contentStyle={TOOLTIP_STYLE} />
+                        <Legend wrapperStyle={{ fontSize: 12 }} />
+                        <Bar dataKey="income" name="Gelir" fill="#78ad52" radius={[4, 4, 0, 0]} />
+                        <Bar dataKey="expense" name="Gider" fill="#d97d38" radius={[4, 4, 0, 0]} />
+                        <Line type="monotone" dataKey="net" name="Net" stroke="#f3bc74" strokeWidth={2.5} dot={{ r: 3 }} />
+                      </ComposedChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <Box sx={{ width: '100%', height: 260 }} />
+                  )}
                 </Box>
               )}
             </Paper>

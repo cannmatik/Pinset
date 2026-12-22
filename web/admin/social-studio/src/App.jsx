@@ -61,6 +61,14 @@ import {
 
 const THEME_STORAGE_KEY = 'pinset.admin.theme'
 
+function checkStudioVisible() {
+  if (typeof document === 'undefined') return false
+  const sec = document.getElementById('social')
+  const root = document.getElementById('social-mui-root')
+  if (!sec || !root) return false
+  return !sec.hidden && root.offsetWidth > 0
+}
+
 const EMPTY_SOCIAL = {
   owner: false,
   profiles: [],
@@ -109,6 +117,7 @@ export default function App() {
   const activeMode = mode === 'light' ? 'light' : 'dark'
 
   const [authUser, setAuthUser] = useState(null)
+  const [studioVisible, setStudioVisible] = useState(checkStudioVisible)
   const [syncingMetrics, setSyncingMetrics] = useState(false)
   const [metricsWarnings, setMetricsWarnings] = useState([])
   const [importingLive, setImportingLive] = useState(false)
@@ -157,6 +166,29 @@ export default function App() {
     window.addEventListener('pinset-theme-change', onThemeEvent)
     return () => window.removeEventListener('pinset-theme-change', onThemeEvent)
   }, [mode, setMode])
+
+  // Track #social visibility & width so Recharts never mounts inside a 0x0 hidden tab
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined
+    const update = () => setStudioVisible(checkStudioVisible())
+    update()
+    const sec = document.getElementById('social')
+    const root = document.getElementById('social-mui-root')
+    const mo = sec && typeof MutationObserver !== 'undefined' ? new MutationObserver(update) : null
+    if (mo && sec) {
+      mo.observe(sec, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] })
+    }
+    const ro = root && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null
+    if (ro && root) {
+      ro.observe(root)
+    }
+    window.addEventListener('resize', update)
+    return () => {
+      mo?.disconnect()
+      ro?.disconnect()
+      window.removeEventListener('resize', update)
+    }
+  }, [])
 
   useEffect(() => {
     return attachPinsetAuthListener((account) => {
@@ -884,6 +916,7 @@ export default function App() {
               adsData={adsQuery.data}
               commentsData={commentsQuery.data}
               socialPosts={socialState.posts}
+              chartsReady={studioVisible}
               onRefreshAll={refreshAll}
               onNavigateTab={(tab) => setActiveTab(tab)}
               onOpenDraft={(draftPost) => {
@@ -955,6 +988,7 @@ export default function App() {
               externalData={adsQuery.data}
               externalLoading={adsQuery.isFetching}
               externalError={adsQuery.error?.message || ''}
+              chartsReady={studioVisible}
               onExternalRefresh={async () => {
                 const res = await adsQuery.refetch()
                 if (res.error) throw res.error
@@ -1006,6 +1040,7 @@ export default function App() {
               loading={financeQuery.isFetching}
               error={financeQuery.error?.message || ''}
               isOwner={socialState.owner}
+              chartsReady={studioVisible}
               onRefresh={() => financeQuery.refetch()}
               onConfirm={setConfirmState}
               onNotify={notify}

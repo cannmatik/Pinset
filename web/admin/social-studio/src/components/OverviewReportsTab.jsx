@@ -111,6 +111,7 @@ export default function OverviewReportsTab({
   adsData,
   commentsData,
   socialPosts = [],
+  chartsReady = true,
   onRefreshAll,
   onNavigateTab,
   onOpenDraft
@@ -541,26 +542,30 @@ export default function OverviewReportsTab({
                         Son 14 güne ait GA4 günlük verisi henüz oluşmadı.
                       </Typography>
                     ) : (
-                      <Box sx={{ width: '100%', height: 220 }}>
-                        <ResponsiveContainer width="100%" height="100%">
-                          <ComposedChart data={ga4DailySeries} margin={{ top: 6, right: 12, left: 0, bottom: 0 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="var(--mui-palette-divider)" />
-                            <XAxis dataKey="label" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
-                            <YAxis stroke="var(--mui-palette-text-secondary)" fontSize={12} />
-                            <RechartsTooltip contentStyle={TOOLTIP_STYLE} />
-                            <Legend wrapperStyle={{ fontSize: 12 }} />
-                            <Area
-                              type="monotone"
-                              dataKey="page_views"
-                              name="Görüntüleme"
-                              fill="rgba(243, 188, 116, 0.22)"
-                              stroke="#f3bc74"
-                              strokeWidth={2}
-                            />
-                            <Bar dataKey="sessions" name="Oturum" fill="#78ad52" radius={[4, 4, 0, 0]} />
-                            <Line type="monotone" dataKey="active_users" name="Aktif Kullanıcı" stroke="#d97d38" strokeWidth={2} />
-                          </ComposedChart>
-                        </ResponsiveContainer>
+                      <Box sx={{ width: '100%', height: 220, minWidth: 0 }}>
+                        {chartsReady !== false ? (
+                          <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={220}>
+                            <ComposedChart data={ga4DailySeries} margin={{ top: 6, right: 12, left: 0, bottom: 0 }}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="var(--mui-palette-divider)" />
+                              <XAxis dataKey="label" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
+                              <YAxis stroke="var(--mui-palette-text-secondary)" fontSize={12} />
+                              <RechartsTooltip contentStyle={TOOLTIP_STYLE} />
+                              <Legend wrapperStyle={{ fontSize: 12 }} />
+                              <Area
+                                type="monotone"
+                                dataKey="page_views"
+                                name="Görüntüleme"
+                                fill="rgba(243, 188, 116, 0.22)"
+                                stroke="#f3bc74"
+                                strokeWidth={2}
+                              />
+                              <Bar dataKey="sessions" name="Oturum" fill="#78ad52" radius={[4, 4, 0, 0]} />
+                              <Line type="monotone" dataKey="active_users" name="Aktif Kullanıcı" stroke="#d97d38" strokeWidth={2} />
+                            </ComposedChart>
+                          </ResponsiveContainer>
+                        ) : (
+                          <Box sx={{ width: '100%', height: 220 }} />
+                        )}
                       </Box>
                     )}
                   </Box>
@@ -651,19 +656,23 @@ export default function OverviewReportsTab({
               </Typography>
             </Box>
           ) : (
-            <Box sx={{ width: '100%', height: 260 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={channelComparison} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--mui-palette-divider)" />
-                  <XAxis dataKey="channel" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
-                  <YAxis stroke="var(--mui-palette-text-secondary)" fontSize={12} />
-                  <RechartsTooltip contentStyle={TOOLTIP_STYLE} />
-                  <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="views" name="İzlenme" fill="#f3bc74" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="likes" name="Beğeni" fill="#78ad52" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="comments" name="Yorum" fill="#d97d38" radius={[6, 6, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
+            <Box sx={{ width: '100%', height: 260, minWidth: 0 }}>
+              {chartsReady !== false ? (
+                <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={260}>
+                  <BarChart data={channelComparison} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--mui-palette-divider)" />
+                    <XAxis dataKey="channel" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
+                    <YAxis stroke="var(--mui-palette-text-secondary)" fontSize={12} />
+                    <RechartsTooltip contentStyle={TOOLTIP_STYLE} />
+                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <Bar dataKey="views" name="İzlenme" fill="#f3bc74" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="likes" name="Beğeni" fill="#78ad52" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="comments" name="Yorum" fill="#d97d38" radius={[6, 6, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              ) : (
+                <Box sx={{ width: '100%', height: 260 }} />
+              )}
             </Box>
           )}
         </Paper>
@@ -683,36 +692,40 @@ export default function OverviewReportsTab({
               </Typography>
             </Box>
           ) : (
-            <Box sx={{ width: '100%', height: 260 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={adsDailySeries} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--mui-palette-divider)" />
-                  <XAxis dataKey="label" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
-                  <YAxis yAxisId="left" stroke="var(--mui-palette-text-secondary)" fontSize={12} tickFormatter={(v) => `$${v}`} />
-                  <YAxis yAxisId="right" orientation="right" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
-                  <RechartsTooltip contentStyle={TOOLTIP_STYLE} />
-                  <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Area
-                    yAxisId="left"
-                    type="monotone"
-                    dataKey="spend"
-                    name="Harcama ($)"
-                    fill="rgba(243, 188, 116, 0.25)"
-                    stroke="#f3bc74"
-                    strokeWidth={2}
-                  />
-                  <Bar yAxisId="right" dataKey="clicks" name="Tıklama" fill="#78ad52" radius={[4, 4, 0, 0]} />
-                  <Line
-                    yAxisId="right"
-                    type="monotone"
-                    dataKey="video_views"
-                    name="Video İzlenme"
-                    stroke="#d97d38"
-                    strokeWidth={2}
-                    dot={false}
-                  />
-                </ComposedChart>
-              </ResponsiveContainer>
+            <Box sx={{ width: '100%', height: 260, minWidth: 0 }}>
+              {chartsReady !== false ? (
+                <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={260}>
+                  <ComposedChart data={adsDailySeries} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--mui-palette-divider)" />
+                    <XAxis dataKey="label" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
+                    <YAxis yAxisId="left" stroke="var(--mui-palette-text-secondary)" fontSize={12} tickFormatter={(v) => `$${v}`} />
+                    <YAxis yAxisId="right" orientation="right" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
+                    <RechartsTooltip contentStyle={TOOLTIP_STYLE} />
+                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <Area
+                      yAxisId="left"
+                      type="monotone"
+                      dataKey="spend"
+                      name="Harcama ($)"
+                      fill="rgba(243, 188, 116, 0.25)"
+                      stroke="#f3bc74"
+                      strokeWidth={2}
+                    />
+                    <Bar yAxisId="right" dataKey="clicks" name="Tıklama" fill="#78ad52" radius={[4, 4, 0, 0]} />
+                    <Line
+                      yAxisId="right"
+                      type="monotone"
+                      dataKey="video_views"
+                      name="Video İzlenme"
+                      stroke="#d97d38"
+                      strokeWidth={2}
+                      dot={false}
+                    />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              ) : (
+                <Box sx={{ width: '100%', height: 260 }} />
+              )}
             </Box>
           )}
         </Paper>
@@ -740,19 +753,23 @@ export default function OverviewReportsTab({
               </Typography>
             </Box>
           ) : (
-            <Box sx={{ width: '100%', height: 240 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={gameDownloadsSeries} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--mui-palette-divider)" />
-                  <XAxis dataKey="label" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
-                  <YAxis stroke="var(--mui-palette-text-secondary)" fontSize={12} />
-                  <RechartsTooltip contentStyle={TOOLTIP_STYLE} />
-                  <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Line type="monotone" dataKey="starts" name="Başlangıç" stroke="#f3bc74" strokeWidth={2} />
-                  <Line type="monotone" dataKey="complete" name="Tamamlanan" stroke="#78ad52" strokeWidth={2} />
-                  <Line type="monotone" dataKey="played" name="Oynanan" stroke="#d97d38" strokeWidth={2} />
-                </LineChart>
-              </ResponsiveContainer>
+            <Box sx={{ width: '100%', height: 240, minWidth: 0 }}>
+              {chartsReady !== false ? (
+                <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={240}>
+                  <LineChart data={gameDownloadsSeries} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--mui-palette-divider)" />
+                    <XAxis dataKey="label" stroke="var(--mui-palette-text-secondary)" fontSize={12} />
+                    <YAxis stroke="var(--mui-palette-text-secondary)" fontSize={12} />
+                    <RechartsTooltip contentStyle={TOOLTIP_STYLE} />
+                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <Line type="monotone" dataKey="starts" name="Başlangıç" stroke="#f3bc74" strokeWidth={2} />
+                    <Line type="monotone" dataKey="complete" name="Tamamlanan" stroke="#78ad52" strokeWidth={2} />
+                    <Line type="monotone" dataKey="played" name="Oynanan" stroke="#d97d38" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
+              ) : (
+                <Box sx={{ width: '100%', height: 240 }} />
+              )}
             </Box>
           )}
         </Paper>

@@ -178,18 +178,18 @@ async function searchStream({ customerId, loginCustomerId, developerToken, acces
     method: 'POST',
     headers,
     body: JSON.stringify({ query }),
-    signal: AbortSignal.timeout(15000)
+    signal: AbortSignal.timeout(4500)
   })
   const json = await res.json().catch(() => null)
   return { ok: res.ok, status: res.status, json }
 }
 
-/**
- * STRICTLY READ-ONLY Google Ads REST API v26 overview.
- * Developer token header is optional (retired Sep 9, 2026); access is managed via GCP Explorer/Basic tier.
- * Never mutates campaigns, budgets, or statuses.
- */
-export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl = globalThis.fetch } = {}) {
+const CAMPAIGN_ID_RE = /^\d{5,20}$/
+const BUDGET_RESOURCE_RE = /^customers\/(\d{8,15})\/campaignBudgets\/(\d{5,20})$/
+const MIN_GOOGLE_BUDGET = 1
+const MAX_GOOGLE_BUDGET = 5000
+
+async function resolveGoogleAdsAuth({ sql = null, env = null, fetchImpl = globalThis.fetch } = {}) {
   const developerToken = readEnv('GOOGLE_ADS_DEVELOPER_TOKEN', env)
   const rawCustomerId = readEnv('GOOGLE_ADS_CUSTOMER_ID', env)
   const rawLoginCustomerId = readEnv('GOOGLE_ADS_LOGIN_CUSTOMER_ID', env)
@@ -214,7 +214,7 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
   if (!clientSecret) missingEnv.push('YOUTUBE_CLIENT_SECRET')
 
   if (missingEnv.length > 0) {
-    return unconfiguredResponse(missingEnv)
+    return { ok: false, configured: false, httpStatus: 400, missingEnv, error_code: 'NOT_CONFIGURED', error: `Google Ads eksik ortam değişkenleri: ${missingEnv.join(', ')}` }
   }
 
   const customerId = cleanCustomerId(rawCustomerId)
@@ -222,19 +222,14 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
     return {
       ok: false,
       configured: true,
-      api_version: GOOGLE_ADS_API_VERSION,
+      httpStatus: 400,
       error_code: 'INVALID_CUSTOMER_ID',
-      error: 'GOOGLE_ADS_CUSTOMER_ID geçerli bir 10 haneli sayı olmalıdır (tireler otomatik temizlenir).',
-      setup_steps: buildGoogleAdsSetupSteps(),
-      campaigns: [],
-      daily_series: [],
-      summary: null
+      error: 'GOOGLE_ADS_CUSTOMER_ID geçerli bir 10 haneli sayı olmalıdır (tireler otomatik temizlenir).'
     }
   }
   const loginCustomerId = rawLoginCustomerId ? cleanCustomerId(rawLoginCustomerId) : ''
   const secrets = [developerToken, clientSecret, refreshToken]
 
-  // 1. Exchange refresh token for short-lived OAuth access token
   let accessToken = ''
   try {
     const tokenRes = await fetchImpl(GOOGLE_OAUTH_TOKEN_URL, {
@@ -246,7 +241,7 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
         refresh_token: refreshToken,
         grant_type: 'refresh_token'
       }).toString(),
-      signal: AbortSignal.timeout(10000)
+      signal: AbortSignal.timeout(3500)
     })
     const tokenJson = await tokenRes.json().catch(() => ({}))
     if (!tokenRes.ok || !tokenJson?.access_token) {
@@ -254,13 +249,9 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
       return {
         ok: false,
         configured: true,
-        api_version: GOOGLE_ADS_API_VERSION,
-        refresh_token_source: refreshTokenSource,
-        ...diag,
-        setup_steps: buildGoogleAdsSetupSteps(),
-        campaigns: [],
-        daily_series: [],
-        summary: null
+        httpStatus: tokenRes.status === 401 || tokenRes.status === 403 ? 403 : 400,
+        refreshTokenSource,
+        ...diag
       }
     }
     accessToken = String(tokenJson.access_token)
@@ -269,9 +260,46 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
     return {
       ok: false,
       configured: true,
-      api_version: GOOGLE_ADS_API_VERSION,
+      httpStatus: 502,
       error_code: 'TOKEN_NETWORK_ERROR',
-      error: `Google OAuth token bağlantısı kurulamadı: ${sanitizeSecrets(err?.message || 'Ağ hatası', secrets)}`,
+      error: `Google OAuth token bağlantısı kurulamadı: ${sanitizeSecrets(err?.message || 'Ağ hatası', secrets)}`
+    }
+  }
+
+  return {
+    ok: true,
+    customerId,
+    loginCustomerId,
+    developerToken,
+    accessToken,
+    refreshTokenSource,
+    secrets
+  }
+}
+
+function googleMutateHttpStatus(status) {
+  if (status === 401 || status === 403) return 403
+  if (status >= 400 && status < 500) return 400
+  return 502
+}
+
+/**
+ * Google Ads REST API v26 overview (read query).
+ * Developer token header is optional (retired Sep 9, 2026); access is managed via GCP Explorer/Basic tier.
+ */
+export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl = globalThis.fetch } = {}) {
+  const auth = await resolveGoogleAdsAuth({ sql, env, fetchImpl })
+  if (!auth.ok) {
+    if (!auth.configured) {
+      return unconfiguredResponse(auth.missingEnv)
+    }
+    return {
+      ok: false,
+      configured: true,
+      api_version: GOOGLE_ADS_API_VERSION,
+      ...(auth.refreshTokenSource ? { refresh_token_source: auth.refreshTokenSource } : {}),
+      error_code: auth.error_code,
+      error: auth.error,
       setup_steps: buildGoogleAdsSetupSteps(),
       campaigns: [],
       daily_series: [],
@@ -279,13 +307,17 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
     }
   }
 
-  // 2. Read-only GAQL queries (last 14 days metrics + non-removed campaign budgets)
+  const { customerId, loginCustomerId, developerToken, accessToken, refreshTokenSource, secrets } = auth
+
+  // 2. GAQL queries (last 14 days metrics + non-removed campaign budgets)
   const metricsQuery = [
     'SELECT',
     '  campaign.id,',
+    '  campaign.resource_name,',
     '  campaign.name,',
     '  campaign.status,',
     '  campaign.advertising_channel_type,',
+    '  campaign_budget.resource_name,',
     '  campaign_budget.amount_micros,',
     '  campaign_budget.total_amount_micros,',
     '  campaign_budget.period,',
@@ -306,9 +338,11 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
   const budgetQuery = [
     'SELECT',
     '  campaign.id,',
+    '  campaign.resource_name,',
     '  campaign.name,',
     '  campaign.status,',
     '  campaign.advertising_channel_type,',
+    '  campaign_budget.resource_name,',
     '  campaign_budget.amount_micros,',
     '  campaign_budget.total_amount_micros,',
     '  campaign_budget.period,',
@@ -378,8 +412,12 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
       (totalBudget > 0 && dailyBudget <= 0 ? 'CUSTOM_PERIOD' : dailyBudget > 0 ? 'DAILY' : '')
 
     if (!campaignMap.has(id)) {
+      const resourceName = String(c.resourceName || c.resource_name || `customers/${customerId}/campaigns/${id}`).trim()
+      const budgetResourceName = String(cb.resourceName || cb.resource_name || '').trim()
       campaignMap.set(id, {
         id,
+        resource_name: resourceName,
+        budget_resource_name: budgetResourceName,
         name: String(c.name || '').trim(),
         status: String(c.status || '').trim(),
         channel_type: String(c.advertisingChannelType || c.advertising_channel_type || '').trim(),
@@ -398,6 +436,10 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
       })
     } else {
       const existing = campaignMap.get(id)
+      const resourceName = String(c.resourceName || c.resource_name || '').trim()
+      const budgetResourceName = String(cb.resourceName || cb.resource_name || '').trim()
+      if (resourceName && !existing.resource_name) existing.resource_name = resourceName
+      if (budgetResourceName && !existing.budget_resource_name) existing.budget_resource_name = budgetResourceName
       if (rawDailyBudget !== undefined && rawDailyBudget !== null && !existing.daily_budget) {
         existing.daily_budget = dailyBudget
       }
@@ -482,6 +524,8 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
     totalVideoViews += c.video_views
     return {
       id: c.id,
+      resource_name: c.resource_name || `customers/${customerId}/campaigns/${c.id}`,
+      budget_resource_name: c.budget_resource_name || '',
       name: c.name,
       status: c.status,
       channel_type: c.channel_type,
@@ -541,5 +585,212 @@ export async function fetchGoogleAdsOverview({ sql = null, env = null, fetchImpl
       currency: finalCurrency
     },
     fetched_at: new Date().toISOString()
+  }
+}
+
+export async function updateGoogleAdsCampaignStatus({
+  sql = null,
+  env = null,
+  fetchImpl = globalThis.fetch,
+  campaignId,
+  status
+} = {}) {
+  const cleanId = String(campaignId || '').trim()
+  const cleanStatus = String(status || '').trim().toUpperCase()
+  if (!CAMPAIGN_ID_RE.test(cleanId)) {
+    return {
+      ok: false,
+      httpStatus: 400,
+      error_code: 'INVALID_ARGUMENT',
+      error: 'Geçerli bir sayısal campaign_id gerekli.'
+    }
+  }
+  if (cleanStatus !== 'ENABLED' && cleanStatus !== 'PAUSED') {
+    return {
+      ok: false,
+      httpStatus: 400,
+      error_code: 'INVALID_ARGUMENT',
+      error: 'status yalnızca ENABLED veya PAUSED olabilir.'
+    }
+  }
+
+  const auth = await resolveGoogleAdsAuth({ sql, env, fetchImpl })
+  if (!auth.ok) {
+    return {
+      ok: false,
+      httpStatus: auth.httpStatus || 400,
+      error_code: auth.error_code,
+      error: auth.error
+    }
+  }
+
+  const { customerId, loginCustomerId, developerToken, accessToken, secrets } = auth
+  const resourceName = `customers/${customerId}/campaigns/${cleanId}`
+  const headers = {
+    Authorization: `Bearer ${accessToken}`,
+    'Content-Type': 'application/json',
+    Accept: 'application/json'
+  }
+  if (developerToken) headers['developer-token'] = developerToken
+  if (loginCustomerId) headers['login-customer-id'] = loginCustomerId
+
+  let res
+  try {
+    res = await fetchImpl(`${GOOGLE_ADS_BASE}/customers/${customerId}/campaigns:mutate`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        operations: [
+          {
+            updateMask: 'status',
+            update: {
+              resourceName,
+              status: cleanStatus
+            }
+          }
+        ]
+      }),
+      signal: AbortSignal.timeout(6500)
+    })
+  } catch (err) {
+    return {
+      ok: false,
+      httpStatus: 502,
+      error_code: 'MUTATE_NETWORK_ERROR',
+      error: `Google Ads kampanya güncellemesi sırasında ağ hatası: ${sanitizeSecrets(err?.message || 'Ağ hatası', secrets)}`
+    }
+  }
+
+  const json = await res.json().catch(() => null)
+  if (!res.ok) {
+    const diag = extractGoogleAdsError(json, res.status, secrets)
+    return {
+      ok: false,
+      httpStatus: googleMutateHttpStatus(res.status),
+      error_code: diag.error_code,
+      error: diag.error
+    }
+  }
+
+  return {
+    ok: true,
+    campaign_id: cleanId,
+    resource_name: resourceName,
+    status: cleanStatus
+  }
+}
+
+export async function updateGoogleAdsCampaignBudget({
+  sql = null,
+  env = null,
+  fetchImpl = globalThis.fetch,
+  budgetResourceName,
+  amount,
+  budgetType = 'daily'
+} = {}) {
+  const cleanResource = String(budgetResourceName || '').trim()
+  const cleanType = String(budgetType || 'daily').trim().toLowerCase()
+  const match = BUDGET_RESOURCE_RE.exec(cleanResource)
+  if (!match) {
+    return {
+      ok: false,
+      httpStatus: 400,
+      error_code: 'INVALID_ARGUMENT',
+      error: 'Geçerli bir budget_resource_name (customers/ID/campaignBudgets/ID) gerekli.'
+    }
+  }
+  if (cleanType !== 'daily' && cleanType !== 'total') {
+    return {
+      ok: false,
+      httpStatus: 400,
+      error_code: 'INVALID_ARGUMENT',
+      error: 'budget_type yalnızca daily veya total olabilir.'
+    }
+  }
+  const numAmount = typeof amount === 'number' ? amount : Number(amount)
+  if (!Number.isFinite(numAmount) || numAmount < MIN_GOOGLE_BUDGET || numAmount > MAX_GOOGLE_BUDGET) {
+    return {
+      ok: false,
+      httpStatus: 400,
+      error_code: 'INVALID_ARGUMENT',
+      error: `Google Ads bütçesi ${MIN_GOOGLE_BUDGET} ile ${MAX_GOOGLE_BUDGET} arasında olmalıdır.`
+    }
+  }
+
+  const auth = await resolveGoogleAdsAuth({ sql, env, fetchImpl })
+  if (!auth.ok) {
+    return {
+      ok: false,
+      httpStatus: auth.httpStatus || 400,
+      error_code: auth.error_code,
+      error: auth.error
+    }
+  }
+
+  const { customerId, loginCustomerId, developerToken, accessToken, secrets } = auth
+  if (!cleanResource.startsWith(`customers/${customerId}/campaignBudgets/`)) {
+    return {
+      ok: false,
+      httpStatus: 400,
+      error_code: 'INVALID_ARGUMENT',
+      error: 'Bütçe kaynağı yapılandırılmış Google Ads hesabına ait değil.'
+    }
+  }
+
+  const amountMicros = String(Math.round(numAmount * 1_000_000))
+  const update = cleanType === 'total'
+    ? { resourceName: cleanResource, totalAmountMicros: amountMicros }
+    : { resourceName: cleanResource, amountMicros }
+  const updateMask = cleanType === 'total' ? 'total_amount_micros' : 'amount_micros'
+
+  const headers = {
+    Authorization: `Bearer ${accessToken}`,
+    'Content-Type': 'application/json',
+    Accept: 'application/json'
+  }
+  if (developerToken) headers['developer-token'] = developerToken
+  if (loginCustomerId) headers['login-customer-id'] = loginCustomerId
+
+  let res
+  try {
+    res = await fetchImpl(`${GOOGLE_ADS_BASE}/customers/${customerId}/campaignBudgets:mutate`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        operations: [
+          {
+            updateMask,
+            update
+          }
+        ]
+      }),
+      signal: AbortSignal.timeout(6500)
+    })
+  } catch (err) {
+    return {
+      ok: false,
+      httpStatus: 502,
+      error_code: 'MUTATE_NETWORK_ERROR',
+      error: `Google Ads bütçe güncellemesi sırasında ağ hatası: ${sanitizeSecrets(err?.message || 'Ağ hatası', secrets)}`
+    }
+  }
+
+  const json = await res.json().catch(() => null)
+  if (!res.ok) {
+    const diag = extractGoogleAdsError(json, res.status, secrets)
+    return {
+      ok: false,
+      httpStatus: googleMutateHttpStatus(res.status),
+      error_code: diag.error_code,
+      error: diag.error
+    }
+  }
+
+  return {
+    ok: true,
+    budget_resource_name: cleanResource,
+    budget_type: cleanType,
+    amount: round2(numAmount),
+    amount_micros: amountMicros
   }
 }

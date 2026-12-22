@@ -134,6 +134,23 @@ export async function createPausedReelAd(payload) {
   })
 }
 
+export async function updateGoogleCampaignStatus({ campaign_id, status }) {
+  return callAds({
+    action: 'google_update_status',
+    campaign_id,
+    status
+  })
+}
+
+export async function updateGoogleCampaignBudget({ budget_resource_name, amount, budget_type }) {
+  return callAds({
+    action: 'google_update_budget',
+    budget_resource_name,
+    amount: Number(amount),
+    budget_type
+  })
+}
+
 export async function fetchHubOverview() {
   const token = await requireToken()
   const r = await fetch('/.netlify/functions/pinset-hub', {

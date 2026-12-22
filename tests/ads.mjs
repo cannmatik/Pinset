@@ -242,6 +242,7 @@ try {
               daily_budget: '1000',
               optimization_goal: 'LINK_CLICKS',
               billing_event: 'IMPRESSIONS',
+              destination_type: 'WEBSITE',
               targeting: { age_min: 18, age_max: 34 },
               learning_stage_info: { status: 'LEARNING' }
             }]
@@ -358,6 +359,7 @@ try {
     assert.equal(data.account.account_balance_usd, 6.78)
     assert.equal(data.campaigns[0].daily_budget_usd, 5)
     assert.equal(data.adsets[0].daily_budget_usd, 10)
+    assert.equal(data.adsets[0].destination_type, 'WEBSITE')
     assert.equal(data.ads[0].creative.instagram_permalink_url, 'https://www.instagram.com/reel/DhIX5IYoYQk/')
     assert.equal(data.insights.today.spend, 3.25)
     assert.equal(data.insights.last_7d.impressions, 9500)
@@ -1129,6 +1131,375 @@ try {
     assert.ok(adsTabSrc.includes('Toplam:'), 'AdsTab.jsx must format Campaign Total budget as Toplam:')
     assert.ok(adsTabSrc.includes('Kalan Kampanya Bütçesi'), 'AdsTab.jsx KPI card must handle total-budget campaigns')
     assert.ok(adsTabSrc.includes('CUSTOMER_NOT_ENABLED'), 'AdsTab.jsx must surface CUSTOMER_NOT_ENABLED cleanly')
+  }
+
+  // 22. create_paused_reel_ad auto-fallback to /promote_pages (1507339925798139) when DEFAULT_PAGE_ID fails
+  {
+    const attempts = []
+    const res = await adsHandler(sql, owner, 'POST', {
+      action: 'create_paused_reel_ad',
+      adset_id: '222333444',
+      name: 'Fallback Promote Page Draft',
+      ig_media_id: '18099988877766655',
+      utm_url: 'https://pinsetmantar.com/game/?utm_source=instagram&utm_medium=paid_social&utm_campaign=fallback'
+    }, null, null, {
+      accessToken: 'mgmt-fallback-tok',
+      fetchFn: async (url, init) => {
+        if (url.endsWith('/me/permissions')) {
+          return jsonRes({ data: [{ permission: 'ads_management', status: 'granted' }] })
+        }
+        if (url.includes('/promote_pages?fields=id,name&limit=10')) {
+          attempts.push({ type: 'promote_pages', url })
+          return jsonRes({
+            data: [
+              { id: DEFAULT_PAGE_ID, name: 'Default Page' },
+              { id: '1507339925798139', name: 'Accessible Pinset Page' }
+            ]
+          })
+        }
+        if (url.endsWith('/adcreatives')) {
+          const payload = JSON.parse(init.body)
+          attempts.push({ type: 'creative', object_id: payload.object_id })
+          if (payload.object_id === DEFAULT_PAGE_ID) {
+            return jsonRes({
+              error: { code: 10, message: '(#10) Application does not have permission for this action' }
+            }, 403)
+          }
+          assert.equal(payload.object_id, '1507339925798139')
+          return jsonRes({ id: '777111222' })
+        }
+        if (url.endsWith('/ads')) {
+          const payload = JSON.parse(init.body)
+          attempts.push({ type: 'ad', status: payload.status, creative_id: payload.creative.creative_id })
+          return jsonRes({ id: '666222333' })
+        }
+        throw new Error(`Unexpected URL: ${url}`)
+      }
+    })
+    assert.equal(res.status, 200)
+    const data = await res.json()
+    assert.deepEqual(data, {
+      ok: true,
+      ad_id: '666222333',
+      creative_id: '777111222',
+      adset_id: '222333444',
+      name: 'Fallback Promote Page Draft',
+      status: 'PAUSED'
+    })
+    assert.deepEqual(attempts.map(a => a.type), ['creative', 'promote_pages', 'creative', 'ad'])
+    assert.equal(attempts[0].object_id, DEFAULT_PAGE_ID)
+    assert.equal(attempts[2].object_id, '1507339925798139')
+    assert.equal(attempts[3].status, 'PAUSED')
+  }
+
+  // 23. Meta 400 validation error returns HTTP 400 (not 502) with error_user_title / error_user_msg & zero token leak
+  {
+    const secretTok = 'META_VAL_ERR_SECRET_TOKEN_777'
+    const res = await adsHandler(sql, owner, 'POST', {
+      action: 'create_paused_reel_ad',
+      adset_id: '222333444',
+      name: 'Invalid Placement Draft',
+      ig_media_id: '18011122233344455',
+      utm_url: 'https://pinsetmantar.com/game/'
+    }, null, null, {
+      accessToken: secretTok,
+      fetchFn: async (url) => {
+        if (url.endsWith('/me/permissions')) {
+          return jsonRes({ data: [{ permission: 'ads_management', status: 'granted' }] })
+        }
+        if (url.endsWith('/adcreatives')) {
+          return jsonRes({
+            error: {
+              message: `Invalid parameter ${secretTok}`,
+              code: 100,
+              error_subcode: 1487390,
+              error_user_title: 'Yerleşim Uyumsuzluğu',
+              error_user_msg: `Bu reklam seti yalnızca profil ziyareti destekliyor (${secretTok}).`
+            }
+          }, 400)
+        }
+        if (url.includes('/promote_pages?')) {
+          throw new Error('Unexpected promote_pages failure')
+        }
+        throw new Error(`Unexpected URL: ${url}`)
+      }
+    })
+    assert.equal(res.status, 400, 'Meta 400 validation error must return HTTP 400, not 502')
+    const raw = await res.text()
+    assert.ok(!raw.includes(secretTok), 'Token must never leak in validation error')
+    const data = JSON.parse(raw)
+    assert.ok(data.error.includes('kod 100'))
+    assert.ok(data.error.includes('alt kod 1487390'))
+    assert.ok(data.error.includes('Yerleşim Uyumsuzluğu'))
+    assert.ok(data.error.includes('Bu reklam seti yalnızca profil ziyareti destekliyor'))
+  }
+
+  // 24. update_budget on CBO adset (daily_budget missing/null/0) returns 400 gracefully
+  {
+    for (const cboPayload of [
+      { id: '222333444', name: 'CBO Missing' },
+      { id: '222333444', name: 'CBO Null', daily_budget: null },
+      { id: '222333444', name: 'CBO Zero', daily_budget: '0' }
+    ]) {
+      let wroteBudget = false
+      const res = await adsHandler(sql, owner, 'POST', {
+        action: 'update_budget',
+        adset_id: '222333444',
+        daily_budget_usd: 10
+      }, null, null, {
+        accessToken: 'mgmt-cbo-tok',
+        fetchFn: async (url, init) => {
+          if (url.endsWith('/me/permissions')) {
+            return jsonRes({ data: [{ permission: 'ads_management', status: 'granted' }] })
+          }
+          if ((init?.method || 'GET') === 'GET') {
+            return jsonRes(cboPayload)
+          }
+          wroteBudget = true
+          return jsonRes({ success: true })
+        }
+      })
+      assert.equal(res.status, 400)
+      assert.equal(wroteBudget, false)
+      const data = await res.json()
+      assert.equal(data.error, 'Bu reklam seti kampanya bütçeli (CBO); bütçe kampanya seviyesinde yönetilir.')
+    }
+  }
+
+  // 25. Meta API TimeoutError returns clean 504 message (never hangs past Netlify timeout)
+  {
+    const res = await adsHandler(sql, owner, 'POST', {
+      action: 'update_status',
+      entity_id: '333444555',
+      status: 'PAUSED'
+    }, null, null, {
+      accessToken: 'mgmt-timeout-tok',
+      fetchFn: async (url, init) => {
+        if (url.endsWith('/me/permissions')) {
+          return jsonRes({ data: [{ permission: 'ads_management', status: 'granted' }] })
+        }
+        assert.ok(init?.signal, 'graphRequest must pass AbortSignal.timeout')
+        const err = new Error('The operation was aborted due to timeout')
+        err.name = 'TimeoutError'
+        throw err
+      }
+    })
+    assert.equal(res.status, 502)
+    const data = await res.json()
+    assert.ok(data.error.includes('Meta API zaman aşımına uğradı (6.5 sn).'))
+  }
+
+  // 26. Google Ads v26 resource_name + budget_resource_name returned in GET overview
+  {
+    const res = await adsHandler(sql, owner, 'GET', {}, null, null, {
+      env: {
+        GOOGLE_ADS_CUSTOMER_ID: '630-633-3245',
+        GOOGLE_ADS_REFRESH_TOKEN: '1//0gRES_NAME_REFRESH',
+        YOUTUBE_CLIENT_ID: 'yt-id',
+        YOUTUBE_CLIENT_SECRET: 'yt-sec'
+      },
+      fetchFn: async (url, init) => {
+        if (url === 'https://oauth2.googleapis.com/token') {
+          return jsonRes({ access_token: 'ya29.RES_NAME_ACCESS' })
+        }
+        const body = JSON.parse(init.body)
+        assert.ok(body.query.includes('campaign.resource_name'))
+        assert.ok(body.query.includes('campaign_budget.resource_name'))
+        if (body.query.includes('segments.date')) return jsonRes([{ results: [] }])
+        return jsonRes([{
+          results: [{
+            campaign: {
+              id: '24661692235',
+              resourceName: 'customers/6306333245/campaigns/24661692235',
+              name: 'PINSET_YT_VideoViews_TR_2026-12',
+              status: 'ENABLED',
+              advertisingChannelType: 'VIDEO'
+            },
+            campaignBudget: {
+              resourceName: 'customers/6306333245/campaignBudgets/99887766',
+              totalAmountMicros: '500000000',
+              period: 'CUSTOM_PERIOD'
+            },
+            customer: { currencyCode: 'TRY' }
+          }]
+        }])
+      }
+    })
+    assert.equal(res.status, 200)
+    const data = await res.json()
+    assert.equal(data.google_ads.campaigns[0].resource_name, 'customers/6306333245/campaigns/24661692235')
+    assert.equal(data.google_ads.campaigns[0].budget_resource_name, 'customers/6306333245/campaignBudgets/99887766')
+  }
+
+  // 27. POST google_update_status works WITHOUT Meta token, owner-only, zero secret leak
+  {
+    const gSecret = 'ya29.SECRET_G_MUTATE_STATUS'
+    const editorDenied = await adsHandler(sql, editor, 'POST', {
+      action: 'google_update_status',
+      campaign_id: '24661692235',
+      status: 'PAUSED'
+    }, null, null, {
+      env: {
+        GOOGLE_ADS_CUSTOMER_ID: '630-633-3245',
+        GOOGLE_ADS_REFRESH_TOKEN: '1//0gMUTATE_REFRESH',
+        YOUTUBE_CLIENT_ID: 'yt-id',
+        YOUTUBE_CLIENT_SECRET: 'yt-sec'
+      }
+    })
+    assert.equal(editorDenied.status, 403)
+
+    let mutateCall = null
+    const okRes = await adsHandler(sql, owner, 'POST', {
+      action: 'google_update_status',
+      campaign_id: '24661692235',
+      status: 'PAUSED'
+    }, null, null, {
+      env: {
+        GOOGLE_ADS_CUSTOMER_ID: '630-633-3245',
+        GOOGLE_ADS_REFRESH_TOKEN: '1//0gMUTATE_REFRESH',
+        YOUTUBE_CLIENT_ID: 'yt-id',
+        YOUTUBE_CLIENT_SECRET: 'yt-sec'
+      },
+      fetchFn: async (url, init) => {
+        if (url === 'https://oauth2.googleapis.com/token') {
+          return jsonRes({ access_token: gSecret })
+        }
+        mutateCall = { url, method: init?.method, body: JSON.parse(init?.body || '{}') }
+        return jsonRes({ results: [{ resourceName: 'customers/6306333245/campaigns/24661692235' }] })
+      }
+    })
+    assert.equal(okRes.status, 200)
+    const raw = await okRes.text()
+    assert.ok(!raw.includes(gSecret))
+    assert.deepEqual(JSON.parse(raw), {
+      ok: true,
+      campaign_id: '24661692235',
+      resource_name: 'customers/6306333245/campaigns/24661692235',
+      status: 'PAUSED'
+    })
+    assert.equal(mutateCall.method, 'POST')
+    assert.equal(mutateCall.url, 'https://googleads.googleapis.com/v26/customers/6306333245/campaigns:mutate')
+    assert.deepEqual(mutateCall.body, {
+      operations: [{
+        updateMask: 'status',
+        update: {
+          resourceName: 'customers/6306333245/campaigns/24661692235',
+          status: 'PAUSED'
+        }
+      }]
+    })
+
+    // Invalid status rejected
+    const badStatus = await adsHandler(sql, owner, 'POST', {
+      action: 'google_update_status',
+      campaign_id: '24661692235',
+      status: 'REMOVED'
+    }, null, null, { env: {} })
+    assert.equal(badStatus.status, 400)
+  }
+
+  // 28. POST google_update_budget (daily + total), out-of-range 400, CUSTOMER_NOT_ENABLED 403
+  {
+    const gEnv = {
+      GOOGLE_ADS_CUSTOMER_ID: '630-633-3245',
+      GOOGLE_ADS_REFRESH_TOKEN: '1//0gBUDGET_MUTATE_REFRESH',
+      YOUTUBE_CLIENT_ID: 'yt-id',
+      YOUTUBE_CLIENT_SECRET: 'yt-sec'
+    }
+    const calls = []
+    const dailyRes = await adsHandler(sql, owner, 'POST', {
+      action: 'google_update_budget',
+      budget_resource_name: 'customers/6306333245/campaignBudgets/99887766',
+      amount: 120.5,
+      budget_type: 'daily'
+    }, null, null, {
+      env: gEnv,
+      fetchFn: async (url, init) => {
+        if (url === 'https://oauth2.googleapis.com/token') return jsonRes({ access_token: 'ya29.BUD_TOK' })
+        calls.push({ url, body: JSON.parse(init.body) })
+        return jsonRes({ results: [{ resourceName: 'customers/6306333245/campaignBudgets/99887766' }] })
+      }
+    })
+    assert.equal(dailyRes.status, 200)
+    assert.deepEqual(calls[0].body, {
+      operations: [{
+        updateMask: 'amount_micros',
+        update: {
+          resourceName: 'customers/6306333245/campaignBudgets/99887766',
+          amountMicros: '120500000'
+        }
+      }]
+    })
+
+    const totalRes = await adsHandler(sql, owner, 'POST', {
+      action: 'google_update_budget',
+      budget_resource_name: 'customers/6306333245/campaignBudgets/99887766',
+      amount: 750,
+      budget_type: 'total'
+    }, null, null, {
+      env: gEnv,
+      fetchFn: async (url, init) => {
+        if (url === 'https://oauth2.googleapis.com/token') return jsonRes({ access_token: 'ya29.BUD_TOK' })
+        calls.push({ url, body: JSON.parse(init.body) })
+        return jsonRes({ results: [{ resourceName: 'customers/6306333245/campaignBudgets/99887766' }] })
+      }
+    })
+    assert.equal(totalRes.status, 200)
+    assert.deepEqual(calls[1].body, {
+      operations: [{
+        updateMask: 'total_amount_micros',
+        update: {
+          resourceName: 'customers/6306333245/campaignBudgets/99887766',
+          totalAmountMicros: '750000000'
+        }
+      }]
+    })
+
+    const outOfRange = await adsHandler(sql, owner, 'POST', {
+      action: 'google_update_budget',
+      budget_resource_name: 'customers/6306333245/campaignBudgets/99887766',
+      amount: 5001,
+      budget_type: 'total'
+    }, null, null, { env: gEnv })
+    assert.equal(outOfRange.status, 400)
+
+    const notEnabledRes = await adsHandler(sql, owner, 'POST', {
+      action: 'google_update_budget',
+      budget_resource_name: 'customers/6306333245/campaignBudgets/99887766',
+      amount: 600,
+      budget_type: 'total'
+    }, null, null, {
+      env: gEnv,
+      fetchFn: async (url) => {
+        if (url === 'https://oauth2.googleapis.com/token') return jsonRes({ access_token: 'ya29.SECRET_NOT_EN' })
+        return jsonRes({
+          error: {
+            code: 403,
+            details: [{
+              errors: [{
+                errorCode: { authorizationError: 'CUSTOMER_NOT_ENABLED' },
+                message: 'The customer account is not yet enabled.'
+              }]
+            }]
+          }
+        }, 403)
+      }
+    })
+    assert.equal(notEnabledRes.status, 403)
+    const neRaw = await notEnabledRes.text()
+    assert.ok(!neRaw.includes('ya29.SECRET_NOT_EN'))
+    const neData = JSON.parse(neRaw)
+    assert.equal(neData.error_code, 'authorizationError.CUSTOMER_NOT_ENABLED')
+    assert.ok(neData.error.includes('CUSTOMER_NOT_ENABLED'))
+  }
+
+  // 29. AdsTab.jsx unified view & Google Ads live controls contract
+  {
+    const adsTabSrc = fs.readFileSync(new URL('../web/admin/social-studio/src/components/AdsTab.jsx', import.meta.url), 'utf8')
+    assert.ok(!/[\u{1F300}-\u{1FAFF}]/u.test(adsTabSrc), 'AdsTab.jsx must contain zero OS emojis')
+    assert.ok(adsTabSrc.includes('Birleşik (Meta + Google)'), 'AdsTab.jsx must include unified tab')
+    assert.ok(adsTabSrc.includes('updateGoogleCampaignStatus'), 'AdsTab.jsx must wire Google status mutate')
+    assert.ok(adsTabSrc.includes('updateGoogleCampaignBudget'), 'AdsTab.jsx must wire Google budget mutate')
   }
 
   console.log('ADS_TESTS_OK')

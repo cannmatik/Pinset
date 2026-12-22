@@ -1,6 +1,10 @@
 import { response } from './access.mjs'
 import { authorizeEditor, loadDecryptedConnections, validateHttpsUrl } from './social.mjs'
-import { fetchGoogleAdsOverview } from './google-ads.mjs'
+import {
+  fetchGoogleAdsOverview,
+  updateGoogleAdsCampaignBudget,
+  updateGoogleAdsCampaignStatus
+} from './google-ads.mjs'
 
 export const DEFAULT_AD_ACCOUNT_ID = 'act_1505473848188480'
 export const DEFAULT_PORTFOLIO_ID = '1847831342188581'
@@ -11,6 +15,7 @@ export const META_ADS_GRAPH_SUNSET = '2027-10-08'
 export const REQUIRED_ADS_PERMISSIONS = ['ads_read', 'ads_management', 'instagram_manage_insights']
 
 const DEFAULT_GRAPH_BASE = `https://graph.facebook.com/${META_ADS_API_VERSION}`
+const META_REQUEST_TIMEOUT_MS = 6500
 const NUMERIC_ID_RE = /^\d{5,30}$/
 const OBJECT_STORY_ID_RE = /^\d{5,30}_\d{5,30}$/
 const MIN_DAILY_BUDGET_USD = 1
@@ -122,6 +127,40 @@ function sanitizeErrorMessage(msg, token) {
   return text.slice(0, 400)
 }
 
+function formatMetaError(json, status, token, fallbackMsg) {
+  const err = json?.error && typeof json.error === 'object' ? json.error : null
+  const code = Number(err?.code || 0) || null
+  const subcode = Number(err?.error_subcode || 0) || null
+  const baseMsg = sanitizeErrorMessage(err?.message || fallbackMsg || `HTTP ${status || 0}`, token)
+  const userTitle = err?.error_user_title ? sanitizeErrorMessage(err.error_user_title, token) : ''
+  const userMsg = err?.error_user_msg ? sanitizeErrorMessage(err.error_user_msg, token) : ''
+
+  const codeParts = []
+  if (code) codeParts.push(`kod ${code}`)
+  if (subcode) codeParts.push(`alt kod ${subcode}`)
+  const codeSuffix = codeParts.length ? ` (${codeParts.join(', ')})` : ''
+
+  const extraParts = []
+  if (userTitle && !baseMsg.includes(userTitle)) extraParts.push(userTitle)
+  if (userMsg && !baseMsg.includes(userMsg) && userMsg !== userTitle) extraParts.push(userMsg)
+  const extraSuffix = extraParts.length ? ` — ${extraParts.join(': ')}` : ''
+
+  return sanitizeErrorMessage(`${baseMsg}${codeSuffix}${extraSuffix}`, token)
+}
+
+function metaErrorHttpStatus(json, status) {
+  if (isPermissionError(json, status)) return 403
+  if (status >= 400 && status < 500) return 400
+  return 502
+}
+
+function logMetaError(action, res) {
+  const err = res?.json?.error && typeof res.json.error === 'object' ? res.json.error : null
+  const code = Number(err?.code || 0) || null
+  const subcode = Number(err?.error_subcode || 0) || null
+  console.error('[pinset-ads]', action, res?.status ?? 0, code, subcode)
+}
+
 function isPermissionError(json, httpStatus) {
   const code = Number(json?.error?.code || 0)
   return httpStatus === 401 || httpStatus === 403 || code === 10 || code === 190 || code === 200 || code === 294
@@ -217,7 +256,11 @@ async function graphRequest(fetchFn, url, token, options = {}) {
     Accept: 'application/json',
     ...(options.headers || {})
   }
-  const init = { method, headers }
+  const init = {
+    method,
+    headers,
+    signal: AbortSignal.timeout(options.timeoutMs || META_REQUEST_TIMEOUT_MS)
+  }
   if (options.body !== undefined) {
     init.body = options.body
   }
@@ -225,6 +268,13 @@ async function graphRequest(fetchFn, url, token, options = {}) {
   try {
     res = await fetchFn(url, init)
   } catch (err) {
+    if (err?.name === 'TimeoutError' || err?.name === 'AbortError') {
+      return {
+        ok: false,
+        status: 504,
+        json: { error: { message: 'Meta API zaman aşımına uğradı (6.5 sn).' } }
+      }
+    }
     return {
       ok: false,
       status: 0,
@@ -286,6 +336,7 @@ function formatAdset(raw) {
     lifetime_budget_usd: centsToUsd(raw?.lifetime_budget),
     optimization_goal: raw?.optimization_goal ? String(raw.optimization_goal) : '',
     billing_event: raw?.billing_event ? String(raw.billing_event) : '',
+    destination_type: raw?.destination_type ? String(raw.destination_type) : '',
     targeting: raw?.targeting && typeof raw.targeting === 'object' ? raw.targeting : null,
     learning_stage_info: raw?.learning_stage_info && typeof raw.learning_stage_info === 'object'
       ? raw.learning_stage_info
@@ -372,7 +423,7 @@ async function fetchAccountOverview(graphBase, fetchFn, targetAccountId, token) 
   ] = await Promise.all([
     graphRequest(fetchFn, `${graphBase}/${encAcct}?fields=name,account_status,currency,amount_spent,spend_cap,balance`, token),
     graphRequest(fetchFn, `${graphBase}/${encAcct}/campaigns?fields=id,name,objective,status,effective_status,daily_budget,lifetime_budget,created_time&limit=50`, token),
-    graphRequest(fetchFn, `${graphBase}/${encAcct}/adsets?fields=id,name,campaign_id,status,effective_status,daily_budget,optimization_goal,billing_event,targeting,learning_stage_info&limit=50`, token),
+    graphRequest(fetchFn, `${graphBase}/${encAcct}/adsets?fields=id,name,campaign_id,status,effective_status,daily_budget,optimization_goal,billing_event,destination_type,targeting,learning_stage_info&limit=50`, token),
     graphRequest(fetchFn, `${graphBase}/${encAcct}/ads?fields=id,name,adset_id,status,effective_status,configured_status,issues_info,creative{id,name,object_story_id,instagram_permalink_url}&limit=100`, token),
     graphRequest(fetchFn, `${graphBase}/${encAcct}/insights?date_preset=today&level=account&fields=spend,impressions,reach,clicks,inline_link_clicks,ctr,cpc,cpm,actions`, token),
     graphRequest(fetchFn, `${graphBase}/${encAcct}/insights?date_preset=last_7d&level=account&fields=spend,impressions,reach,clicks,inline_link_clicks,ctr,cpc,cpm,actions`, token),
@@ -555,6 +606,43 @@ async function handleGet(sql, deps, config) {
 
 async function handlePost(sql, body, deps, config) {
   const { graphBase, fetchFn, accountId, pageId, igUserId } = config
+  const action = String(body?.action || '').trim()
+
+  if (action === 'google_update_status') {
+    const res = await updateGoogleAdsCampaignStatus({
+      sql,
+      env: deps.env || null,
+      fetchImpl: fetchFn,
+      campaignId: String(body?.campaign_id || '').trim(),
+      status: String(body?.status || '').trim().toUpperCase()
+    })
+    if (!res.ok) {
+      return response(res.httpStatus || 502, {
+        error: res.error,
+        error_code: res.error_code
+      })
+    }
+    return response(200, res)
+  }
+
+  if (action === 'google_update_budget') {
+    const res = await updateGoogleAdsCampaignBudget({
+      sql,
+      env: deps.env || null,
+      fetchImpl: fetchFn,
+      budgetResourceName: String(body?.budget_resource_name || '').trim(),
+      amount: Number(body?.amount),
+      budgetType: String(body?.budget_type || 'daily').trim().toLowerCase()
+    })
+    if (!res.ok) {
+      return response(res.httpStatus || 502, {
+        error: res.error,
+        error_code: res.error_code
+      })
+    }
+    return response(200, res)
+  }
+
   const { token } = await resolveAccessToken(sql, deps)
   if (!token) {
     return response(400, {
@@ -583,8 +671,6 @@ async function handlePost(sql, body, deps, config) {
     })
   }
 
-  const action = String(body?.action || '').trim()
-
   if (action === 'update_status') {
     const entityId = String(body?.entity_id || '').trim()
     const status = String(body?.status || '').trim().toUpperCase()
@@ -601,10 +687,9 @@ async function handlePost(sql, body, deps, config) {
       body: new URLSearchParams({ status }).toString()
     })
     if (!res.ok) {
-      const code = Number(res.json?.error?.code || 0) || null
-      const msg = sanitizeErrorMessage(res.json?.error?.message || 'Durum güncellenemedi.', token)
-      return response(isPermissionError(res.json, res.status) ? 403 : 502, {
-        error: `Meta durum güncelleme hatası${code ? ` (${code})` : ''}: ${msg}`
+      logMetaError(action, res)
+      return response(metaErrorHttpStatus(res.json, res.status), {
+        error: `Meta durum güncelleme hatası: ${formatMetaError(res.json, res.status, token, 'Durum güncellenemedi.')}`
       })
     }
 
@@ -630,14 +715,20 @@ async function handlePost(sql, body, deps, config) {
       token
     )
     if (!currentRes.ok) {
-      const msg = sanitizeErrorMessage(currentRes.json?.error?.message || 'Mevcut bütçe okunamadı.', token)
-      return response(isPermissionError(currentRes.json, currentRes.status) ? 403 : 502, {
-        error: `Reklam seti bütçesi okunamadı: ${msg}`
+      logMetaError('update_budget:read', currentRes)
+      return response(metaErrorHttpStatus(currentRes.json, currentRes.status), {
+        error: `Reklam seti bütçesi okunamadı: ${formatMetaError(currentRes.json, currentRes.status, token, 'Mevcut bütçe okunamadı.')}`
       })
     }
 
-    const currentCentsRaw = Number(currentRes.json?.daily_budget)
-    const currentCents = Number.isFinite(currentCentsRaw) && currentCentsRaw > 0 ? currentCentsRaw : 0
+    const rawDailyBudget = currentRes.json?.daily_budget
+    const currentCentsRaw = Number(rawDailyBudget)
+    if (rawDailyBudget === undefined || rawDailyBudget === null || rawDailyBudget === '' || !Number.isFinite(currentCentsRaw) || currentCentsRaw <= 0) {
+      return response(400, {
+        error: 'Bu reklam seti kampanya bütçeli (CBO); bütçe kampanya seviyesinde yönetilir.'
+      })
+    }
+    const currentCents = currentCentsRaw
     const newCents = Math.round(dailyBudgetUsd * 100)
     const learningWarning = currentCents > 0 && newCents > currentCents * LEARNING_RESET_RATIO
     const changePercent = currentCents > 0 ? Math.round(((newCents - currentCents) / currentCents) * 1000) / 10 : null
@@ -664,9 +755,9 @@ async function handlePost(sql, body, deps, config) {
       body: new URLSearchParams({ daily_budget: String(newCents) }).toString()
     })
     if (!updateRes.ok) {
-      const msg = sanitizeErrorMessage(updateRes.json?.error?.message || 'Bütçe güncellenemedi.', token)
-      return response(isPermissionError(updateRes.json, updateRes.status) ? 403 : 502, {
-        error: `Meta bütçe güncelleme hatası: ${msg}`
+      logMetaError('update_budget', updateRes)
+      return response(metaErrorHttpStatus(updateRes.json, updateRes.status), {
+        error: `Meta bütçe güncelleme hatası: ${formatMetaError(updateRes.json, updateRes.status, token, 'Bütçe güncellenemedi.')}`
       })
     }
 
@@ -734,16 +825,43 @@ async function handlePost(sql, body, deps, config) {
     }
 
     const encAcct = encodeURIComponent(accountId)
-    const creativeRes = await graphRequest(fetchFn, `${graphBase}/${encAcct}/adcreatives`, token, {
+    let creativeRes = await graphRequest(fetchFn, `${graphBase}/${encAcct}/adcreatives`, token, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(creativePayload)
     })
+
+    if (hasIgMedia && !creativeRes.ok) {
+      try {
+        const pagesRes = await graphRequest(
+          fetchFn,
+          `${graphBase}/${encAcct}/promote_pages?fields=id,name&limit=10`,
+          token
+        )
+        const pages = pagesRes.ok && Array.isArray(pagesRes.json?.data) ? pagesRes.json.data : []
+        const promotePage = pages.find(p => {
+          const pid = String(p?.id || '').trim()
+          return NUMERIC_ID_RE.test(pid) && pid !== pageId
+        })
+        const promotePageId = promotePage ? String(promotePage.id).trim() : ''
+        if (promotePageId) {
+          const retryPayload = { ...creativePayload, object_id: promotePageId }
+          creativeRes = await graphRequest(fetchFn, `${graphBase}/${encAcct}/adcreatives`, token, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(retryPayload)
+          })
+        }
+      } catch {
+        // promote_pages fallback başarısız olursa ilk kreatif hatasını döndür.
+      }
+    }
+
     const creativeId = String(creativeRes.json?.id || '').trim()
     if (!creativeRes.ok || !creativeId) {
-      const msg = sanitizeErrorMessage(creativeRes.json?.error?.message || 'Kreatif oluşturulamadı.', token)
-      return response(isPermissionError(creativeRes.json, creativeRes.status) ? 403 : 502, {
-        error: `Meta kreatif oluşturma hatası: ${msg}`
+      logMetaError('create_paused_reel_ad:creative', creativeRes)
+      return response(metaErrorHttpStatus(creativeRes.json, creativeRes.status), {
+        error: `Meta kreatif oluşturma hatası: ${formatMetaError(creativeRes.json, creativeRes.status, token, 'Kreatif oluşturulamadı.')}`
       })
     }
 
@@ -760,9 +878,9 @@ async function handlePost(sql, body, deps, config) {
     })
     const adId = String(adRes.json?.id || '').trim()
     if (!adRes.ok || !adId) {
-      const msg = sanitizeErrorMessage(adRes.json?.error?.message || 'Taslak reklam oluşturulamadı.', token)
-      return response(isPermissionError(adRes.json, adRes.status) ? 403 : 502, {
-        error: `Meta reklam oluşturma hatası: ${msg}`,
+      logMetaError('create_paused_reel_ad:ad', adRes)
+      return response(metaErrorHttpStatus(adRes.json, adRes.status), {
+        error: `Meta reklam oluşturma hatası: ${formatMetaError(adRes.json, adRes.status, token, 'Taslak reklam oluşturulamadı.')}`,
         creative_id: creativeId
       })
     }
